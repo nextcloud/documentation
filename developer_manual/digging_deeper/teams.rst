@@ -80,7 +80,7 @@ supports older releases.
 The team folder provider
 ------------------------
 
-Since Nextcloud 35 a team can also have **one exclusive folder** - a team space. That folder is supplied by an
+Since Nextcloud 35 a team can also have **one exclusive folder** - a team folder. That folder is supplied by an
 implementation of ``OCP\Teams\ITeamFolderProvider``, which extends ``ITeamResourceProvider``:
 
 .. code-block:: php
@@ -110,5 +110,5 @@ Implementations to look at
 - **Files** - ``FileSharingTeamResourceProvider`` in the ``circles`` app, for files and folders shared with a team.
 - **Talk** - ``TalkTeamResourceProvider`` in ``spreed``, for conversations.
 - **Deck** - ``DeckTeamResourceProvider``, for boards.
-- **Team folders** - ``TeamSpaceProvider`` in ``groupfolders``, the reference implementation of
+- **Group folders** - ``TeamSpaceProvider`` in ``groupfolders``, the reference implementation of
   ``ITeamFolderProvider``.
