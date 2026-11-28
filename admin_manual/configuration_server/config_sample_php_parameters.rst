@@ -322,6 +322,12 @@ You can specify:
 - Use ``*`` as a wildcard, e.g., ``ubos-raspberry-pi*.local`` will allow ``ubos-raspberry-pi.local`` and ``ubos-raspberry-pi-2.local``
 - The IP address with or without permitted port, e.g. ``[2001:db8::1]:8080`` Using TLS certificates where ``commonName=<IP address>`` is deprecated
 
+.. note::
+   When virtual hosts share one web server, list only the hostnames that actually serve this Nextcloud instance.
+   Nextcloud setup checks may use each non-wildcard entry to contact the server. Entries such as ``localhost``,
+   ``127.0.0.1``, or a bare public IP address can reach the default virtual host instead of Nextcloud and produce
+   misleading setup-check results.
+
 cookie_domain
 ^^^^^^^^^^^^^
 
