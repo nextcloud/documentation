@@ -360,7 +360,7 @@ Nextcloud provides the possibility to access public shares anonymously over WebD
 
 To access the public share, open::
 
-  https://example.com/nextcloud/public.php/dav/$TOKEN
+  https://example.com/nextcloud/public.php/dav/files/$TOKEN
 
 in a WebDAV client, use ``$TOKEN`` as the share token. For example, with a share link https://example.com/s/kFy9Lek5sm928xP, ``kFy9Lek5sm928xP`` will be the share token.
 
