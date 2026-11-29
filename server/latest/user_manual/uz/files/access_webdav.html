@@ -447,10 +447,11 @@ for example
 <h2>WebDAV orqali ommaviy aktsiyalarga kirish<a class="headerlink" href="#accessing-public-shares-over-webdav" title="Link to this heading"></a></h2>
 <p>Nextcloud umumiy aktsiyalarga WebDAV orqali anonim ravishda kirish imkoniyatini beradi.</p>
 <p>Ommaviy ulushga kirish uchun oching:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">example</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">nextcloud</span><span class="o">/</span><span class="n">public</span><span class="o">.</span><span class="n">php</span><span class="o">/</span><span class="n">dav</span><span class="o">/</span><span class="n">files</span><span class="o">/</span><span class="n">USERNAME</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>https://example.com/nextcloud/public.php/dav/$TOKEN
 </pre></div>
 </div>
-<p>WebDAV mijozida foydalanuvchi nomi sifatida almashish tokenidan va parol sifatida (ixtiyoriy) almashish parolidan foydalaning. Masalan, <a class="reference external" href="https://example.com/s/kFy9Lek5sm928xP">https://example.com/s/kFy9Lek5sm928xP</a> almashish havolasi bilan <code class="docutils literal notranslate"><span class="pre">kFy9Lek5sm928xP</span></code> foydalanuvchi nomi bo'ladi.</p>
+<p>in a WebDAV client, use <code class="docutils literal notranslate"><span class="pre">$TOKEN</span></code> as the share token. For example, with a share link <a class="reference external" href="https://example.com/s/kFy9Lek5sm928xP">https://example.com/s/kFy9Lek5sm928xP</a>, <code class="docutils literal notranslate"><span class="pre">kFy9Lek5sm928xP</span></code> will be the share token.</p>
+<p>If a password is set for the share then use <code class="docutils literal notranslate"><span class="pre">anonymous</span></code> as the username and the share password as the password.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p><strong>Sozlamalar</strong> → <strong>Ma’muriyat</strong> → <strong>Ulashish</strong> → <strong>Ushbu serverdagi foydalanuvchilarga boshqa serverlarga ulashishlarga ruxsat berish</strong>. Ushbu parametr, shuningdek, WebDAV’ga umumiy aktsiyalarga kirish imkonini beradi va cURL ishlatilmagan hollar bundan mustasno, bu funksiya ishlashi uchun uni yoqish kerak (pastga qarang).</p>
