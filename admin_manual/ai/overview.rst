@@ -24,8 +24,8 @@ Nextcloud uses modularity to separate raw AI functionality from the Graphical Us
    "Audio music genre recognition","`Recognize <https://apps.nextcloud.com/apps/recognize>`_","Green","Yes","Yes","Yes","Yes"
    "Suspicious login detection","`Suspicious Login <https://apps.nextcloud.com/apps/suspicious_login>`_","Green","Yes","Yes","Yes","Yes"
    "Related resources","`Related Resources <https://apps.nextcloud.com/apps/related_resources>`_","Green","Yes","Yes","Yes","Yes"
-   "Recommended files","recommended_files","Green","Yes","Yes","Yes","Yes"
-   "Text processing using LLMs","`Local large language model 2 (ExApp) (ExApp) <https://apps.nextcloud.com/apps/llm2>`_","Green","Yes","Yes - Llama 3.1 model by Meta","Yes","Yes"
+   "Recommended files","*Recommendations*","Green","Yes","Yes","Yes","Yes"
+   "Text processing using LLMs","`Local large language model 2 (ExApp) <https://apps.nextcloud.com/apps/llm2>`_","Green","Yes","Yes - Llama 3.1 model by Meta","Yes","Yes"
    "","`OpenAI and LocalAI integration (via OpenAI API) <https://apps.nextcloud.com/apps/integration_openai>`_","Red","No","No","No","No"
    "","`OpenAI and LocalAI integration (via LocalAI) <https://apps.nextcloud.com/apps/integration_openai>`_","Yellow","Yes","Yes - e.g. Llama models by Meta", "No","Yes"
    "","`OpenAI and LocalAI integration (via Ollama) <https://apps.nextcloud.com/apps/integration_openai>`_","Yellow","Yes","Yes - e.g. Llama models by Meta", "No","Yes"
@@ -103,8 +103,8 @@ If all of these points are met, we give a Green label. If none are met, it is Re
 Features used by other apps
 ---------------------------
 
-Some of our AI features are realized as generic APIs that any app can use and any app can provide an implementation for by registering a provider. So far, these are
-Machine translation, Speech-To-Text, Text-To-Speech, Image generation, Text processing and Context Chat.
+Some of our AI features are realized as generic APIs that any app can use and any app can provide an implementation for by registering a provider. These are described in the
+following sections.
 
 Text processing
 ^^^^^^^^^^^^^^^
@@ -118,7 +118,7 @@ Frontend apps
 ~~~~~~~~~~~~~
 
 * `Assistant <https://apps.nextcloud.com/apps/assistant>`_ for offering a graphical UI for the various tasks, a smart picker and "Chat with AI" functionality
-* `Mail <https://apps.nextcloud.com/apps/mail>`_ for summarizing mail threads (see :ref:`the Nextcloud Mail docs<mail_thread_summary>` for how to enable this). For smart replies. To active it - Administration settings > Groupware > Mail app > Enable text processing through LLMs
+* `Mail <https://apps.nextcloud.com/apps/mail>`_ for summarizing mail threads and suggesting smart replies (see :ref:`the Nextcloud Mail docs<mail_llm_processing>` for how to enable this)
 * `Summary Bot <https://apps.nextcloud.com/apps/summary_bot>`_ for summarizing chat histories in `Talk <https://apps.nextcloud.com/apps/spreed>`_
 * `Talk <https://apps.nextcloud.com/apps/spreed>`_ for summarizing chat history (see `Nextcloud Talk docs <https://nextcloud-talk.readthedocs.io/en/latest/settings/#app-configuration>`_ for how to enable this)
 * `Text <https://apps.nextcloud.com/apps/text>`_ for offering an inline graphical UI for the various tasks
@@ -176,7 +176,7 @@ As you can see in the table above we have multiple apps offering Speech-To-Text 
 Frontend apps
 ~~~~~~~~~~~~~
 
-* `Assistant <https://apps.nextcloud.com/apps/assistant>`_ offering a graphical translation UI, a smart picker and Audio Chat
+* `Assistant <https://apps.nextcloud.com/apps/assistant>`_ offering a graphical UI for many AI features and a Chat with AI view
 * `Talk <https://apps.nextcloud.com/apps/spreed>`_ for transcribing calls (see `Nextcloud Talk docs <https://nextcloud-talk.readthedocs.io/en/latest/settings/#app-configuration>`_ for how to enable this)
 
 Backend apps
@@ -191,14 +191,14 @@ Image generation
 
 .. _t2i-consumer-apps:
 
-As you can see in the table above we have multiple apps offering Image generation capabilities. In downstream apps like the Text-to-Image helper app, users can use the image generation functionality regardless of which app implements it behind the scenes.
+As you can see in the table above we have multiple apps offering Image generation capabilities. In downstream apps like the Assistant app, users can use the image generation functionality regardless of which app implements it behind the scenes.
 
 Frontend apps
 ~~~~~~~~~~~~~
 
 * `Assistant <https://apps.nextcloud.com/apps/assistant>`_ for offering a graphical UI and a smart picker
 * `Deck <https://apps.nextcloud.com/apps/deck>`_ for inserting images with the smart picker
-* `Text` for inserting images with the assistant and smart picker
+* *Text* for inserting images with the assistant and smart picker
 * `Notes <https://apps.nextcloud.com/apps/notes>`_ for inserting images with the assistant and smart picker
 * `Collectives <https://apps.nextcloud.com/apps/collectives>`_ for inserting images with the assistant and smart picker
 * `Whiteboard <https://apps.nextcloud.com/apps/whiteboard>`_ for inserting images with the assistant and smart picker, generating diagrams and flowcharts with Mermaid
@@ -210,7 +210,7 @@ Backend apps
 * `Local Stable Diffusion 2 (ExApp) <https://apps.nextcloud.com/apps/text2image_stablediffusion2>`_ (Customer support available upon request)
 * :ref:`Local Image Generation: Flux (ExApp)<ai-app-text2image_flux>` (Customer support available upon request)
 * `OpenAI and LocalAI integration (via OpenAI API) <https://apps.nextcloud.com/apps/integration_openai>`_ - Integrates with the OpenAI API to provide AI functionality from OpenAI servers (Customer support available upon request; see :ref:`AI as a Service<ai-ai_as_a_service>`)
-* *integration_replicate* - Integrates with the replicate API to provide AI functionality from replicate servers (see :ref:`AI as a Service<ai-ai_as_a_service>`)
+* `Replicate integration <https://apps.nextcloud.com/apps/integration_replicate>`_ - Integrates with the Replicate API to provide AI functionality from Replicate servers (see :ref:`AI as a Service<ai-ai_as_a_service>`)
 
 
 Text-To-Speech
@@ -233,7 +233,7 @@ Backend apps
 
 Context Chat
 ^^^^^^^^^^^^
-Our Context Chat feature was introduced in Nextcloud Hub 7 (v28). It allows asking questions to the assistant related to your documents in Nextcloud. You will need to install both the context_chat app as well as the context_chat_backend External App. Be prepared that things might break or be a little rough around the edges. We look forward to your feedback!
+Our Context Chat feature was introduced in Nextcloud Hub 7 (v28). It allows asking questions to the assistant related to your documents in Nextcloud. You will need to install both the context_chat app as well as the context_chat_backend External App. We look forward to your feedback!
 
 Frontend apps
 ~~~~~~~~~~~~~
@@ -305,7 +305,7 @@ This functionality is available in the assistant app and made possible by the Ne
 Frontend apps
 ~~~~~~~~~~~~~
 
-* `Assistant <https://apps.nextcloud.com/apps/assistant>`_ for offering a graphical UI for the context chat search tasks
+* `Assistant <https://apps.nextcloud.com/apps/assistant>`_ for offering a graphical UI for the document generation tasks
 
 Backend apps
 ~~~~~~~~~~~~
