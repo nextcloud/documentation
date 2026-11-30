@@ -449,10 +449,11 @@ for example
 <h2>Prieiga prie viešų bendrinimų per WebDAV<a class="headerlink" href="#accessing-public-shares-over-webdav" title="Link to this heading"></a></h2>
 <p>„Nextcloud“ suteikia galimybę anonimiškai prisijungti prie viešų bendrinamų aplankų per WebDAV.</p>
 <p>Norėdami pasiekti viešąjį aplanką, atidarykite:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">example</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">nextcloud</span><span class="o">/</span><span class="n">public</span><span class="o">.</span><span class="n">php</span><span class="o">/</span><span class="n">dav</span><span class="o">/</span><span class="n">files</span><span class="o">/</span><span class="n">USERNAME</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>https://example.com/nextcloud/public.php/dav/$TOKEN
 </pre></div>
 </div>
-<p>WebDAV kliente kaip vartotojo vardą naudokite bendrinimo žymą, o kaip slaptažodį – (neprivalomą) bendrinimo slaptažodį. Pavyzdžiui, jei bendrinimo nuoroda yra <a class="reference external" href="https://example.com/s/kFy9Lek5sm928xP">https://example.com/s/kFy9Lek5sm928xP</a>, vartotojo vardas bus „kFy9Lek5sm928xP“.</p>
+<p>in a WebDAV client, use <code class="docutils literal notranslate"><span class="pre">$TOKEN</span></code> as the share token. For example, with a share link <a class="reference external" href="https://example.com/s/kFy9Lek5sm928xP">https://example.com/s/kFy9Lek5sm928xP</a>, <code class="docutils literal notranslate"><span class="pre">kFy9Lek5sm928xP</span></code> will be the share token.</p>
+<p>If a password is set for the share then use <code class="docutils literal notranslate"><span class="pre">anonymous</span></code> as the username and the share password as the password.</p>
 <div class="admonition note">
 <p class="admonition-title">Pastaba</p>
 <p><strong>Settings</strong> → <strong>Administration</strong> → <strong>Sharing</strong> → <strong>Allow users on this server to send shares to other servers</strong>. Ši parinktis taip pat leidžia naudotis viešais bendrinimais per WebDAV ir turi būti įjungta, kad ši funkcija veiktų, išskyrus atvejus, kai naudojamas cURL (žr. toliau).</p>

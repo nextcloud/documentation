@@ -449,10 +449,11 @@ for example
 <h2>Acceder a comparticións públicas mediante WebDAV<a class="headerlink" href="#accessing-public-shares-over-webdav" title="Ligazón a este título"></a></h2>
 <p>Nextcloud fornece a posibilidade de acceder a comparticións públicas mediante WebDAV.</p>
 <p>Para acceder á compartición pública, abra:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">example</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">nextcloud</span><span class="o">/</span><span class="n">public</span><span class="o">.</span><span class="n">php</span><span class="o">/</span><span class="n">dav</span><span class="o">/</span><span class="n">files</span><span class="o">/</span><span class="n">USERNAME</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>https://example.com/nextcloud/public.php/dav/$TOKEN
 </pre></div>
 </div>
-<p>nun cliente WebDAV, use o testemuño de compartir como nome de usuario e o contrasinal de compartir (opcional) como contrasinal. Por exemplo, cunha ligazón para compartir <a class="reference external" href="https://example.com/s/kFy9Lek5sm928xP">https://example.com/s/kFy9Lek5sm928xP</a>, <code class="docutils literal notranslate"><span class="pre">kFy9Lek5sm928xP</span></code> será o nome de usuario.</p>
+<p>in a WebDAV client, use <code class="docutils literal notranslate"><span class="pre">$TOKEN</span></code> as the share token. For example, with a share link <a class="reference external" href="https://example.com/s/kFy9Lek5sm928xP">https://example.com/s/kFy9Lek5sm928xP</a>, <code class="docutils literal notranslate"><span class="pre">kFy9Lek5sm928xP</span></code> will be the share token.</p>
+<p>If a password is set for the share then use <code class="docutils literal notranslate"><span class="pre">anonymous</span></code> as the username and the share password as the password.</p>
 <div class="admonition note">
 <p class="admonition-title">Nota</p>
 <p><strong>Axustes</strong> → <strong>Administración</strong> → <strong>Compartir</strong> → <strong>Permitirlle aos usuarios deste servidor enviar comparticións a outros servidores</strong>. Esta opción tamén permite o acceso de WebDAV a comparticións públicas e cómpre activala para que esta funcionalidade funcione, agás se se está a usar cURL (vexa embaixo).</p>

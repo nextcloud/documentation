@@ -449,10 +449,11 @@ for example
 <h2>Accéder aux partages publics avec WebDAV<a class="headerlink" href="#accessing-public-shares-over-webdav" title="Lien vers cette rubrique"></a></h2>
 <p>Nextcloud fournit la possibilité d’accéder anonymement aux partages publics grâce à WebDAV.</p>
 <p>Pour accéder au partage public, ouvrez</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">example</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">nextcloud</span><span class="o">/</span><span class="n">public</span><span class="o">.</span><span class="n">php</span><span class="o">/</span><span class="n">dav</span><span class="o">/</span><span class="n">files</span><span class="o">/</span><span class="n">USERNAME</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>https://example.com/nextcloud/public.php/dav/$TOKEN
 </pre></div>
 </div>
-<p>Dans un client WebDAV, utiliser le jeton de partage comme nom d’utilisateur et le mot de passe (optionnel) de partage comme le mot de passe. Par exemple, avec le lien de partage <a class="reference external" href="https://exemple.com/s/kFy9Lek5sm928xP">https://exemple.com/s/kFy9Lek5sm928xP</a>, « kFy9Lek5sm928xP » sera le nom d’utilisateur.</p>
+<p>in a WebDAV client, use <code class="docutils literal notranslate"><span class="pre">$TOKEN</span></code> as the share token. For example, with a share link <a class="reference external" href="https://example.com/s/kFy9Lek5sm928xP">https://example.com/s/kFy9Lek5sm928xP</a>, <code class="docutils literal notranslate"><span class="pre">kFy9Lek5sm928xP</span></code> will be the share token.</p>
+<p>If a password is set for the share then use <code class="docutils literal notranslate"><span class="pre">anonymous</span></code> as the username and the share password as the password.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p><strong>Paramètres</strong> → <strong>Administration</strong> → <strong>Partage</strong> → ** Autoriser les personnes de ce serveur à envoyer des partages vers d’autres serveurs**. Cette option permet également l’accès WebDAV aux partages publics et doit être activée pour que cette fonctionnalité fonctionne, sauf si cURL est utilisé (voir ci-dessous).</p>

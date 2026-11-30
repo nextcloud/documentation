@@ -465,10 +465,11 @@ for example
 <h2>Toegang tot publieke shares via WebDAV<a class="headerlink" href="#accessing-public-shares-over-webdav" title="Link to this heading"></a></h2>
 <p>Nextcloud biedt de mogelijkheid om anoniem toegang te krijgen tot openbare shares via WebDAV.</p>
 <p>Om toegang te krijgen tot de publieke share, open:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">example</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">nextcloud</span><span class="o">/</span><span class="n">public</span><span class="o">.</span><span class="n">php</span><span class="o">/</span><span class="n">dav</span><span class="o">/</span><span class="n">files</span><span class="o">/</span><span class="n">USERNAME</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>https://example.com/nextcloud/public.php/dav/$TOKEN
 </pre></div>
 </div>
-<p>in een WebDAV-client gebruik het share-token als gebruikersnaam en het (optionele) share-wachtwoord als wachtwoord. Bijvoorbeeld, bij een share-link <a class="reference external" href="https://example.com/s/kFy9Lek5sm928xP">https://example.com/s/kFy9Lek5sm928xP</a> is <code class="docutils literal notranslate"><span class="pre">kFy9Lek5sm928xP</span></code> de gebruikersnaam.</p>
+<p>in a WebDAV client, use <code class="docutils literal notranslate"><span class="pre">$TOKEN</span></code> as the share token. For example, with a share link <a class="reference external" href="https://example.com/s/kFy9Lek5sm928xP">https://example.com/s/kFy9Lek5sm928xP</a>, <code class="docutils literal notranslate"><span class="pre">kFy9Lek5sm928xP</span></code> will be the share token.</p>
+<p>If a password is set for the share then use <code class="docutils literal notranslate"><span class="pre">anonymous</span></code> as the username and the share password as the password.</p>
 <div class="admonition note">
 <p class="admonition-title">Notitie</p>
 <p><strong>Instellingen</strong> → <strong>Beheer</strong> → <strong>Delen</strong> → <strong>Gebruikers op deze server toestaan om bestanden te delen met andere servers</strong>. Deze optie maakt ook WebDAV-toegang tot openbare bestanden mogelijk en moet worden ingeschakeld om deze functie te laten werken, behalve wanneer cURL wordt gebruikt (zie hieronder).</p>
