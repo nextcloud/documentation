@@ -14,72 +14,53 @@ Nextcloud uses modularity to separate raw AI functionality from the Graphical Us
 .. figure:: images/ai_overview.png
   :scale: 60%
 
+.. _ai-overview-feature-matrix:
+
+Task processing features
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+These features are provided through a common task processing API. Each feature can be provided by any of the backend
+apps listed below, and frontend apps use whichever backend is installed. See :ref:`ai-overview-features-used-by-other-apps`
+for the frontend apps using each feature.
+
 .. csv-table::
-   :header: "Feature","App","Rating","Open source","Freely available model","Freely available training data","Privacy: Keeps data on premises"
+   :class: configuration-table
+   :widths: 26 34 20 20
+   :header: "Backend app","Features","Rating","Keeps data on premises"
 
-   "Smart inbox","`Mail <https://apps.nextcloud.com/apps/mail>`_","Green","Yes","Yes","Yes","Yes"
-   "Image object recognition","`Recognize <https://apps.nextcloud.com/apps/recognize>`_","Green","Yes","Yes","Yes","Yes"
-   "Image face recognition","`Recognize <https://apps.nextcloud.com/apps/recognize>`_","Green","Yes","Yes","Yes","Yes"
-   "Video action recognition","`Recognize <https://apps.nextcloud.com/apps/recognize>`_","Green","Yes","Yes","Yes","Yes"
-   "Audio music genre recognition","`Recognize <https://apps.nextcloud.com/apps/recognize>`_","Green","Yes","Yes","Yes","Yes"
-   "Suspicious login detection","`Suspicious Login <https://apps.nextcloud.com/apps/suspicious_login>`_","Green","Yes","Yes","Yes","Yes"
-   "Related resources","`Related Resources <https://apps.nextcloud.com/apps/related_resources>`_","Green","Yes","Yes","Yes","Yes"
-   "Recommended files","*Recommendations*","Green","Yes","Yes","Yes","Yes"
-   "Text processing using LLMs","`Local large language model 2 (ExApp) <https://apps.nextcloud.com/apps/llm2>`_","Green","Yes","Yes - Llama 3.1 model by Meta","Yes","Yes"
-   "","`OpenAI and LocalAI integration (via OpenAI API) <https://apps.nextcloud.com/apps/integration_openai>`_","Red","No","No","No","No"
-   "","`OpenAI and LocalAI integration (via LocalAI) <https://apps.nextcloud.com/apps/integration_openai>`_","Yellow","Yes","Yes - e.g. Llama models by Meta", "No","Yes"
-   "","`OpenAI and LocalAI integration (via Ollama) <https://apps.nextcloud.com/apps/integration_openai>`_","Yellow","Yes","Yes - e.g. Llama models by Meta", "No","Yes"
-   "","`OpenAI and LocalAI integration (via IONOS AI Model Hub) <https://apps.nextcloud.com/apps/integration_openai>`_","Orange","No","Yes","No","No"
-   "","`OpenAI and LocalAI integration (via Plusserver) <https://apps.nextcloud.com/apps/integration_openai>`_","Orange","No","Yes","No","No"
-   "","`OpenAI and LocalAI integration (via Groqcloud) <https://apps.nextcloud.com/apps/integration_openai>`_","Orange","No","Yes","No","No"
-   "","`OpenAI and LocalAI integration (via MistralAI) <https://apps.nextcloud.com/apps/integration_openai>`_","Orange","No","Yes","No","No"
-   "","`IBM watsonx.ai integration (via IBM watsonx.ai as a Service) <https://apps.nextcloud.com/apps/integration_watsonx>`_","Orange","No","Yes - e.g. Granite models by IBM","No","No"
-   "","`IBM watsonx.ai integration (via IBM watsonx.ai software) <https://apps.nextcloud.com/apps/integration_watsonx>`_","Orange","No","Yes - e.g. Granite models by IBM", "No","Yes"
-   "Machine translation","`Local Machine Translation 2 (ExApp) <https://apps.nextcloud.com/apps/translate2>`_","Green","Yes","Yes - MADLAD models by Google","Yes","Yes"
-   "","`DeepL integration <https://apps.nextcloud.com/apps/integration_deepl>`_","Red","No","No","No","No"
-   "","`OpenAI and LocalAI integration (via OpenAI API) <https://apps.nextcloud.com/apps/integration_openai>`_","Red","No","No","No","No"
-   "","`OpenAI and LocalAI integration (via LocalAI) <https://apps.nextcloud.com/apps/integration_openai>`_","Green","Yes","Yes","Yes","Yes"
-   "","`OpenAI and LocalAI integration (via Ollama) <https://apps.nextcloud.com/apps/integration_openai>`_","Yellow","Yes","Yes - e.g. Llama models by Meta", "No","Yes"
-   "","`OpenAI and LocalAI integration (via IONOS AI Model Hub) <https://apps.nextcloud.com/apps/integration_openai>`_","Orange","No","Yes","No","No"
-   "","`OpenAI and LocalAI integration (via Plusserver) <https://apps.nextcloud.com/apps/integration_openai>`_","Orange","No","Yes","No","No"
-   "","`OpenAI and LocalAI integration (via Groqcloud) <https://apps.nextcloud.com/apps/integration_openai>`_","Orange","No","Yes","No","No"
-   "","`OpenAI and LocalAI integration (via MistralAI) <https://apps.nextcloud.com/apps/integration_openai>`_","Orange","No","Yes","No","No"
-   "Speech to Text","`Local Whisper Speech-To-Text 2 (ExApp) <https://apps.nextcloud.com/apps/stt_whisper2>`_","Yellow","Yes","Yes - Whisper models by OpenAI","No","Yes"
-   "","`OpenAI and LocalAI integration <https://apps.nextcloud.com/apps/integration_openai>`_","Yellow","Yes","Yes - Whisper models by OpenAI","No","No"
-   "","`OpenAI and LocalAI integration (via LocalAI) <https://apps.nextcloud.com/apps/integration_openai>`_","Green","Yes","Yes","Yes","Yes"
-   "","`OpenAI and LocalAI integration (via Ollama) <https://apps.nextcloud.com/apps/integration_openai>`_","Yellow","Yes","Yes - e.g. Whisper", "No","Yes"
-   "","`OpenAI and LocalAI integration (via IONOS AI Model Hub) <https://apps.nextcloud.com/apps/integration_openai>`_","Orange","No","Yes","No","No"
-   "","`OpenAI and LocalAI integration (via Plusserver) <https://apps.nextcloud.com/apps/integration_openai>`_","Orange","No","Yes","No","No"
-   "","`OpenAI and LocalAI integration (via Groqcloud) <https://apps.nextcloud.com/apps/integration_openai>`_","Orange","No","Yes","No","No"
-   "","`OpenAI and LocalAI integration (via MistralAI) <https://apps.nextcloud.com/apps/integration_openai>`_","Orange","No","Yes","No","No"
-   "","`Replicate integration <https://apps.nextcloud.com/apps/integration_replicate>`_","Yellow","Yes","Yes - Whisper models by OpenAI","No","No"
-   "Image generation","`Local Stable Diffusion 2 (ExApp) <https://apps.nextcloud.com/apps/text2image_stablediffusion2>`_","Yellow","Yes","Yes - StableDiffusion XL model by StabilityAI","No","Yes"
-   "","`Local Image Generation: Flux (ExApp) <https://apps.nextcloud.com/apps/text2image_flux>`_","Yellow","Yes","Yes - FLUX.2 [klein] 4B model by Black Forest Labs","No","Yes"
-   "","`Replicate integration <https://apps.nextcloud.com/apps/integration_replicate>`_","Yellow","Yes","Yes - StableDiffusion models by StabilityAI","No","No"
-   "","`OpenAI and LocalAI integration (via OpenAI API) <https://apps.nextcloud.com/apps/integration_openai>`_","Red","No","No","No","No"
-   "","`OpenAI and LocalAI integration (via LocalAI) <https://apps.nextcloud.com/apps/integration_openai>`_","Green","Yes","Yes","Yes","Yes"
-   "","`OpenAI and LocalAI integration (via Ollama) <https://apps.nextcloud.com/apps/integration_openai>`_","Yellow","Yes","Yes - e.g. Llama models by Meta", "No","Yes"
-   "","`OpenAI and LocalAI integration (via IONOS AI Model Hub) <https://apps.nextcloud.com/apps/integration_openai>`_","Orange","No","Yes","No","No"
-   "","`OpenAI and LocalAI integration (via Plusserver) <https://apps.nextcloud.com/apps/integration_openai>`_","Orange","No","Yes","No","No"
-   "","`OpenAI and LocalAI integration (via Groqcloud) <https://apps.nextcloud.com/apps/integration_openai>`_","Orange","No","Yes","No","No"
-   "","`OpenAI and LocalAI integration (via MistralAI) <https://apps.nextcloud.com/apps/integration_openai>`_","Orange","No","Yes","No","No"
-   "Context Chat","`Nextcloud Assistant Context Chat <https://apps.nextcloud.com/apps/context_chat>`_","Yellow","Yes","Yes","No","Yes"
-   "","`Nextcloud Assistant Context Chat (Backend) <https://apps.nextcloud.com/apps/context_chat_backend>`_","Yellow","Yes","Yes","No","Yes"
-   "Context Chat Search","`Nextcloud Assistant Context Chat <https://apps.nextcloud.com/apps/context_chat>`_","Yellow","Yes","Yes","No","Yes"
-   "Context Agent","`Nextcloud Context Agent (ExApp) <https://apps.nextcloud.com/apps/context_agent>`_","Green","Yes","Yes","Yes","Yes"
-   "Text To Speech","`Open AI Text To Speech <https://apps.nextcloud.com/apps/integration_openai>`_","Red","No","No","No","No"
-   "","`Local Text To Speech (ExApp) <https://apps.nextcloud.com/apps/text2speech_kokoro>`_","Yellow","Yes","Yes","No","Yes"
-   "Document generation","`Nextcloud Office <https://apps.nextcloud.com/apps/richdocuments>`_","Green","Yes","Yes","Yes","Yes"
-   "Live Transcription","`Local Live Transcription <https://apps.nextcloud.com/apps/live_transcription>`_","Yellow","Yes","Yes","No","Yes"
-   "Optical Character Recognition","`Local OCR: PaddleOCR <https://apps.nextcloud.com/apps/ocr_paddle>`_","Yellow","Yes","Yes","No","Yes"
-   "","`OpenAI and LocalAI integration >= v5.0.0 (via OpenAI API) <https://apps.nextcloud.com/apps/integration_openai>`_","Red","No","No","No","No"
-   "","`OpenAI and LocalAI integration >= v5.0.0 (via LocalAI) <https://apps.nextcloud.com/apps/integration_openai>`_","Green","Yes","Yes","Yes","Yes"
-   "","`OpenAI and LocalAI integration >= v5.0.0 (via Ollama) <https://apps.nextcloud.com/apps/integration_openai>`_","Yellow","Yes","Yes - e.g. Llama models by Meta", "No","Yes"
-   "","`OpenAI and LocalAI integration >= v5.0.0 (via IONOS AI Model Hub) <https://apps.nextcloud.com/apps/integration_openai>`_","Orange","No","Yes","No","No"
-   "","`OpenAI and LocalAI integration >= v5.0.0 (via Plusserver) <https://apps.nextcloud.com/apps/integration_openai>`_","Orange","No","Yes","No","No"
-   "","`OpenAI and LocalAI integration >= v5.0.0 (via Groqcloud) <https://apps.nextcloud.com/apps/integration_openai>`_","Orange","No","Yes","No","No"
-   "","`OpenAI and LocalAI integration >= v5.0.0 (via MistralAI) <https://apps.nextcloud.com/apps/integration_openai>`_","Orange","No","Yes","No","No"
+   ":ref:`llm2 <ai-app-llm2>`","Text processing, OCR (with vision-capable models)","Yellow (Green with OLMo)","Yes"
+   ":ref:`translate2 <ai-app-translate2>`","Machine translation","Green","Yes"
+   ":ref:`stt_whisper2 <ai-app-stt_whisper2>`","Speech-to-text","Yellow","Yes"
+   ":ref:`text2speech_kokoro <ai-app-text2speech_kokoro>`","Text-to-speech","Yellow","Yes"
+   ":ref:`text2image_stablediffusion2 <ai-app-text2image_stablediffusion2>`","Image generation","Yellow","Yes"
+   ":ref:`text2image_flux <ai-app-text2image_flux>`","Image generation","Yellow","Yes"
+   ":ref:`ocr_paddle <ai-app-ocr_paddle>`","OCR","Yellow","Yes"
+   ":ref:`integration_openai <ai-integration_openai>`","Text processing, machine translation, speech-to-text, text-to-speech, image generation, OCR","Depends on the service provider","Depends on the service provider"
+   ":ref:`integration_watsonx <ai-integration_watsonx>`","Text processing","Orange","Only if self-hosted"
+   ":ref:`integration_replicate <ai-integration_replicate>`","Speech-to-text, image generation","Yellow","No"
+   "`integration_deepl <https://apps.nextcloud.com/apps/integration_deepl>`_","Machine translation","Red","No"
 
+Other AI features
+^^^^^^^^^^^^^^^^^
+
+These features are provided by a single app each. Features that build on text processing inherit the rating of the
+installed text processing backend.
+
+.. csv-table::
+   :header: "Feature","App","Rating"
+
+   "Smart inbox",":doc:`Mail <../groupware/mail>`","Green"
+   "Image object recognition",":ref:`Recognize <ai-app-recognize>`","Green"
+   "Image face recognition",":ref:`Recognize <ai-app-recognize>`","Green"
+   "Video action recognition",":ref:`Recognize <ai-app-recognize>`","Green"
+   "Audio music genre recognition",":ref:`Recognize <ai-app-recognize>`","Yellow"
+   "Suspicious login detection","`Suspicious Login <https://apps.nextcloud.com/apps/suspicious_login>`_","Green"
+   "Related resources","`Related Resources <https://apps.nextcloud.com/apps/related_resources>`_","Green"
+   "Recommended files","*Recommendations*","Green"
+   "Context Chat and Context Chat Search",":ref:`Context Chat <ai-app-context_chat>`","Depends on the text processing backend"
+   "Context Agent",":ref:`Context Agent <ai-app-context_agent>`","Depends on the text processing backend"
+   "Document generation",":doc:`Nextcloud Office <../office/index>`","Depends on the text processing backend"
+   "Live transcription",":ref:`Live Transcription <ai-live-transcription>`","Yellow"
 
 Ethical AI Rating
 -----------------
@@ -99,6 +80,12 @@ It is based on points from these factors:
 
 If all of these points are met, we give a Green label. If none are met, it is Red. If 1 condition is met, it is Orange and if 2 conditions are met, Yellow.
 
+The tables above show the rating of each app. The app pages explain how each rating comes about. For apps that connect
+to an external service, the rating depends on the service provider and model you configure; see
+:ref:`AI as a Service <ai-ai_as_a_service>` for the ratings of the supported providers.
+
+
+.. _ai-overview-features-used-by-other-apps:
 
 Features used by other apps
 ---------------------------
@@ -133,8 +120,8 @@ Backend apps
 ~~~~~~~~~~~~
 
 * :ref:`llm2<ai-app-llm2>` - Runs open source AI LLM models on your own server hardware  (Customer support available upon request)
-* `OpenAI and LocalAI integration (via OpenAI API) <https://apps.nextcloud.com/apps/integration_openai>`_ - Integrates with the OpenAI API to provide AI functionality from OpenAI servers  (Customer support available upon request; see :ref:`AI as a Service<ai-ai_as_a_service>`)
-* `IBM watsonx.ai integration (via IBM watsonx.ai as a Service) <https://apps.nextcloud.com/apps/integration_watsonx>`_ - Integrates with the IBM watsonx.ai API to provide AI functionality from IBM Cloud servers  (Customer support available upon request; see :ref:`AI as a Service<ai-ai_as_a_service>`)
+* :ref:`integration_openai <ai-integration_openai>` - Integrates with OpenAI or any OpenAI-compatible service, such as a self-hosted LocalAI or Ollama instance (Customer support available upon request)
+* :ref:`integration_watsonx <ai-integration_watsonx>` - Integrates with IBM watsonx.ai, either on IBM Cloud or self-hosted (Customer support available upon request)
 
 
 Machine translation
@@ -163,8 +150,8 @@ Backend apps
 ~~~~~~~~~~~~
 
 * :ref:`translate2 (ExApp)<ai-app-translate2>` - Runs open source AI translation models locally on your own server hardware (Customer support available upon request)
-* `OpenAI and LocalAI integration (via OpenAI API) <https://apps.nextcloud.com/apps/integration_openai>`_ - Integrates with the OpenAI API to provide AI functionality from OpenAI servers  (Customer support available upon request; see :ref:`AI as a Service<ai-ai_as_a_service>`)
-* `DeepL integration <http://apps.nextcloud.com/apps/integration_deepl>`__ - Integrates with the deepl API to provide translation functionality from Deepl.com servers (Only community supported)
+* :ref:`integration_openai <ai-integration_openai>` - Integrates with OpenAI or any OpenAI-compatible service, such as a self-hosted LocalAI or Ollama instance (Customer support available upon request)
+* `DeepL integration <https://apps.nextcloud.com/apps/integration_deepl>`__ - Integrates with the deepl API to provide translation functionality from Deepl.com servers (Only community supported)
 
 Speech-To-Text
 ^^^^^^^^^^^^^^
@@ -183,7 +170,8 @@ Backend apps
 ~~~~~~~~~~~~
 
 * :ref:`stt_whisper2<ai-app-stt_whisper2>` - Runs open weights AI Speech-To-Text models on your own server hardware  (Customer support available upon request)
-* `OpenAI and LocalAI integration (via OpenAI API) <https://apps.nextcloud.com/apps/integration_openai>`_ - Integrates with the OpenAI API to provide AI functionality from OpenAI servers  (Customer support available upon request; see :ref:`AI as a Service<ai-ai_as_a_service>`)
+* :ref:`integration_openai <ai-integration_openai>` - Integrates with OpenAI or any OpenAI-compatible service, such as a self-hosted LocalAI or Ollama instance (Customer support available upon request)
+* :ref:`integration_replicate <ai-integration_replicate>` - Integrates with the Replicate API to provide AI functionality from Replicate servers
 
 
 Image generation
@@ -207,10 +195,10 @@ Frontend apps
 Backend apps
 ~~~~~~~~~~~~
 
-* `Local Stable Diffusion 2 (ExApp) <https://apps.nextcloud.com/apps/text2image_stablediffusion2>`_ (Customer support available upon request)
+* :ref:`Local Stable Diffusion 2 (ExApp)<ai-app-text2image_stablediffusion2>` (Customer support available upon request)
 * :ref:`Local Image Generation: Flux (ExApp)<ai-app-text2image_flux>` (Customer support available upon request)
-* `OpenAI and LocalAI integration (via OpenAI API) <https://apps.nextcloud.com/apps/integration_openai>`_ - Integrates with the OpenAI API to provide AI functionality from OpenAI servers (Customer support available upon request; see :ref:`AI as a Service<ai-ai_as_a_service>`)
-* `Replicate integration <https://apps.nextcloud.com/apps/integration_replicate>`_ - Integrates with the Replicate API to provide AI functionality from Replicate servers (see :ref:`AI as a Service<ai-ai_as_a_service>`)
+* :ref:`integration_openai <ai-integration_openai>` - Integrates with OpenAI or any OpenAI-compatible service, such as a self-hosted LocalAI or Ollama instance (Customer support available upon request)
+* :ref:`integration_replicate <ai-integration_replicate>` - Integrates with the Replicate API to provide AI functionality from Replicate servers
 
 
 Text-To-Speech
@@ -228,8 +216,8 @@ Frontend apps
 Backend apps
 ~~~~~~~~~~~~
 
-* `OpenAI and LocalAI integration (via OpenAI API) <https://apps.nextcloud.com/apps/integration_openai>`_ - Integrates with the OpenAI API to provide AI functionality from OpenAI servers (Customer support available upon request; see :ref:`AI as a Service<ai-ai_as_a_service>`)
-* `Local Text To Speech (ExApp) <https://apps.nextcloud.com/apps/text2speech_kokoro>`_ (Customer support available upon request)
+* :ref:`integration_openai <ai-integration_openai>` - Integrates with OpenAI or any OpenAI-compatible service, such as a self-hosted LocalAI or Ollama instance (Customer support available upon request)
+* :ref:`Local Text To Speech (ExApp)<ai-app-text2speech_kokoro>` (Customer support available upon request)
 
 Context Chat
 ^^^^^^^^^^^^
@@ -255,6 +243,7 @@ Apps can integrate their content with Context Chat to make it available for quer
 * `Analytics <https://apps.nextcloud.com/apps/analytics>`_
 * `Mail <https://apps.nextcloud.com/apps/mail>`_
 * `Bookmarks <https://apps.nextcloud.com/apps/bookmarks>`_
+* `Zammad integration <https://apps.nextcloud.com/apps/integration_zammad>`_
 
 Context Chat Search
 ^^^^^^^^^^^^^^^^^^^
@@ -294,7 +283,8 @@ Provider apps
 ~~~~~~~~~~~~~
 
 * :ref:`llm2<ai-app-llm2>` - Runs open source AI LLM models on your own server hardware  (Customer support available upon request)
-* `OpenAI and LocalAI integration (via OpenAI API) <https://apps.nextcloud.com/apps/integration_openai>`_ - Integrates with the OpenAI API to provide AI functionality from OpenAI servers  (Customer support available upon request; see :ref:`AI as a Service<ai-ai_as_a_service>`)
+* :ref:`integration_openai <ai-integration_openai>` - Integrates with OpenAI or any OpenAI-compatible service, such as a self-hosted LocalAI or Ollama instance (Customer support available upon request)
+* :ref:`integration_watsonx <ai-integration_watsonx>` - Integrates with IBM watsonx.ai, either on IBM Cloud or self-hosted (Customer support available upon request)
 
 
 Document generation
@@ -316,8 +306,8 @@ Provider apps
 ~~~~~~~~~~~~~
 
 * :ref:`llm2<ai-app-llm2>` - Runs open source AI LLM models on your own server hardware  (Customer support available upon request)
-* `OpenAI and LocalAI integration (via OpenAI API) <https://apps.nextcloud.com/apps/integration_openai>`_ - Integrates with the OpenAI API to provide AI functionality from OpenAI servers  (Customer support available upon request; see :ref:`AI as a Service<ai-ai_as_a_service>`)
-* `IBM watsonx.ai integration (via IBM watsonx.ai as a Service) <https://apps.nextcloud.com/apps/integration_watsonx>`_ - Integrates with the IBM watsonx.ai API to provide AI functionality from IBM Cloud servers  (Customer support available upon request; see :ref:`AI as a Service<ai-ai_as_a_service>`)
+* :ref:`integration_openai <ai-integration_openai>` - Integrates with OpenAI or any OpenAI-compatible service, such as a self-hosted LocalAI or Ollama instance (Customer support available upon request)
+* :ref:`integration_watsonx <ai-integration_watsonx>` - Integrates with IBM watsonx.ai, either on IBM Cloud or self-hosted (Customer support available upon request)
 
 
 Live transcription
@@ -350,7 +340,8 @@ Frontend apps
 Backend apps
 ~~~~~~~~~~~~
 
-* `OpenAI and LocalAI integration (via OpenAI API) <https://apps.nextcloud.com/apps/integration_openai>`_ >= v5.0.0 - Integrates with the OpenAI API to provide AI functionality from OpenAI servers (Customer support available upon request; see :ref:`AI as a Service<ai-ai_as_a_service>`)
+* :ref:`llm2<ai-app-llm2>` - Runs open source AI LLM models on your own server hardware; OCR requires a vision-capable model (Customer support available upon request)
+* :ref:`integration_openai <ai-integration_openai>` - Integrates with OpenAI or any OpenAI-compatible service, such as a self-hosted LocalAI or Ollama instance; OCR requires version 5.0.0 or later (Customer support available upon request)
 * :ref:`Local OCR: PaddleOCR (ExApp) <ai-app-ocr_paddle>` - (Customer support available upon request)
 
 Windmill workflows
