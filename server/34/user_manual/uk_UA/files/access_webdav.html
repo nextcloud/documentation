@@ -449,10 +449,11 @@ for example
 <h2>Доступ до публічних ресурсів через WebDAV<a class="headerlink" href="#accessing-public-shares-over-webdav" title="Link to this heading"></a></h2>
 <p>Nextcloud надає можливість анонімного доступу до публічних ресурсів через WebDAV.</p>
 <p>Щоб отримати доступ до публічного ресурсу, відкрийте:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">example</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">nextcloud</span><span class="o">/</span><span class="n">public</span><span class="o">.</span><span class="n">php</span><span class="o">/</span><span class="n">dav</span><span class="o">/</span><span class="n">files</span><span class="o">/</span><span class="n">USERNAME</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>https://example.com/nextcloud/public.php/dav/$TOKEN
 </pre></div>
 </div>
-<p>у WebDAV-клієнті використовуйте токен спільного доступу як ім’я користувача і (необов’язковий) пароль спільного доступу як пароль. Наприклад, для посилання на спільний доступ <a class="reference external" href="https://example.com/s/kFy9Lek5sm928xP">https://example.com/s/kFy9Lek5sm928xP</a>, <code class="docutils literal notranslate"><span class="pre">kFy9Lek5sm928xP</span></code> буде іменем користувача.</p>
+<p>in a WebDAV client, use <code class="docutils literal notranslate"><span class="pre">$TOKEN</span></code> as the share token. For example, with a share link <a class="reference external" href="https://example.com/s/kFy9Lek5sm928xP">https://example.com/s/kFy9Lek5sm928xP</a>, <code class="docutils literal notranslate"><span class="pre">kFy9Lek5sm928xP</span></code> will be the share token.</p>
+<p>If a password is set for the share then use <code class="docutils literal notranslate"><span class="pre">anonymous</span></code> as the username and the share password as the password.</p>
 <div class="admonition note">
 <p class="admonition-title">Примітка</p>
 <p><strong>Налаштування</strong> → <strong>Адміністрування</strong> → <strong>Подавання спільного доступу</strong> → <strong>Дозволити користувачам цього сервера надсилати спільні ресурси на інші сервери</strong>. Ця опція також дозволяє WebDAV доступ до загальнодоступних ресурсів і має бути увімкнена, щоб ця функція працювала, за винятком випадків, коли використовується cURL (див. нижче).</p>

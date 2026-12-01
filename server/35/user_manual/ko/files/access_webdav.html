@@ -447,10 +447,11 @@ for example
 <h2>WebDAV를 통해 공용 공유에 액세스<a class="headerlink" href="#accessing-public-shares-over-webdav" title="Link to this heading"></a></h2>
 <p>Nextcloud는 WebDAV를 통해 익명으로 공개 공유에 액세스할 수 있는 가능성을 제공합니다.</p>
 <p>공용 공유에 액세스하려면 다음을 엽니다.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">example</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">nextcloud</span><span class="o">/</span><span class="n">public</span><span class="o">.</span><span class="n">php</span><span class="o">/</span><span class="n">dav</span><span class="o">/</span><span class="n">files</span><span class="o">/</span><span class="n">USERNAME</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>https://example.com/nextcloud/public.php/dav/$TOKEN
 </pre></div>
 </div>
-<p>WebDAV 클라이언트에서 공유 토큰을 사용자 이름으로 사용하고 (선택 사항) 공유 암호를 암호로 사용합니다. 예를 들어 공유 링크 <a class="reference external" href="https://example.com/s/kFy9Lek5sm928xP">https://example.com/s/kFy9Lek5sm928xP</a> 의 경우 ‘’kFy9Lek5sm928xP’’가 사용자 이름이 됩니다.</p>
+<p>in a WebDAV client, use <code class="docutils literal notranslate"><span class="pre">$TOKEN</span></code> as the share token. For example, with a share link <a class="reference external" href="https://example.com/s/kFy9Lek5sm928xP">https://example.com/s/kFy9Lek5sm928xP</a>, <code class="docutils literal notranslate"><span class="pre">kFy9Lek5sm928xP</span></code> will be the share token.</p>
+<p>If a password is set for the share then use <code class="docutils literal notranslate"><span class="pre">anonymous</span></code> as the username and the share password as the password.</p>
 <div class="admonition note">
 <p class="admonition-title">참고</p>
 <p><strong>설정</strong> → <strong>관리</strong> → <strong>공유</strong> → <strong>이 서버의 사용자가 다른 서버로 공유를 보낼 수 있도록 허용</strong>. 또한 이 옵션을 사용하면 WebDAV가 공용 공유에 액세스할 수 있으며 cURL을 사용하는 경우를 제외하고 이 기능을 작동시키려면 활성화해야 합니다(아래 참조).</p>
