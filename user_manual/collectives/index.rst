@@ -11,3 +11,4 @@ to structure shared knowledge.
    getting_started
    onboard_your_team
    markdown_files
+   publish_as_static_website
