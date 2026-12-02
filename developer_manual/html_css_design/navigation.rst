@@ -5,6 +5,13 @@
 Introduction
 ===============
 
+.. warning::
+
+   **Deprecated since Nextcloud 36.** This page documents the legacy, pre-Vue app markup styled by
+   ``core/css/apps.scss``. From Nextcloud 40 these styles are no longer loaded automatically: apps that still
+   use this markup must load them with ``\OCP\Util::addStyle('core', 'legacy-apps');``, see `server#67426 <https://github.com/nextcloud/server/issues/67426>`__.
+   New apps should use ``NcAppNavigation``, ``NcAppNavigationItem``, ``NcAppNavigationNew`` and ``NcAppSettingsDialog`` from `@nextcloud/vue <https://nextcloud-vue-components.netlify.app>`__ instead.
+
 The navigation section of any Nextcloud app is the left sidebar.
 It is basically composed of
 
