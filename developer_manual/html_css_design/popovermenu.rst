@@ -6,6 +6,12 @@
 Popover menu
 ============
 
+.. warning::
+
+   **Deprecated since Nextcloud 36.** This page documents the legacy, pre-Vue app markup styled by
+   ``core/css/apps.scss``. These component styles will be removed in Nextcloud 40, see `server#67426 <https://github.com/nextcloud/server/issues/67426>`__.
+   Use ``NcActions`` from `@nextcloud/vue <https://nextcloud-vue-components.netlify.app>`__ instead.
+
 What is a popover menu
 ----------------------
 

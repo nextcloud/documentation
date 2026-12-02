@@ -5,6 +5,12 @@
 Main content
 ============
 
+.. warning::
+
+   **Deprecated since Nextcloud 36.** This page documents the legacy, pre-Vue app markup styled by
+   ``core/css/apps.scss``. These component styles will be removed in Nextcloud 40, see `server#67426 <https://github.com/nextcloud/server/issues/67426>`__.
+   Use ``NcContent``, ``NcAppContent`` and ``NcAppSidebar`` from `@nextcloud/vue <https://nextcloud-vue-components.netlify.app>`__ instead. The ``#content`` container itself is not affected.
+
 Since 14, we standardized our structure.
 
 Your application will be directly injected into the ``#content`` div.

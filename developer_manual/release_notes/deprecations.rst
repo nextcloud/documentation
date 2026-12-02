@@ -20,6 +20,16 @@ New deprecations
 
 .. .. todo:: This page needs a section for every new deprecation.
 
+Legacy app layout CSS
+^^^^^^^^^^^^^^^^^^^^^
+
+The pre-Vue app layout styles in ``core/css/apps.scss`` are deprecated and will be removed in Nextcloud 40: ``#app-navigation`` entries and
+menus, ``#app-content``, ``#app-sidebar``, ``#app-settings``, ``.popovermenu`` / ``.bubble`` and
+``.tabHeaders``. Use the matching `@nextcloud/vue <https://nextcloud-vue-components.netlify.app>`__
+components instead (``NcAppNavigation``, ``NcAppContent``, ``NcAppSidebar``, ``NcAppSettingsDialog``,
+``NcActions``). ``#content`` and ``.app-content-list`` are not affected.
+See `server#67426 <https://github.com/nextcloud/server/issues/67426>`__.
+
 
 Older deprecations
 ------------------
