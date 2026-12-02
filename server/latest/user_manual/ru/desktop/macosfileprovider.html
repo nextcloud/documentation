@@ -89,12 +89,12 @@
 <li class="toctree-l3"><a class="reference internal" href="#finder-integration">Интеграция с Finder</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#sync-status-indicators">Индикаторы состояния синхронизации</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#context-menu-actions">Действия в контекстном меню</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#keep-downloaded">Хранить загруженным</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#keep-downloaded">Хранить скачанным</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#locking">Блокировка</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#sharing">Общий доступ</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#remove-download">Remove download</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#copy-internal-link">Copy internal link</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#open-in-browser">Open in browser</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#remove-download">Убрать скачанную копию</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#copy-internal-link">Копировать внутреннюю ссылку</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#open-in-browser">Открыть в браузере</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#file-actions">Действия с файлами</a></li>
 </ul>
 </li>
@@ -202,14 +202,14 @@
 </section>
 <section id="context-menu-actions">
 <h2>Действия в контекстном меню<a class="headerlink" href="#context-menu-actions" title="Ссылка на этот заголовок"></a></h2>
-<a class="reference internal image-reference" href="../../_images/macosfileprovider-context-menu.jpg"><img alt="Контекстное меню Finder в macOS для файла Nextcloud с пунктами «Хранить загруженным», «Заблокировать» и «Поделиться»" class="align-center" src="../../_images/macosfileprovider-context-menu.jpg" style="width: 50%;" />
+<a class="reference internal image-reference" href="../../_images/macosfileprovider-context-menu.jpg"><img alt="Контекстное меню Finder в macOS для файла Nextcloud с пунктами «Хранить скачанным», «Заблокировать» и «Поделиться»" class="align-center" src="../../_images/macosfileprovider-context-menu.jpg" style="width: 50%;" />
 </a>
 <p>Расширение File Provider также добавляет в контекстное меню Finder особые функции Nextcloud.</p>
 <section id="keep-downloaded">
-<h3>Хранить загруженным<a class="headerlink" href="#keep-downloaded" title="Ссылка на этот заголовок"></a></h3>
-<p>Файлы и папки можно отметить как «Хранить загруженным», чтобы они постоянно были доступны офлайн. Если это выбрано для папок, то применяется и ко всему их содержимому. Это особенно полезно пользователям с ограниченным доступом к сети или без него: важные файлы всегда доступны, и не нужно беспокоиться о подключении. macOS <strong>не</strong> освобождает место на локальном диске, вытесняя элементы, отмеченные как «Хранить загруженным», даже если к ним давно не обращались.</p>
+<h3>Хранить скачанным<a class="headerlink" href="#keep-downloaded" title="Ссылка на этот заголовок"></a></h3>
+<p>Файлы и папки можно отметить как «Хранить скачанным», чтобы они постоянно были доступны офлайн. Если это выбрано для папок, то применяется и ко всему их содержимому. Это особенно полезно пользователям с ограниченным доступом к сети или без него: важные файлы всегда доступны, и не нужно беспокоиться о подключении. macOS <strong>не</strong> освобождает место на локальном диске, вытесняя элементы, отмеченные как «Хранить скачанным», даже если к ним давно не обращались.</p>
 <p>Это можно отменить, выбрав «Разрешить автоматическое освобождение места» для тех же элементов.</p>
-<p>Чтобы всё в учётной записи всегда было доступно локально, можно выбрать «Всегда хранить загруженным» в корне расположения на боковой панели Finder.</p>
+<p>Чтобы всё в учётной записи всегда было доступно локально, можно выбрать «Всегда хранить скачанным» в корне расположения на боковой панели Finder.</p>
 </section>
 <section id="locking">
 <h3>Блокировка<a class="headerlink" href="#locking" title="Ссылка на этот заголовок"></a></h3>
@@ -224,27 +224,16 @@
 <p>Если сервер поддерживает общий доступ и для элемента он разрешён, из контекстного меню Finder можно создавать новые общие ресурсы и управлять существующими, как в веб-интерфейсе Nextcloud.</p>
 </section>
 <section id="remove-download">
-<h3>Remove download<a class="headerlink" href="#remove-download" title="Ссылка на этот заголовок"></a></h3>
-<p>macOS takes care of freeing up local disk space automatically by evicting items
-when needed. However, you can also manually remove the local copy of a file or
-folder by selecting «Remove Download» in the context menu, if it is not marked
-to be kept available offline. This will not delete the item on the server, but
-it will free up local disk space. The item will still be visible in Finder, and
-it can be downloaded again at any time, assuming a network connection is
-available.</p>
+<h3>Убрать скачанную копию<a class="headerlink" href="#remove-download" title="Ссылка на этот заголовок"></a></h3>
+<p>macOS сама освобождает место на локальном диске, убирая при необходимости локальные копии. Копию файла или папки можно убрать и вручную: выберите в контекстном меню «Убрать скачанную копию», если для элемента не включено «Хранить скачанным». На сервере элемент останется, а место на локальном диске освободится. Элемент по-прежнему будет виден в Finder, и при наличии подключения к сети его можно снова скачать в любое время.</p>
 </section>
 <section id="copy-internal-link">
-<h3>Copy internal link<a class="headerlink" href="#copy-internal-link" title="Ссылка на этот заголовок"></a></h3>
-<p>Copy the internal link of the selected item on the Nextcloud server to the
-macOS clipboard.
-Other users on the same Nextcloud server can use this link to access the item
-directly in their Nextcloud web interface, assuming they have the necessary
-permissions.</p>
+<h3>Копировать внутреннюю ссылку<a class="headerlink" href="#copy-internal-link" title="Ссылка на этот заголовок"></a></h3>
+<p>Копирует внутреннюю ссылку на выбранный элемент сервера Nextcloud в буфер обмена macOS. По ней другие пользователи этого сервера могут открыть элемент прямо в веб-интерфейсе Nextcloud, если у них есть нужные права.</p>
 </section>
 <section id="open-in-browser">
-<h3>Open in browser<a class="headerlink" href="#open-in-browser" title="Ссылка на этот заголовок"></a></h3>
-<p>Reveal the selected item in the Nextcloud web interface in your default
-browser.</p>
+<h3>Открыть в браузере<a class="headerlink" href="#open-in-browser" title="Ссылка на этот заголовок"></a></h3>
+<p>Открывает выбранный элемент в веб-интерфейсе Nextcloud в браузере по умолчанию.</p>
 </section>
 <section id="file-actions">
 <h3>Действия с файлами<a class="headerlink" href="#file-actions" title="Ссылка на этот заголовок"></a></h3>
@@ -259,7 +248,7 @@ browser.</p>
 </section>
 <section id="alias-files">
 <h3>Файлы псевдонимов<a class="headerlink" href="#alias-files" title="Ссылка на этот заголовок"></a></h3>
-<p>При первом открытии псевдонима macOS, хранящегося в Nextcloud, на устройстве, где он ещё не был скачан, файл может открыться в текстовом редакторе как двоичный документ, а не перейти к своей цели. Это происходит потому, что macOS решает, как открыть файл, до его загрузки, а у файлов-псевдонимов на сервере нет узнаваемого расширения или сведений о типе: определить их можно только по содержимому. После того как файл один раз открыт или скачан, Nextcloud Desktop запоминает, что это псевдоним, и сохраняет эту информацию локально, поэтому все последующие открытия работают правильно. Чтобы вообще избежать проблемы, перед первым открытием щёлкните файл псевдонима в Finder правой кнопкой мыши и выберите <strong>Хранить загруженным</strong>.</p>
+<p>При первом открытии псевдонима macOS, хранящегося в Nextcloud, на устройстве, где он ещё не был скачан, файл может открыться в текстовом редакторе как двоичный документ, а не перейти к своей цели. Это происходит потому, что macOS решает, как открыть файл, до его скачивания, а у файлов-псевдонимов на сервере нет узнаваемого расширения или сведений о типе: определить их можно только по содержимому. После того как файл один раз открыт или скачан, Nextcloud Desktop запоминает, что это псевдоним, и сохраняет эту информацию локально, поэтому все последующие открытия работают правильно. Чтобы вообще избежать проблемы, перед первым открытием щёлкните файл псевдонима в Finder правой кнопкой мыши и выберите <strong>Хранить скачанным</strong>.</p>
 </section>
 <section id="edit-locally">
 <h3>Редактировать локально<a class="headerlink" href="#edit-locally" title="Ссылка на этот заголовок"></a></h3>

@@ -1,0 +1,429 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Group folders and team folders &mdash; Nextcloud 36 Administration Manual</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=850d043c" />
+      <link rel="stylesheet" type="text/css" href="../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="canonical" href="https://docs.nextcloud.com/server/stable/admin_manual/configuration_files/team_folders.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a49d5d77"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Uploading big files &gt; 512MB" href="big_file_upload_configuration.html" />
+    <link rel="prev" title="Configuring Federation Sharing" href="federated_cloud_sharing_configuration.html" />
+   
+  <meta name="robots" content="noindex, follow" />
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../contents.html">
+            
+              <img src="../_static/logo-white.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <label for="rtd-search-input" class="sr-only">Search docs</label>
+    <div class="wy-form-search">
+      <span class="fa fa-search wy-form-search-icon" aria-hidden="true"></span>
+      <input id="rtd-search-input"
+             type="text"
+             name="q"
+             placeholder="Search docs"
+             aria-label="Search docs" />
+    </div>
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release_schedule.html">Maintenance and release schedule</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gdpr/index.html">GDPR compliance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../declarations/index.html">Declarations</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Release notes</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../release_notes/index.html">Critical changes</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Installation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation/index.html">Installation and server configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configuration_database/index.html">Database setup and configuration</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Configuration</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../configuration_server/index.html">Nextcloud configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../occ_command.html">Using the occ command</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference management</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Files</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">File sharing and management</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="file_sharing_configuration.html">File Sharing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="federated_cloud_sharing_configuration.html">Configuring Federation Sharing</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Group folders and team folders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#group-folder-or-team-folder">Group folder or team folder?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#which-teams-can-have-a-team-folder">Which teams can have a team folder</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#configuration">Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#detaching-versus-deleting">Detaching versus deleting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#how-group-folders-interact-with-other-features">How group folders interact with other features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#frequently-asked-questions">Frequently asked questions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="big_file_upload_configuration.html">Uploading big files &gt; 512MB</a></li>
+<li class="toctree-l2"><a class="reference internal" href="default_files_configuration.html">Providing default files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="primary_storage.html">Configuring Object Storage as Primary Storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="external_storage_configuration_gui.html">External Storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="external_storage/auth_mechanisms.html">External Storage authentication mechanisms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="encryption_configuration.html">Server-side Encryption</a></li>
+<li class="toctree-l2"><a class="reference internal" href="encryption_details.html">Server-side encryption details</a></li>
+<li class="toctree-l2"><a class="reference internal" href="encryption_migration.html">Server-side encryption migration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="files_locking_transactional.html">Transactional file locking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="previews_configuration.html">Previews configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="file_versioning.html">Controlling file versions and aging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trashbin_configuration.html">Deleted Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="file_conversion.html">File conversion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="windows_compatible_filenames.html">Windows compatible filenames</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../configuration_mimetypes/index.html">Customizing MIME Types, Extensions, and Icons</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Apps</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../apps_management.html">Apps management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../apps_management_api.html">Apps management API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../exapps_management/index.html">ExApps management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ai/index.html">Artificial Intelligence</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Users</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../configuration_user/index.html">User management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../desktop/index.html">Desktop Clients</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Automation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../automation_overview/index.html">Automation in Nextcloud</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../file_workflows/index.html">Flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../webhook_listeners/index.html">Webhook Listeners</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../webhook_listeners/budibase_workflows.html">Budibase Workflows</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../windmill_workflows/index.html">Windmill Workflows</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Groupware</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../groupware/index.html">Groupware</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Office</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../office/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../office/euro-office/index.html">Nextcloud Office</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../office/collabora_online.html">Collabora Online</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Collectives</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../collectives/index.html">Collectives</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Maintenance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../configuration_monitoring/index.html">Monitoring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../maintenance/index.html">Maintenance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../issues/index.html">Issues and troubleshooting</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Links</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://help.nextcloud.com/">Community Help Forum</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://docs.nextcloud.com/">User Manuals</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://docs.nextcloud.com/">Developer Manuals</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://nextcloud.com/install/">Download</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://apps.nextcloud.com">App Store</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://help.nextcloud.com/t/translation-knowledge-valid-for-the-entire-nextcloud-project-wiki/51550">Translations</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/nextcloud/">GitHub</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/nextcloud/server/wiki/Maintenance-and-Release-Schedule">Supported versions</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://nextcloud.com/enterprise/">Nextcloud Enterprise</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/nextcloud/server/blob/master/COPYING-README">License</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://nextcloud.com/">Nextcloud GmbH</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../contents.html">Nextcloud 36 Administration Manual</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../contents.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">File sharing and management</a></li>
+      <li class="breadcrumb-item active">Group folders and team folders</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/nextcloud/documentation/edit/master/admin_manual/configuration_files/team_folders.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="group-folders-and-team-folders">
+<h1>Group folders and team folders<a class="headerlink" href="#group-folders-and-team-folders" title="Link to this heading"></a></h1>
+<p>Group folders are folders that are mounted for a set of groups or teams rather than owned by one account. They are
+provided by the <strong>Group folders</strong> app, whose app id is <code class="docutils literal notranslate"><span class="pre">groupfolders</span></code> - the name you will see in <strong class="command">occ</strong>
+commands, in the app store and in log entries.</p>
+<p>A <strong>team folder</strong> is a group folder in an exclusive relationship with a single team: it belongs to that team, follows
+the team’s membership, and has its own quota. Team folders were introduced in Nextcloud 35.</p>
+<section id="group-folder-or-team-folder">
+<h2>Group folder or team folder?<a class="headerlink" href="#group-folder-or-team-folder" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 35.0%" />
+<col style="width: 35.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"></th>
+<th class="head"><p>Group folder</p></th>
+<th class="head"><p>Team folder</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Mounted for</p></td>
+<td><p>any number of groups and teams</p></td>
+<td><p>exactly one team</p></td>
+</tr>
+<tr class="row-odd"><td><p>Created by</p></td>
+<td><p>an administrator or a delegated group</p></td>
+<td><p>the team owner, or an administrator</p></td>
+</tr>
+<tr class="row-even"><td><p>Membership follows</p></td>
+<td><p>the groups and teams you assign</p></td>
+<td><p>the team’s own membership</p></td>
+</tr>
+<tr class="row-odd"><td><p>Quota</p></td>
+<td><p>set per folder</p></td>
+<td><p>set per team folder</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="which-teams-can-have-a-team-folder">
+<h2>Which teams can have a team folder<a class="headerlink" href="#which-teams-can-have-a-team-folder" title="Link to this heading"></a></h2>
+<p>A team is not eligible for a team folder if it is:</p>
+<ul class="simple">
+<li><p>a <strong>personal</strong> team,</p></li>
+<li><p>a <strong>hidden</strong> team,</p></li>
+<li><p>a <strong>system</strong> team, or</p></li>
+<li><p>a team provided by an <strong>external backend</strong>.</p></li>
+</ul>
+<p>For every other team, the <strong>owner</strong> or a server administrator can add a team folder. Members, moderators and team admins
+cannot.</p>
+</section>
+<section id="configuration">
+<h2>Configuration<a class="headerlink" href="#configuration" title="Link to this heading"></a></h2>
+<p>Team folder provisioning is controlled by app settings of the <code class="docutils literal notranslate"><span class="pre">circles</span></code> app. The team folders, the default quota and
+quota overrides for groups and teams can be managed in the administration settings under <strong>Teams</strong>. Whether teams can
+get a team folder at all can only be set with <strong class="command">occ</strong>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># allow teams to be created with a team folder, and existing teams to be upgraded (default: yes)</span>
+occ<span class="w"> </span>config:app:set<span class="w"> </span>circles<span class="w"> </span>team_folder_auto_create<span class="w"> </span>--value<span class="o">=</span><span class="m">1</span><span class="w"> </span>--type<span class="o">=</span>boolean
+
+<span class="c1"># default quota in bytes for a new team folder; 0 means unlimited (default: 104857600, which is 100 MB)</span>
+occ<span class="w"> </span>config:app:set<span class="w"> </span>circles<span class="w"> </span>team_folder_default_quota<span class="w"> </span>--value<span class="o">=</span><span class="m">104857600</span><span class="w"> </span>--type<span class="o">=</span>integer
+
+<span class="c1"># quota overrides in bytes per Nextcloud group ID; 0 means unlimited (default: none)</span>
+occ<span class="w"> </span>config:app:set<span class="w"> </span>circles<span class="w"> </span>team_folder_group_quotas<span class="w"> </span>--value<span class="o">=</span><span class="s1">'{"staff":1073741824}'</span><span class="w"> </span>--type<span class="o">=</span>array
+</pre></div>
+</div>
+<p>A new team folder gets the highest matching quota override: the team’s own override, the overrides of the groups the
+team owner belongs to, and those of the teams the owner is a member of. An unlimited quota (<code class="docutils literal notranslate"><span class="pre">0</span></code>) wins over all
+others. If no override matches, the default quota applies.</p>
+<p>With provisioning disabled, requests to create or upgrade a team folder are refused, and existing team folders are left
+untouched.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A team folder is only created at team-creation time if the person creating the team asks for one. Teams created
+without a team folder are not upgraded automatically; someone has to upgrade them deliberately.</p>
+</div>
+</section>
+<section id="detaching-versus-deleting">
+<h2>Detaching versus deleting<a class="headerlink" href="#detaching-versus-deleting" title="Link to this heading"></a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>These two actions look similar and are not.</p>
+</div>
+<p><strong>Detaching</strong> ends the exclusive relationship and <strong>keeps the folder and its contents</strong>. The folder remains as an
+ordinary group folder that you can reassign to groups, teams or nobody. This is the intended way to recover access to
+the contents of a team that is being disbanded.</p>
+<p><strong>Deleting</strong> removes the team folder and everything in it.</p>
+</section>
+<section id="how-group-folders-interact-with-other-features">
+<h2>How group folders interact with other features<a class="headerlink" href="#how-group-folders-interact-with-other-features" title="Link to this heading"></a></h2>
+<p>Group folders and team folders behave differently from ordinary user storage in several areas that are documented
+elsewhere:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="encryption_configuration.html"><span class="doc">Server-side Encryption</span></a> - encrypting group folders and other non-home mount points.</p></li>
+<li><p><a class="reference internal" href="primary_storage.html"><span class="doc">Configuring Object Storage as Primary Storage</span></a> - how group folder contents are stored on object storage.</p></li>
+<li><p><a class="reference internal" href="trashbin_configuration.html"><span class="doc">Deleted Files</span></a> - deleted files from a group folder go to the group folder’s own trash.</p></li>
+<li><p><a class="reference internal" href="../configuration_server/activity_configuration.html"><span class="doc">Activity app</span></a> - activities for group folders, and why they can be missing.</p></li>
+</ul>
+</section>
+<section id="frequently-asked-questions">
+<h2>Frequently asked questions<a class="headerlink" href="#frequently-asked-questions" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt><strong>What is the difference between a group folder and a team folder?</strong></dt><dd><p>A group folder is mounted for any number of groups and teams and is administered centrally. A team folder is a
+group folder in an <strong>exclusive</strong> relationship with one team: it belongs to that team, follows its membership, and
+has its own quota. See the comparison above.</p>
+</dd>
+<dt><strong>A user says their team cannot own any files. Is that expected?</strong></dt><dd><p>Yes. A team is a membership list; anything shared with it stays owned by the account that shared it. For storage
+owned by the team, the team needs a team folder, which its owner can add if provisioning is enabled.</p>
+</dd>
+<dt><strong>Why is the option to add a team folder missing for one particular team?</strong></dt><dd><p>Either provisioning is disabled server-wide, or the team is not eligible - personal, hidden, system and
+backend-provided teams cannot have a team folder. The person asking may also not be the team’s owner.</p>
+</dd>
+<dt><strong>Can I convert an existing group folder into a team folder?</strong></dt><dd><p>Yes. An existing group folder can be linked to a team instead of creating a new one, which is the way to migrate a
+folder that predates team folders.</p>
+</dd>
+<dt><strong>How do I take a team folder away from a team without losing the data?</strong></dt><dd><p>Detach it. The folder and its contents survive; only the exclusive relationship ends.</p>
+</dd>
+<dt><strong>Does a team folder count against the members’ quotas?</strong></dt><dd><p>No. It has its own quota, set per team folder, where zero means unlimited.</p>
+</dd>
+<dt><strong>Can I limit the size of a team folder?</strong></dt><dd><p>Yes. A new team folder is created with the default quota (100 MB unless changed), or with a group or team quota
+override if one applies to the team owner. The quota of an existing team folder can be changed afterwards. Zero
+means unlimited.</p>
+</dd>
+<dt><strong>Which apps can contribute resources to a team?</strong></dt><dd><p>Files, Talk and Deck out of the box, and any app implementing the team resource provider interface described in
+the developer manual under <em>Digging deeper</em> → <em>Teams</em>.</p>
+</dd>
+</dl>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="federated_cloud_sharing_configuration.html" class="btn btn-neutral float-left" title="Configuring Federation Sharing" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="big_file_upload_configuration.html" class="btn btn-neutral float-right" title="Uploading big files &gt; 512MB" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2016-2026 Nextcloud GmbH and Nextcloud contributors.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    
+    <button type="button"
+            class="rst-current-version"
+            data-toggle="rst-current-version"
+            aria-expanded="false"
+            aria-controls="rst-other-versions-admin">
+      ☁️ 36
+      <span class="fa fa-caret-down" aria-hidden="true"></span>
+    </button>
+    <div id="rst-other-versions-admin" class="rst-other-versions">
+      <dl class="nc-versions-list">
+        <dt>Versions</dt>
+        
+        <dd>
+          <a href="https://docs.nextcloud.com/server/latest/admin_manual"
+             
+          >
+            36 (upcoming)
+          </a>
+        </dd>
+        
+        <dd>
+          <a href="https://docs.nextcloud.com/server/stable/admin_manual"
+             
+          >
+            35 (latest)
+          </a>
+        </dd>
+        
+        <dd>
+          <a href="https://docs.nextcloud.com/server/34/admin_manual"
+             
+          >
+            34 (stable)
+          </a>
+        </dd>
+        
+        <dd>
+          <a href="https://docs.nextcloud.com/server/33/admin_manual"
+             
+          >
+            33 (stable)
+          </a>
+        </dd>
+        
+      </dl>
+    </div>
+  </div>
+  <script>
+    /* Keep aria-expanded in sync with the RTD theme toggle class. */
+    (function () {
+      var btn = document.querySelector('.rst-current-version[aria-expanded]');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var expanded = this.getAttribute('aria-expanded') === 'true';
+        this.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      });
+    }());
+  </script>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

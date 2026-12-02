@@ -7,7 +7,7 @@
   <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Automatic Updater &mdash; Nextcloud 36 User Manual</title>
+  <title>Automatická aktualizácia &mdash; Nextcloud 36 User Manual</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -31,7 +31,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Hľadať" href="../search.html" />
     <link rel="next" title="Update channels" href="updatechannel.html" />
-    <link rel="prev" title="Advanced configuration" href="advanced_configuration.html" />
+    <link rel="prev" title="Pokročilá konfigurácia" href="advanced_configuration.html" />
    
   <meta name="robots" content="noindex, follow" />
 
@@ -83,18 +83,18 @@
 <li class="toctree-l2"><a class="reference internal" href="installation.html">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usage.html">Using the Client</a></li>
 <li class="toctree-l2"><a class="reference internal" href="macosfileprovider.html">Using the macOS File Provider</a></li>
-<li class="toctree-l2"><a class="reference internal" href="client_features.html">Client features</a></li>
-<li class="toctree-l2"><a class="reference internal" href="advanced_configuration.html">Advanced configuration</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">The Automatic Updater</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#basic-workflow">Basic Workflow</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="client_features.html">Funkcie klienta</a></li>
+<li class="toctree-l2"><a class="reference internal" href="advanced_configuration.html">Pokročilá konfigurácia</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Automatická aktualizácia</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#basic-workflow">Základný postup</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#windows">Windows</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#macos">macOS</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#linux">Linux</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#preventing-automatic-updates">Preventing Automatic Updates</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#preventing-automatic-updates-in-windows-environments">Preventing Automatic Updates in Windows Environments</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#preventing-automatic-updates-in-linux-environments">Preventing Automatic Updates in Linux Environments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#preventing-automatic-updates">Zabránenie automatickým aktualizáciám</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#preventing-automatic-updates-in-windows-environments">Zabránenie automatickým aktualizáciám v prostredí Windows</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#preventing-automatic-updates-in-linux-environments">Zabránenie automatickým aktualizáciám v prostrediach Linux</a></li>
 </ul>
 </li>
 </ul>
@@ -128,7 +128,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../contents.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="index.html">Desktop Client</a></li>
-      <li class="breadcrumb-item active">The Automatic Updater</li>
+      <li class="breadcrumb-item active">Automatická aktualizácia</li>
       <li class="wy-breadcrumbs-aside">
               <a href="https://github.com/nextcloud/documentation/edit/master/user_manual/desktop/autoupdate.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
@@ -139,109 +139,75 @@
            <div itemprop="articleBody">
              
   <section id="the-automatic-updater">
-<h1>The Automatic Updater<a class="headerlink" href="#the-automatic-updater" title="Link to this heading"></a></h1>
-<p>The Automatic Updater ensures that you always have the
-latest features and bug fixes for your Nextcloud synchronization client.</p>
-<p>The Automatic Updater updates only on macOS and Windows computers; Linux
-users only need to use their normal package managers. However, on Linux systems
-the Updater will check for updates and notify you when a new version is
-available.</p>
+<h1>Automatická aktualizácia<a class="headerlink" href="#the-automatic-updater" title="Link to this heading"></a></h1>
+<p>Automatická aktualizácia zabezpečuje, aby ste v synchronizačnom klientovi Nextcloud mali vždy najnovšie funkcie a opravy chýb.</p>
+<p>Automatická aktualizácia vykonáva aktualizácie iba v počítačoch so systémom macOS a Windows; používateľom systému Linux stačí použiť ich bežných správcov balíkov. V systémoch Linux však nástroj kontroluje dostupnosť aktualizácií a upozorní vás, keď je k dispozícii nová verzia.</p>
 <section id="basic-workflow">
-<h2>Basic Workflow<a class="headerlink" href="#basic-workflow" title="Link to this heading"></a></h2>
-<p>The following sections describe how to use the Automatic Updater on different
-operating systems.</p>
+<h2>Základný postup<a class="headerlink" href="#basic-workflow" title="Link to this heading"></a></h2>
+<p>Nasledujúce časti opisujú, ako používať automatickú aktualizáciu v rôznych operačných systémoch.</p>
 <section id="windows">
 <h3>Windows<a class="headerlink" href="#windows" title="Link to this heading"></a></h3>
-<p>The Nextcloud client checks for updates and downloads them when available. You
-can view the update status under <code class="docutils literal notranslate"><span class="pre">Settings</span> <span class="pre">-&gt;</span> <span class="pre">General</span> <span class="pre">-&gt;</span> <span class="pre">Updates</span></code> in the
-Nextcloud client.</p>
-<p>If an update is available, and has been successfully downloaded, the Nextcloud
-client starts a silent update prior to its next launch and then restarts
-itself. Should the silent update fail, the client offers a manual download.</p>
+<p>Klient Nextcloud kontroluje dostupnosť aktualizácií a sťahuje ich, keď sú k dispozícii. Stav aktualizácie si môžete pozrieť v klientovi Nextcloud v časti <code class="docutils literal notranslate"><span class="pre">Nastavenia</span> <span class="pre">-&gt;</span> <span class="pre">Všeobecné</span> <span class="pre">-&gt;</span> <span class="pre">Aktualizácie</span></code>.</p>
+<p>Ak je aktualizácia k dispozícii a úspešne sa stiahla, klient Nextcloud pred svojím ďalším spustením spustí tichú aktualizáciu a potom sa reštartuje. Ak tichá aktualizácia zlyhá, klient ponúkne možnosť manuálneho stiahnutia.</p>
 <div class="admonition note">
 <p class="admonition-title">Poznámka</p>
-<p>Administrative privileges are required to perform the update.</p>
+<p>Na vykonanie aktualizácie sú potrebné správcovské oprávnenia.</p>
 </div>
 </section>
 <section id="macos">
 <h3>macOS<a class="headerlink" href="#macos" title="Link to this heading"></a></h3>
-<p>The macOS client has an autoupdater which uses the Sparkle framework.
-This autoupdater is bundled into the client App Bundle and checks for updates
-on launch, notifying you if an update is available. This will present a pop-up
-that can let you automatically download and install the latest client update
-with one click.</p>
-<p>In versions of the client where the Sparkle-based autoupdater is not bundled,
-a clickable notification will appear informing of an update being available.
-Upon clicking on said notification, the download page for the latest version
-of the client will be opened in the system’s web browser.</p>
-<p>Like on other systems, you can view the update status under
-<code class="docutils literal notranslate"><span class="pre">Settings</span> <span class="pre">-&gt;</span> <span class="pre">General</span> <span class="pre">-&gt;</span> <span class="pre">Updates</span></code> in the Nextcloud client.</p>
+<p>Klient pre macOS obsahuje nástroj na automatickú aktualizáciu, ktorý používa framework Sparkle. Tento nástroj je súčasťou balíka aplikácie klienta a pri spustení kontroluje aktualizácie. Ak je aktualizácia dostupná, upozorní vás na ňu. Zobrazí sa vyskakovacie okno, ktoré umožňuje jediným kliknutím automaticky stiahnuť a nainštalovať najnovšiu aktualizáciu klienta.</p>
+<p>Vo verziách klienta, ktoré neobsahujú nástroj na automatickú aktualizáciu založený na frameworku Sparkle, sa zobrazí oznámenie o dostupnej aktualizácii, na ktoré možno kliknúť. Po kliknutí na toto oznámenie sa v systémovom webovom prehliadači otvorí stránka na stiahnutie najnovšej verzie klienta.</p>
+<p>Podobne ako v iných systémoch si môžete stav aktualizácií pozrieť v klientovi Nextcloud v časti <code class="docutils literal notranslate"><span class="pre">Nastavenia</span> <span class="pre">-&gt;</span> <span class="pre">Všeobecné</span> <span class="pre">-&gt;</span> <span class="pre">Aktualizácie</span></code>.</p>
 </section>
 <section id="linux">
 <h3>Linux<a class="headerlink" href="#linux" title="Link to this heading"></a></h3>
-<p>Linux distributions provide their own update tools, so Nextcloud clients that use
-the Linux operating system do not perform any updates on their own. The client
-will inform you (<code class="docutils literal notranslate"><span class="pre">Settings</span> <span class="pre">-&gt;</span> <span class="pre">General</span> <span class="pre">-&gt;</span> <span class="pre">Updates</span></code>) when an update is
-available.</p>
+<p>Distribúcie systému Linux poskytujú vlastné nástroje na aktualizáciu, preto klienti Nextcloud v operačnom systéme Linux nevykonávajú aktualizácie sami. Klient vás v časti <code class="docutils literal notranslate"><span class="pre">Nastavenia</span> <span class="pre">-&gt;</span> <span class="pre">Všeobecné</span> <span class="pre">-&gt;</span> <span class="pre">Aktualizácie</span></code> informuje o dostupnosti aktualizácie.</p>
 </section>
 </section>
 <section id="preventing-automatic-updates">
-<h2>Preventing Automatic Updates<a class="headerlink" href="#preventing-automatic-updates" title="Link to this heading"></a></h2>
-<p>In controlled environments, such as companies or universities, you might not
-want to enable the auto-update mechanism, as it interferes with controlled
-deployment tools and policies. To address this case, it is possible to disable
-the auto-updater entirely.  The following sections describe how to disable the
-auto-update mechanism for different operating systems.</p>
+<h2>Zabránenie automatickým aktualizáciám<a class="headerlink" href="#preventing-automatic-updates" title="Link to this heading"></a></h2>
+<p>V riadených prostrediach, ako sú firmy alebo univerzity, nemusí byť vhodné zapnúť mechanizmus automatických aktualizácií, pretože zasahuje do nástrojov a pravidiel riadeného nasadzovania. V takom prípade možno nástroj na automatickú aktualizáciu úplne vypnúť. Nasledujúce časti opisujú, ako vypnúť mechanizmus automatických aktualizácií v rôznych operačných systémoch.</p>
 <section id="preventing-automatic-updates-in-windows-environments">
-<span id="id1"></span><h3>Preventing Automatic Updates in Windows Environments<a class="headerlink" href="#preventing-automatic-updates-in-windows-environments" title="Link to this heading"></a></h3>
-<p>Users may disable automatic updates by adding this line to the [General]
-section of their <code class="docutils literal notranslate"><span class="pre">nextcloud.cfg</span></code> files:</p>
+<span id="id1"></span><h3>Zabránenie automatickým aktualizáciám v prostredí Windows<a class="headerlink" href="#preventing-automatic-updates-in-windows-environments" title="Link to this heading"></a></h3>
+<p>Používatelia môžu vypnúť automatické aktualizácie pridaním tohto riadka do sekcie [General] vo svojich súboroch <code class="docutils literal notranslate"><span class="pre">nextcloud.cfg</span></code>:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">skipUpdateCheck</span><span class="o">=</span><span class="n">true</span>
 </pre></div>
 </div>
-<p>Windows administrators have more options for preventing automatic updates in
-Windows environments by using one of two methods. The first method allows users
-to override the automatic update check mechanism, whereas the second method
-prevents any manual overrides.</p>
-<p>To prevent automatic updates, but allow manual overrides:</p>
+<p>Správcovia systému Windows majú viac možností, ako zabrániť automatickým aktualizáciám v prostredí Windows pomocou jednej z dvoch metód. Prvá metóda umožňuje používateľom manuálne zmeniť nastavenie kontroly automatických aktualizácií, zatiaľ čo druhá metóda akékoľvek manuálne zmeny zakazuje.</p>
+<p>Ak chcete zabrániť automatickým aktualizáciám, ale povoliť manuálne zmeny:</p>
 <ol class="arabic">
-<li><p>Edit this Registry key:</p>
+<li><p>Upravte tento kľúč databázy Registry:</p>
 <blockquote>
 <div><p><code class="docutils literal notranslate"><span class="pre">HKEY_LOCAL_MACHINE\Software\Nextcloud</span> <span class="pre">GmbH\Nextcloud</span></code></p>
 </div></blockquote>
 </li>
-<li><p>Add the key <code class="docutils literal notranslate"><span class="pre">skipUpdateCheck</span></code> (of type DWORD).</p></li>
-<li><p>Specify a value of <code class="docutils literal notranslate"><span class="pre">1</span></code> to the machine.</p></li>
+<li><p>Pridajte kľúč <code class="docutils literal notranslate"><span class="pre">skipUpdateCheck</span></code> (typu DWORD).</p></li>
+<li><p>Pre daný počítač zadajte hodnotu <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p></li>
 </ol>
-<p>To manually override this key, use the same value in <code class="docutils literal notranslate"><span class="pre">HKEY_CURRENT_USER</span></code>.</p>
-<p>To prevent automatic updates and disallow manual overrides:</p>
+<p>Ak chcete manuálne prepísať nastavenie tohto kľúča, použite rovnakú hodnotu v <code class="docutils literal notranslate"><span class="pre">HKEY_CURRENT_USER</span></code>.</p>
+<p>Ak chcete zabrániť automatickým aktualizáciám a zakázať manuálne zmeny:</p>
 <div class="admonition note">
 <p class="admonition-title">Poznámka</p>
-<p>This is the preferred method of controlling the updater behavior using
-Group Policies.</p>
+<p>Toto je uprednostňovaná metóda riadenia správania aktualizačného nástroja pomocou skupinových politík.</p>
 </div>
 <ol class="arabic">
-<li><p>Edit this Registry key:</p>
+<li><p>Upravte tento kľúč databázy Registry:</p>
 <blockquote>
 <div><p><code class="docutils literal notranslate"><span class="pre">HKEY_LOCAL_MACHINE\Software\Policies\Nextcloud</span> <span class="pre">GmbH\Nextcloud</span></code></p>
 </div></blockquote>
 </li>
-<li><p>Add the key <code class="docutils literal notranslate"><span class="pre">skipUpdateCheck</span></code> (of type DWORD).</p></li>
-<li><p>Specify a value of <code class="docutils literal notranslate"><span class="pre">1</span></code> to the machine.</p></li>
+<li><p>Pridajte kľúč <code class="docutils literal notranslate"><span class="pre">skipUpdateCheck</span></code> (typu DWORD).</p></li>
+<li><p>Pre daný počítač zadajte hodnotu <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p></li>
 </ol>
 <div class="admonition note">
 <p class="admonition-title">Poznámka</p>
-<p>Branded clients use a different key in place of
-<code class="docutils literal notranslate"><span class="pre">Nextcloud</span> <span class="pre">GmbH\Nextcloud</span></code> that matches the branded application vendor and
-name.</p>
+<p>Klienti s vlastnou značkou používajú namiesto <code class="docutils literal notranslate"><span class="pre">Nextcloud</span> <span class="pre">GmbH\Nextcloud</span></code> iný kľúč, ktorý zodpovedá dodávateľovi a názvu aplikácie s danou značkou.</p>
 </div>
 </section>
 <section id="preventing-automatic-updates-in-linux-environments">
-<h3>Preventing Automatic Updates in Linux Environments<a class="headerlink" href="#preventing-automatic-updates-in-linux-environments" title="Link to this heading"></a></h3>
-<p>Because the Linux client does not provide automatic updating functionality, there is no
-need to remove the automatic-update check.  However, if you want to disable it edit your desktop
-client configuration file, <code class="docutils literal notranslate"><span class="pre">$HOME/.config/Nextcloud/nextcloud.cfg</span></code>.
-Add this line to the [General] section:</p>
+<h3>Zabránenie automatickým aktualizáciám v prostrediach Linux<a class="headerlink" href="#preventing-automatic-updates-in-linux-environments" title="Link to this heading"></a></h3>
+<p>Keďže klient pre Linux neposkytuje funkciu automatickej aktualizácie, nie je potrebné odstraňovať kontrolu automatických aktualizácií. Ak ju však chcete vypnúť, upravte konfiguračný súbor počítačového klienta <code class="docutils literal notranslate"><span class="pre">$HOME/.config/Nextcloud/nextcloud.cfg</span></code>. Do sekcie [General] pridajte tento riadok:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">skipUpdateCheck</span><span class="o">=</span><span class="n">true</span>
 </pre></div>
 </div>
@@ -253,7 +219,7 @@ Add this line to the [General] section:</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="advanced_configuration.html" class="btn btn-neutral float-left" title="Advanced configuration" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="advanced_configuration.html" class="btn btn-neutral float-left" title="Pokročilá konfigurácia" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="updatechannel.html" class="btn btn-neutral float-right" title="Update channels" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
