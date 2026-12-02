@@ -629,10 +629,10 @@ knowledgebaseenabled
 
     'knowledgebaseenabled' => true,
 
-``true`` enables the Help menu item in the user menu (top right of the
-Nextcloud Web interface).
+Controls the visibility of the "Help & privacy" navigation entry for
+signed-in users. Set to ``false`` to hide it.
 
-``false`` removes the Help item.
+Defaults to ``true``
 
 knowledgebase.embedded
 ^^^^^^^^^^^^^^^^^^^^^^
@@ -642,9 +642,15 @@ knowledgebase.embedded
 
     'knowledgebase.embedded' => false,
 
-``true`` embeds the documentation in an iframe inside Nextcloud.
+Determines how documentation is displayed on the "Help & privacy" page.
 
-``false`` only shows buttons to the online documentation.
+- ``true``: Embeds bundled documentation within an iframe.
+- ``false``: Displays links to external documentation and other help and
+  privacy resources.
+
+Custom themes may override the external documentation URLs.
+
+Defaults to ``false``
 
 allow_user_to_change_display_name
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
