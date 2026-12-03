@@ -76,7 +76,10 @@
 <li class="toctree-l2"><a class="reference internal" href="critical_changes.html">Critical changes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="new.html">New in this release</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Deprecations</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#new-deprecations">New deprecations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#new-deprecations">New deprecations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#legacy-app-layout-css">Legacy app layout CSS</a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="#older-deprecations">Older deprecations</a></li>
 </ul>
 </li>
@@ -129,6 +132,16 @@ three years before removal, unless the breakage can not be avoided.</p>
 rules, which can fix some API changes automatically.</p>
 <section id="new-deprecations">
 <h2>New deprecations<a class="headerlink" href="#new-deprecations" title="Link to this heading"></a></h2>
+<section id="legacy-app-layout-css">
+<h3>Legacy app layout CSS<a class="headerlink" href="#legacy-app-layout-css" title="Link to this heading"></a></h3>
+<p>The pre-Vue app layout styles in <code class="docutils literal notranslate"><span class="pre">core/css/apps.scss</span></code> are deprecated and no longer loaded automatically from Nextcloud 40: <code class="docutils literal notranslate"><span class="pre">#app-navigation</span></code> entries and
+menus, <code class="docutils literal notranslate"><span class="pre">#app-content</span></code>, <code class="docutils literal notranslate"><span class="pre">#app-sidebar</span></code>, <code class="docutils literal notranslate"><span class="pre">#app-settings</span></code>, <code class="docutils literal notranslate"><span class="pre">.popovermenu</span></code> / <code class="docutils literal notranslate"><span class="pre">.bubble</span></code> and
+<code class="docutils literal notranslate"><span class="pre">.tabHeaders</span></code>. Use the matching <a class="reference external" href="https://nextcloud-vue-components.netlify.app">&#64;nextcloud/vue</a>
+components instead (<code class="docutils literal notranslate"><span class="pre">NcAppNavigation</span></code>, <code class="docutils literal notranslate"><span class="pre">NcAppContent</span></code>, <code class="docutils literal notranslate"><span class="pre">NcAppSidebar</span></code>, <code class="docutils literal notranslate"><span class="pre">NcAppSettingsDialog</span></code>,
+<code class="docutils literal notranslate"><span class="pre">NcActions</span></code>). Apps that still use this markup must load the styles themselves with
+<code class="docutils literal notranslate"><span class="pre">\OCP\Util::addStyle('core',</span> <span class="pre">'legacy-apps');</span></code>. <code class="docutils literal notranslate"><span class="pre">#content</span></code> and <code class="docutils literal notranslate"><span class="pre">.app-content-list</span></code> are not affected.
+See <a class="reference external" href="https://github.com/nextcloud/server/issues/67426">server#67426</a>.</p>
+</section>
 </section>
 <section id="older-deprecations">
 <h2>Older deprecations<a class="headerlink" href="#older-deprecations" title="Link to this heading"></a></h2>
@@ -171,7 +184,7 @@ MD5 is not considered secure anymore, thus most databases have or will drop supp
 
   <div role="contentinfo">
     <p>&#169; Copyright 2016-2026 Nextcloud GmbH and Nextcloud contributors.
-      <span class="lastupdated">Last updated on Nov 09, 2026.
+      <span class="lastupdated">Last updated on Dec 03, 2026.
       </span></p>
   </div>
 

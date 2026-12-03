@@ -131,6 +131,13 @@
              
   <section id="content-list">
 <h1>Content list<a class="headerlink" href="#content-list" title="Link to this heading"></a></h1>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Deprecated since Nextcloud 36.</strong> This page documents the legacy, pre-Vue app markup styled by
+<code class="docutils literal notranslate"><span class="pre">core/css/apps.scss</span></code>. From Nextcloud 40 these styles are no longer loaded automatically: apps that still
+use this markup must load them with <code class="docutils literal notranslate"><span class="pre">\OCP\Util::addStyle('core',</span> <span class="pre">'legacy-apps');</span></code>, see <a class="reference external" href="https://github.com/nextcloud/server/issues/67426">server#67426</a>.
+New apps should use <code class="docutils literal notranslate"><span class="pre">NcAppContentList</span></code> and <code class="docutils literal notranslate"><span class="pre">NcListItem</span></code> from <a class="reference external" href="https://nextcloud-vue-components.netlify.app">&#64;nextcloud/vue</a> instead. The <code class="docutils literal notranslate"><span class="pre">.app-content-list</span></code> styles stay until <code class="docutils literal notranslate"><span class="pre">NcAppContentList</span></code> ships its own.</p>
+</div>
 <section id="introduction">
 <h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading"></a></h2>
 <p>On the main content, you may want to have a list of items displayed (like the contacts, or the mail app).
@@ -266,7 +273,7 @@ On mobile view, the whole list/details section (depending on which is shown) wil
 
   <div role="contentinfo">
     <p>&#169; Copyright 2016-2026 Nextcloud GmbH and Nextcloud contributors.
-      <span class="lastupdated">Last updated on Nov 09, 2026.
+      <span class="lastupdated">Last updated on Dec 03, 2026.
       </span></p>
   </div>
 
