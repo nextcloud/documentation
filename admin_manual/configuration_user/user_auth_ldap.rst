@@ -430,6 +430,27 @@ Group Member association:
    (default ``gidNumber``) via the LDAP configuration API / ``occ``, but it
    is not exposed in the admin UI.
 
+Dynamic Group Member URL Attribute:
+  The LDAP attribute on group entries containing member search URLs. For
+  example, set this to ``memberURL`` for ``groupOfURLs`` entries. Leave it
+  empty to disable dynamic group membership.
+
+  The Groups tab's LDAP filter must include the dynamic group entries. For
+  example, a raw filter can include ``(objectClass=groupOfURLs)``; retain
+  any other object classes needed for your groups.
+
+  Nextcloud uses the filter from the first attribute value, not the URL's
+  base DN or scope. The URL must contain an explicit filter. Member searches
+  use the configured Base User Tree instead of the URL's base DN.
+
+  .. note:: Currently Nextcloud uses only the explicit filter from the
+            first URL value. It ignores the URL's base DN and scope, and does not
+            evaluate additional URL values. Until that changes, use the URL filter
+            itself to express any required membership restrictions; do not rely on
+            the URL's base DN or scope to narrow membership. Additionally, 
+            propagating dynamic membership through parent groups is not currently 
+            supported.
+
 Nested groups:
   Enable group member retrieval from sub groups.
 
