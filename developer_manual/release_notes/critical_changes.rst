@@ -51,6 +51,13 @@ In this release support for PHP 8.6 was added. Follow the steps below to make yo
 
 3. If you have :ref:`continuous integration <app-ci>` set up, add PHP 8.6 from the matrices of tests and linters.
 
+Support for MariaDB 13.2 added
+------------------------------
+
+In this release support for MariaDB 13.2 was added. Follow the steps below to make your app compatible.
+
+If you have :ref:`continuous integration <app-ci>` set up, add Maria DB from the matrices of tests.
+
 The Viewer is a library, not an app
 -----------------------------------
 
