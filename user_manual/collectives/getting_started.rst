@@ -17,6 +17,7 @@ Why use Collectives?
 * You want all your shared knowledge in one place.
 * You want a quick and easy overview of your pages and subpages.
 * You want to share parts of the knowledge with external people.
+* You want to share all or parts of the knowledge as a public static website.
 * You already use Nextcloud.
 
 First steps
@@ -56,4 +57,5 @@ What's next
 -----------
 
 * To learn how to use Collectives in your team, see :doc:`onboard_your_team`.
+* To publish pages of your collective as a website, see :doc:`publish_as_static_website`.
 * For an overview over features, see here.

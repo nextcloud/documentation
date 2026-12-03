@@ -98,3 +98,91 @@ Here's an example how to import from a Dokuwiki instance:
 
    /path/to/doku2md.py -d /path/to/dokuwiki/data/pages -T
    php -d memory_limit=2G ./occ collectives:import:markdown -c 123 -u alice /path/to/dokuwiki/data/pages
+
+Publishing collectives as websites
+----------------------------------
+
+Admins and owners of a collective can publish selected pages of the collective as a public static website. See
+`Publish a collective as a website
+<https://docs.nextcloud.com/server/latest/user_manual/en/collectives/publish_as_static_website.html>`_ in the user
+manual for how this works for users.
+
+Nextcloud doesn't build or host the websites itself. It hands the content of a website to the external service
+`publish <https://github.com/nextcloud-publish/publish>`_. The service builds the website, serves it from its own
+host and reports the result back to Nextcloud. The feature is disabled by default.
+
+Setting up the external publish service
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Deploy the publish service as described in the `publish wiki <https://github.com/nextcloud-publish/publish/wiki>`_.
+Remember the URL of the service and the value of ``PUBLISH_API_TOKEN`` from its ``.env`` file. You need both to
+connect to your Nextcloud instance.
+
+The published websites are served by the publish service, for example at
+``https://publish.example.com/sites/<address>/``. The exact URL of a website is reported by the service after
+publishing.
+
+Connecting Nextcloud
+^^^^^^^^^^^^^^^^^^^^
+
+1. Go to **Administration settings** → **Additional settings**.
+2. In the **Publish feature** section, enable **Enable publish feature**.
+3. Enter the URL of the publish service in the **Static site generator URL** field, for example
+   ``https://publish.example.com``.
+4. Enter the value of ``PUBLISH_API_TOKEN`` in the **Static site generator token** field.
+5. Click **Test connection** to check that Nextcloud can reach the service and the token is valid.
+
+Alternatively, configure the feature with :command:`occ`:
+
+.. code-block:: bash
+
+   sudo -E -u www-data php occ config:app:set collectives publish_enabled --value=true --type=boolean
+   sudo -E -u www-data php occ config:app:set collectives static_site_generator_url --value=https://publish.example.com
+   sudo -E -u www-data php occ config:app:set collectives static_site_generator_token --value=<token> --sensitive
+
+Disabling the feature prevents new publications and updates. Websites that are already published stay online.
+
+Maximum website size
+^^^^^^^^^^^^^^^^^^^^
+
+The total size of all files of a website is limited to 100 MiB by default. To change the limit, set
+``static_site_max_size`` in bytes, for example to 200 MiB:
+
+.. code-block:: bash
+
+   sudo -E -u www-data php occ config:app:set collectives static_site_max_size --value=209715200 --type=integer
+
+Network requirements
+^^^^^^^^^^^^^^^^^^^^
+
+* Nextcloud must be able to reach the publish service.
+* The publish service must be able to reach Nextcloud under its public URL. It downloads the content of a website
+  from Nextcloud and reports the result back to Nextcloud. Make sure ``overwrite.cli.url`` in ``config.php`` is set
+  to a URL the publish service can reach.
+* If the publish service runs on a local or private network address, Nextcloud blocks requests to it by default.
+  Allow them in ``config.php``:
+
+  .. code-block:: php
+
+     $CONFIG = [
+         // ...
+         'allow_local_remote_servers' => true,
+     ];
+
+Deleted collectives
+^^^^^^^^^^^^^^^^^^^
+
+When a collective is moved to the trash, its websites stay online. When a collective is deleted permanently, its
+websites are deleted from the publish service as well. If the service can't be reached at that moment, the background
+job ``DeleteOrphanedStaticSites`` retries the deletion every six hours. Until then, the website addresses stay reserved.
+
+Troubleshooting
+^^^^^^^^^^^^^^^
+
+* **Users don't see Publish website:** Check that **Enable publish feature** is enabled and that the user is an admin
+  or the owner of the collective.
+* **Publishing websites is not set up:** The URL or the token of the publish service is missing.
+* **The publish service is currently not available:** Nextcloud can't reach the publish service. Check the URL and the
+  network connection.
+* **Publishing fails or never finishes:** The publish service may not be able to reach Nextcloud. Check the network
+  requirements above and the logs of the publish service.
