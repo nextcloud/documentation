@@ -7,7 +7,7 @@
   <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OAuth2 &mdash; Nextcloud 34 Administration Manual</title>
+  <title>OAuth 2.0 &mdash; Nextcloud 34 Administration Manual</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -104,11 +104,11 @@
 <li class="toctree-l2"><a class="reference internal" href="external_sites.html">Linking external sites</a></li>
 <li class="toctree-l2"><a class="reference internal" href="language_configuration.html">Language &amp; Locale</a></li>
 <li class="toctree-l2"><a class="reference internal" href="logging_configuration.html">Logging</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">OAuth2</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#add-an-oauth2-application">Add an OAuth2 Application</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#the-access-token">The access token</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">OAuth 2.0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#register-a-client">Register a client</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#access-tokens">Access tokens</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#security-considerations">Security considerations</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#skipping-pre-login-warning">Skipping pre-login warning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#skip-the-initial-login-prompt">Skip the initial login prompt</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="reverse_proxy_configuration.html">Reverse proxy</a></li>
@@ -186,7 +186,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../contents.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="index.html">Nextcloud configuration</a></li>
-      <li class="breadcrumb-item active">OAuth2</li>
+      <li class="breadcrumb-item active">OAuth 2.0</li>
       <li class="wy-breadcrumbs-aside">
               <a href="https://github.com/nextcloud/documentation/edit/master/admin_manual/configuration_server/oauth2.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
@@ -196,49 +196,81 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="oauth2">
-<h1>OAuth2<a class="headerlink" href="#oauth2" title="Link to this heading"></a></h1>
-<p>Nextcloud allows connecting external services (for example Moodle) to your Nextcloud.
-This is done via <code class="docutils literal notranslate"><span class="pre">OAuth2</span></code>. See <a class="reference external" href="https://tools.ietf.org/html/rfc6749">RFC6749</a> for the
-OAuth2 specification.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Nextcloud supports only confidential clients.</p>
-</div>
-<section id="add-an-oauth2-application">
-<h2>Add an OAuth2 Application<a class="headerlink" href="#add-an-oauth2-application" title="Link to this heading"></a></h2>
-<p>Head over to your Administrator Security Settings. Here you can add a new <code class="docutils literal notranslate"><span class="pre">OAuth2</span></code> client.</p>
+  <section id="oauth-2-0">
+<h1>OAuth 2.0<a class="headerlink" href="#oauth-2-0" title="Link to this heading"></a></h1>
+<p>Administrators can register OAuth 2.0 clients so users can authorize external
+applications to access their Nextcloud accounts. Nextcloud supports confidential
+clients using the authorization code flow. PKCE is not supported. See
+<a class="reference external" href="https://www.rfc-editor.org/rfc/rfc6749">RFC 6749</a> for the OAuth 2.0
+specification.</p>
+<section id="register-a-client">
+<h2>Register a client<a class="headerlink" href="#register-a-client" title="Link to this heading"></a></h2>
+<p>In the administrator <strong>Security</strong> settings, add an OAuth 2.0 client.</p>
 <figure class="align-default">
 <img alt="../_images/oauth2-settings.png" src="../_images/oauth2-settings.png" />
 </figure>
-<p>Enter the name of your application and provide a redirection url.
-You should now have a Client Identifier and Secret. Enter those into your <code class="docutils literal notranslate"><span class="pre">OAuth2</span></code> client.</p>
-<p>Please provide the OAuth2 application the following details:</p>
+<p>Enter a name and the redirect URL provided by the external application. Copy the
+client ID and client secret into the application’s OAuth 2.0 configuration. Store
+the secret securely: it cannot be retrieved after leaving the settings page.</p>
+<p>The application should use the following endpoints:</p>
 <ul class="simple">
-<li><p>Authorization endpoint: <code class="docutils literal notranslate"><span class="pre">https://cloud.example.org/apps/oauth2/authorize</span></code></p></li>
-<li><p>Token endpoint: <code class="docutils literal notranslate"><span class="pre">https://cloud.example.org/apps/oauth2/api/v1/token</span></code></p></li>
+<li><p>Authorization: <code class="docutils literal notranslate"><span class="pre">https://cloud.example.org/apps/oauth2/authorize</span></code></p></li>
+<li><p>Token: <code class="docutils literal notranslate"><span class="pre">https://cloud.example.org/apps/oauth2/api/v1/token</span></code></p></li>
 </ul>
-<p>Note that you must include <code class="docutils literal notranslate"><span class="pre">index.php</span></code> if pretty URL is not configured - i.e. <code class="docutils literal notranslate"><span class="pre">https://cloud.example.org/index.php/apps/oauth2/api/v1/token</span></code>.</p>
+<p>Replace <code class="docutils literal notranslate"><span class="pre">https://cloud.example.org</span></code> with your Nextcloud base URL, including any
+installation subdirectory. If pretty URLs are not configured, include
+<code class="docutils literal notranslate"><span class="pre">index.php</span></code> in both endpoint URLs, for example:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">https://cloud.example.org/index.php/apps/oauth2/authorize</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">https://cloud.example.org/index.php/apps/oauth2/api/v1/token</span></code></p></li>
+</ul>
 </section>
-<section id="the-access-token">
-<h2>The access token<a class="headerlink" href="#the-access-token" title="Link to this heading"></a></h2>
-<p>The access token obtained is a so called Bearer token. Which means that for request to the
-Nextcloud server you will have to send the proper authorization header.</p>
-<p>Authorization: Bearer &lt;TOKEN&gt;</p>
-<p>Note that apache by default strips this. Make sure you have <code class="docutils literal notranslate"><span class="pre">mod_headers</span></code>, <code class="docutils literal notranslate"><span class="pre">mod_rewrite</span></code> and <code class="docutils literal notranslate"><span class="pre">mod_env</span></code> enabled.</p>
+<section id="access-tokens">
+<h2>Access tokens<a class="headerlink" href="#access-tokens" title="Link to this heading"></a></h2>
+<p>The application sends the access token as a bearer token in the HTTP
+<code class="docutils literal notranslate"><span class="pre">Authorization</span></code> header:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Authorization</span><span class="p">:</span> <span class="n">Bearer</span> <span class="o">&lt;</span><span class="n">TOKEN</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Ensure your web server passes this header to PHP. The configuration required
+for Apache depends on how PHP is deployed; see the
+<a class="reference internal" href="../installation/source_installation.html#apache-configuration-label"><span class="std std-ref">Apache installation guidance</span></a>.</p>
+</div>
+<p>Access tokens expire after one hour. Clients can use a refresh token to obtain
+a new access token; each successful refresh replaces both tokens, invalidating
+the previous ones.</p>
 </section>
 <section id="security-considerations">
 <h2>Security considerations<a class="headerlink" href="#security-considerations" title="Link to this heading"></a></h2>
-<p>Nextcloud <code class="docutils literal notranslate"><span class="pre">OAuth2</span></code> implementation currently does not support scoped access. This means that every token has full access to the complete account including read and write permission to the stored files. It is essential to store the <code class="docutils literal notranslate"><span class="pre">OAuth2</span></code> tokens in a safe way!</p>
-<p>Without scopes and restrictable access it is not recommended to use a Nextcloud instance as a user authentication service.</p>
+<p>Nextcloud does not support OAuth scope negotiation. A newly authorized client
+initially receives broad access to the user’s account, including read and write
+access to files. Only register trusted applications, and store client secrets
+and tokens securely.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 36: </span>Users can restrict a token’s access in their security settings using <strong>Edit access</strong> .</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>OAuth 2.0 is an authorization protocol, not an authentication protocol.
+Because clients receive broad account permissions by default, using a
+Nextcloud instance solely as a user sign-in (SSO) provider is not
+recommended.</p>
+</div>
 </section>
-<section id="skipping-pre-login-warning">
-<h2>Skipping pre-login warning<a class="headerlink" href="#skipping-pre-login-warning" title="Link to this heading"></a></h2>
-<p>In Nextcloud default <code class="docutils literal notranslate"><span class="pre">OAuth2</span></code> flow, a confirmation step is shown before login if the user is not yet logged-in, and a second one is shown after login.
-To skip the pre-login one for a trusted application, the configuration option <code class="docutils literal notranslate"><span class="pre">skipAuthPickerApplications</span></code> can be set through occ:</p>
+<section id="skip-the-initial-login-prompt">
+<h2>Skip the initial login prompt<a class="headerlink" href="#skip-the-initial-login-prompt" title="Link to this heading"></a></h2>
+<p>The default OAuth 2.0 flow shows an initial login prompt and a separate
+authorization step. For a trusted application, you can skip the initial prompt
+by setting <code class="docutils literal notranslate"><span class="pre">skipAuthPickerApplications</span></code> with <code class="docutils literal notranslate"><span class="pre">occ</span></code>:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sudo</span> <span class="o">-</span><span class="n">E</span> <span class="o">-</span><span class="n">u</span> <span class="n">www</span><span class="o">-</span><span class="n">data</span> <span class="n">php</span> <span class="n">occ</span> <span class="n">config</span><span class="p">:</span><span class="n">app</span><span class="p">:</span><span class="nb">set</span> <span class="n">oauth2</span> <span class="n">skipAuthPickerApplications</span> <span class="o">--</span><span class="nb">type</span> <span class="n">array</span> <span class="o">--</span><span class="n">value</span> <span class="s1">&#39;[&quot;myapplication&quot;]&#39;</span>
 </pre></div>
 </div>
+<p>Replace <code class="docutils literal notranslate"><span class="pre">myapplication</span></code> with the registered client name and <code class="docutils literal notranslate"><span class="pre">www-data</span></code> with
+your HTTP user if different. This command replaces the existing list, so include
+all client names that should skip the prompt. The authorization step is still
+shown.</p>
 </section>
 </section>
 
