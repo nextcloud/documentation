@@ -663,6 +663,51 @@ allow_user_to_change_display_name
 ``true`` allows users to change their display names (on their Personal
 pages), and ``false`` prevents them from changing their display names.
 
+allow_user_to_change_email
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+::
+
+    'allow_user_to_change_email' => true,
+
+``true`` allows users to change their email address (on their Personal
+pages), and ``false`` prevents them from changing their email address.
+
+Falls back to ``allow_user_to_change_display_name`` if not set.
+
+Defaults to ``true``
+
+auth_can_create_app_token
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+::
+
+    'auth_can_create_app_token' => true,
+
+``true`` allows users to create app passwords (tokens) in their personal
+security settings. Set to ``false`` to prevent users from generating app
+passwords, for example when SSO is enforced and app passwords would
+bypass it.
+
+Defaults to ``true``
+
+auth_onetime_token_validity
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+::
+
+    'auth_onetime_token_validity' => 120,
+
+Validity period (in seconds) for one-time authentication tokens, such as
+those used for email-based login or share link authentication.
+
+The minimum value is ``120``.
+
+Defaults to ``120``
+
 skeletondirectory
 ^^^^^^^^^^^^^^^^^
 
@@ -933,6 +978,46 @@ password for enhanced security. Users need to generate tokens in personal settin
 which can be used as passwords on their clients.
 
 Defaults to ``false``
+
+twofactor_enforced
+^^^^^^^^^^^^^^^^^^
+
+
+::
+
+    'twofactor_enforced' => 'false',
+
+Enforce two-factor authentication for all users, or for members of specific
+groups. Managed via ``occ twofactorauth:enforce``.
+
+Defaults to ``'false'`` (stored as string)
+
+twofactor_enforced_groups
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+::
+
+    'twofactor_enforced_groups' => [],
+
+When ``twofactor_enforced`` is ``'true'``, restrict enforcement to these
+groups. All other users are not affected. Empty array enforces for all users.
+
+Defaults to ``[]``
+
+twofactor_enforced_excluded_groups
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+::
+
+    'twofactor_enforced_excluded_groups' => [],
+
+Exclude specific groups from two-factor authentication enforcement.
+
+Only relevant when ``twofactor_enforced`` is ``'true'``.
+
+Defaults to ``[]``
 
 token_auth_activity_update
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1588,6 +1673,21 @@ allow_local_remote_servers
 Allow remote servers with local addresses, e.g., in federated shares, webcal services, and more
 
 Defaults to ``false``
+
+dns_pinning
+^^^^^^^^^^^
+
+
+::
+
+    'dns_pinning' => true,
+
+Enable DNS pinning for outbound HTTP requests. When enabled, Nextcloud
+resolves the hostname of a request target once and rejects the connection
+if the resolved IP changes during the request. This prevents DNS rebinding
+attacks at the cost of slightly increased latency on the first request.
+
+Defaults to ``true``
 
 http_client_add_user_agent_url
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -2300,6 +2400,21 @@ Defaults to:
 - iOS client app ID: ``1125420102``
 - F-Droid client: ``https://f-droid.org/packages/com.nextcloud.client/``
 
+registration_link
+^^^^^^^^^^^^^^^^^
+
+
+::
+
+    'registration_link' => 'https://nextcloud.com/register',
+
+URL shown as a sign-up / registration link on the login page. Set to a
+custom URL to point users to your own registration flow.
+
+Set to empty string ``''`` to hide the link entirely.
+
+Defaults to ``'https://nextcloud.com/register'``
+
 Activity
 --------
 
@@ -2355,6 +2470,60 @@ past activities to be displayed (no retroactivity).
 
 Defaults to ``false``
 
+Dedicated database connection for the Activity app.
+---------------------------------------------------
+
+On busy installations the ``*_activity`` table is often the fastest-growing
+table in the database. Offloading it to a separate database server or
+instance reduces I/O contention on the main database.
+
+When any of the ``activity_db*`` keys below is present, the Activity app
+opens a second connection using those values, falling back to the
+corresponding main-connection value for any key that is omitted.  The
+database type (``dbtype``) and table prefix (``dbtableprefix``) are always
+inherited from the main connection and cannot be overridden.
+
+All four keys must point to a database that already contains the activity
+tables; run ``occ db:migrate activity`` after setting up the new database.
+
+
+Hostname (and optional port) of the dedicated Activity database server.
+-----------------------------------------------------------------------
+
+Port can be appended with a colon, e.g. ``db-activity.example.com:3306``.
+Defaults to the value of ``dbhost``.
+
+
+Name of the dedicated Activity database.
+----------------------------------------
+
+Defaults to the value of ``dbname``.
+
+
+Username for the dedicated Activity database connection.
+--------------------------------------------------------
+
+Defaults to the value of ``dbuser``.
+
+
+Password for the dedicated Activity database connection.
+--------------------------------------------------------
+
+Defaults to the value of ``dbpassword``.
+
+
+Low-level PDO driver options for the dedicated Activity database connection,
+e.g. TLS/SSL parameters for MySQL. Defaults to the value of ``dbdriveroptions``.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Example for MySQL with TLS::
+
+'activity_dbdriveroptions' => [
+    PDO::MYSQL_ATTR_SSL_CA  => '/etc/ssl/certs/ca-certificates.crt',
+    PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT => true,
+],
+
+
 Apps
 ----
 
@@ -2378,6 +2547,37 @@ on. If no enabled apps are found, it defaults to the dashboard app.
 
 Defaults to ``dashboard,files``
 
+pollinterval
+^^^^^^^^^^^^
+
+
+::
+
+    'pollinterval' => 60,
+
+Interval (in seconds) at which sync clients poll the server for changes.
+
+Lowering this value increases server load; increasing it reduces update
+frequency for connected clients.
+
+Defaults to ``60``
+
+webdav-root
+^^^^^^^^^^^
+
+
+::
+
+    'webdav-root' => 'remote.php/webdav',
+
+WebDAV root path advertised to sync clients via the capabilities API.
+
+Clients use this value to construct the WebDAV URL; changing it does not
+remap the server's routing. Only set this if you have configured a custom
+WebDAV path at the web server level and need clients to use that path.
+
+Defaults to ``'remote.php/webdav'``
+
 appstoreenabled
 ^^^^^^^^^^^^^^^
 
@@ -2389,6 +2589,23 @@ appstoreenabled
 When enabled, admins may install apps from the Nextcloud app store.
 
 Defaults to ``true``
+
+app_install_overwrite
+^^^^^^^^^^^^^^^^^^^^^
+
+
+::
+
+    'app_install_overwrite' => [],
+
+Allow installing apps that declare a maximum version requirement lower than
+the current Nextcloud version. List the app IDs to override.
+
+Apps force-enabled via ``occ app:enable --force`` are added here automatically.
+
+Use with care: apps may be incompatible with the current server version.
+
+Defaults to ``[]``
 
 appstoreurl
 ^^^^^^^^^^^
@@ -2447,6 +2664,19 @@ Previews
 Nextcloud supports generating previews for various file types, such as images, audio files, and text files.
 These options control enabling and disabling previews, and thumbnail size.
 
+
+enable_avatars
+^^^^^^^^^^^^^^
+
+
+::
+
+    'enable_avatars' => true,
+
+``true`` enables avatar support. Set to ``false`` to disable avatars
+server-wide, which also removes the avatar section from personal settings.
+
+Defaults to ``true``
 
 enable_previews
 ^^^^^^^^^^^^^^^
@@ -2612,6 +2842,24 @@ If you want Imaginary to also create preview images from PDF documents, you
 have to add the ``OC\Preview\ImaginaryPDF`` provider as well.
 
 See https://github.com/h2non/imaginary
+
+preview_format
+^^^^^^^^^^^^^^
+
+
+::
+
+    'preview_format' => 'jpeg',
+
+Image format used when generating preview thumbnails via the Imaginary
+service. Applies only when ``preview_imaginary_url`` is configured.
+
+Accepted values: ``jpeg``, ``webp``, ``png``.
+
+``webp`` produces smaller files at comparable quality. ``jpeg`` has the
+broadest client compatibility.
+
+Defaults to ``'jpeg'``
 
 preview_imaginary_key
 ^^^^^^^^^^^^^^^^^^^^^
@@ -4365,6 +4613,22 @@ Set to ``-1`` for no limit.
 
 Defaults to ``10`` megabytes
 
+filelocking.enabled
+^^^^^^^^^^^^^^^^^^^
+
+
+::
+
+    'filelocking.enabled' => true,
+
+Enable transactional file locking. This prevents simultaneous processes
+from writing to the same files, which can cause data corruption.
+
+Disabling this is strongly discouraged unless you are using an external
+file locking provider.
+
+Defaults to ``true``
+
 filelocking.ttl
 ^^^^^^^^^^^^^^^
 
@@ -5019,6 +5283,51 @@ Delete job runs older than a certain number of days.
 Less than one day is not allowed.
 
 Defaults to ``60``.
+
+lexicon.default.userconfig
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+::
+
+    'lexicon.default.userconfig' => [],
+
+Set server-wide default values for user config keys managed by the Config
+Lexicon. These defaults are used when the user has not explicitly set a value.
+
+The structure mirrors the app config lexicon: ``appId => [ configKey => value ]``.
+
+Example::
+
+  'lexicon.default.userconfig' => [
+      'files' => [
+          'show_hidden' => 'false',
+      ],
+  ],
+
+Defaults to ``[]``
+
+lexicon.default.userconfig.enforced
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+::
+
+    'lexicon.default.userconfig.enforced' => [],
+
+Enforce server-wide values for user config keys managed by the Config
+Lexicon. Users cannot override enforced values. The structure is the same
+as ``lexicon.default.userconfig``.
+
+Example::
+
+  'lexicon.default.userconfig.enforced' => [
+      'files' => [
+          'show_hidden' => 'false',
+      ],
+  ],
+
+Defaults to ``[]``
 
 .. ALL_OTHER_SECTIONS_END
 .. Generated content above. Don't change this.
