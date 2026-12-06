@@ -55,25 +55,19 @@ manually too by issuing the command:
 
 .. note::
 
-   Snap installs are usually tracked on a **channel tied to a major version**
-   (for example ``27`` or ``stable``). ``snap refresh`` alone only updates
-   within the channel you are already on. To move to a newer major release,
-   switch the channel first, then refresh::
+   The default ``latest/stable`` channel follows supported major upgrades
+   automatically; ``stable`` is the risk level, not a major-version track.
+   If you deliberately follow a major-version channel such as ``32/stable``,
+   ``snap refresh`` alone only updates within that major version. Move to the
+   next major channel explicitly::
 
-      sudo snap switch --channel=28 nextcloud
-      sudo snap refresh nextcloud
+      sudo snap refresh nextcloud --channel=<target-major>/stable
 
-   Replace ``28`` with the target major channel from the
+   Do not skip major versions. Choose the target channel from the
    `release strategy <https://github.com/nextcloud-snap/nextcloud-snap/wiki/Release-strategy>`_.
 
 If the upgrade fails you can easily revert to the last working version by issuing the command:
 
 ``sudo snap revert nextcloud``
-
-After a successful snap refresh that includes a Nextcloud major upgrade, finish
-the database/app upgrade with the snap-wrapped ``occ`` command instead of
-``sudo -E -u www-data php occ``::
-
-   sudo nextcloud.occ upgrade
 
 Further documentation, an `extensive Wiki <https://github.com/nextcloud-snap/nextcloud-snap/wiki>`_ and `FAQ's <https://github.com/nextcloud-snap/nextcloud-snap/wiki/FAQ's>`_  can be found on the `developers GitHub <https://github.com/nextcloud-snap/nextcloud-snap>`_.
