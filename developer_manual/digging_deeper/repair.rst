@@ -136,6 +136,10 @@ config, preferences, jobs, appdata, or tables automatically — register an
    when it is removed. Prefer reversible cleanup there, or offer an explicit
    ``occ`` command for destructive steps such as dropping tables.
 
+``occ app:remove`` runs the uninstall steps before removing the app files.
+Administrators can instead run ``occ app:remove --keep-data`` to skip uninstall
+steps and preserve app data and configuration.
+
 .. note::
    **Downgrades:** Nextcloud does not roll back migrations. Once a newer app
    version has applied a migration, installing an older version leaves the
