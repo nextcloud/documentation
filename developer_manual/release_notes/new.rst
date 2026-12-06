@@ -11,6 +11,14 @@ This pages covers new features of the platform.
     Every feature should just have a brief description. Details have to be documented on a dedicated, persistent page.
     After branch-off the contents below will be cleared.
 
+Nested groups
+-------------
+
+A group can now be a subgroup of another group. ``\OCP\IGroupManager::getUserEffectiveGroupIds()`` returns the groups
+of a user including the parent groups at all levels. The existing membership APIs still return direct membership only.
+``addSubGroup()`` and ``removeSubGroup()`` change the hierarchy and dispatch ``SubGroupAddedEvent`` and
+``SubGroupRemovedEvent``. See :doc:`../digging_deeper/groups` for details.
+
 Email template blocks
 ---------------------
 

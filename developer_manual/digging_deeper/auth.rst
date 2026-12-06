@@ -6,6 +6,7 @@ Users & Authentication
    :maxdepth: 2
 
    users
+   groups
    user_migration
    profile
    status
