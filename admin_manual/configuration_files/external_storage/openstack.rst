@@ -11,9 +11,11 @@ Shared backend fields (all OpenStack/Rackspace mounts)
 
 * **Bucket**. This is user-defined; think of it as a subdirectory of your total
   storage. The bucket will be created if it does not exist.
-* **Region**. Your region as shown in the OpenStack or Rackspace account.
-* **Service name** (optional). Defaults depend on the provider; Rackspace uses
-  ``cloudFiles``.
+* **Region** (required). Your region as shown in the OpenStack or Rackspace
+  account.
+* **Service name** (optional). It defaults to ``cloudFiles`` for every
+  mechanism. The current backend does not use this value when establishing the
+  connection, so changing it has no effect.
 * **Request timeout** (optional), in seconds.
 
 OpenStack Keystone v2
@@ -43,10 +45,10 @@ backend fields above, configure:
 * **Tenant name** (project name) of your account.
 * **Identity endpoint URL**, typically ending in ``/v3``.
 
-The user domain is required for v3. The tenant/project is scoped using the
-project name together with the identity endpoint; map these from your OpenRC
-file (``OS_USERNAME``, ``OS_USER_DOMAIN_NAME``, ``OS_PASSWORD``,
-``OS_PROJECT_NAME`` / ``OS_TENANT_NAME``, ``OS_AUTH_URL``).
+The domain is used for both the user and the project scope. Map the fields
+from your OpenRC file (``OS_USERNAME``, ``OS_USER_DOMAIN_NAME`` /
+``OS_PROJECT_DOMAIN_NAME``, ``OS_PASSWORD``, ``OS_PROJECT_NAME`` /
+``OS_TENANT_NAME``, ``OS_AUTH_URL``).
 
 .. note::
 
@@ -63,13 +65,13 @@ The Rackspace authentication mechanism requires:
 * **Username**
 * **API key**.
 
-You must also enter the term **cloudFiles** in the **Service name** field.
+The **Service name** field defaults to **cloudFiles**.
 
 .. figure:: images/rackspace.png
    :alt: OpenStack configuration.
 
-It may be necessary to specify a **Region**. Your region should be named in
-your account information, and you can read about Rackspace regions at
+You must specify a **Region**. Your region should be named in your account
+information, and you can read about Rackspace regions at
 `About Regions <https://support.rackspace.com/how-to/about-regions/>`_.
 
 The timeout of HTTP requests is set in the **Request timeout** field, in
