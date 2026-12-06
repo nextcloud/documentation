@@ -12,7 +12,8 @@ If your application's repository lives on GitHub, as many Nextcloud applications
 
 Organization workflow template
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Prefer the Nextcloud organization workflow template. It builds, signs, attaches the tarball to the GitHub release, and publishes to the App Store:
+For apps whose repositories are inside the Nextcloud GitHub organization, prefer the organization workflow template.
+It builds, signs, attaches the tarball to the GitHub release, and publishes to the App Store:
 
 https://github.com/nextcloud/.github/blob/master/workflow-templates/appstore-build-publish.yml
 
@@ -23,6 +24,7 @@ To add it to a repository:
 3. Under the organization's workflows, choose **Build, sign and push to the appstore** and click **Configure**.
 4. Review the file, then commit it under ``.github/workflows/``.
 
+The template uses Krankerl when the repository has a ``krankerl.toml`` file and otherwise packages the app with ``make appstore``.
 You can also copy the template into ``.github/workflows/appstore-build-publish.yml`` manually.
 
 The template expects the ``APP_PRIVATE_KEY`` and ``APPSTORE_TOKEN`` secrets. It downloads the app certificate from the certificate requests repository. By default it only runs for repositories owned by ``nextcloud-releases``; adjust the ``if:`` condition if you reuse it elsewhere.
