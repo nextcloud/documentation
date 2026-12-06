@@ -39,8 +39,10 @@ For best performance, stability and functionality we have documented some recomm
 |                  | - 8.4                                                                 |
 |                  | - **8.5** (*recommended*)                                             |
 +------------------+-----------------------------------------------------------------------+
-| Cache / locking  | - **Redis** Open Source **4.0+** or Valkey (recommended for           |
-| (optional)       |   distributed cache and file locking)                                 |
+| Cache / locking  | - **Redis Open Source 4.0+** (minimum)                                |
+| (optional)       |   latest stable release (currently 8.x) tested for distributed cache  |
+|                  |   and file locking                                                    |
+|                  | - **Valkey 8** (tested as a Redis-compatible backend)                 |
 |                  | - APCu for local memory cache                                         |
 |                  | - See :doc:`../configuration_server/caching_configuration`            |
 +------------------+-----------------------------------------------------------------------+
