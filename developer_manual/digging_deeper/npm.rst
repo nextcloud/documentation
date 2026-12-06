@@ -88,7 +88,8 @@ Nextcloud apps that use linting tools for consistent code formatting typically a
 ``package.json`` and install the appropriate `eslint config <https://www.npmjs.com/package/@nextcloud/eslint-config>`_
 (see the ESLint section in :doc:`../getting_started/coding_standards/javascript` for a copyable ``eslint.config.js``).
 
-With the flat config format, file extensions are declared in ``eslint.config.js``, so pass directories instead of ``--ext``:
+With the flat config format, file extensions are declared in ``eslint.config.js``,
+so pass directories instead of ``--ext``:
 
 .. code-block:: json
 
