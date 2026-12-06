@@ -61,10 +61,20 @@ If you use UTF8 with multibyte support (e.g. for emojis in filenames), use::
 
 PostgreSQL
 ^^^^^^^^^^
-::
+If the PostgreSQL role used by Nextcloud does not exist on the target server yet,
+create it before recreating the database. Use the same role name and password as
+``dbuser`` and ``dbpassword`` in ``config.php``. The installation wizard often
+creates this role as ``oc_admin`` (or ``oc_admin1``, ``oc_admin2``, and so on if
+the name is already taken)::
+
+     PGPASSWORD="password" psql -h [server] -U [username] -d template1 -c "CREATE ROLE \"[nextcloud_db_user]\" WITH LOGIN PASSWORD '[nextcloud_db_password]';"
+
+Skip this step when the role already exists, for example when restoring onto the
+original server. Then drop and recreate the database, owned by the Nextcloud
+database user::
 
      PGPASSWORD="password" psql -h [server] -U [username] -d template1 -c "DROP DATABASE \"nextcloud\";"
-     PGPASSWORD="password" psql -h [server] -U [username] -d template1 -c "CREATE DATABASE \"nextcloud\";"
+     PGPASSWORD="password" psql -h [server] -U [username] -d template1 -c "CREATE DATABASE \"nextcloud\" OWNER \"[nextcloud_db_user]\";"
 
 Restoring
 ---------
@@ -97,7 +107,10 @@ PostgreSQL
 ^^^^^^^^^^
 ::
 
-    PGPASSWORD="password" psql -h [server] -U [username] -d nextcloud -f nextcloud-sqlbkp.bak
+    PGPASSWORD="[nextcloud_db_password]" psql -h [server] -U [nextcloud_db_user] -d nextcloud -f nextcloud-sqlbkp.bak
+
+The backup command in :doc:`backup` uses ``pg_dump --no-owner``, so restoring as
+the Nextcloud database user gives that user ownership of the restored tables.
 
 Synchronising with clients after data recovery
 ----------------------------------------------
