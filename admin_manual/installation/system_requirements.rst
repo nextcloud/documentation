@@ -35,7 +35,7 @@ For best performance, stability and functionality we have documented some recomm
 | Webserver        | - **Apache 2.4 with** ``mod_php`` **or** ``php-fpm`` (recommended)    |
 |                  | - nginx with ``php-fpm``                                              |
 +------------------+-----------------------------------------------------------------------+
-| PHP Runtime      | - 8.3                                                                 |
+| PHP Runtime      | - 8.3 (*deprecated*)                                                  |
 |                  | - 8.4                                                                 |
 |                  | - **8.5** (*recommended*)                                             |
 |                  | - 8.6                                                                 |
@@ -47,13 +47,8 @@ To ensure the full functionality of your Nextcloud, please make sure that the se
 
 CPU Architecture and OS
 ^^^^^^^^^^^^^^^^^^^^^^^
-A 64-bit CPU, OS and PHP is strongly recommended for Nextcloud.
 
-32-bit systems are supported, with the following known limitations:
-
-- Dates before Unix Epoch (1970-01-01) are not supported
-- Dates after 2038 are not supported
-- Some external apps may not work with 32-bit systems
+A 64-bit CPU, OS and PHP is required for Nextcloud server.
 
 Memory
 ^^^^^^
