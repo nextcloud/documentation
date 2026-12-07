@@ -13,6 +13,6 @@ System requirements
 - The list of officially supported databases has been updated:
 
   - MariaDB 13.2 is released as a new LTS version and is now supported by Nextcloud.
-  - PostgreSQL 14 and 15 are end-of-life and no longer supported by Nextcloud.
-    The minimum supported version of PostgreSQL is now 16 LTS.
+  - PostgreSQL 14 is end-of-life and no longer supported by Nextcloud.
+    The minimum supported version of PostgreSQL is now 15 which will be removed in Nextcloud 37.
   - PostgreSQL 19 is released as a new LTS version and is now supported by Nextcloud.
