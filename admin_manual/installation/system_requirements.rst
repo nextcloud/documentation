@@ -27,7 +27,7 @@ For best performance, stability and functionality we have documented some recomm
 +------------------+-----------------------------------------------------------------------+
 | Database         | - MySQL 8.4 / 9.7                                                     |
 |                  | - MariaDB 10.11 / 11.4 / 11.8 / **12.3** (recommended) / 13.2         |
-|                  | - Oracle Database 19c, 21c, 23ai                                      |
+|                  | - Oracle Database 19c, 21c, 23ai / 26ai                               |
 |                  |   (*only as part of an enterprise subscription*)                      |
 |                  | - PostgreSQL 15 / 16 / 17 / **18** (recommended) / 19                 |
 |                  | - SQLite 3.24+ (*only recommended for testing and minimal-instances*) |
