@@ -597,3 +597,46 @@ Remove specific tags from a file::
 Remove all tags from a file::
 
  sudo -E -u www-data php occ tag:files:delete-all /layla/files/report.pdf
+
+.. _user_status_commands_label:
+
+User status
+-----------
+
+The ``user-status`` commands maintain the user status table::
+
+ user-status
+  user-status:repair                  repair user statuses left behind by an interrupted automated status
+
+user-status:repair
+^^^^^^^^^^^^^^^^^^
+
+Automated statuses (calendar meetings, calls, absences) back up the status the
+user had before and restore it afterwards. If that is interrupted, a user can
+stay stuck on the automated status, or a backup can be left behind that blocks
+later automated status changes. The command repairs these cases:
+
+* statuses without an explicit backup flag get one
+* users stuck on an automated status with nothing to restore are reset; the
+  next activity sets a normal status again
+* backups that can no longer be restored are removed
+
+Use ``--dry-run`` first to see what would change::
+
+ sudo -E -u www-data php occ user-status:repair --dry-run
+   Dry run, no changes will be written.
+
+   No statuses with a missing backup flag.
+   Would clear 1 status(es) stuck on an automated status.
+   Would remove 1 stranded backup status(es).
+
+Then run it without ``--dry-run``::
+
+ sudo -E -u www-data php occ user-status:repair
+   No statuses with a missing backup flag.
+   Cleared 1 status(es) stuck on an automated status.
+   Removed 1 stranded backup status(es).
+
+Add ``-v`` to list the IDs of the affected rows. Stranded backups are also
+removed by the regular background job, so the command is mainly needed once
+for statuses that broke before the fix.
