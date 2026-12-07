@@ -144,6 +144,39 @@ You can find the app's code repository on GitHub where you can report bugs and c
 
 Nextcloud customers should file bugs directly with our Support system.
 
+Ethical AI Rating
+-----------------
+
+The rating depends on the model you use.
+
+Qwen 3.5 and Gemma 4: Yellow
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Positive:
+
+* The software for training and inferencing of these models is open source
+* The trained models are freely available, and thus can be run on-premises
+
+Negative:
+
+* The training data is not freely available, making it not possible to check or correct for bias or optimise the
+  performance and CO2 usage
+
+OLMo 3: Green
+~~~~~~~~~~~~~
+
+Positive:
+
+* The software for training and inferencing of this model is open source
+* The trained model is freely available, and thus can be run on-premises
+* The training data is freely available, making it possible to check or correct for bias or optimise the performance
+  and CO2 usage
+
+See :ref:`Running with a fully open model <ai-app-llm2-fully-open-model>` below.
+
+Learn more about the Nextcloud Ethical AI Rating
+`in our blog <https://nextcloud.com/blog/nextcloud-ethical-ai-rating/>`_.
+
 Known Limitations
 -----------------
 
@@ -155,6 +188,8 @@ Known Limitations
 * Language models notoriously have a high energy consumption, if you want to reduce load on your server you can choose smaller models or quantized models in exchange for lower accuracy
 * Multimodal features (chat with image or audio attachments, Analyze images, OCR) require a multimodal-capable model and its matching ``mmproj`` file; text-only models such as Llama 3.1 will not process image or audio attachments
 * Customer support is available upon request, however we can't solve false or problematic output, most performance issues, or other problems caused by the underlying model. Support is thus limited only to bugs directly caused by the implementation of the app (connectors, API, front-end, AppAPI)
+
+.. _ai-app-llm2-fully-open-model:
 
 Addendum: Running with a fully open model
 -----------------------------------------

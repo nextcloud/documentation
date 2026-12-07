@@ -60,6 +60,24 @@ You can find the app's code repository on GitHub where you can report bugs and c
 
 Nextcloud customers should file bugs directly with our customer support.
 
+Ethical AI Rating
+-----------------
+
+**Rating: Yellow**
+
+Positive:
+
+* The software for training and inferencing of this model is open source
+* The trained Kokoro model is freely available, and thus can be run on-premises
+
+Negative:
+
+* The training data is not freely available, making it not possible to check or correct for bias or optimise the
+  performance and CO2 usage
+
+Learn more about the Nextcloud Ethical AI Rating
+`in our blog <https://nextcloud.com/blog/nextcloud-ethical-ai-rating/>`_.
+
 Known Limitations
 -----------------
 
