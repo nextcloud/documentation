@@ -495,7 +495,7 @@ the top menu entry or the smart pickers, see :ref:`the Assistant app settings <a
 How long are AI tasks stored?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Tasks, including their input and output, are stored in the database and deleted automatically after some time. To
+Tasks, including their input and output, are stored in the database and deleted automatically after 6 months. To
 delete older tasks manually, run ``occ taskprocessing:task:cleanup`` and optionally pass a maximum age in seconds. See
 :ref:`the task processing occ commands <taskprocessing_label>` for details.
 
