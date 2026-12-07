@@ -27,15 +27,15 @@ For best performance, stability and functionality we have documented some recomm
 +------------------+-----------------------------------------------------------------------+
 | Database         | - MySQL 8.4 / 9.7                                                     |
 |                  | - MariaDB 10.11 / 11.4 / 11.8 / **12.3** (recommended) / 13.2         |
-|                  | - Oracle Database 19c, 21c, 23ai                                      |
+|                  | - Oracle Database 19c, 21c, 23ai / 26ai                               |
 |                  |   (*only as part of an enterprise subscription*)                      |
-|                  | - PostgreSQL 14 / 15 / 16 / 17 / **18** (recommended)                 |
+|                  | - PostgreSQL 15 / 16 / 17 / **18** (recommended) / 19                 |
 |                  | - SQLite 3.24+ (*only recommended for testing and minimal-instances*) |
 +------------------+-----------------------------------------------------------------------+
 | Webserver        | - **Apache 2.4 with** ``mod_php`` **or** ``php-fpm`` (recommended)    |
 |                  | - nginx with ``php-fpm``                                              |
 +------------------+-----------------------------------------------------------------------+
-| PHP Runtime      | - 8.3                                                                 |
+| PHP Runtime      | - 8.3 (*deprecated*)                                                  |
 |                  | - 8.4                                                                 |
 |                  | - **8.5** (*recommended*)                                             |
 |                  | - 8.6                                                                 |
@@ -47,13 +47,8 @@ To ensure the full functionality of your Nextcloud, please make sure that the se
 
 CPU Architecture and OS
 ^^^^^^^^^^^^^^^^^^^^^^^
-A 64-bit CPU, OS and PHP is strongly recommended for Nextcloud.
 
-32-bit systems are supported, with the following known limitations:
-
-- Dates before Unix Epoch (1970-01-01) are not supported
-- Dates after 2038 are not supported
-- Some external apps may not work with 32-bit systems
+A 64-bit CPU, OS and PHP is required for Nextcloud server.
 
 Memory
 ^^^^^^
