@@ -460,9 +460,9 @@ Why are AI tasks never processed?
 If tasks stay in the *scheduled* state, check the following:
 
  * A backend app that implements the task type is installed and enabled. The task type must also be enabled in the
-   **Artificial intelligence** section of the administration settings.
- * Background jobs are running, ideally via :ref:`system cron <system-cron-configuration-label>`, or task processing
-   workers are running, see :ref:`Improve AI task pickup speed <ai-overview_improve-ai-task-pickup-speed>`.
+   **Assistant** section of the administration settings.
+ * Background jobs are running, ideally via :ref:`system cron <system-cron-configuration-label>`, or via task processing
+   workers, see :ref:`Improve AI task pickup speed <ai-overview_improve-ai-task-pickup-speed>`.
  * For backend apps that are External Apps (ExApps), the app's container is running and reachable. You can check this
    in the **AppAPI** section of the administration settings.
 
@@ -472,7 +472,7 @@ To see which tasks are waiting, run ``occ taskprocessing:task:list --status 1``.
 Which backend app is used if several are installed?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-You choose the backend app for each task type in the **Artificial intelligence** section of the administration
+You choose the backend app for each task type in the **Assistant** section of the administration
 settings. For example, you can use a local app for text processing and an external service for image generation.
 
 Does my data leave my server?
@@ -481,13 +481,13 @@ Does my data leave my server?
 This depends on the backend app. Apps that run on your own hardware, such as *llm2* or *translate2*, keep all data on
 your premises. Apps that integrate with an external service, such as OpenAI or DeepL, send the task input to that
 service. The *OpenAI and LocalAI integration* keeps data on your premises only if you connect it to a self-hosted
-service such as LocalAI or Ollama. The table at the top of this page shows for each app whether it keeps data on your
+service such as LocalAI, llama.cpp, vLLM or Ollama. The table at the top of this page shows for each app whether it keeps data on your
 premises.
 
 How can I turn off individual AI features?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-You can disable individual task types in the **Artificial intelligence** section of the administration settings, or
+You can disable individual task types in the **Assistant** section of the administration settings, or
 with ``occ taskprocessing:task-type:set-enabled <task-type-id> 0``. A disabled task type is not available to the
 Assistant or any other app, even if a backend app implements it. To hide parts of the Assistant user interface, such as
 the top menu entry or the smart pickers, see :ref:`the Assistant app settings <ai-app-assistant>`.
@@ -502,7 +502,7 @@ delete older tasks manually, run ``occ taskprocessing:task:cleanup`` and optiona
 Do I need a GPU?
 ^^^^^^^^^^^^^^^^
 
-Not necessarily. All local backend apps run on x86_64 CPUs, and *text2speech_kokoro* runs on CPUs only. Most of the
+Not necessarily. All local backend apps run on x86_64 CPUs. Most of the
 other local backend apps also support NVIDIA GPUs, which make them considerably faster, especially for large language
 models and image generation. The **Requirements** section of each backend app's page lists the supported hardware
 and recommended sizing. If you don't have suitable hardware, you can use an external service instead,
