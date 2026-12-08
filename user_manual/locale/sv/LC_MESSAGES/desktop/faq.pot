@@ -1,19 +1,20 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) 2016-2026 Nextcloud GmbH and Nextcloud contributors
-# This file is distributed under the same license as the Nextcloud latest User Manual package.
+# This file is distributed under the same license as the Nextcloud 36 User Manual package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
 # Translators:
 # Jonatan Nyberg, 2026
+# Daniel Nylander <po@danielnylander.se>, 2026
 # 
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Nextcloud latest User Manual latest\n"
+"Project-Id-Version: Nextcloud 36 User Manual latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-02 09:19+0000\n"
+"POT-Creation-Date: 2026-10-16 07:16+0000\n"
 "PO-Revision-Date: 2025-02-12 13:33+0000\n"
-"Last-Translator: Jonatan Nyberg, 2026\n"
+"Last-Translator: Daniel Nylander <po@danielnylander.se>, 2026\n"
 "Language-Team: Swedish (https://app.transifex.com/nextcloud/teams/64236/sv/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -32,16 +33,16 @@ msgstr "Så fungerar funktionen ”Redigera lokalt”"
 #: ../../desktop/faq.rst:7
 msgid ""
 "This functionality depends on the desktop client ability to register the "
-"mime to handle the nc:// scheme. That is the handler used by the server to "
-"open a file locally. This will allow the desktop client to open a document "
-"with the local editor when you click on the option \"Edit locally\" in your "
+"nc:// protocol handler. That is the handler used by the server to open a "
+"file locally. This will allow the desktop client to open a document with the"
+" local editor when you click on the option \"Edit locally\" in your "
 "Nextcloud instance."
 msgstr ""
-"Funktionen är beroende av att skrivbordsklienten kan registrera en hanterare"
-" för nc://-schemat. Servern använder den hanteraren för att öppna en fil "
-"lokalt. Då kan skrivbordsklienten öppna ett dokument i det lokala "
-"redigeringsprogrammet när du klickar på alternativet ”Redigera lokalt” i din"
-" Nextcloud-instans."
+"Funktionen är beroende av att skrivbordsklienten registrerar "
+"protokollhanteraren för ``nc://``. Servern använder protokollhanteraren för "
+"att öppna filer lokalt. När du klickar på ”Redigera lokalt” i din Nextcloud-"
+"instans kan skrivbordsklienten då öppna dokumentet i det lokala "
+"redigeringsprogrammet."
 
 #: ../../desktop/faq.rst:10
 msgid ""
@@ -50,10 +51,10 @@ msgid ""
 "editor when you click on the option \"Edit locally\" in your Nextcloud "
 "instance."
 msgstr ""
-"Om hanteraren inte registreras korrekt kan skrivbordsklienten inte öppna "
-"dokumentet i det lokala redigeringsprogrammet när du klickar på alternativet"
-" ”Redigera lokalt” i din Nextcloud-instans, oavsett vilken webbläsare eller "
-"Linux-distribution du använder."
+"Om MIME-typen och protokollhanteraren inte registreras korrekt kan "
+"skrivbordsklienten inte öppna dokument i det lokala redigeringsprogrammet "
+"när du klickar på ”Redigera lokalt” i din Nextcloud-instans. Det gäller "
+"oavsett vilken webbläsare eller Linux-distribution du använder."
 
 #: ../../desktop/faq.rst:12
 msgid ""
@@ -73,9 +74,9 @@ msgid ""
 "installer on Windows or use a third party software to integrate the AppImage"
 " in your system on Linux."
 msgstr ""
-"I Windows måste du installera skrivbordsklienten med MSI-"
-"installationsprogrammet. I Linux behöver du använda ett tredjepartsprogram "
-"för att integrera AppImage-filen med systemet."
+"I Windows installerar du skrivbordsklienten med MSI-installationsprogrammet."
+" I Linux behöver du ett tredjepartsprogram som integrerar AppImage-filen med"
+" systemet."
 
 #: ../../desktop/faq.rst:20
 msgid "On Linux"
@@ -89,11 +90,12 @@ msgid ""
 "<https://github.com/TheAssassin/AppImageLauncher>`_ and alternatively there "
 "is `Go AppImage <https://github.com/probonopd/go-appimage>`_."
 msgstr ""
-"Vi använder AppImage eftersom formatet har bred kompatibilitet. För att "
-"kunna använda skrivbordsklientens samtliga funktioner behöver du dock ett "
+"Vi använder AppImage eftersom formatet är kompatibelt med många system. För "
+"att utnyttja alla funktioner i skrivbordsklienten behöver du dock ett "
 "tredjepartsprogram som integrerar AppImage-filen med systemet. Vi har testat"
-" `AppImageLauncher <https://github.com/TheAssassin/AppImageLauncher>`_. Ett "
-"alternativ är `Go AppImage <https://github.com/probonopd/go-appimage>`_."
+" `AppImageLauncher <https://github.com/TheAssassin/AppImageLauncher>`_. `Go "
+"AppImage <https://github.com/probonopd/go-appimage>`_ är ett annat "
+"alternativ."
 
 #: ../../desktop/faq.rst:25
 msgid "On Windows"
@@ -101,17 +103,15 @@ msgstr "I Windows"
 
 #: ../../desktop/faq.rst:27
 msgid ""
-"The MSI installer will alter your system registry to register the mime to "
-"handle the nc:// scheme."
+"The MSI installer will alter your system registry to register the nc:// "
+"protocol handler."
 msgstr ""
-"MSI-installationsprogrammet ändrar systemregistret för att registrera en "
-"hanterare för nc://-schemat."
+"MSI-installationsprogrammet lägger till en post i systemregistret som "
+"registrerar protokollhanteraren för ``nc://``."
 
 #: ../../desktop/faq.rst:29
-msgid ""
-"Alternatively, you can manually register the mime to handle the nc:// "
-"scheme:"
-msgstr "Du kan också registrera hanteraren för nc://-schemat manuellt:"
+msgid "Alternatively, you can manually register the nc:// protocol handler:"
+msgstr "Du kan också registrera protokollhanteraren för ``nc://`` manuellt:"
 
 #: ../../desktop/faq.rst:31
 msgid "Save the following content to a .reg file:"
@@ -119,7 +119,8 @@ msgstr "Spara följande innehåll i en .reg-fil:"
 
 #: ../../desktop/faq.rst:40
 msgid "Double click on the .reg file to import it into the registry."
-msgstr "Dubbelklicka på .reg-filen för att importera den till registret."
+msgstr ""
+"Dubbelklicka på .reg-filen för att importera innehållet till registret."
 
 #: ../../desktop/faq.rst:42
 msgid ""
@@ -127,14 +128,14 @@ msgid ""
 "compatibility-overhauls-knowledge-management/ for more information."
 msgstr ""
 "Mer information finns på https://nextcloud.com/blog/nextcloud-office-"
-"release-solves-document-compatibility-overhauls-knowledge-management/"
+"release-solves-document-compatibility-overhauls-knowledge-management/."
 
 #: ../../desktop/faq.rst:45
 msgid ""
 "Some Files Are Continuously Uploaded to the Server, Even When They Are Not "
 "Modified."
 msgstr ""
-"Vissa filer laddas ständigt upp till servern trots att de inte har ändrats"
+"Vissa filer laddas ständigt upp till servern trots att de inte har ändrats."
 
 #: ../../desktop/faq.rst:47
 msgid ""
@@ -146,17 +147,17 @@ msgid ""
 "http://petersteier.wordpress.com/2011/10/22/windows-indexer-changes-"
 "modification-dates-of-eml-files/ for more information."
 msgstr ""
-"Det är möjligt att ett annat program ändrar filens ändringsdatum. Om filen "
-"har filändelsen ``.eml`` ändrar Windows automatiskt och fortlöpande dessa "
-"filer, såvida du inte tar bort "
+"Ett annat program kan ändra filens ändringsdatum. Windows ändrar automatiskt"
+" och fortlöpande datumet för filer med filändelsen ``.eml``, såvida du inte "
+"tar bort "
 "``\\HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\PropertySystem\\PropertyHandlers``"
 " från Windows-registret. Mer information finns på "
 "http://petersteier.wordpress.com/2011/10/22/windows-indexer-changes-"
-"modification-dates-of-eml-files/"
+"modification-dates-of-eml-files/."
 
 #: ../../desktop/faq.rst:55
 msgid "Syncing Stops When Attempting To Sync Deeper Than 100 Sub-directories."
-msgstr "Synkroniseringen stoppas vid fler än 100 nivåer av undermappar"
+msgstr "Synkroniseringen stoppas vid fler än 100 nivåer av undermappar."
 
 #: ../../desktop/faq.rst:57
 msgid ""
@@ -178,7 +179,7 @@ msgid ""
 "Reliably."
 msgstr ""
 "En varning visades om att ändringar i synkroniserade mappar inte kunde "
-"övervakas tillförlitligt"
+"övervakas tillförlitligt."
 
 #: ../../desktop/faq.rst:67
 msgid ""
@@ -186,9 +187,9 @@ msgid ""
 "operating system may not allow for enough inotify watches to monitor the "
 "changes in all of them."
 msgstr ""
-"Om den synkroniserade mappen innehåller mycket många undermappar i Linux kan"
-" operativsystemet sakna tillräckligt många inotify-bevakningar för att "
-"övervaka ändringar i alla mappar."
+"Om den synkroniserade mappen innehåller väldigt många undermappar i Linux "
+"kan operativsystemet sakna tillräckligt många inotify-bevakningar för att "
+"övervaka alla ändringar."
 
 #: ../../desktop/faq.rst:71
 msgid ""
@@ -197,19 +198,17 @@ msgid ""
 "changes. Instead, the client will show the warning and manually scan folders"
 " for changes in a regular interval (two hours by default)."
 msgstr ""
-"I så fall kan klienten inte starta synkroniseringen omedelbart när en fil "
-"ändras i någon av de mappar som inte övervakas. Klienten visar i stället "
-"varningen och genomsöker mapparna efter ändringar med regelbundna intervall "
-"(som standard varannan timme)."
+"Då kan klienten inte starta synkroniseringen direkt när en fil ändras i en "
+"mapp som inte övervakas. I stället visas en varning och klienten söker "
+"regelbundet igenom mapparna efter ändringar (som standard varannan timme)."
 
 #: ../../desktop/faq.rst:76
 msgid ""
 "This problem can be solved by setting the fs.inotify.max_user_watches sysctl"
 " to a higher value. This can usually be done either temporarily::"
 msgstr ""
-"Du kan lösa problemet genom att ange ett högre värde för sysctl-"
-"inställningen fs.inotify.max_user_watches. Det kan vanligtvis göras "
-"tillfälligt::"
+"Du kan lösa problemet genom att ange ett högre värde för sysctl-variabeln "
+"``fs.inotify.max_user_watches``. Det går vanligtvis att göra tillfälligt::"
 
 #: ../../desktop/faq.rst:81
 msgid "or permanently by adjusting ``/etc/sysctl.conf``."
@@ -225,9 +224,9 @@ msgid ""
 " directory. However, it can be done, though it is a bit unorthodox. "
 "Specifically, you have to:"
 msgstr ""
-"Nextclouds skrivbordsklient har ingen direkt funktion för att ändra den "
-"lokala synkroniseringsmappen. Det går ändå att göra, även om "
-"tillvägagångssättet är något ovanligt. Du behöver göra följande:"
+"Nextclouds skrivbordsklient har ingen funktion för att ändra den lokala "
+"synkroniseringsmappen. Det går ändå att göra, även om tillvägagångssättet är"
+" något ovanligt. Du behöver:"
 
 #: ../../desktop/faq.rst:90
 msgid "Remove the existing connection which syncs to the wrong directory"
@@ -241,25 +240,24 @@ msgstr "Lägg till en ny anslutning som synkroniserar med den önskade mappen"
 msgid "Remove an existing connection"
 msgstr "Ta bort en befintlig anslutning"
 
-#: ../../desktop/faq.rst:96
+#: ../../desktop/faq.rst:98
 msgid ""
-"To do so, in the client UI, which you can see above, click the "
-"\"**Account**\" drop-down menu and then click \"Remove\". This will display "
-"a \"**Confirm Account Removal**\" dialog window."
+"To do so, click the \"**Account**\" drop-down menu and then click "
+"\"Remove\". This will display a \"**Confirm Account Removal**\" dialog "
+"window."
 msgstr ""
-"Gör detta i klientens gränssnitt, som visas ovan, genom att öppna "
-"rullgardinsmenyn ”**Konto**” och klicka på ”Ta bort”. Dialogrutan "
-"”**Bekräfta borttagning av konto**” visas."
+"Klicka på rullgardinsmenyn **Konto** och sedan på **Ta bort**. Dialogrutan "
+"**Bekräfta borttagning av konto** visas."
 
-#: ../../desktop/faq.rst:99
+#: ../../desktop/faq.rst:101
 msgid "Remove existing connection confirmation dialog"
 msgstr "Dialogruta för att bekräfta borttagning av en befintlig anslutning"
 
-#: ../../desktop/faq.rst:102
+#: ../../desktop/faq.rst:106
 msgid "If you're sure, click \"**Remove connection**\"."
 msgstr "Klicka på ”**Ta bort anslutning**” om du är säker."
 
-#: ../../desktop/faq.rst:104
+#: ../../desktop/faq.rst:108
 msgid ""
 "Then, click the Account drop-down menu again, and this time click \"**Add "
 "new**\"."
@@ -267,23 +265,22 @@ msgstr ""
 "Öppna sedan rullgardinsmenyn Konto igen och klicka den här gången på ”**Lägg"
 " till ny**”."
 
-#: ../../desktop/faq.rst:106
+#: ../../desktop/faq.rst:110
 msgid "Replacement connection wizard"
 msgstr "Guide för den nya anslutningen"
 
-#: ../../desktop/faq.rst:109
+#: ../../desktop/faq.rst:115
 msgid ""
-"This opens the Nextcloud Connection Wizard, which you can see above, *but* "
-"with an extra option. This option provides the ability to either: keep the "
-"existing data (synced by the previous connection) or to start a clean sync "
-"(erasing the existing data)."
+"This opens the Nextcloud Connection Wizard *but* with an extra option. This "
+"option provides the ability to either: keep the existing data (synced by the"
+" previous connection) or to start a clean sync (erasing the existing data)."
 msgstr ""
-"Då öppnas Nextclouds anslutningsguide, som visas ovan, *men* med ett extra "
-"alternativ. Du kan antingen behålla befintliga data (som synkroniserades av "
-"den tidigare anslutningen) eller starta en ren synkronisering (vilket "
-"raderar befintliga data)."
+"Då öppnas Nextclouds anslutningsguide med ett extra alternativ: du kan "
+"antingen behålla befintliga data (som synkroniserades med den tidigare "
+"anslutningen) eller starta en ren synkronisering (som raderar befintliga "
+"data)."
 
-#: ../../desktop/faq.rst:114
+#: ../../desktop/faq.rst:120
 msgid ""
 "Be careful before choosing the \"Start a clean sync\" option. The old sync "
 "folder *may* contain a considerable amount of data, ranging into the "
@@ -295,33 +292,31 @@ msgid ""
 "will check the files in the newly-added sync folder and find that they match"
 " what is on the server and not need to download anything."
 msgstr ""
-"Var försiktig innan du väljer alternativet ”Starta en ren synkronisering”. "
-"Den gamla synkroniseringsmappen *kan* innehålla stora datamängder, ibland "
-"flera gigabyte eller terabyte. När klienten har skapat den nya anslutningen "
-"måste den i så fall hämta **alla** dessa data igen. Flytta eller kopiera i "
-"stället först den gamla lokala synkroniseringsmappen, som innehåller en "
-"kopia av de befintliga filerna, till den nya platsen. Välj sedan ”*Behåll "
-"befintliga data*” när du skapar den nya anslutningen. Nextcloud-klienten "
-"kontrollerar filerna i den nyligen tillagda synkroniseringsmappen, "
-"konstaterar att de överensstämmer med filerna på servern och behöver därför "
-"inte hämta dem igen."
+"Var försiktig om du väljer ”Starta en ren synkronisering”. Den gamla "
+"synkroniseringsmappen kan innehålla stora datamängder, från flera gigabyte "
+"till terabyte. I så fall måste klienten hämta **alla** data igen när den nya"
+" anslutningen har skapats. Flytta eller kopiera i stället först den gamla "
+"lokala synkroniseringsmappen till den nya platsen. Välj sedan ”*Behåll "
+"befintliga data*” när du skapar anslutningen. Nextcloud-klienten "
+"kontrollerar filerna i den nya synkroniseringsmappen, ser att de motsvarar "
+"filerna på servern och behöver därför inte hämta dem igen."
 
-#: ../../desktop/faq.rst:116
+#: ../../desktop/faq.rst:122
 msgid ""
 "Make your choice and click \"**Connect...**\". This will then step you "
 "through the Connection Wizard, just as you did when you setup the previous "
 "sync connection, but giving you the opportunity to choose a new sync "
 "directory."
 msgstr ""
-"Gör ditt val och klicka på ”**Anslut …**”. Därefter leds du genom "
+"Gör ditt val och klicka på **Anslut …**. Därefter följer du "
 "anslutningsguiden på samma sätt som när du konfigurerade den tidigare "
-"synkroniseringsanslutningen, men nu kan du välja en ny synkroniseringsmapp."
+"anslutningen, men nu kan du välja en ny synkroniseringsmapp."
 
-#: ../../desktop/faq.rst:120
+#: ../../desktop/faq.rst:126
 msgid "I would like to change the language of the user interface"
 msgstr "Jag vill ändra språket i användargränssnittet"
 
-#: ../../desktop/faq.rst:122
+#: ../../desktop/faq.rst:128
 msgid ""
 "To do this, the configuration file ``nextcloud.cfg`` must be changed. A line"
 " with the desired language must be added to the ``General`` section."
