@@ -96,6 +96,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#creating-a-repair-step">Creating a repair step</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#register-a-repair-step">Register a repair-step</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#repair-step-types">Repair-step types</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cleaning-up-on-uninstall">Cleaning up on uninstall</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#expensive-repair-steps">Expensive repair steps</a></li>
 </ul>
 </li>
@@ -248,6 +249,40 @@ of the app:</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">live-migration</span></code> This repair step will be scheduled to be run in the background (e.g. using cron), therefore it is unpredictable when it will run. If the job isn’t required right after the update of the app and the job would take a long time this is the best choice.</p></li>
 </ul>
 </section>
+<section id="cleaning-up-on-uninstall">
+<h2>Cleaning up on uninstall<a class="headerlink" href="#cleaning-up-on-uninstall" title="Link to this heading"></a></h2>
+<p>The app guidelines require apps to clean up after themselves on uninstall
+(see <a class="reference internal" href="../app_publishing_maintenance/publishing.html#app-store-publishing"><span class="std std-ref">The Nextcloud app store rules</span></a>). Nextcloud does <strong>not</strong> remove your app’s
+config, preferences, jobs, appdata, or tables automatically — register an
+<code class="docutils literal notranslate"><span class="pre">uninstall</span></code> repair step and remove what you own. Typical checklist:</p>
+<ul class="simple">
+<li><p>App config values (<code class="docutils literal notranslate"><span class="pre">IAppConfig::deleteApp</span></code> removes your app id’s rows
+from <code class="docutils literal notranslate"><span class="pre">oc_appconfig</span></code>)</p></li>
+<li><p>User preferences for your app (<code class="docutils literal notranslate"><span class="pre">IUserConfig::deleteApp</span></code> removes your app
+id’s rows from <code class="docutils literal notranslate"><span class="pre">oc_preferences</span></code> for every user)</p></li>
+<li><p>Background jobs your app registered (<code class="docutils literal notranslate"><span class="pre">IJobList</span></code>)</p></li>
+<li><p>Appdata files (<code class="docutils literal notranslate"><span class="pre">IAppData</span></code> / your folder under <code class="docutils literal notranslate"><span class="pre">appdata_*</span></code>)</p></li>
+<li><p>Database tables created by your migrations, <strong>if</strong> you want a full wipe
+(optional — many apps leave tables so a temporary disable does not destroy data)</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">uninstall</span></code> repair step also runs when the app is <strong>disabled</strong>, not only
+when it is removed. Prefer reversible cleanup there, or offer an explicit
+<code class="docutils literal notranslate"><span class="pre">occ</span></code> command for destructive steps such as dropping tables.</p>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">occ</span> <span class="pre">app:remove</span></code> runs the uninstall steps before removing the app files.
+Administrators can instead run <code class="docutils literal notranslate"><span class="pre">occ</span> <span class="pre">app:remove</span> <span class="pre">--keep-data</span></code> to skip uninstall
+steps and preserve app data and configuration.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Downgrades:</strong> Nextcloud refuses to install an older app version over a
+newer one (the installer aborts with “tried to update to a lower version”),
+and it does not roll back migrations. Once a newer version has applied a
+migration, the only way back is restoring a backup taken before the
+upgrade, so keep migrations forward-compatible where possible.</p>
+</div>
+</section>
 <section id="expensive-repair-steps">
 <h2>Expensive repair steps<a class="headerlink" href="#expensive-repair-steps" title="Link to this heading"></a></h2>
 <p>Expensive repair steps are non-critical repair steps that might take a long time to execute.
@@ -280,7 +315,7 @@ instead of the <code class="docutils literal notranslate"><span class="pre">\OCP
 
   <div role="contentinfo">
     <p>&#169; Copyright 2016-2026 Nextcloud GmbH and Nextcloud contributors.
-      <span class="lastupdated">Last updated on Dec 01, 2026.
+      <span class="lastupdated">Last updated on Dec 08, 2026.
       </span></p>
   </div>
 

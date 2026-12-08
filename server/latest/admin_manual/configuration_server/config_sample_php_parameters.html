@@ -134,6 +134,9 @@
 <li class="toctree-l4"><a class="reference internal" href="#knowledgebaseenabled">knowledgebaseenabled</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#knowledgebase-embedded">knowledgebase.embedded</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#allow-user-to-change-display-name">allow_user_to_change_display_name</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#allow-user-to-change-email">allow_user_to_change_email</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#auth-can-create-app-token">auth_can_create_app_token</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#auth-onetime-token-validity">auth_onetime_token_validity</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#skeletondirectory">skeletondirectory</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#templatedirectory">templatedirectory</a></li>
 </ul>
@@ -150,6 +153,9 @@
 <li class="toctree-l4"><a class="reference internal" href="#archive-report-missing-files">archive_report_missing_files</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#auto-logout">auto_logout</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#token-auth-enforced">token_auth_enforced</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#twofactor-enforced">twofactor_enforced</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#twofactor-enforced-groups">twofactor_enforced_groups</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#twofactor-enforced-excluded-groups">twofactor_enforced_excluded_groups</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#token-auth-activity-update">token_auth_activity_update</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#auth-bruteforce-protection-enabled">auth.bruteforce.protection.enabled</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#auth-bruteforce-protection-force-database">auth.bruteforce.protection.force.database</a></li>
@@ -195,6 +201,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#proxyuserpwd">proxyuserpwd</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#proxyexclude">proxyexclude</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#allow-local-remote-servers">allow_local_remote_servers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#dns-pinning">dns_pinning</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#http-client-add-user-agent-url">http_client_add_user_agent_url</a></li>
 </ul>
 </li>
@@ -249,6 +256,7 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#alternate-code-locations">Alternate Code Locations</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#customclient-desktop">customclient_desktop</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#registration-link">registration_link</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#activity">Activity</a><ul>
@@ -256,15 +264,24 @@
 <li class="toctree-l4"><a class="reference internal" href="#activity-use-cached-mountpoints">activity_use_cached_mountpoints</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="#dedicated-database-connection-for-the-activity-app">Dedicated database connection for the Activity app.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#hostname-and-optional-port-of-the-dedicated-activity-database-server">Hostname (and optional port) of the dedicated Activity database server.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#name-of-the-dedicated-activity-database">Name of the dedicated Activity database.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#username-for-the-dedicated-activity-database-connection">Username for the dedicated Activity database connection.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#password-for-the-dedicated-activity-database-connection">Password for the dedicated Activity database connection.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#apps">Apps</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#defaultapp">defaultapp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pollinterval">pollinterval</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#webdav-root">webdav-root</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#appstoreenabled">appstoreenabled</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#app-install-overwrite">app_install_overwrite</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#appstoreurl">appstoreurl</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#appsallowlist">appsallowlist</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#apps-paths">apps_paths</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#previews">Previews</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#enable-avatars">enable_avatars</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#enable-previews">enable_previews</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#preview-concurrency-all">preview_concurrency_all</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#preview-concurrency-new">preview_concurrency_new</a></li>
@@ -276,6 +293,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#preview-ffmpeg-path">preview_ffmpeg_path</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#preview-ffprobe-path">preview_ffprobe_path</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#preview-imaginary-url">preview_imaginary_url</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#preview-format">preview_format</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#preview-imaginary-key">preview_imaginary_key</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#preview-ffmpeg-address">preview_ffmpeg_address</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#preview-ffmpeg-key">preview_ffmpeg_key</a></li>
@@ -397,6 +415,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#allowed-admin-ranges">allowed_admin_ranges</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#allowed-no-password-confirmation-ranges">allowed_no_password_confirmation_ranges</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#max-filesize-animated-gifs-public-sharing">max_filesize_animated_gifs_public_sharing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#filelocking-enabled">filelocking.enabled</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#filelocking-ttl">filelocking.ttl</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#memcache-locking">memcache.locking</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#filelocking-debug">filelocking.debug</a></li>
@@ -441,6 +460,8 @@
 <li class="toctree-l4"><a class="reference internal" href="#openmetrics-allowed-clients">openmetrics_allowed_clients</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#preview-expiration-days">preview_expiration_days</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#background-jobs-expiration-days">background_jobs_expiration_days</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#lexicon-default-userconfig">lexicon.default.userconfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#lexicon-default-userconfig-enforced">lexicon.default.userconfig.enforced</a></li>
 </ul>
 </li>
 </ul>
@@ -1123,6 +1144,37 @@ privacy resources.</p></li>
 <p><code class="docutils literal notranslate"><span class="pre">true</span></code> allows users to change their display names (on their Personal
 pages), and <code class="docutils literal notranslate"><span class="pre">false</span></code> prevents them from changing their display names.</p>
 </section>
+<section id="allow-user-to-change-email">
+<h3>allow_user_to_change_email<a class="headerlink" href="#allow-user-to-change-email" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'allow_user_to_change_email'</span> <span class="o">=&gt;</span> <span class="n">true</span><span class="p">,</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">true</span></code> allows users to change their email address (on their Personal
+pages), and <code class="docutils literal notranslate"><span class="pre">false</span></code> prevents them from changing their email address.</p>
+<p>Falls back to <code class="docutils literal notranslate"><span class="pre">allow_user_to_change_display_name</span></code> if not set.</p>
+<p>Defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code></p>
+</section>
+<section id="auth-can-create-app-token">
+<h3>auth_can_create_app_token<a class="headerlink" href="#auth-can-create-app-token" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'auth_can_create_app_token'</span> <span class="o">=&gt;</span> <span class="n">true</span><span class="p">,</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">true</span></code> allows users to create app passwords (tokens) in their personal
+security settings. Set to <code class="docutils literal notranslate"><span class="pre">false</span></code> to prevent users from generating app
+passwords, for example when SSO is enforced and app passwords would
+bypass it.</p>
+<p>Defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code></p>
+</section>
+<section id="auth-onetime-token-validity">
+<h3>auth_onetime_token_validity<a class="headerlink" href="#auth-onetime-token-validity" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'auth_onetime_token_validity'</span> <span class="o">=&gt;</span> <span class="mi">120</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>Validity period (in seconds) for one-time authentication tokens, such as
+those used for email-based login or share link authentication.</p>
+<p>The minimum value is <code class="docutils literal notranslate"><span class="pre">120</span></code>.</p>
+<p>Defaults to <code class="docutils literal notranslate"><span class="pre">120</span></code></p>
+</section>
 <section id="skeletondirectory">
 <h3>skeletondirectory<a class="headerlink" href="#skeletondirectory" title="Link to this heading"></a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'skeletondirectory'</span> <span class="o">=&gt;</span> <span class="s1">'/path/to/nextcloud/core/skeleton'</span><span class="p">,</span>
@@ -1321,6 +1373,33 @@ limit the duration of potentially compromised sessions.</p>
 password for enhanced security. Users need to generate tokens in personal settings
 which can be used as passwords on their clients.</p>
 <p>Defaults to <code class="docutils literal notranslate"><span class="pre">false</span></code></p>
+</section>
+<section id="twofactor-enforced">
+<h3>twofactor_enforced<a class="headerlink" href="#twofactor-enforced" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'twofactor_enforced'</span> <span class="o">=&gt;</span> <span class="s1">'false'</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>Enforce two-factor authentication for all users, or for members of specific
+groups. Managed via <code class="docutils literal notranslate"><span class="pre">occ</span> <span class="pre">twofactorauth:enforce</span></code>.</p>
+<p>Defaults to <code class="docutils literal notranslate"><span class="pre">'false'</span></code> (stored as string)</p>
+</section>
+<section id="twofactor-enforced-groups">
+<h3>twofactor_enforced_groups<a class="headerlink" href="#twofactor-enforced-groups" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'twofactor_enforced_groups'</span> <span class="o">=&gt;</span> <span class="p">[],</span>
+</pre></div>
+</div>
+<p>When <code class="docutils literal notranslate"><span class="pre">twofactor_enforced</span></code> is <code class="docutils literal notranslate"><span class="pre">'true'</span></code>, restrict enforcement to these
+groups. All other users are not affected. Empty array enforces for all users.</p>
+<p>Defaults to <code class="docutils literal notranslate"><span class="pre">[]</span></code></p>
+</section>
+<section id="twofactor-enforced-excluded-groups">
+<h3>twofactor_enforced_excluded_groups<a class="headerlink" href="#twofactor-enforced-excluded-groups" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'twofactor_enforced_excluded_groups'</span> <span class="o">=&gt;</span> <span class="p">[],</span>
+</pre></div>
+</div>
+<p>Exclude specific groups from two-factor authentication enforcement.</p>
+<p>Only relevant when <code class="docutils literal notranslate"><span class="pre">twofactor_enforced</span></code> is <code class="docutils literal notranslate"><span class="pre">'true'</span></code>.</p>
+<p>Defaults to <code class="docutils literal notranslate"><span class="pre">[]</span></code></p>
 </section>
 <section id="token-auth-activity-update">
 <h3>token_auth_activity_update<a class="headerlink" href="#token-auth-activity-update" title="Link to this heading"></a></h3>
@@ -1790,6 +1869,17 @@ value with the global <code class="docutils literal notranslate"><span class="pr
 </div>
 <p>Allow remote servers with local addresses, e.g., in federated shares, webcal services, and more</p>
 <p>Defaults to <code class="docutils literal notranslate"><span class="pre">false</span></code></p>
+</section>
+<section id="dns-pinning">
+<h3>dns_pinning<a class="headerlink" href="#dns-pinning" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'dns_pinning'</span> <span class="o">=&gt;</span> <span class="n">true</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>Enable DNS pinning for outbound HTTP requests. When enabled, Nextcloud
+resolves the hostname of a request target once and rejects the connection
+if the resolved IP changes during the request. This prevents DNS rebinding
+attacks at the cost of slightly increased latency on the first request.</p>
+<p>Defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code></p>
 </section>
 <section id="http-client-add-user-agent-url">
 <h3>http_client_add_user_agent_url<a class="headerlink" href="#http-client-add-user-agent-url" title="Link to this heading"></a></h3>
@@ -2383,6 +2473,16 @@ seen in the first-run wizard and on Personal pages.</p>
 <li><p>F-Droid client: <code class="docutils literal notranslate"><span class="pre">https://f-droid.org/packages/com.nextcloud.client/</span></code></p></li>
 </ul>
 </section>
+<section id="registration-link">
+<h3>registration_link<a class="headerlink" href="#registration-link" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'registration_link'</span> <span class="o">=&gt;</span> <span class="s1">'https://nextcloud.com/register'</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>URL shown as a sign-up / registration link on the login page. Set to a
+custom URL to point users to your own registration flow.</p>
+<p>Set to empty string <code class="docutils literal notranslate"><span class="pre">''</span></code> to hide the link entirely.</p>
+<p>Defaults to <code class="docutils literal notranslate"><span class="pre">'https://nextcloud.com/register'</span></code></p>
+</section>
 </section>
 <section id="activity">
 <h2>Activity<a class="headerlink" href="#activity" title="Link to this heading"></a></h2>
@@ -2426,6 +2526,47 @@ are added until they log in again.</p></li>
 <p>Defaults to <code class="docutils literal notranslate"><span class="pre">false</span></code></p>
 </section>
 </section>
+<section id="dedicated-database-connection-for-the-activity-app">
+<h2>Dedicated database connection for the Activity app.<a class="headerlink" href="#dedicated-database-connection-for-the-activity-app" title="Link to this heading"></a></h2>
+<p>On busy installations the <code class="docutils literal notranslate"><span class="pre">*_activity</span></code> table is often the fastest-growing
+table in the database. Offloading it to a separate database server or
+instance reduces I/O contention on the main database.</p>
+<p>When any of the <code class="docutils literal notranslate"><span class="pre">activity_db*</span></code> keys below is present, the Activity app
+opens a second connection using those values, falling back to the
+corresponding main-connection value for any key that is omitted.  The
+database type (<code class="docutils literal notranslate"><span class="pre">dbtype</span></code>) and table prefix (<code class="docutils literal notranslate"><span class="pre">dbtableprefix</span></code>) are always
+inherited from the main connection and cannot be overridden.</p>
+<p>All four keys must point to a database that already contains the activity
+tables; run <code class="docutils literal notranslate"><span class="pre">occ</span> <span class="pre">db:migrate</span> <span class="pre">activity</span></code> after setting up the new database.</p>
+</section>
+<section id="hostname-and-optional-port-of-the-dedicated-activity-database-server">
+<h2>Hostname (and optional port) of the dedicated Activity database server.<a class="headerlink" href="#hostname-and-optional-port-of-the-dedicated-activity-database-server" title="Link to this heading"></a></h2>
+<p>Port can be appended with a colon, e.g. <code class="docutils literal notranslate"><span class="pre">db-activity.example.com:3306</span></code>.
+Defaults to the value of <code class="docutils literal notranslate"><span class="pre">dbhost</span></code>.</p>
+</section>
+<section id="name-of-the-dedicated-activity-database">
+<h2>Name of the dedicated Activity database.<a class="headerlink" href="#name-of-the-dedicated-activity-database" title="Link to this heading"></a></h2>
+<p>Defaults to the value of <code class="docutils literal notranslate"><span class="pre">dbname</span></code>.</p>
+</section>
+<section id="username-for-the-dedicated-activity-database-connection">
+<h2>Username for the dedicated Activity database connection.<a class="headerlink" href="#username-for-the-dedicated-activity-database-connection" title="Link to this heading"></a></h2>
+<p>Defaults to the value of <code class="docutils literal notranslate"><span class="pre">dbuser</span></code>.</p>
+</section>
+<section id="password-for-the-dedicated-activity-database-connection">
+<h2>Password for the dedicated Activity database connection.<a class="headerlink" href="#password-for-the-dedicated-activity-database-connection" title="Link to this heading"></a></h2>
+<p>Defaults to the value of <code class="docutils literal notranslate"><span class="pre">dbpassword</span></code>.</p>
+<p>Low-level PDO driver options for the dedicated Activity database connection,
+e.g. TLS/SSL parameters for MySQL.
+—————————————————————————————————————</p>
+<p>Defaults to the value of <code class="docutils literal notranslate"><span class="pre">dbdriveroptions</span></code>.</p>
+<p>Example for MySQL with TLS:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'activity_dbdriveroptions'</span> <span class="o">=&gt;</span> <span class="p">[</span>
+    <span class="n">PDO</span><span class="p">::</span><span class="n">MYSQL_ATTR_SSL_CA</span>  <span class="o">=&gt;</span> <span class="s1">'/etc/ssl/certs/ca-certificates.crt'</span><span class="p">,</span>
+    <span class="n">PDO</span><span class="p">::</span><span class="n">MYSQL_ATTR_SSL_VERIFY_SERVER_CERT</span> <span class="o">=&gt;</span> <span class="n">true</span><span class="p">,</span>
+<span class="p">],</span>
+</pre></div>
+</div>
+</section>
 <section id="apps">
 <h2>Apps<a class="headerlink" href="#apps" title="Link to this heading"></a></h2>
 <p>Options for the Apps folder, Apps store, and App code checker.</p>
@@ -2441,6 +2582,27 @@ app is not enabled for a user, then Nextcloud will try the second one, and so
 on. If no enabled apps are found, it defaults to the dashboard app.</p>
 <p>Defaults to <code class="docutils literal notranslate"><span class="pre">dashboard,files</span></code></p>
 </section>
+<section id="pollinterval">
+<h3>pollinterval<a class="headerlink" href="#pollinterval" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'pollinterval'</span> <span class="o">=&gt;</span> <span class="mi">60</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>Interval (in seconds) at which sync clients poll the server for changes.</p>
+<p>Lowering this value increases server load; increasing it reduces update
+frequency for connected clients.</p>
+<p>Defaults to <code class="docutils literal notranslate"><span class="pre">60</span></code></p>
+</section>
+<section id="webdav-root">
+<h3>webdav-root<a class="headerlink" href="#webdav-root" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'webdav-root'</span> <span class="o">=&gt;</span> <span class="s1">'remote.php/webdav'</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>WebDAV root path advertised to sync clients via the capabilities API.</p>
+<p>Clients use this value to construct the WebDAV URL; changing it does not
+remap the server’s routing. Only set this if you have configured a custom
+WebDAV path at the web server level and need clients to use that path.</p>
+<p>Defaults to <code class="docutils literal notranslate"><span class="pre">'remote.php/webdav'</span></code></p>
+</section>
 <section id="appstoreenabled">
 <h3>appstoreenabled<a class="headerlink" href="#appstoreenabled" title="Link to this heading"></a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'appstoreenabled'</span> <span class="o">=&gt;</span> <span class="n">true</span><span class="p">,</span>
@@ -2448,6 +2610,17 @@ on. If no enabled apps are found, it defaults to the dashboard app.</p>
 </div>
 <p>When enabled, admins may install apps from the Nextcloud app store.</p>
 <p>Defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code></p>
+</section>
+<section id="app-install-overwrite">
+<h3>app_install_overwrite<a class="headerlink" href="#app-install-overwrite" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'app_install_overwrite'</span> <span class="o">=&gt;</span> <span class="p">[],</span>
+</pre></div>
+</div>
+<p>Allow installing apps that declare a maximum version requirement lower than
+the current Nextcloud version. List the app IDs to override.</p>
+<p>Apps force-enabled via <code class="docutils literal notranslate"><span class="pre">occ</span> <span class="pre">app:enable</span> <span class="pre">--force</span></code> are added here automatically.</p>
+<p>Use with care: apps may be incompatible with the current server version.</p>
+<p>Defaults to <code class="docutils literal notranslate"><span class="pre">[]</span></code></p>
 </section>
 <section id="appstoreurl">
 <h3>appstoreurl<a class="headerlink" href="#appstoreurl" title="Link to this heading"></a></h3>
@@ -2489,6 +2662,15 @@ indicates if a Web server can write files to that folder.</p>
 <h2>Previews<a class="headerlink" href="#previews" title="Link to this heading"></a></h2>
 <p>Nextcloud supports generating previews for various file types, such as images, audio files, and text files.
 These options control enabling and disabling previews, and thumbnail size.</p>
+<section id="enable-avatars">
+<h3>enable_avatars<a class="headerlink" href="#enable-avatars" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'enable_avatars'</span> <span class="o">=&gt;</span> <span class="n">true</span><span class="p">,</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">true</span></code> enables avatar support. Set to <code class="docutils literal notranslate"><span class="pre">false</span></code> to disable avatars
+server-wide, which also removes the avatar section from personal settings.</p>
+<p>Defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code></p>
+</section>
 <section id="enable-previews">
 <h3>enable_previews<a class="headerlink" href="#enable-previews" title="Link to this heading"></a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'enable_previews'</span> <span class="o">=&gt;</span> <span class="n">true</span><span class="p">,</span>
@@ -2605,6 +2787,18 @@ x-bitmap, png, jpeg, gif, heic, heif, svg+xml, tiff, webp, and illustrator.</p>
 <p>If you want Imaginary to also create preview images from PDF documents, you
 have to add the <code class="docutils literal notranslate"><span class="pre">OC\Preview\ImaginaryPDF</span></code> provider as well.</p>
 <p>See <a class="reference external" href="https://github.com/h2non/imaginary">https://github.com/h2non/imaginary</a></p>
+</section>
+<section id="preview-format">
+<h3>preview_format<a class="headerlink" href="#preview-format" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'preview_format'</span> <span class="o">=&gt;</span> <span class="s1">'jpeg'</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>Image format used when generating preview thumbnails via the Imaginary
+service. Applies only when <code class="docutils literal notranslate"><span class="pre">preview_imaginary_url</span></code> is configured.</p>
+<p>Accepted values: <code class="docutils literal notranslate"><span class="pre">jpeg</span></code>, <code class="docutils literal notranslate"><span class="pre">webp</span></code>, <code class="docutils literal notranslate"><span class="pre">png</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">webp</span></code> produces smaller files at comparable quality. <code class="docutils literal notranslate"><span class="pre">jpeg</span></code> has the
+broadest client compatibility.</p>
+<p>Defaults to <code class="docutils literal notranslate"><span class="pre">'jpeg'</span></code></p>
 </section>
 <section id="preview-imaginary-key">
 <h3>preview_imaginary_key<a class="headerlink" href="#preview-imaginary-key" title="Link to this heading"></a></h3>
@@ -3929,15 +4123,23 @@ and the client IP is read from the HTTP header specified in
 </section>
 <section id="forwarded-for-headers">
 <h3>forwarded_for_headers<a class="headerlink" href="#forwarded-for-headers" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'forwarded_for_headers'</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'HTTP_X_FORWARDED'</span><span class="p">,</span> <span class="s1">'HTTP_FORWARDED_FOR'</span><span class="p">],</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'forwarded_for_headers'</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'HTTP_X_FORWARDED_FOR'</span><span class="p">],</span>
 </pre></div>
 </div>
-<p>Headers trusted as containing the client IP address when used with
-<code class="docutils literal notranslate"><span class="pre">trusted_proxies</span></code>. For example, use <code class="docutils literal notranslate"><span class="pre">HTTP_X_FORWARDED_FOR</span></code> for the
-<code class="docutils literal notranslate"><span class="pre">X-Forwarded-For</span></code> header.</p>
-<p>Incorrect configuration allows clients to spoof their IP address, bypassing
-access controls and rendering logs unreliable.</p>
-<p>Defaults to <code class="docutils literal notranslate"><span class="pre">['HTTP_X_FORWARDED_FOR']</span></code></p>
+<p>HTTP header keys containing the original client IP address as provided by a
+trusted reverse proxy.</p>
+<p>This setting is used only when the request originates from an address listed in
+<code class="docutils literal notranslate"><span class="pre">trusted_proxies</span></code>. The de facto standard <code class="docutils literal notranslate"><span class="pre">X-Forwarded-For</span></code> header, exposed
+as <code class="docutils literal notranslate"><span class="pre">HTTP_X_FORWARDED_FOR</span></code>, is Nextcloud’s default, so this setting often does
+not need to be configured. See
+<a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Forwarded-For">https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Forwarded-For</a>
+for details.</p>
+<p>Only add headers that are set or sanitized by a trusted proxy. Incorrect
+configuration allows clients to spoof their IP address, bypass access
+controls, and make logs unreliable.</p>
+<p>Header values may contain a comma-separated list of IP addresses. The
+rightmost non-proxy address is used.</p>
+<p>Defaults to <code class="docutils literal notranslate"><span class="pre">['HTTP_X_FORWARDED_FOR']</span></code>.</p>
 </section>
 <section id="allowed-admin-ranges">
 <h3>allowed_admin_ranges<a class="headerlink" href="#allowed-admin-ranges" title="Link to this heading"></a></h3>
@@ -3973,6 +4175,17 @@ won’t need a password confirmation when originating from IPs within these rang
 <p>If a GIF exceeds this size, a static preview is shown.</p>
 <p>Set to <code class="docutils literal notranslate"><span class="pre">-1</span></code> for no limit.</p>
 <p>Defaults to <code class="docutils literal notranslate"><span class="pre">10</span></code> megabytes</p>
+</section>
+<section id="filelocking-enabled">
+<h3>filelocking.enabled<a class="headerlink" href="#filelocking-enabled" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'filelocking.enabled'</span> <span class="o">=&gt;</span> <span class="n">true</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>Enable transactional file locking. This prevents simultaneous processes
+from writing to the same files, which can cause data corruption.</p>
+<p>Disabling this is strongly discouraged unless you are using an external
+file locking provider.</p>
+<p>Defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code></p>
 </section>
 <section id="filelocking-ttl">
 <h3>filelocking.ttl<a class="headerlink" href="#filelocking-ttl" title="Link to this heading"></a></h3>
@@ -4434,6 +4647,42 @@ Restricts the IP addresses able to make requests on the <code class="docutils li
 <p>Delete job runs older than a certain number of days.</p>
 <p>Less than one day is not allowed.</p>
 <p>Defaults to <code class="docutils literal notranslate"><span class="pre">60</span></code>.</p>
+</section>
+<section id="lexicon-default-userconfig">
+<h3>lexicon.default.userconfig<a class="headerlink" href="#lexicon-default-userconfig" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'lexicon.default.userconfig'</span> <span class="o">=&gt;</span> <span class="p">[],</span>
+</pre></div>
+</div>
+<p>Set server-wide default values for user config keys managed by the Config
+Lexicon. These defaults are used when the user has not explicitly set a value.</p>
+<p>The structure mirrors the app config lexicon: <code class="docutils literal notranslate"><span class="pre">appId</span> <span class="pre">=&gt;</span> <span class="pre">[</span> <span class="pre">configKey</span> <span class="pre">=&gt;</span> <span class="pre">value</span> <span class="pre">]</span></code>.</p>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'lexicon.default.userconfig'</span> <span class="o">=&gt;</span> <span class="p">[</span>
+    <span class="s1">'files'</span> <span class="o">=&gt;</span> <span class="p">[</span>
+        <span class="s1">'show_hidden'</span> <span class="o">=&gt;</span> <span class="s1">'false'</span><span class="p">,</span>
+    <span class="p">],</span>
+<span class="p">],</span>
+</pre></div>
+</div>
+<p>Defaults to <code class="docutils literal notranslate"><span class="pre">[]</span></code></p>
+</section>
+<section id="lexicon-default-userconfig-enforced">
+<h3>lexicon.default.userconfig.enforced<a class="headerlink" href="#lexicon-default-userconfig-enforced" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'lexicon.default.userconfig.enforced'</span> <span class="o">=&gt;</span> <span class="p">[],</span>
+</pre></div>
+</div>
+<p>Enforce server-wide values for user config keys managed by the Config
+Lexicon. Users cannot override enforced values. The structure is the same
+as <code class="docutils literal notranslate"><span class="pre">lexicon.default.userconfig</span></code>.</p>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'lexicon.default.userconfig.enforced'</span> <span class="o">=&gt;</span> <span class="p">[</span>
+    <span class="s1">'files'</span> <span class="o">=&gt;</span> <span class="p">[</span>
+        <span class="s1">'show_hidden'</span> <span class="o">=&gt;</span> <span class="s1">'false'</span><span class="p">,</span>
+    <span class="p">],</span>
+<span class="p">],</span>
+</pre></div>
+</div>
+<p>Defaults to <code class="docutils literal notranslate"><span class="pre">[]</span></code></p>
 </section>
 </section>
 </section>
