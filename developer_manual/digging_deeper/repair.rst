@@ -124,8 +124,10 @@ The app guidelines require apps to clean up after themselves on uninstall
 config, preferences, jobs, appdata, or tables automatically — register an
 ``uninstall`` repair step and remove what you own. Typical checklist:
 
-* App config values (``IAppConfig`` / ``oc_appconfig`` rows for your app id)
-* User preferences for your app (``IConfig`` / ``oc_preferences``)
+* App config values (``IAppConfig::deleteApp`` removes your app id's rows
+  from ``oc_appconfig``)
+* User preferences for your app (``IUserConfig::deleteApp`` removes your app
+  id's rows from ``oc_preferences`` for every user)
 * Background jobs your app registered (``IJobList``)
 * Appdata files (``IAppData`` / your folder under ``appdata_*``)
 * Database tables created by your migrations, **if** you want a full wipe
@@ -141,11 +143,11 @@ Administrators can instead run ``occ app:remove --keep-data`` to skip uninstall
 steps and preserve app data and configuration.
 
 .. note::
-   **Downgrades:** Nextcloud does not roll back migrations. Once a newer app
-   version has applied a migration, installing an older version leaves the
-   database at the newer schema; data written for the new version may be
-   incompatible. Keep migrations forward-compatible where possible. Admins who
-   must downgrade should restore from a backup taken before the upgrade.
+   **Downgrades:** Nextcloud refuses to install an older app version over a
+   newer one (the installer aborts with "tried to update to a lower version"),
+   and it does not roll back migrations. Once a newer version has applied a
+   migration, the only way back is restoring a backup taken before the
+   upgrade, so keep migrations forward-compatible where possible.
 
 Expensive repair steps
 ----------------------
