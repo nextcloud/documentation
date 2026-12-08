@@ -103,9 +103,10 @@ recognize_backend ExApp
 * Using GPU processing is supported, but not required; expect slow performance on CPU, especially for video
 
    * We currently only support NVIDIA GPUs
-   * NVIDIA® GPU drivers and the NVIDIA container toolkit must be installed on the deploy daemon host; the image ships CUDA 12.2 and cuDNN 8
+   * The GPU must have a compute capability of 7.0 or higher (Volta, Turing / GeForce RTX 20xx, or newer). Older architectures such as Pascal (GeForce GTX 10xx) or Maxwell (GeForce GTX 9xx) are not supported by the bundled PyTorch build, regardless of their amount of VRAM. You can look up the compute capability of your GPU at `developer.nvidia.com/cuda-gpus <https://developer.nvidia.com/cuda-gpus>`_
+   * NVIDIA® GPU drivers version 570 or higher and the NVIDIA container toolkit must be installed on the deploy daemon host; the image ships CUDA 12.8 and cuDNN 9
    * GPU Sizing: about 4-6GB of VRAM if all four task types are enabled; models are loaded lazily on first use and then stay resident for the lifetime of the container
-   * If a CUDA/cuDNN runtime error occurs, the app permanently falls back to CPU for the remainder of the container's lifetime and logs a warning
+   * If a CUDA/cuDNN runtime error occurs, the app permanently falls back to CPU for the remainder of the container's lifetime and logs a warning; this also happens on unsupported GPU architectures, after the first task fails on the GPU
 
 * CPU Sizing
 
