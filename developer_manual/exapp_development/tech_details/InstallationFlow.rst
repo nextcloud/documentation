@@ -39,6 +39,12 @@ The application, in response to the "/heartbeat" request, should return: ``{"sta
 
 .. note:: The request to the ``/heartbeat`` endpoint is made without AppAPI authentication.
 
+.. note::
+
+    If the deployment, including the heartbeat, has not finished after the deploy timeout (``deploy_timeout``,
+    90 minutes by default), AppAPI marks it as failed, so an ExApp whose deployment was interrupted can be removed.
+    It can be changed with ``occ config:app:set app_api deploy_timeout --value 90 --type mixed``.
+
 Init
 ----
 
