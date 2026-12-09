@@ -15,6 +15,7 @@ Installation and deployment
    selinux_configuration
    nginx
    caddy
+   ../configuration_server/reverse_proxy_configuration
    harden_server
    server_tuning
 
