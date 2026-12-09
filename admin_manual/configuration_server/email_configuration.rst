@@ -124,7 +124,7 @@ Install and configure a ``sendmail``-compatible executable in the Nextcloud
 environment. Nextcloud looks for ``sendmail`` and falls back to
 ``/usr/sbin/sendmail``.
 
-Select **Sendmail** as the send mode. 
+Select **Sendmail** as the send mode.
 
 .. tip::
    If **Sendmail** is not shown, see :ref:`sendmail-troubleshooting`.
@@ -153,7 +153,7 @@ Configure any upstream server, TLS, and credentials in the executable's own
 configuration. Make sure that configuration is available to the user running
 Nextcloud.
 
-.. tip:: Ensure your PHP ``php.ini`` configuration does not block ``proc_open()``, 
+.. tip:: Ensure your PHP ``php.ini`` configuration does not block ``proc_open()``,
    which is required to execute the ``sendmail`` binary.
 
 Click **Save settings**, then :ref:`send a test email <email-test>`.
@@ -317,7 +317,7 @@ To log the SMTP conversation when a transport error occurs, temporarily set::
     "mail_smtpdebug" => true,
     "loglevel" => 0,
 
-Send another test email and inspect the Nextcloud log. 
+Send another test email and inspect the Nextcloud log.
 
 .. warning:: DEBUG level logging applies to the whole instance. Treat the SMTP
    transcript as sensitive, and restore the previous settings when done.
