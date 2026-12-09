@@ -1,8 +1,8 @@
 .. _occ:
 
-=====================
-Using the occ command
-=====================
+=================================
+Command-line administration (occ)
+=================================
 
 Nextcloud's ``occ`` command (origins from "ownCloud Console") is Nextcloud's command-line
 interface. You can perform many common server operations with ``occ``, such as
