@@ -451,6 +451,7 @@ window.runMermaid = runMermaid;</script>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Resource permissions</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#concepts">Concepts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#for-owning-apps">For owning apps</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#for-other-apps">For other apps</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#for-restricting-apps">For restricting apps</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#how-results-are-combined">How results are combined</a></li>
 </ul>
@@ -518,16 +519,18 @@ its resources, without knowing what those resources or permissions are.</p>
 <p>Three kinds of apps take part:</p>
 <ul class="simple">
 <li><p>The <strong>owning app</strong> owns resources, for example tables or mails. It declares
-its resource types and permissions, asks which permissions are left for an
-actor, and enforces the answer.</p></li>
+its resource types and permissions, tells which access an actor has to its
+resources, asks which permissions are left for an actor, and enforces the
+answer.</p></li>
 <li><p>A <strong>restricting app</strong> restricts permissions, for example based on a label
 attached to a resource or on the role a user has in a team. It never needs
 code specific to the owning app.</p></li>
-<li><p>The <strong>server</strong> holds the declarations, asks every restricting app and
-combines the answers.</p></li>
+<li><p>The <strong>server</strong> holds the declarations, asks the owning app for the access
+of the actor, asks every restricting app and combines the answers.</p></li>
 </ul>
 <p>The API only restricts. Whether an actor has access to a resource at all, as
-owner or through a share, is decided by the owning app.</p>
+owner or through a share, is decided by the owning app. Its resource type
+tells the server, so any app can check a resource, not only the app owning it.</p>
 <p>A check involves all three:</p>
 <pre  class="mermaid">
         sequenceDiagram
@@ -536,8 +539,10 @@ owner or through a share, is decided by the owning app.</p>
     participant A as Restricting app A
     participant B as Restricting app B
 
-    O-&gt;&gt;S: check(actor, resource, access entries)
+    O-&gt;&gt;S: check(actor, resource)
     activate S
+    S-&gt;&gt;O: getAccess(actor, resources)
+    O--&gt;&gt;S: access entries
     S-&gt;&gt;A: getRestrictions(actor, accesses)
     A--&gt;&gt;S: restricted permission IDs
     S-&gt;&gt;B: getRestrictions(actor, accesses)
@@ -617,7 +622,8 @@ an action whose meaning is not covered by them.</p>
 resource type (<code class="docutils literal notranslate"><span class="pre">appid:type</span></code>), the ID of the resource within that type and,
 optionally, its owner as an <code class="docutils literal notranslate"><span class="pre">\OCP\Actor\Principal</span></code>. Only the owning app knows
 what the ID refers to.</p>
-<p>A resource type lists the permissions that apply to its resources. An app can
+<p>A resource type lists the permissions that apply to its resources and tells
+which access an actor has to them. An app can
 register several types, for example one for tables and one for rows. There is
 no hierarchy between resources: a restriction on a table does not apply to its
 rows unless the restricting app returns it for the rows as well.</p>
@@ -640,10 +646,11 @@ token, for example the token of a public link.</p>
 <p>Some restrictions only apply to access gained in a certain way. A user who is
 a visitor in a team should only be able to read what is shared with that team,
 but keeps full access to a resource that is also shared with them directly.</p>
-<p>To make this possible, the owning app can pass the shares that give the actor
-access, as it stores them. Each <code class="docutils literal notranslate"><span class="pre">\NCU\Resource\Permission\AccessEntry</span></code> names
-the recipient of the share and the permissions it grants. The recipient is a
-kind and an ID:</p>
+<p>To make this possible, the owning app describes every way the actor has
+access to a resource as an <code class="docutils literal notranslate"><span class="pre">\NCU\Resource\Permission\AccessEntry</span></code>, as it
+stores it. An entry names the recipient of the access, for example of a share,
+and the permissions it grants. Without an entry the actor has no access. The
+recipient is a kind and an ID:</p>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 40.0%" />
@@ -669,8 +676,10 @@ kind and an ID:</p>
 </tr>
 </tbody>
 </table>
-<p>You do not need to resolve group or team memberships or roles. Pass the entry
-as it is stored; the restricting app knows what to do with it.</p>
+<p>You do not need to resolve group or team memberships or roles. Return the entry
+as it is stored; the restricting app knows what to do with it. The owner of a
+resource gets an entry as well, with the user as recipient and all permissions
+of the resource.</p>
 </section>
 </section>
 <section id="for-owning-apps">
@@ -717,7 +726,8 @@ your app.</p>
 <section id="registering-resource-types">
 <h3>Registering resource types<a class="headerlink" href="#registering-resource-types" title="Link to this heading"></a></h3>
 <p>Implement <code class="docutils literal notranslate"><span class="pre">\NCU\Resource\IResourceType</span></code> for every type of resource your app
-owns and list the permissions that apply to it.</p>
+owns. List the permissions that apply to it and return the access an actor has
+to resources of the type.</p>
 <div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
 
 <span class="k">declare</span><span class="p">(</span><span class="nx">strict_types</span><span class="o">=</span><span class="mi">1</span><span class="p">);</span>
@@ -725,7 +735,12 @@ owns and list the permissions that apply to it.</p>
 <span class="k">namespace</span> <span class="nx">OCA\Tables\Resource</span><span class="p">;</span>
 
 <span class="k">use</span> <span class="nx">NCU\Resource\IResourceType</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">NCU\Resource\Permission\AccessEntry</span><span class="p">;</span>
 <span class="k">use</span> <span class="nx">NCU\Resource\Permission\CorePermission</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">OCA\Tables\Db\ShareMapper</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">OCA\Tables\Db\TableMapper</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">OCP\Actor\Actor</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">OCP\Actor\PrincipalType</span><span class="p">;</span>
 <span class="k">use</span> <span class="nx">OCP\IL10N</span><span class="p">;</span>
 
 <span class="k">class</span> <span class="nc">TableResourceType</span> <span class="k">implements</span> <span class="nx">IResourceType</span> <span class="p">{</span>
@@ -733,6 +748,8 @@ owns and list the permissions that apply to it.</p>
 
     <span class="k">public</span> <span class="k">function</span> <span class="fm">__construct</span><span class="p">(</span>
         <span class="k">private</span> <span class="nx">IL10N</span> <span class="nv">$l10n</span><span class="p">,</span>
+        <span class="k">private</span> <span class="nx">ShareMapper</span> <span class="nv">$shareMapper</span><span class="p">,</span>
+        <span class="k">private</span> <span class="nx">TableMapper</span> <span class="nv">$tableMapper</span><span class="p">,</span>
     <span class="p">)</span> <span class="p">{</span>
     <span class="p">}</span>
 
@@ -753,9 +770,62 @@ owns and list the permissions that apply to it.</p>
             <span class="nx">ExportPermission</span><span class="o">::</span><span class="na">ID</span><span class="p">,</span>
         <span class="p">];</span>
     <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">getAccess</span><span class="p">(</span><span class="nx">Actor</span> <span class="nv">$actor</span><span class="p">,</span> <span class="k">array</span> <span class="nv">$resources</span><span class="p">)</span><span class="o">:</span> <span class="k">array</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$actor</span><span class="o">-&gt;</span><span class="na">principal</span><span class="o">-&gt;</span><span class="na">type</span> <span class="o">!==</span> <span class="nx">PrincipalType</span><span class="o">::</span><span class="na">User</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="p">[];</span>
+        <span class="p">}</span>
+
+        <span class="nv">$userId</span> <span class="o">=</span> <span class="nv">$actor</span><span class="o">-&gt;</span><span class="na">principal</span><span class="o">-&gt;</span><span class="na">id</span><span class="p">;</span>
+        <span class="nv">$tableIds</span> <span class="o">=</span> <span class="nb">array_map</span><span class="p">(</span><span class="k">static</span> <span class="nx">fn</span> <span class="p">(</span><span class="nv">$resource</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="nv">$resource</span><span class="o">-&gt;</span><span class="na">id</span><span class="p">,</span> <span class="nv">$resources</span><span class="p">);</span>
+
+        <span class="nv">$access</span> <span class="o">=</span> <span class="p">[];</span>
+        <span class="c1">// One query for all tables</span>
+        <span class="k">foreach</span> <span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">tableMapper</span><span class="o">-&gt;</span><span class="na">findOwnedBy</span><span class="p">(</span><span class="nv">$tableIds</span><span class="p">,</span> <span class="nv">$userId</span><span class="p">)</span> <span class="k">as</span> <span class="nv">$table</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$key</span> <span class="o">=</span> <span class="nx">self</span><span class="o">::</span><span class="na">ID</span> <span class="o">.</span> <span class="s1">'/'</span> <span class="o">.</span> <span class="nv">$table</span><span class="o">-&gt;</span><span class="na">getId</span><span class="p">();</span>
+            <span class="nv">$access</span><span class="p">[</span><span class="nv">$key</span><span class="p">][]</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">AccessEntry</span><span class="p">(</span>
+                <span class="nx">AccessEntry</span><span class="o">::</span><span class="na">RECIPIENT_USER</span><span class="p">,</span>
+                <span class="nv">$userId</span><span class="p">,</span>
+                <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">getPermissionIds</span><span class="p">(),</span>
+            <span class="p">);</span>
+        <span class="p">}</span>
+
+        <span class="k">foreach</span> <span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">shareMapper</span><span class="o">-&gt;</span><span class="na">findSharesFor</span><span class="p">(</span><span class="nv">$tableIds</span><span class="p">,</span> <span class="nv">$userId</span><span class="p">)</span> <span class="k">as</span> <span class="nv">$share</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nv">$key</span> <span class="o">=</span> <span class="nx">self</span><span class="o">::</span><span class="na">ID</span> <span class="o">.</span> <span class="s1">'/'</span> <span class="o">.</span> <span class="nv">$share</span><span class="o">-&gt;</span><span class="na">getTableId</span><span class="p">();</span>
+            <span class="nv">$access</span><span class="p">[</span><span class="nv">$key</span><span class="p">][]</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">AccessEntry</span><span class="p">(</span>
+                <span class="nv">$share</span><span class="o">-&gt;</span><span class="na">getReceiverType</span><span class="p">()</span> <span class="o">===</span> <span class="s1">'circle'</span>
+                    <span class="o">?</span> <span class="nx">AccessEntry</span><span class="o">::</span><span class="na">RECIPIENT_TEAM</span>
+                    <span class="o">:</span> <span class="nx">AccessEntry</span><span class="o">::</span><span class="na">RECIPIENT_USER</span><span class="p">,</span>
+                <span class="nv">$share</span><span class="o">-&gt;</span><span class="na">getReceiver</span><span class="p">(),</span>
+                <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">toPermissionIds</span><span class="p">(</span><span class="nv">$share</span><span class="p">),</span>
+            <span class="p">);</span>
+        <span class="p">}</span>
+
+        <span class="k">return</span> <span class="nv">$access</span><span class="p">;</span>
+    <span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
 </div>
+<p><code class="docutils literal notranslate"><span class="pre">getAccess</span></code> receives all resources of your type that are part of one check.
+Return the entries keyed by <code class="docutils literal notranslate"><span class="pre">ResourceReference::key()</span></code> and leave out the
+resources the actor has no access to. Things to know:</p>
+<ul class="simple">
+<li><p>Return an entry for every way the actor has access, including ownership.
+Restrictions that only apply to one recipient, such as a team role, can only
+take effect on the entry of that recipient.</p></li>
+<li><p>Look the owner up in your own storage. <code class="docutils literal notranslate"><span class="pre">ResourceReference::$owner</span></code> is
+filled in by the caller, which can be another app.</p></li>
+<li><p>Load your data for the whole batch at once where possible, a listing can
+contain hundreds of resources.</p></li>
+<li><p>Permissions in an entry that do not apply to the resource type are ignored
+and logged.</p></li>
+<li><p>If the method throws an exception, the actor is treated as having no access
+to any of the resources and the error is logged.</p></li>
+<li><p>The entries are remembered while the process runs. Call
+<code class="docutils literal notranslate"><span class="pre">IPermissionManager::clearCache()</span></code> whenever the access to a resource
+changes, for example when a share is created or removed, so that later
+checks in the same process see the change.</p></li>
+</ul>
 <p>Register both in the <code class="docutils literal notranslate"><span class="pre">register</span></code> method of your <code class="docutils literal notranslate"><span class="pre">Application</span></code> class:</p>
 <div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="k">public</span> <span class="k">function</span> <span class="nf">register</span><span class="p">(</span><span class="nx">IRegistrationContext</span> <span class="nv">$context</span><span class="p">)</span><span class="o">:</span> <span class="nx">void</span> <span class="p">{</span>
     <span class="nv">$context</span><span class="o">-&gt;</span><span class="na">registerResourcePermission</span><span class="p">(</span><span class="nx">ExportPermission</span><span class="o">::</span><span class="na">class</span><span class="p">);</span>
@@ -769,7 +839,8 @@ does not start with the ID of your app are logged and skipped.</p>
 <section id="checking-a-resource">
 <h3>Checking a resource<a class="headerlink" href="#checking-a-resource" title="Link to this heading"></a></h3>
 <p>Ask <code class="docutils literal notranslate"><span class="pre">\NCU\Resource\Permission\IPermissionManager</span></code> which permissions are left
-for the actor. The simplest form passes only the resource:</p>
+for the actor. Pass only the resource and the server asks your resource type
+for the access of the actor:</p>
 <div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="k">use</span> <span class="nx">NCU\Resource\Permission\CorePermission</span><span class="p">;</span>
 <span class="k">use</span> <span class="nx">NCU\Resource\Permission\IPermissionManager</span><span class="p">;</span>
 <span class="k">use</span> <span class="nx">NCU\Resource\ResourceReference</span><span class="p">;</span>
@@ -783,36 +854,43 @@ for the actor. The simplest form passes only the resource:</p>
 
 <span class="nv">$permissions</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">permissionManager</span><span class="o">-&gt;</span><span class="na">check</span><span class="p">(</span><span class="nv">$actor</span><span class="p">,</span> <span class="nv">$resource</span><span class="p">);</span>
 <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nv">$permissions</span><span class="o">-&gt;</span><span class="na">isAllowed</span><span class="p">(</span><span class="nx">CorePermission</span><span class="o">::</span><span class="na">Update</span><span class="p">))</span> <span class="p">{</span>
-    <span class="c1">// Not allowed by another app</span>
+    <span class="c1">// No access, not granted or not allowed by another app</span>
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>Without access entries the result starts from all permissions that apply to
-the resource type. It tells you what other apps restrict, not what the actor
-may do: intersect it with the access your app grants.</p>
-<p>With access entries the result is what is left of the permissions granted by
-the entries, so it can be used directly:</p>
-<div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="k">use</span> <span class="nx">NCU\Resource\Permission\AccessEntry</span><span class="p">;</span>
-
-<span class="nv">$entries</span> <span class="o">=</span> <span class="p">[];</span>
-<span class="k">foreach</span> <span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">shareMapper</span><span class="o">-&gt;</span><span class="na">findSharesFor</span><span class="p">(</span><span class="nv">$table</span><span class="p">,</span> <span class="nv">$userId</span><span class="p">)</span> <span class="k">as</span> <span class="nv">$share</span><span class="p">)</span> <span class="p">{</span>
-    <span class="nv">$entries</span><span class="p">[]</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">AccessEntry</span><span class="p">(</span>
-        <span class="nv">$share</span><span class="o">-&gt;</span><span class="na">getReceiverType</span><span class="p">()</span> <span class="o">===</span> <span class="s1">'circle'</span>
-            <span class="o">?</span> <span class="nx">AccessEntry</span><span class="o">::</span><span class="na">RECIPIENT_TEAM</span>
-            <span class="o">:</span> <span class="nx">AccessEntry</span><span class="o">::</span><span class="na">RECIPIENT_USER</span><span class="p">,</span>
-        <span class="nv">$share</span><span class="o">-&gt;</span><span class="na">getReceiver</span><span class="p">(),</span>
-        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">toPermissionIds</span><span class="p">(</span><span class="nv">$share</span><span class="p">),</span>
-    <span class="p">);</span>
-<span class="p">}</span>
-
-<span class="nv">$permissions</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">permissionManager</span><span class="o">-&gt;</span><span class="na">check</span><span class="p">(</span><span class="nv">$actor</span><span class="p">,</span> <span class="nv">$resource</span><span class="p">,</span> <span class="nv">$entries</span><span class="p">);</span>
+<p>The result is what is left of the permissions granted by the access entries,
+so it can be used directly. If the actor has no access to the resource, no
+permission is allowed.</p>
+<p>If your app has already loaded the access, for example the shares of the
+tables it is about to list, pass the entries as third argument. The resource
+type is then not asked:</p>
+<div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="nv">$permissions</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">permissionManager</span><span class="o">-&gt;</span><span class="na">check</span><span class="p">(</span><span class="nv">$actor</span><span class="p">,</span> <span class="nv">$resource</span><span class="p">,</span> <span class="nv">$entries</span><span class="p">);</span>
 </pre></div>
 </div>
-<p>Pass an entry for every way the actor has access, including ownership if your
-app treats the owner like a recipient. Restrictions that only apply to one
-recipient, such as a team role, can only take effect if you pass entries.</p>
-<p>Permissions in an entry that do not apply to the resource type are ignored
-and logged.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Entries</p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Not passed or <code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
+<td><p>The resource type is asked for the access of the actor</p></td>
+</tr>
+<tr class="row-odd"><td><p>A list of entries</p></td>
+<td><p>The entries are used as they are</p></td>
+</tr>
+<tr class="row-even"><td><p>An empty list</p></td>
+<td><p>The actor has no access, no permission is allowed</p></td>
+</tr>
+</tbody>
+</table>
+<p>Entries you pass have to match what your resource type returns. Other apps
+checking the same resource get the answer of the resource type.</p>
 </section>
 <section id="checking-many-resources">
 <h3>Checking many resources<a class="headerlink" href="#checking-many-resources" title="Link to this heading"></a></h3>
@@ -835,6 +913,9 @@ actor is the same for all of them. The result is keyed by
 <span class="p">}</span>
 </pre></div>
 </div>
+<p>A <code class="docutils literal notranslate"><span class="pre">ResourceAccess</span></code> takes the access entries as optional second argument,
+with the same meaning as for <code class="docutils literal notranslate"><span class="pre">check</span></code>. Every resource type is asked once for
+all its resources that were passed without entries.</p>
 <p><code class="docutils literal notranslate"><span class="pre">check</span></code> and <code class="docutils literal notranslate"><span class="pre">checkAll</span></code> throw an <code class="docutils literal notranslate"><span class="pre">InvalidArgumentException</span></code> if a resource
 type is not registered. <code class="docutils literal notranslate"><span class="pre">checkAll</span></code> also throws if the same resource is
 passed more than once.</p>
@@ -848,12 +929,43 @@ include the effective permissions in your API responses;</p></li>
 <li><p>when an action happens, to refuse it on the server side.</p></li>
 </ul>
 <p>Results are remembered while the process runs, so checking again when the
-action happens is cheap.</p>
+action happens is cheap. Call <code class="docutils literal notranslate"><span class="pre">IPermissionManager::clearCache()</span></code> whenever the
+access to a resource changes.</p>
 <p>Rules that depend on who receives something, such as “must not be shared with
 external recipients”, are not covered by this API. They are handled by the
 <code class="docutils literal notranslate"><span class="pre">\OCP\Interaction\RestrictInteractionEvent</span></code>.</p>
 </section>
 </section>
+<section id="for-other-apps">
+<h2>For other apps<a class="headerlink" href="#for-other-apps" title="Link to this heading"></a></h2>
+<p>An app can check resources it does not own, for example to only act on what
+the actor may do. Build the reference from the ID of the resource type and the
+ID of the resource and call <code class="docutils literal notranslate"><span class="pre">check</span></code> or <code class="docutils literal notranslate"><span class="pre">checkAll</span></code> without access entries:</p>
+<div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="nv">$resource</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">ResourceReference</span><span class="p">(</span><span class="s1">'tables:table'</span><span class="p">,</span> <span class="nv">$tableId</span><span class="p">);</span>
+<span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">permissionManager</span><span class="o">-&gt;</span><span class="na">check</span><span class="p">(</span><span class="nv">$actor</span><span class="p">,</span> <span class="nv">$resource</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">isAllowed</span><span class="p">(</span><span class="nx">CorePermission</span><span class="o">::</span><span class="na">Read</span><span class="p">))</span> <span class="p">{</span>
+    <span class="c1">// The actor has no access to the table or reading is restricted</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">IPermissionManager</span></code> tells what is left after all restrictions. To get the
+access the actor was given, before any restriction, ask
+<code class="docutils literal notranslate"><span class="pre">\NCU\Resource\Permission\IAccessManager</span></code>:</p>
+<div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="nv">$access</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">accessManager</span><span class="o">-&gt;</span><span class="na">getAccess</span><span class="p">(</span><span class="nv">$actor</span><span class="p">,</span> <span class="p">[</span><span class="nv">$resource</span><span class="p">]);</span>
+<span class="nv">$entries</span> <span class="o">=</span> <span class="nv">$access</span><span class="p">[</span><span class="nv">$resource</span><span class="o">-&gt;</span><span class="na">key</span><span class="p">()]</span> <span class="o">??</span> <span class="p">[];</span>
+</pre></div>
+</div>
+<p>The result is keyed by <code class="docutils literal notranslate"><span class="pre">ResourceReference::key()</span></code>, resources the actor has no
+access to are left out. A restricting app needs this for its own rules, such as
+who may change a restriction: a rule based on the permissions that are left
+could prevent lifting the restriction that removed them.</p>
+<p>Always ask the access manager, not the resource type directly. The resource
+type is not the only source of access.</p>
+<pre  class="mermaid">
+        flowchart LR
+    types[&quot;Resource types&lt;br&gt;getAccess()&quot;] --&gt; access[&quot;IAccessManager&lt;br&gt;what was granted&quot;]
+    access --&gt; permissions[&quot;IPermissionManager&lt;br&gt;what is left&quot;]
+    providers[&quot;Restriction providers&lt;br&gt;getRestrictions()&quot;] --&gt; permissions
+    </pre></section>
 <section id="for-restricting-apps">
 <h2>For restricting apps<a class="headerlink" href="#for-restricting-apps" title="Link to this heading"></a></h2>
 <p>Implement <code class="docutils literal notranslate"><span class="pre">\NCU\Resource\Permission\IRestrictionProvider</span></code>. The provider
@@ -901,6 +1013,8 @@ it restricts.</p>
 <ul class="simple">
 <li><p>The provider is called for resources of every type. Return nothing for
 resources you have no rules for.</p></li>
+<li><p>The provider is only called for resources the actor has access to. The
+access entries of every <code class="docutils literal notranslate"><span class="pre">ResourceAccess</span></code> are set.</p></li>
 <li><p>A restriction is a list of permission IDs. Restricting a core permission
 also restricts every permission that is a kind of it. Unknown IDs are
 ignored.</p></li>
@@ -919,7 +1033,7 @@ in the same process see the change.</p></li>
 <h3>Restricting one recipient<a class="headerlink" href="#restricting-one-recipient" title="Link to this heading"></a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">Restriction::forResource</span></code> restricts permissions however the actor has
 access. <code class="docutils literal notranslate"><span class="pre">Restriction::forRecipient</span></code> restricts only the access the actor has
-through one recipient, which the owning app passed as an access entry:</p>
+through one recipient, that is through one of the access entries:</p>
 <div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="k">use</span> <span class="nx">NCU\Resource\Permission\AccessEntry</span><span class="p">;</span>
 
 <span class="k">foreach</span> <span class="p">(</span><span class="nv">$accesses</span> <span class="k">as</span> <span class="nv">$access</span><span class="p">)</span> <span class="p">{</span>
@@ -966,10 +1080,11 @@ roles, read the registered permissions and resource types from the manager:</p>
 <h2>How results are combined<a class="headerlink" href="#how-results-are-combined" title="Link to this heading"></a></h2>
 <p>For every resource the server</p>
 <ol class="arabic simple">
-<li><p>takes the permissions that apply to the resource type,</p></li>
-<li><p>without access entries starts from all of them; with access entries takes,
-for each entry, the granted permissions without those restricted for the
-recipient of the entry, and merges the entries,</p></li>
+<li><p>takes the access entries that were passed, or asks the resource type for
+them; without entries no permission is allowed,</p></li>
+<li><p>takes, for each entry, the granted permissions that apply to the resource
+type without those restricted for the recipient of the entry, and merges
+the entries,</p></li>
 <li><p>removes the permissions restricted for the resource as a whole.</p></li>
 </ol>
 <p>A permission restricted by one restricting app is restricted, no matter what
@@ -996,7 +1111,8 @@ actor can do through the team, another one restricts sharing the resource.</p>
     </pre><p>If a restricting app is disabled, its restrictions no longer apply. If a
 restriction provider throws an exception during a check or cannot be loaded,
 every permission on all resources of that check is restricted and the error
-is logged.</p>
+is logged. If a resource type throws an exception when asked for the access,
+no permission is allowed on its resources of that check.</p>
 </section>
 </section>
 
@@ -1012,7 +1128,7 @@ is logged.</p>
 
   <div role="contentinfo">
     <p>&#169; Copyright 2016-2026 Nextcloud GmbH and Nextcloud contributors.
-      <span class="lastupdated">Last updated on Dec 01, 2026.
+      <span class="lastupdated">Last updated on Dec 08, 2026.
       </span></p>
   </div>
 

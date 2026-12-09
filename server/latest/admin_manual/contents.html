@@ -270,6 +270,10 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="release_notes/index.html">Critical changes</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="release_notes/index.html#critical-changes">Critical changes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="release_notes/upgrade_to_36.html">Upgrade to Nextcloud 36</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="release_notes/upgrade_to_36.html#system-requirements">System requirements</a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="release_notes/upgrade_to_35.html">Upgrade to Nextcloud 35</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="release_notes/upgrade_to_35.html#system-requirements">System requirements</a></li>
 </ul>
@@ -717,6 +721,9 @@
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#knowledgebaseenabled">knowledgebaseenabled</a></li>
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#knowledgebase-embedded">knowledgebase.embedded</a></li>
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#allow-user-to-change-display-name">allow_user_to_change_display_name</a></li>
+<li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#allow-user-to-change-email">allow_user_to_change_email</a></li>
+<li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#auth-can-create-app-token">auth_can_create_app_token</a></li>
+<li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#auth-onetime-token-validity">auth_onetime_token_validity</a></li>
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#skeletondirectory">skeletondirectory</a></li>
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#templatedirectory">templatedirectory</a></li>
 </ul>
@@ -733,6 +740,9 @@
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#archive-report-missing-files">archive_report_missing_files</a></li>
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#auto-logout">auto_logout</a></li>
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#token-auth-enforced">token_auth_enforced</a></li>
+<li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#twofactor-enforced">twofactor_enforced</a></li>
+<li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#twofactor-enforced-groups">twofactor_enforced_groups</a></li>
+<li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#twofactor-enforced-excluded-groups">twofactor_enforced_excluded_groups</a></li>
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#token-auth-activity-update">token_auth_activity_update</a></li>
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#auth-bruteforce-protection-enabled">auth.bruteforce.protection.enabled</a></li>
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#auth-bruteforce-protection-force-database">auth.bruteforce.protection.force.database</a></li>
@@ -778,6 +788,7 @@
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#proxyuserpwd">proxyuserpwd</a></li>
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#proxyexclude">proxyexclude</a></li>
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#allow-local-remote-servers">allow_local_remote_servers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#dns-pinning">dns_pinning</a></li>
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#http-client-add-user-agent-url">http_client_add_user_agent_url</a></li>
 </ul>
 </li>
@@ -832,6 +843,7 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#alternate-code-locations">Alternate Code Locations</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#customclient-desktop">customclient_desktop</a></li>
+<li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#registration-link">registration_link</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#activity">Activity</a><ul>
@@ -839,15 +851,24 @@
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#activity-use-cached-mountpoints">activity_use_cached_mountpoints</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#dedicated-database-connection-for-the-activity-app">Dedicated database connection for the Activity app.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#hostname-and-optional-port-of-the-dedicated-activity-database-server">Hostname (and optional port) of the dedicated Activity database server.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#name-of-the-dedicated-activity-database">Name of the dedicated Activity database.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#username-for-the-dedicated-activity-database-connection">Username for the dedicated Activity database connection.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#password-for-the-dedicated-activity-database-connection">Password for the dedicated Activity database connection.</a></li>
 <li class="toctree-l3"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#apps">Apps</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#defaultapp">defaultapp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#pollinterval">pollinterval</a></li>
+<li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#webdav-root">webdav-root</a></li>
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#appstoreenabled">appstoreenabled</a></li>
+<li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#app-install-overwrite">app_install_overwrite</a></li>
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#appstoreurl">appstoreurl</a></li>
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#appsallowlist">appsallowlist</a></li>
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#apps-paths">apps_paths</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#previews">Previews</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#enable-avatars">enable_avatars</a></li>
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#enable-previews">enable_previews</a></li>
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#preview-concurrency-all">preview_concurrency_all</a></li>
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#preview-concurrency-new">preview_concurrency_new</a></li>
@@ -859,6 +880,7 @@
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#preview-ffmpeg-path">preview_ffmpeg_path</a></li>
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#preview-ffprobe-path">preview_ffprobe_path</a></li>
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#preview-imaginary-url">preview_imaginary_url</a></li>
+<li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#preview-format">preview_format</a></li>
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#preview-imaginary-key">preview_imaginary_key</a></li>
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#preview-ffmpeg-address">preview_ffmpeg_address</a></li>
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#preview-ffmpeg-key">preview_ffmpeg_key</a></li>
@@ -980,6 +1002,7 @@
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#allowed-admin-ranges">allowed_admin_ranges</a></li>
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#allowed-no-password-confirmation-ranges">allowed_no_password_confirmation_ranges</a></li>
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#max-filesize-animated-gifs-public-sharing">max_filesize_animated_gifs_public_sharing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#filelocking-enabled">filelocking.enabled</a></li>
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#filelocking-ttl">filelocking.ttl</a></li>
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#memcache-locking">memcache.locking</a></li>
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#filelocking-debug">filelocking.debug</a></li>
@@ -1024,6 +1047,8 @@
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#openmetrics-allowed-clients">openmetrics_allowed_clients</a></li>
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#preview-expiration-days">preview_expiration_days</a></li>
 <li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#background-jobs-expiration-days">background_jobs_expiration_days</a></li>
+<li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#lexicon-default-userconfig">lexicon.default.userconfig</a></li>
+<li class="toctree-l4"><a class="reference internal" href="configuration_server/config_sample_php_parameters.html#lexicon-default-userconfig-enforced">lexicon.default.userconfig.enforced</a></li>
 </ul>
 </li>
 </ul>
@@ -2131,7 +2156,11 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="ai/index.html">Artificial Intelligence</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="ai/overview.html">Overview</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="ai/overview.html#overview-of-ai-features">Overview of AI features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ai/overview.html#overview-of-ai-features">Overview of AI features</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ai/overview.html#task-processing-features">Task processing features</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ai/overview.html#other-ai-features">Other AI features</a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="ai/overview.html#ethical-ai-rating">Ethical AI Rating</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ai/overview.html#features-used-by-other-apps">Features used by other apps</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="ai/overview.html#text-processing">Text processing</a><ul>
@@ -2140,57 +2169,57 @@
 </ul>
 </li>
 <li class="toctree-l4"><a class="reference internal" href="ai/overview.html#machine-translation">Machine translation</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id31">Frontend apps</a></li>
-<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id40">Backend apps</a></li>
+<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id2">Frontend apps</a></li>
+<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id11">Backend apps</a></li>
 </ul>
 </li>
 <li class="toctree-l4"><a class="reference internal" href="ai/overview.html#speech-to-text">Speech-To-Text</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id42">Frontend apps</a></li>
-<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id46">Backend apps</a></li>
+<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id12">Frontend apps</a></li>
+<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id16">Backend apps</a></li>
 </ul>
 </li>
 <li class="toctree-l4"><a class="reference internal" href="ai/overview.html#image-generation">Image generation</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id48">Frontend apps</a></li>
-<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id55">Backend apps</a></li>
+<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id17">Frontend apps</a></li>
+<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id24">Backend apps</a></li>
 </ul>
 </li>
 <li class="toctree-l4"><a class="reference internal" href="ai/overview.html#text-to-speech">Text-To-Speech</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id58">Frontend apps</a></li>
-<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id60">Backend apps</a></li>
+<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id25">Frontend apps</a></li>
+<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id27">Backend apps</a></li>
 </ul>
 </li>
 <li class="toctree-l4"><a class="reference internal" href="ai/overview.html#context-chat">Context Chat</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id63">Frontend apps</a></li>
-<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id65">Backend apps</a></li>
+<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id28">Frontend apps</a></li>
+<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id30">Backend apps</a></li>
 <li class="toctree-l5"><a class="reference internal" href="ai/overview.html#provider-apps">Provider apps</a></li>
 </ul>
 </li>
 <li class="toctree-l4"><a class="reference internal" href="ai/overview.html#context-chat-search">Context Chat Search</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id68">Frontend apps</a></li>
-<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id70">Backend apps</a></li>
-<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id71">Provider apps</a></li>
+<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id33">Frontend apps</a></li>
+<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id35">Backend apps</a></li>
+<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id36">Provider apps</a></li>
 </ul>
 </li>
 <li class="toctree-l4"><a class="reference internal" href="ai/overview.html#context-agent">Context Agent</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id72">Frontend apps</a></li>
-<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id74">Backend apps</a></li>
-<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id76">Provider apps</a></li>
+<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id37">Frontend apps</a></li>
+<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id39">Backend apps</a></li>
+<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id41">Provider apps</a></li>
 </ul>
 </li>
 <li class="toctree-l4"><a class="reference internal" href="ai/overview.html#document-generation">Document generation</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id78">Frontend apps</a></li>
-<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id80">Backend apps</a></li>
-<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id82">Provider apps</a></li>
+<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id42">Frontend apps</a></li>
+<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id44">Backend apps</a></li>
+<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id46">Provider apps</a></li>
 </ul>
 </li>
 <li class="toctree-l4"><a class="reference internal" href="ai/overview.html#live-transcription">Live transcription</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id85">Frontend apps</a></li>
-<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id87">Backend apps</a></li>
+<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id47">Frontend apps</a></li>
+<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id49">Backend apps</a></li>
 </ul>
 </li>
 <li class="toctree-l4"><a class="reference internal" href="ai/overview.html#optical-character-recognition">Optical Character Recognition</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id88">Frontend apps</a></li>
-<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id90">Backend apps</a></li>
+<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id50">Frontend apps</a></li>
+<li class="toctree-l5"><a class="reference internal" href="ai/overview.html#id52">Backend apps</a></li>
 </ul>
 </li>
 <li class="toctree-l4"><a class="reference internal" href="ai/overview.html#windmill-workflows">Windmill workflows</a></li>
@@ -2203,6 +2232,12 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="ai/overview.html#frequently-asked-questions">Frequently Asked Questions</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="ai/overview.html#why-is-my-prompt-slow">Why is my prompt slow?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ai/overview.html#why-are-ai-tasks-never-processed">Why are AI tasks never processed?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ai/overview.html#which-backend-app-is-used-if-several-are-installed">Which backend app is used if several are installed?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ai/overview.html#does-my-data-leave-my-server">Does my data leave my server?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ai/overview.html#how-can-i-turn-off-individual-ai-features">How can I turn off individual AI features?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ai/overview.html#how-long-are-ai-tasks-stored">How long are AI tasks stored?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ai/overview.html#do-i-need-a-gpu">Do I need a GPU?</a></li>
 </ul>
 </li>
 </ul>
@@ -2262,6 +2297,11 @@
 <li class="toctree-l3"><a class="reference internal" href="ai/app_llm2.html#scaling">Scaling</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ai/app_llm2.html#app-store">App store</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ai/app_llm2.html#repository">Repository</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ai/app_llm2.html#ethical-ai-rating">Ethical AI Rating</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ai/app_llm2.html#qwen-3-5-and-gemma-4-yellow">Qwen 3.5 and Gemma 4: Yellow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ai/app_llm2.html#olmo-3-green">OLMo 3: Green</a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="ai/app_llm2.html#known-limitations">Known Limitations</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ai/app_llm2.html#addendum-running-with-a-fully-open-model">Addendum: Running with a fully open model</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="ai/app_llm2.html#what-makes-olmo-a-fully-open-model">What makes OLMo a fully open model?</a></li>
@@ -2279,6 +2319,7 @@
 <li class="toctree-l3"><a class="reference internal" href="ai/app_stt_whisper2.html#scaling">Scaling</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ai/app_stt_whisper2.html#app-store">App store</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ai/app_stt_whisper2.html#repository">Repository</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ai/app_stt_whisper2.html#ethical-ai-rating">Ethical AI Rating</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ai/app_stt_whisper2.html#known-limitations">Known Limitations</a></li>
 </ul>
 </li>
@@ -2288,6 +2329,7 @@
 <li class="toctree-l3"><a class="reference internal" href="ai/app_text2image_stablediffusion2.html#scaling">Scaling</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ai/app_text2image_stablediffusion2.html#app-store">App store</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ai/app_text2image_stablediffusion2.html#repository">Repository</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ai/app_text2image_stablediffusion2.html#ethical-ai-rating">Ethical AI Rating</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ai/app_text2image_stablediffusion2.html#known-limitations">Known Limitations</a></li>
 </ul>
 </li>
@@ -2426,6 +2468,7 @@
 <li class="toctree-l3"><a class="reference internal" href="ai/app_text2speech_kokoro.html#scaling">Scaling</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ai/app_text2speech_kokoro.html#app-store">App store</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ai/app_text2speech_kokoro.html#repository">Repository</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ai/app_text2speech_kokoro.html#ethical-ai-rating">Ethical AI Rating</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ai/app_text2speech_kokoro.html#known-limitations">Known Limitations</a></li>
 </ul>
 </li>
@@ -2435,6 +2478,7 @@
 <li class="toctree-l3"><a class="reference internal" href="ai/app_live_transcription.html#logs">Logs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ai/app_live_transcription.html#app-store">App store</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ai/app_live_transcription.html#repository">Repository</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ai/app_live_transcription.html#ethical-ai-rating">Ethical AI Rating</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ai/app_live_transcription.html#limitations">Limitations</a></li>
 </ul>
 </li>
@@ -2444,13 +2488,24 @@
 <li class="toctree-l3"><a class="reference internal" href="ai/app_ocr_paddle.html#scaling">Scaling</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ai/app_ocr_paddle.html#app-store">App store</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ai/app_ocr_paddle.html#repository">Repository</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ai/app_ocr_paddle.html#ethical-ai-rating">Ethical AI Rating</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ai/app_ocr_paddle.html#known-limitations">Known Limitations</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="ai/ai_as_a_service.html">AI as a Service</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="ai/ai_as_a_service.html#installation">Installation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ai/ai_as_a_service.html#openai-integration">OpenAI integration</a></li>
-<li class="toctree-l3"><a class="reference internal" href="ai/ai_as_a_service.html#ibm-watsonx-ai-integration">IBM watsonx.ai integration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ai/ai_as_a_service.html#openai-integration">OpenAI integration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ai/ai_as_a_service.html#ethical-ai-rating">Ethical AI Rating</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ai/ai_as_a_service.html#ibm-watsonx-ai-integration">IBM watsonx.ai integration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ai/ai_as_a_service.html#id1">Ethical AI Rating</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ai/ai_as_a_service.html#replicate-integration">Replicate integration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ai/ai_as_a_service.html#id3">Ethical AI Rating</a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="ai/ai_as_a_service.html#improve-performance">Improve performance</a></li>
 </ul>
 </li>

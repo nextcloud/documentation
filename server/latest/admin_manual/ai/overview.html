@@ -104,7 +104,11 @@
 <li class="toctree-l1"><a class="reference internal" href="../exapps_management/index.html">ExApps management</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Artificial Intelligence</a><ul class="current">
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Overview</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#overview-of-ai-features">Overview of AI features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#overview-of-ai-features">Overview of AI features</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#task-processing-features">Task processing features</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#other-ai-features">Other AI features</a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="#ethical-ai-rating">Ethical AI Rating</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#features-used-by-other-apps">Features used by other apps</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#text-processing">Text processing</a></li>
@@ -128,6 +132,12 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#frequently-asked-questions">Frequently Asked Questions</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#why-is-my-prompt-slow">Why is my prompt slow?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#why-are-ai-tasks-never-processed">Why are AI tasks never processed?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#which-backend-app-is-used-if-several-are-installed">Which backend app is used if several are installed?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#does-my-data-leave-my-server">Does my data leave my server?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#how-can-i-turn-off-individual-ai-features">How can I turn off individual AI features?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#how-long-are-ai-tasks-stored">How long are AI tasks stored?</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#do-i-need-a-gpu">Do I need a GPU?</a></li>
 </ul>
 </li>
 </ul>
@@ -232,519 +242,150 @@ All of these features are completely optional. If you want to have them on your 
 <h2>Overview of AI features<a class="headerlink" href="#overview-of-ai-features" title="Link to this heading"></a></h2>
 <p>Nextcloud uses modularity to separate raw AI functionality from the Graphical User interfaces and apps that make use of said functionality. Each instance can thus make use of various backends that provide the functionality for the same frontends and the same functionality can be implemented by multiple apps using on-premises processing or third-party AI service providers.</p>
 <figure class="align-default">
-<a class="reference internal image-reference" href="../_images/ai_overview.png"><img alt="../_images/ai_overview.png" src="../_images/ai_overview.png" style="width: 1090.8px; height: 396.59999999999997px;" />
+<a class="reference internal image-reference" href="../_images/ai_overview.png"><img alt="../_images/ai_overview.png" src="../_images/ai_overview.png" style="width: 1332.0px; height: 398.4px;" />
 </a>
 </figure>
+<section id="task-processing-features">
+<span id="ai-overview-feature-matrix"></span><h3>Task processing features<a class="headerlink" href="#task-processing-features" title="Link to this heading"></a></h3>
+<p>These features are provided through a common task processing API. Each feature can be provided by any of the backend
+apps listed below, and frontend apps use whichever backend is installed. See <a class="reference internal" href="#ai-overview-features-used-by-other-apps"><span class="std std-ref">Features used by other apps</span></a>
+for the frontend apps using each feature.</p>
+<table class="configuration-table docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 34.0%" />
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Backend app</p></th>
+<th class="head"><p>Features</p></th>
+<th class="head"><p>Rating</p></th>
+<th class="head"><p>Keeps data on premises</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="app_llm2.html#ai-app-llm2"><span class="std std-ref">llm2</span></a></p></td>
+<td><p>Text processing, OCR (with vision-capable models)</p></td>
+<td><p>Yellow (Green with OLMo)</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="app_translate2.html#ai-app-translate2"><span class="std std-ref">translate2</span></a></p></td>
+<td><p>Machine translation</p></td>
+<td><p>Green</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="app_stt_whisper2.html#ai-app-stt-whisper2"><span class="std std-ref">stt_whisper2</span></a></p></td>
+<td><p>Speech-to-text</p></td>
+<td><p>Yellow</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="app_text2speech_kokoro.html#ai-app-text2speech-kokoro"><span class="std std-ref">text2speech_kokoro</span></a></p></td>
+<td><p>Text-to-speech</p></td>
+<td><p>Yellow</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="app_text2image_stablediffusion2.html#ai-app-text2image-stablediffusion2"><span class="std std-ref">text2image_stablediffusion2</span></a></p></td>
+<td><p>Image generation</p></td>
+<td><p>Yellow</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="app_text2image_flux.html#ai-app-text2image-flux"><span class="std std-ref">text2image_flux</span></a></p></td>
+<td><p>Image generation</p></td>
+<td><p>Yellow</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="app_ocr_paddle.html#ai-app-ocr-paddle"><span class="std std-ref">ocr_paddle</span></a></p></td>
+<td><p>OCR</p></td>
+<td><p>Yellow</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="ai_as_a_service.html#ai-integration-openai"><span class="std std-ref">integration_openai</span></a></p></td>
+<td><p>Text processing, machine translation, speech-to-text, text-to-speech, image generation, OCR</p></td>
+<td><p>Depends on the service provider</p></td>
+<td><p>Depends on the service provider</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="ai_as_a_service.html#ai-integration-watsonx"><span class="std std-ref">integration_watsonx</span></a></p></td>
+<td><p>Text processing</p></td>
+<td><p>Orange</p></td>
+<td><p>Only if self-hosted</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="ai_as_a_service.html#ai-integration-replicate"><span class="std std-ref">integration_replicate</span></a></p></td>
+<td><p>Speech-to-text, image generation</p></td>
+<td><p>Yellow</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_deepl">integration_deepl</a></p></td>
+<td><p>Machine translation</p></td>
+<td><p>Red</p></td>
+<td><p>No</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="other-ai-features">
+<h3>Other AI features<a class="headerlink" href="#other-ai-features" title="Link to this heading"></a></h3>
+<p>These features are provided by a single app each. Features that build on text processing inherit the rating of the
+installed text processing backend.</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Feature</p></th>
 <th class="head"><p>App</p></th>
 <th class="head"><p>Rating</p></th>
-<th class="head"><p>Open source</p></th>
-<th class="head"><p>Freely available model</p></th>
-<th class="head"><p>Freely available training data</p></th>
-<th class="head"><p>Privacy: Keeps data on premises</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>Smart inbox</p></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/mail">Mail</a></p></td>
+<td><p><a class="reference internal" href="../groupware/mail.html"><span class="doc">Mail</span></a></p></td>
 <td><p>Green</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
 </tr>
 <tr class="row-odd"><td><p>Image object recognition</p></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/recognize">Recognize</a></p></td>
+<td><p><a class="reference internal" href="app_recognize.html#ai-app-recognize"><span class="std std-ref">Recognize</span></a></p></td>
 <td><p>Green</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
 </tr>
 <tr class="row-even"><td><p>Image face recognition</p></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/recognize">Recognize</a></p></td>
+<td><p><a class="reference internal" href="app_recognize.html#ai-app-recognize"><span class="std std-ref">Recognize</span></a></p></td>
 <td><p>Green</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
 </tr>
 <tr class="row-odd"><td><p>Video action recognition</p></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/recognize">Recognize</a></p></td>
+<td><p><a class="reference internal" href="app_recognize.html#ai-app-recognize"><span class="std std-ref">Recognize</span></a></p></td>
 <td><p>Green</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
 </tr>
 <tr class="row-even"><td><p>Audio music genre recognition</p></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/recognize">Recognize</a></p></td>
-<td><p>Green</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
+<td><p><a class="reference internal" href="app_recognize.html#ai-app-recognize"><span class="std std-ref">Recognize</span></a></p></td>
+<td><p>Yellow</p></td>
 </tr>
 <tr class="row-odd"><td><p>Suspicious login detection</p></td>
 <td><p><a class="reference external" href="https://apps.nextcloud.com/apps/suspicious_login">Suspicious Login</a></p></td>
 <td><p>Green</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
 </tr>
 <tr class="row-even"><td><p>Related resources</p></td>
 <td><p><a class="reference external" href="https://apps.nextcloud.com/apps/related_resources">Related Resources</a></p></td>
 <td><p>Green</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
 </tr>
 <tr class="row-odd"><td><p>Recommended files</p></td>
-<td><p>recommended_files</p></td>
+<td><p><em>Recommendations</em></p></td>
 <td><p>Green</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
 </tr>
-<tr class="row-even"><td><p>Text processing using LLMs</p></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/llm2">Local large language model 2 (ExApp) (ExApp)</a></p></td>
-<td><p>Green</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes - Llama 3.1 model by Meta</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via OpenAI API)</a></p></td>
-<td><p>Red</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via LocalAI)</a></p></td>
-<td><p>Yellow</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes - e.g. Llama models by Meta</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via Ollama)</a></p></td>
-<td><p>Yellow</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes - e.g. Llama models by Meta</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via IONOS AI Model Hub)</a></p></td>
-<td><p>Orange</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via Plusserver)</a></p></td>
-<td><p>Orange</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via Groqcloud)</a></p></td>
-<td><p>Orange</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via MistralAI)</a></p></td>
-<td><p>Orange</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_watsonx">IBM watsonx.ai integration (via IBM watsonx.ai as a Service)</a></p></td>
-<td><p>Orange</p></td>
-<td><p>No</p></td>
-<td><p>Yes - e.g. Granite models by IBM</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_watsonx">IBM watsonx.ai integration (via IBM watsonx.ai software)</a></p></td>
-<td><p>Orange</p></td>
-<td><p>No</p></td>
-<td><p>Yes - e.g. Granite models by IBM</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-</tr>
-<tr class="row-even"><td><p>Machine translation</p></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/translate2">Local Machine Translation 2 (ExApp)</a></p></td>
-<td><p>Green</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes - MADLAD models by Google</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_deepl">DeepL integration</a></p></td>
-<td><p>Red</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via OpenAI API)</a></p></td>
-<td><p>Red</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via LocalAI)</a></p></td>
-<td><p>Green</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via Ollama)</a></p></td>
-<td><p>Yellow</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes - e.g. Llama models by Meta</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via IONOS AI Model Hub)</a></p></td>
-<td><p>Orange</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via Plusserver)</a></p></td>
-<td><p>Orange</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via Groqcloud)</a></p></td>
-<td><p>Orange</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via MistralAI)</a></p></td>
-<td><p>Orange</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-odd"><td><p>Speech to Text</p></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/stt_whisper2">Local Whisper Speech-To-Text 2 (ExApp)</a></p></td>
-<td><p>Yellow</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes - Whisper models by OpenAI</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration</a></p></td>
-<td><p>Yellow</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes - Whisper models by OpenAI</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via LocalAI)</a></p></td>
-<td><p>Green</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via Ollama)</a></p></td>
-<td><p>Yellow</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes - e.g. Whisper</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via IONOS AI Model Hub)</a></p></td>
-<td><p>Orange</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via Plusserver)</a></p></td>
-<td><p>Orange</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via Groqcloud)</a></p></td>
-<td><p>Orange</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via MistralAI)</a></p></td>
-<td><p>Orange</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_replicate">Replicate integration</a></p></td>
-<td><p>Yellow</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes - Whisper models by OpenAI</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-even"><td><p>Image generation</p></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/text2image_stablediffusion2">Local Stable Diffusion 2 (ExApp)</a></p></td>
-<td><p>Yellow</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes - StableDiffusion XL model by StabilityAI</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/text2image_flux">Local Image Generation: Flux (ExApp)</a></p></td>
-<td><p>Yellow</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes - FLUX.2 [klein] 4B model by Black Forest Labs</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_replicate">Replicate integration</a></p></td>
-<td><p>Yellow</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes - StableDiffusion models by StabilityAI</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via OpenAI API)</a></p></td>
-<td><p>Red</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via LocalAI)</a></p></td>
-<td><p>Green</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via Ollama)</a></p></td>
-<td><p>Yellow</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes - e.g. Llama models by Meta</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via IONOS AI Model Hub)</a></p></td>
-<td><p>Orange</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via Plusserver)</a></p></td>
-<td><p>Orange</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via Groqcloud)</a></p></td>
-<td><p>Orange</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via MistralAI)</a></p></td>
-<td><p>Orange</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-even"><td><p>Context Chat</p></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/context_chat">Nextcloud Assistant Context Chat</a></p></td>
-<td><p>Yellow</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/context_chat_backend">Nextcloud Assistant Context Chat (Backend)</a></p></td>
-<td><p>Yellow</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-</tr>
-<tr class="row-even"><td><p>Context Chat Search</p></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/context_chat">Nextcloud Assistant Context Chat</a></p></td>
-<td><p>Yellow</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
+<tr class="row-even"><td><p>Context Chat and Context Chat Search</p></td>
+<td><p><a class="reference internal" href="app_context_chat.html#ai-app-context-chat"><span class="std std-ref">Context Chat</span></a></p></td>
+<td><p>Depends on the text processing backend</p></td>
 </tr>
 <tr class="row-odd"><td><p>Context Agent</p></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/context_agent">Nextcloud Context Agent (ExApp)</a></p></td>
-<td><p>Green</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-</tr>
-<tr class="row-even"><td><p>Text To Speech</p></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">Open AI Text To Speech</a></p></td>
-<td><p>Red</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/text2speech_kokoro">Local Text To Speech (ExApp)</a></p></td>
-<td><p>Yellow</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
+<td><p><a class="reference internal" href="app_context_agent.html#ai-app-context-agent"><span class="std std-ref">Context Agent</span></a></p></td>
+<td><p>Depends on the text processing backend</p></td>
 </tr>
 <tr class="row-even"><td><p>Document generation</p></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/richdocuments">Nextcloud Office</a></p></td>
-<td><p>Green</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
+<td><p><a class="reference internal" href="../office/index.html"><span class="doc">Nextcloud Office</span></a></p></td>
+<td><p>Depends on the text processing backend</p></td>
 </tr>
-<tr class="row-odd"><td><p>Live Transcription</p></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/live_transcription">Local Live Transcription</a></p></td>
+<tr class="row-odd"><td><p>Live transcription</p></td>
+<td><p><a class="reference internal" href="app_live_transcription.html#ai-live-transcription"><span class="std std-ref">Live Transcription</span></a></p></td>
 <td><p>Yellow</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-</tr>
-<tr class="row-even"><td><p>Optical Character Recognition</p></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/ocr_paddle">Local OCR: PaddleOCR</a></p></td>
-<td><p>Yellow</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration &gt;= v5.0.0 (via OpenAI API)</a></p></td>
-<td><p>Red</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration &gt;= v5.0.0 (via LocalAI)</a></p></td>
-<td><p>Green</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration &gt;= v5.0.0 (via Ollama)</a></p></td>
-<td><p>Yellow</p></td>
-<td><p>Yes</p></td>
-<td><p>Yes - e.g. Llama models by Meta</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration &gt;= v5.0.0 (via IONOS AI Model Hub)</a></p></td>
-<td><p>Orange</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration &gt;= v5.0.0 (via Plusserver)</a></p></td>
-<td><p>Orange</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-even"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration &gt;= v5.0.0 (via Groqcloud)</a></p></td>
-<td><p>Orange</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
-</tr>
-<tr class="row-odd"><td></td>
-<td><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration &gt;= v5.0.0 (via MistralAI)</a></p></td>
-<td><p>Orange</p></td>
-<td><p>No</p></td>
-<td><p>Yes</p></td>
-<td><p>No</p></td>
-<td><p>No</p></td>
 </tr>
 </tbody>
 </table>
+</section>
 </section>
 <section id="ethical-ai-rating">
 <h2>Ethical AI Rating<a class="headerlink" href="#ethical-ai-rating" title="Link to this heading"></a></h2>
@@ -765,11 +406,14 @@ All of these features are completely optional. If you want to have them on your 
 </dd>
 </dl>
 <p>If all of these points are met, we give a Green label. If none are met, it is Red. If 1 condition is met, it is Orange and if 2 conditions are met, Yellow.</p>
+<p>The tables above show the rating of each app. The app pages explain how each rating comes about. For apps that connect
+to an external service, the rating depends on the service provider and model you configure; see
+<a class="reference internal" href="ai_as_a_service.html#ai-ai-as-a-service"><span class="std std-ref">AI as a Service</span></a> for the ratings of the supported providers.</p>
 </section>
 <section id="features-used-by-other-apps">
-<h2>Features used by other apps<a class="headerlink" href="#features-used-by-other-apps" title="Link to this heading"></a></h2>
-<p>Some of our AI features are realized as generic APIs that any app can use and any app can provide an implementation for by registering a provider. So far, these are
-Machine translation, Speech-To-Text, Text-To-Speech, Image generation, Text processing and Context Chat.</p>
+<span id="ai-overview-features-used-by-other-apps"></span><h2>Features used by other apps<a class="headerlink" href="#features-used-by-other-apps" title="Link to this heading"></a></h2>
+<p>Some of our AI features are realized as generic APIs that any app can use and any app can provide an implementation for by registering a provider. These are described in the
+following sections.</p>
 <section id="text-processing">
 <h3>Text processing<a class="headerlink" href="#text-processing" title="Link to this heading"></a></h3>
 <p id="tp-consumer-apps">As you can see in the table above we have multiple apps offering text processing using Large language models.
@@ -778,7 +422,7 @@ In downstream apps like Context Chat and assistant, users can use the text proce
 <h4>Frontend apps<a class="headerlink" href="#frontend-apps" title="Link to this heading"></a></h4>
 <ul class="simple">
 <li><p><a class="reference external" href="https://apps.nextcloud.com/apps/assistant">Assistant</a> for offering a graphical UI for the various tasks, a smart picker and “Chat with AI” functionality</p></li>
-<li><p><a class="reference external" href="https://apps.nextcloud.com/apps/mail">Mail</a> for summarizing mail threads (see <a class="reference internal" href="../groupware/mail.html#mail-thread-summary"><span class="std std-ref">the Nextcloud Mail docs</span></a> for how to enable this). For smart replies. To active it - Administration settings &gt; Groupware &gt; Mail app &gt; Enable text processing through LLMs</p></li>
+<li><p><a class="reference external" href="https://apps.nextcloud.com/apps/mail">Mail</a> for summarizing mail threads and suggesting smart replies (see <a class="reference internal" href="../groupware/mail.html#mail-llm-processing"><span class="std std-ref">the Nextcloud Mail docs</span></a> for how to enable this)</p></li>
 <li><p><a class="reference external" href="https://apps.nextcloud.com/apps/summary_bot">Summary Bot</a> for summarizing chat histories in <a class="reference external" href="https://apps.nextcloud.com/apps/spreed">Talk</a></p></li>
 <li><p><a class="reference external" href="https://apps.nextcloud.com/apps/spreed">Talk</a> for summarizing chat history (see <a class="reference external" href="https://nextcloud-talk.readthedocs.io/en/latest/settings/#app-configuration">Nextcloud Talk docs</a> for how to enable this)</p></li>
 <li><p><a class="reference external" href="https://apps.nextcloud.com/apps/text">Text</a> for offering an inline graphical UI for the various tasks</p></li>
@@ -794,8 +438,8 @@ In downstream apps like Context Chat and assistant, users can use the text proce
 <h4>Backend apps<a class="headerlink" href="#backend-apps" title="Link to this heading"></a></h4>
 <ul class="simple">
 <li><p><a class="reference internal" href="app_llm2.html#ai-app-llm2"><span class="std std-ref">llm2</span></a> - Runs open source AI LLM models on your own server hardware  (Customer support available upon request)</p></li>
-<li><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via OpenAI API)</a> - Integrates with the OpenAI API to provide AI functionality from OpenAI servers  (Customer support available upon request; see <a class="reference internal" href="ai_as_a_service.html#ai-ai-as-a-service"><span class="std std-ref">AI as a Service</span></a>)</p></li>
-<li><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_watsonx">IBM watsonx.ai integration (via IBM watsonx.ai as a Service)</a> - Integrates with the IBM watsonx.ai API to provide AI functionality from IBM Cloud servers  (Customer support available upon request; see <a class="reference internal" href="ai_as_a_service.html#ai-ai-as-a-service"><span class="std std-ref">AI as a Service</span></a>)</p></li>
+<li><p><a class="reference internal" href="ai_as_a_service.html#ai-integration-openai"><span class="std std-ref">integration_openai</span></a> - Integrates with OpenAI or any OpenAI-compatible service, such as a self-hosted LocalAI or Ollama instance (Customer support available upon request)</p></li>
+<li><p><a class="reference internal" href="ai_as_a_service.html#ai-integration-watsonx"><span class="std std-ref">integration_watsonx</span></a> - Integrates with IBM watsonx.ai, either on IBM Cloud or self-hosted (Customer support available upon request)</p></li>
 </ul>
 </section>
 </section>
@@ -803,8 +447,8 @@ In downstream apps like Context Chat and assistant, users can use the text proce
 <h3>Machine translation<a class="headerlink" href="#machine-translation" title="Link to this heading"></a></h3>
 <p id="mt-consumer-apps">As you can see in the table above we have multiple apps offering machine translation capabilities. Each app brings its own set of supported languages.
 In downstream apps like the Text app, users can use the translation functionality regardless of which app implements it behind the scenes.</p>
-<section id="id31">
-<h4>Frontend apps<a class="headerlink" href="#id31" title="Link to this heading"></a></h4>
+<section id="id2">
+<h4>Frontend apps<a class="headerlink" href="#id2" title="Link to this heading"></a></h4>
 <ul class="simple">
 <li><p><a class="reference external" href="https://apps.nextcloud.com/apps/assistant">Assistant</a> offering a graphical translation UI</p></li>
 <li><p><a class="reference external" href="https://apps.nextcloud.com/apps/analytics">Analytics</a> for translating graph labels</p></li>
@@ -818,87 +462,88 @@ In downstream apps like the Text app, users can use the translation functionalit
 <li><p><a class="reference external" href="https://apps.nextcloud.com/apps/mail">Mail</a> for offering translations for messages</p></li>
 </ul>
 </section>
-<section id="id40">
-<h4>Backend apps<a class="headerlink" href="#id40" title="Link to this heading"></a></h4>
+<section id="id11">
+<h4>Backend apps<a class="headerlink" href="#id11" title="Link to this heading"></a></h4>
 <ul class="simple">
 <li><p><a class="reference internal" href="app_translate2.html#ai-app-translate2"><span class="std std-ref">translate2 (ExApp)</span></a> - Runs open source AI translation models locally on your own server hardware (Customer support available upon request)</p></li>
-<li><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via OpenAI API)</a> - Integrates with the OpenAI API to provide AI functionality from OpenAI servers  (Customer support available upon request; see <a class="reference internal" href="ai_as_a_service.html#ai-ai-as-a-service"><span class="std std-ref">AI as a Service</span></a>)</p></li>
-<li><p><a class="reference external" href="http://apps.nextcloud.com/apps/integration_deepl">DeepL integration</a> - Integrates with the deepl API to provide translation functionality from Deepl.com servers (Only community supported)</p></li>
+<li><p><a class="reference internal" href="ai_as_a_service.html#ai-integration-openai"><span class="std std-ref">integration_openai</span></a> - Integrates with OpenAI or any OpenAI-compatible service, such as a self-hosted LocalAI or Ollama instance (Customer support available upon request)</p></li>
+<li><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_deepl">DeepL integration</a> - Integrates with the deepl API to provide translation functionality from Deepl.com servers (Only community supported)</p></li>
 </ul>
 </section>
 </section>
 <section id="speech-to-text">
 <h3>Speech-To-Text<a class="headerlink" href="#speech-to-text" title="Link to this heading"></a></h3>
 <p id="stt-consumer-apps">As you can see in the table above we have multiple apps offering Speech-To-Text capabilities. In downstream apps like the Talk app, users can use the transcription functionality regardless of which app implements it behind the scenes.</p>
-<section id="id42">
-<h4>Frontend apps<a class="headerlink" href="#id42" title="Link to this heading"></a></h4>
+<section id="id12">
+<h4>Frontend apps<a class="headerlink" href="#id12" title="Link to this heading"></a></h4>
 <ul class="simple">
-<li><p><a class="reference external" href="https://apps.nextcloud.com/apps/assistant">Assistant</a> offering a graphical translation UI, a smart picker and Audio Chat</p></li>
+<li><p><a class="reference external" href="https://apps.nextcloud.com/apps/assistant">Assistant</a> offering a graphical UI for many AI features and a Chat with AI view</p></li>
 <li><p><a class="reference external" href="https://apps.nextcloud.com/apps/spreed">Talk</a> for transcribing calls (see <a class="reference external" href="https://nextcloud-talk.readthedocs.io/en/latest/settings/#app-configuration">Nextcloud Talk docs</a> for how to enable this)</p></li>
 </ul>
 </section>
-<section id="id46">
-<h4>Backend apps<a class="headerlink" href="#id46" title="Link to this heading"></a></h4>
+<section id="id16">
+<h4>Backend apps<a class="headerlink" href="#id16" title="Link to this heading"></a></h4>
 <ul class="simple">
 <li><p><a class="reference internal" href="app_stt_whisper2.html#ai-app-stt-whisper2"><span class="std std-ref">stt_whisper2</span></a> - Runs open weights AI Speech-To-Text models on your own server hardware  (Customer support available upon request)</p></li>
-<li><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via OpenAI API)</a> - Integrates with the OpenAI API to provide AI functionality from OpenAI servers  (Customer support available upon request; see <a class="reference internal" href="ai_as_a_service.html#ai-ai-as-a-service"><span class="std std-ref">AI as a Service</span></a>)</p></li>
+<li><p><a class="reference internal" href="ai_as_a_service.html#ai-integration-openai"><span class="std std-ref">integration_openai</span></a> - Integrates with OpenAI or any OpenAI-compatible service, such as a self-hosted LocalAI or Ollama instance (Customer support available upon request)</p></li>
+<li><p><a class="reference internal" href="ai_as_a_service.html#ai-integration-replicate"><span class="std std-ref">integration_replicate</span></a> - Integrates with the Replicate API to provide AI functionality from Replicate servers</p></li>
 </ul>
 </section>
 </section>
 <section id="image-generation">
 <h3>Image generation<a class="headerlink" href="#image-generation" title="Link to this heading"></a></h3>
-<p id="t2i-consumer-apps">As you can see in the table above we have multiple apps offering Image generation capabilities. In downstream apps like the Text-to-Image helper app, users can use the image generation functionality regardless of which app implements it behind the scenes.</p>
-<section id="id48">
-<h4>Frontend apps<a class="headerlink" href="#id48" title="Link to this heading"></a></h4>
+<p id="t2i-consumer-apps">As you can see in the table above we have multiple apps offering Image generation capabilities. In downstream apps like the Assistant app, users can use the image generation functionality regardless of which app implements it behind the scenes.</p>
+<section id="id17">
+<h4>Frontend apps<a class="headerlink" href="#id17" title="Link to this heading"></a></h4>
 <ul class="simple">
 <li><p><a class="reference external" href="https://apps.nextcloud.com/apps/assistant">Assistant</a> for offering a graphical UI and a smart picker</p></li>
 <li><p><a class="reference external" href="https://apps.nextcloud.com/apps/deck">Deck</a> for inserting images with the smart picker</p></li>
-<li><p><cite>Text</cite> for inserting images with the assistant and smart picker</p></li>
+<li><p><em>Text</em> for inserting images with the assistant and smart picker</p></li>
 <li><p><a class="reference external" href="https://apps.nextcloud.com/apps/notes">Notes</a> for inserting images with the assistant and smart picker</p></li>
 <li><p><a class="reference external" href="https://apps.nextcloud.com/apps/collectives">Collectives</a> for inserting images with the assistant and smart picker</p></li>
 <li><p><a class="reference external" href="https://apps.nextcloud.com/apps/whiteboard">Whiteboard</a> for inserting images with the assistant and smart picker, generating diagrams and flowcharts with Mermaid</p></li>
 <li><p><a class="reference external" href="https://apps.nextcloud.com/apps/richdocuments">Nextcloud Office</a> for inserting images with the assistant and smart picker</p></li>
 </ul>
 </section>
-<section id="id55">
-<h4>Backend apps<a class="headerlink" href="#id55" title="Link to this heading"></a></h4>
+<section id="id24">
+<h4>Backend apps<a class="headerlink" href="#id24" title="Link to this heading"></a></h4>
 <ul class="simple">
-<li><p><a class="reference external" href="https://apps.nextcloud.com/apps/text2image_stablediffusion2">Local Stable Diffusion 2 (ExApp)</a> (Customer support available upon request)</p></li>
+<li><p><a class="reference internal" href="app_text2image_stablediffusion2.html#ai-app-text2image-stablediffusion2"><span class="std std-ref">Local Stable Diffusion 2 (ExApp)</span></a> (Customer support available upon request)</p></li>
 <li><p><a class="reference internal" href="app_text2image_flux.html#ai-app-text2image-flux"><span class="std std-ref">Local Image Generation: Flux (ExApp)</span></a> (Customer support available upon request)</p></li>
-<li><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via OpenAI API)</a> - Integrates with the OpenAI API to provide AI functionality from OpenAI servers (Customer support available upon request; see <a class="reference internal" href="ai_as_a_service.html#ai-ai-as-a-service"><span class="std std-ref">AI as a Service</span></a>)</p></li>
-<li><p><em>integration_replicate</em> - Integrates with the replicate API to provide AI functionality from replicate servers (see <a class="reference internal" href="ai_as_a_service.html#ai-ai-as-a-service"><span class="std std-ref">AI as a Service</span></a>)</p></li>
+<li><p><a class="reference internal" href="ai_as_a_service.html#ai-integration-openai"><span class="std std-ref">integration_openai</span></a> - Integrates with OpenAI or any OpenAI-compatible service, such as a self-hosted LocalAI or Ollama instance (Customer support available upon request)</p></li>
+<li><p><a class="reference internal" href="ai_as_a_service.html#ai-integration-replicate"><span class="std std-ref">integration_replicate</span></a> - Integrates with the Replicate API to provide AI functionality from Replicate servers</p></li>
 </ul>
 </section>
 </section>
 <section id="text-to-speech">
 <h3>Text-To-Speech<a class="headerlink" href="#text-to-speech" title="Link to this heading"></a></h3>
 <p id="t2s-consumer-apps">As you can see in the table above we have multiple apps offering speech generation capabilities. In downstream apps like the assistant app, users can use the speech generation functionality regardless of which app implements it behind the scenes.</p>
-<section id="id58">
-<h4>Frontend apps<a class="headerlink" href="#id58" title="Link to this heading"></a></h4>
+<section id="id25">
+<h4>Frontend apps<a class="headerlink" href="#id25" title="Link to this heading"></a></h4>
 <ul class="simple">
 <li><p><a class="reference external" href="https://apps.nextcloud.com/apps/assistant">Assistant</a> for offering a audio chat</p></li>
 </ul>
 </section>
-<section id="id60">
-<h4>Backend apps<a class="headerlink" href="#id60" title="Link to this heading"></a></h4>
+<section id="id27">
+<h4>Backend apps<a class="headerlink" href="#id27" title="Link to this heading"></a></h4>
 <ul class="simple">
-<li><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via OpenAI API)</a> - Integrates with the OpenAI API to provide AI functionality from OpenAI servers (Customer support available upon request; see <a class="reference internal" href="ai_as_a_service.html#ai-ai-as-a-service"><span class="std std-ref">AI as a Service</span></a>)</p></li>
-<li><p><a class="reference external" href="https://apps.nextcloud.com/apps/text2speech_kokoro">Local Text To Speech (ExApp)</a> (Customer support available upon request)</p></li>
+<li><p><a class="reference internal" href="ai_as_a_service.html#ai-integration-openai"><span class="std std-ref">integration_openai</span></a> - Integrates with OpenAI or any OpenAI-compatible service, such as a self-hosted LocalAI or Ollama instance (Customer support available upon request)</p></li>
+<li><p><a class="reference internal" href="app_text2speech_kokoro.html#ai-app-text2speech-kokoro"><span class="std std-ref">Local Text To Speech (ExApp)</span></a> (Customer support available upon request)</p></li>
 </ul>
 </section>
 </section>
 <section id="context-chat">
 <h3>Context Chat<a class="headerlink" href="#context-chat" title="Link to this heading"></a></h3>
-<p>Our Context Chat feature was introduced in Nextcloud Hub 7 (v28). It allows asking questions to the assistant related to your documents in Nextcloud. You will need to install both the context_chat app as well as the context_chat_backend External App. Be prepared that things might break or be a little rough around the edges. We look forward to your feedback!</p>
-<section id="id63">
-<h4>Frontend apps<a class="headerlink" href="#id63" title="Link to this heading"></a></h4>
+<p>Our Context Chat feature was introduced in Nextcloud Hub 7 (v28). It allows asking questions to the assistant related to your documents in Nextcloud. You will need to install both the context_chat app as well as the context_chat_backend External App. We look forward to your feedback!</p>
+<section id="id28">
+<h4>Frontend apps<a class="headerlink" href="#id28" title="Link to this heading"></a></h4>
 <ul class="simple">
 <li><p><a class="reference external" href="https://apps.nextcloud.com/apps/assistant">Assistant</a> for offering a graphical UI for the context chat tasks</p></li>
 <li><p><a class="reference external" href="https://apps.nextcloud.com/apps/context_agent">Nextcloud Context Agent</a> for offering Context chat as a tool that the agent can execute in the “Chat with AI” feature</p></li>
 </ul>
 </section>
-<section id="id65">
-<h4>Backend apps<a class="headerlink" href="#id65" title="Link to this heading"></a></h4>
+<section id="id30">
+<h4>Backend apps<a class="headerlink" href="#id30" title="Link to this heading"></a></h4>
 <ul class="simple">
 <li><p><a class="reference internal" href="app_context_chat.html#ai-app-context-chat"><span class="std std-ref">context_chat + context_chat_backend</span></a> -  (Customer support available upon request)</p></li>
 </ul>
@@ -911,49 +556,51 @@ In downstream apps like the Text app, users can use the translation functionalit
 <li><p><a class="reference external" href="https://apps.nextcloud.com/apps/analytics">Analytics</a></p></li>
 <li><p><a class="reference external" href="https://apps.nextcloud.com/apps/mail">Mail</a></p></li>
 <li><p><a class="reference external" href="https://apps.nextcloud.com/apps/bookmarks">Bookmarks</a></p></li>
+<li><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_zammad">Zammad integration</a></p></li>
 </ul>
 </section>
 </section>
 <section id="context-chat-search">
 <h3>Context Chat Search<a class="headerlink" href="#context-chat-search" title="Link to this heading"></a></h3>
 <p>Our Context Chat Search feature allows searching through your documents using natural language. You will need to install both the context_chat app as well as the context_chat_backend External App. We look forward to your feedback!</p>
-<section id="id68">
-<h4>Frontend apps<a class="headerlink" href="#id68" title="Link to this heading"></a></h4>
+<section id="id33">
+<h4>Frontend apps<a class="headerlink" href="#id33" title="Link to this heading"></a></h4>
 <ul class="simple">
 <li><p><a class="reference external" href="https://apps.nextcloud.com/apps/assistant">Assistant</a> for offering a graphical UI for the context chat search tasks</p></li>
 </ul>
 </section>
-<section id="id70">
-<h4>Backend apps<a class="headerlink" href="#id70" title="Link to this heading"></a></h4>
+<section id="id35">
+<h4>Backend apps<a class="headerlink" href="#id35" title="Link to this heading"></a></h4>
 <ul class="simple">
 <li><p><a class="reference internal" href="app_context_chat.html#ai-app-context-chat"><span class="std std-ref">context_chat + context_chat_backend</span></a> -  (Customer support available upon request)</p></li>
 </ul>
 </section>
-<section id="id71">
-<h4>Provider apps<a class="headerlink" href="#id71" title="Link to this heading"></a></h4>
+<section id="id36">
+<h4>Provider apps<a class="headerlink" href="#id36" title="Link to this heading"></a></h4>
 <p>See <em>Context Chat</em> section above.</p>
 </section>
 </section>
 <section id="context-agent">
 <h3>Context Agent<a class="headerlink" href="#context-agent" title="Link to this heading"></a></h3>
 <p>Our Context Agent feature was introduced in Nextcloud Hub 9 (v30). It allows asking the assistant to execute tasks related to Nextcloud. You will need to install both the context_agent app as well as a text processing provider.</p>
-<section id="id72">
-<h4>Frontend apps<a class="headerlink" href="#id72" title="Link to this heading"></a></h4>
+<section id="id37">
+<h4>Frontend apps<a class="headerlink" href="#id37" title="Link to this heading"></a></h4>
 <ul class="simple">
 <li><p><a class="reference external" href="https://apps.nextcloud.com/apps/assistant">Assistant</a> for offering a graphical UI for the “Chat with AI” feature</p></li>
 </ul>
 </section>
-<section id="id74">
-<h4>Backend apps<a class="headerlink" href="#id74" title="Link to this heading"></a></h4>
+<section id="id39">
+<h4>Backend apps<a class="headerlink" href="#id39" title="Link to this heading"></a></h4>
 <ul class="simple">
 <li><p><a class="reference external" href="https://apps.nextcloud.com/apps/context_agent">Nextcloud Context Agent</a> for agentic AI capabilities in the “Chat with AI” feature (Customer support available upon request)</p></li>
 </ul>
 </section>
-<section id="id76">
-<h4>Provider apps<a class="headerlink" href="#id76" title="Link to this heading"></a></h4>
+<section id="id41">
+<h4>Provider apps<a class="headerlink" href="#id41" title="Link to this heading"></a></h4>
 <ul class="simple">
 <li><p><a class="reference internal" href="app_llm2.html#ai-app-llm2"><span class="std std-ref">llm2</span></a> - Runs open source AI LLM models on your own server hardware  (Customer support available upon request)</p></li>
-<li><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via OpenAI API)</a> - Integrates with the OpenAI API to provide AI functionality from OpenAI servers  (Customer support available upon request; see <a class="reference internal" href="ai_as_a_service.html#ai-ai-as-a-service"><span class="std std-ref">AI as a Service</span></a>)</p></li>
+<li><p><a class="reference internal" href="ai_as_a_service.html#ai-integration-openai"><span class="std std-ref">integration_openai</span></a> - Integrates with OpenAI or any OpenAI-compatible service, such as a self-hosted LocalAI or Ollama instance (Customer support available upon request)</p></li>
+<li><p><a class="reference internal" href="ai_as_a_service.html#ai-integration-watsonx"><span class="std std-ref">integration_watsonx</span></a> - Integrates with IBM watsonx.ai, either on IBM Cloud or self-hosted (Customer support available upon request)</p></li>
 </ul>
 </section>
 </section>
@@ -961,38 +608,38 @@ In downstream apps like the Text app, users can use the translation functionalit
 <h3>Document generation<a class="headerlink" href="#document-generation" title="Link to this heading"></a></h3>
 <p>Since Hub 11 you can let Nextcloud automatically generate Office documents with content.
 This functionality is available in the assistant app and made possible by the Nextcloud Office app.</p>
-<section id="id78">
-<h4>Frontend apps<a class="headerlink" href="#id78" title="Link to this heading"></a></h4>
+<section id="id42">
+<h4>Frontend apps<a class="headerlink" href="#id42" title="Link to this heading"></a></h4>
 <ul class="simple">
-<li><p><a class="reference external" href="https://apps.nextcloud.com/apps/assistant">Assistant</a> for offering a graphical UI for the context chat search tasks</p></li>
+<li><p><a class="reference external" href="https://apps.nextcloud.com/apps/assistant">Assistant</a> for offering a graphical UI for the document generation tasks</p></li>
 </ul>
 </section>
-<section id="id80">
-<h4>Backend apps<a class="headerlink" href="#id80" title="Link to this heading"></a></h4>
+<section id="id44">
+<h4>Backend apps<a class="headerlink" href="#id44" title="Link to this heading"></a></h4>
 <ul class="simple">
 <li><p><a class="reference external" href="https://apps.nextcloud.com/apps/richdocuments">Nextcloud Office</a></p></li>
 </ul>
 </section>
-<section id="id82">
-<h4>Provider apps<a class="headerlink" href="#id82" title="Link to this heading"></a></h4>
+<section id="id46">
+<h4>Provider apps<a class="headerlink" href="#id46" title="Link to this heading"></a></h4>
 <ul class="simple">
 <li><p><a class="reference internal" href="app_llm2.html#ai-app-llm2"><span class="std std-ref">llm2</span></a> - Runs open source AI LLM models on your own server hardware  (Customer support available upon request)</p></li>
-<li><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via OpenAI API)</a> - Integrates with the OpenAI API to provide AI functionality from OpenAI servers  (Customer support available upon request; see <a class="reference internal" href="ai_as_a_service.html#ai-ai-as-a-service"><span class="std std-ref">AI as a Service</span></a>)</p></li>
-<li><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_watsonx">IBM watsonx.ai integration (via IBM watsonx.ai as a Service)</a> - Integrates with the IBM watsonx.ai API to provide AI functionality from IBM Cloud servers  (Customer support available upon request; see <a class="reference internal" href="ai_as_a_service.html#ai-ai-as-a-service"><span class="std std-ref">AI as a Service</span></a>)</p></li>
+<li><p><a class="reference internal" href="ai_as_a_service.html#ai-integration-openai"><span class="std std-ref">integration_openai</span></a> - Integrates with OpenAI or any OpenAI-compatible service, such as a self-hosted LocalAI or Ollama instance (Customer support available upon request)</p></li>
+<li><p><a class="reference internal" href="ai_as_a_service.html#ai-integration-watsonx"><span class="std std-ref">integration_watsonx</span></a> - Integrates with IBM watsonx.ai, either on IBM Cloud or self-hosted (Customer support available upon request)</p></li>
 </ul>
 </section>
 </section>
 <section id="live-transcription">
 <h3>Live transcription<a class="headerlink" href="#live-transcription" title="Link to this heading"></a></h3>
 <p>Since Hub 25 Autumn you can let Nextcloud automatically generate subtitles for video and audio calls in Nextcloud Talk.</p>
-<section id="id85">
-<h4>Frontend apps<a class="headerlink" href="#id85" title="Link to this heading"></a></h4>
+<section id="id47">
+<h4>Frontend apps<a class="headerlink" href="#id47" title="Link to this heading"></a></h4>
 <ul class="simple">
 <li><p><a class="reference external" href="https://apps.nextcloud.com/apps/spreed">Talk</a> for displaying the subtitles in calls</p></li>
 </ul>
 </section>
-<section id="id87">
-<h4>Backend apps<a class="headerlink" href="#id87" title="Link to this heading"></a></h4>
+<section id="id49">
+<h4>Backend apps<a class="headerlink" href="#id49" title="Link to this heading"></a></h4>
 <ul class="simple">
 <li><p><a class="reference internal" href="app_live_transcription.html#ai-live-transcription"><span class="std std-ref">live_transcription</span></a> - Runs open weights AI Speech-To-Text models on your own server hardware (Customer support available upon request)</p></li>
 </ul>
@@ -1001,16 +648,17 @@ This functionality is available in the assistant app and made possible by the Ne
 <section id="optical-character-recognition">
 <h3>Optical Character Recognition<a class="headerlink" href="#optical-character-recognition" title="Link to this heading"></a></h3>
 <p id="ocr-consumer-apps">As you can see in the table above we have multiple apps offering OCR capabilities. In downstream apps like the assistant app, users can use OCR functionality regardless of which app implements it behind the scenes.</p>
-<section id="id88">
-<h4>Frontend apps<a class="headerlink" href="#id88" title="Link to this heading"></a></h4>
+<section id="id50">
+<h4>Frontend apps<a class="headerlink" href="#id50" title="Link to this heading"></a></h4>
 <ul class="simple">
 <li><p><a class="reference external" href="https://apps.nextcloud.com/apps/assistant">Assistant</a></p></li>
 </ul>
 </section>
-<section id="id90">
-<h4>Backend apps<a class="headerlink" href="#id90" title="Link to this heading"></a></h4>
+<section id="id52">
+<h4>Backend apps<a class="headerlink" href="#id52" title="Link to this heading"></a></h4>
 <ul class="simple">
-<li><p><a class="reference external" href="https://apps.nextcloud.com/apps/integration_openai">OpenAI and LocalAI integration (via OpenAI API)</a> &gt;= v5.0.0 - Integrates with the OpenAI API to provide AI functionality from OpenAI servers (Customer support available upon request; see <a class="reference internal" href="ai_as_a_service.html#ai-ai-as-a-service"><span class="std std-ref">AI as a Service</span></a>)</p></li>
+<li><p><a class="reference internal" href="app_llm2.html#ai-app-llm2"><span class="std std-ref">llm2</span></a> - Runs open source AI LLM models on your own server hardware; OCR requires a vision-capable model (Customer support available upon request)</p></li>
+<li><p><a class="reference internal" href="ai_as_a_service.html#ai-integration-openai"><span class="std std-ref">integration_openai</span></a> - Integrates with OpenAI or any OpenAI-compatible service, such as a self-hosted LocalAI or Ollama instance; OCR requires version 5.0.0 or later (Customer support available upon request)</p></li>
 <li><p><a class="reference internal" href="app_ocr_paddle.html#ai-app-ocr-paddle"><span class="std std-ref">Local OCR: PaddleOCR (ExApp)</span></a> - (Customer support available upon request)</p></li>
 </ul>
 </section>
@@ -1096,8 +744,60 @@ The logs of the worker can be checked by attaching to the screen or tmux session
 <div><ul class="simple">
 <li><p>Using CPU processing instead of GPU (sometimes this limit is imposed by the used app)</p></li>
 <li><p>High user demand for the feature: User prompts and AI tasks are usually processed in the order they are received, which can cause delays when a lot of users access these features at the same time.</p></li>
+<li><p>Background jobs only run every 5 minutes by default. Set up dedicated workers to pick up tasks right away, see
+<a class="reference internal" href="#ai-overview-improve-ai-task-pickup-speed"><span class="std std-ref">Improve AI task pickup speed</span></a>.</p></li>
 </ul>
 </div></blockquote>
+</section>
+<section id="why-are-ai-tasks-never-processed">
+<h3>Why are AI tasks never processed?<a class="headerlink" href="#why-are-ai-tasks-never-processed" title="Link to this heading"></a></h3>
+<p>If tasks stay in the <em>scheduled</em> state, check the following:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>A backend app that implements the task type is installed and enabled. The task type must also be enabled in the
+<strong>Assistant</strong> section of the administration settings.</p></li>
+<li><p>Background jobs are running, ideally via <a class="reference internal" href="../configuration_server/background_jobs_configuration.html#system-cron-configuration-label"><span class="std std-ref">system cron</span></a>, or via task processing
+workers, see <a class="reference internal" href="#ai-overview-improve-ai-task-pickup-speed"><span class="std std-ref">Improve AI task pickup speed</span></a>.</p></li>
+<li><p>For backend apps that are External Apps (ExApps), the app’s container is running and reachable. You can check this
+in the <strong>AppAPI</strong> section of the administration settings.</p></li>
+</ul>
+</div></blockquote>
+<p>To see which tasks are waiting, run <code class="docutils literal notranslate"><span class="pre">occ</span> <span class="pre">taskprocessing:task:list</span> <span class="pre">--status</span> <span class="pre">1</span></code>. See
+<a class="reference internal" href="insight_and_debugging.html#ai-insight-and-debugging"><span class="std std-ref">Insight and debugging</span></a> for more ways to inspect tasks.</p>
+</section>
+<section id="which-backend-app-is-used-if-several-are-installed">
+<h3>Which backend app is used if several are installed?<a class="headerlink" href="#which-backend-app-is-used-if-several-are-installed" title="Link to this heading"></a></h3>
+<p>You choose the backend app for each task type in the <strong>Assistant</strong> section of the administration
+settings. For example, you can use a local app for text processing and an external service for image generation.</p>
+</section>
+<section id="does-my-data-leave-my-server">
+<h3>Does my data leave my server?<a class="headerlink" href="#does-my-data-leave-my-server" title="Link to this heading"></a></h3>
+<p>This depends on the backend app. Apps that run on your own hardware, such as <em>llm2</em> or <em>translate2</em>, keep all data on
+your premises. Apps that integrate with an external service, such as OpenAI or DeepL, send the task input to that
+service. The <em>OpenAI and LocalAI integration</em> keeps data on your premises only if you connect it to a self-hosted
+service such as LocalAI, llama.cpp, vLLM or Ollama. The table at the top of this page shows for each app whether it keeps data on your
+premises.</p>
+</section>
+<section id="how-can-i-turn-off-individual-ai-features">
+<h3>How can I turn off individual AI features?<a class="headerlink" href="#how-can-i-turn-off-individual-ai-features" title="Link to this heading"></a></h3>
+<p>You can disable individual task types in the <strong>Assistant</strong> section of the administration settings, or
+with <code class="docutils literal notranslate"><span class="pre">occ</span> <span class="pre">taskprocessing:task-type:set-enabled</span> <span class="pre">&lt;task-type-id&gt;</span> <span class="pre">0</span></code>. A disabled task type is not available to the
+Assistant or any other app, even if a backend app implements it. To hide parts of the Assistant user interface, such as
+the top menu entry or the smart pickers, see <a class="reference internal" href="app_assistant.html#ai-app-assistant"><span class="std std-ref">the Assistant app settings</span></a>.</p>
+</section>
+<section id="how-long-are-ai-tasks-stored">
+<h3>How long are AI tasks stored?<a class="headerlink" href="#how-long-are-ai-tasks-stored" title="Link to this heading"></a></h3>
+<p>Tasks, including their input and output, are stored in the database and deleted automatically after 6 months. To
+delete older tasks manually, run <code class="docutils literal notranslate"><span class="pre">occ</span> <span class="pre">taskprocessing:task:cleanup</span></code> and optionally pass a maximum age in seconds. See
+<a class="reference internal" href="../occ_system.html#taskprocessing-label"><span class="std std-ref">the task processing occ commands</span></a> for details.</p>
+</section>
+<section id="do-i-need-a-gpu">
+<h3>Do I need a GPU?<a class="headerlink" href="#do-i-need-a-gpu" title="Link to this heading"></a></h3>
+<p>Not necessarily. All local backend apps run on x86_64 CPUs. Most of the
+other local backend apps also support NVIDIA GPUs, which make them considerably faster, especially for large language
+models and image generation. The <strong>Requirements</strong> section of each backend app’s page lists the supported hardware
+and recommended sizing. If you don’t have suitable hardware, you can use an external service instead,
+see <a class="reference internal" href="ai_as_a_service.html#ai-ai-as-a-service"><span class="std std-ref">AI as a Service</span></a>.</p>
 </section>
 </section>
 </section>
