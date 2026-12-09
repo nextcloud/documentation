@@ -1,6 +1,6 @@
-=======================
-Nextcloud configuration
-=======================
+====================
+Server configuration
+====================
 
 .. toctree::
    :maxdepth: 2
