@@ -1,5 +1,5 @@
-==========================
-Deployment recommendations
-==========================
+=====================================
+Enterprise deployment recommendations
+=====================================
 
-Find up-to-date deployment recommendations for enterprises in our `customer portal <https://portal.nextcloud.com/categories/Scalability/Deployment-recommendations>`_.
+Nextcloud GmbH customers can find up-to-date enterprise-specific deployment recommendations by logging into the `customer portal <https://portal.nextcloud.com/categories/Scalability/Deployment-recommendations>`_.
