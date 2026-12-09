@@ -421,13 +421,14 @@ Advanced customization
 Customizing the email template
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. warning:: Nextcloud 36 redesigned the built-in HTML template as a single
-   card, with dark mode and right-to-left support. A custom class overriding
-   HTML fragments from the previous design may no longer fit the surrounding
-   markup. Review and test it against the new ``EMailTemplate`` before
-   upgrading. Calendar emails also no longer pass the ``meeting_*_html``
-   values to the template; they pass ``meeting_*_previous`` for changed values
-   instead.
+.. versionchanged:: 36.0.0
+
+   The built-in HTML template was redesigned as a single card, with dark mode
+   and right-to-left support. A custom class overriding HTML fragments from the
+   previous design may no longer fit the surrounding markup. Review and test it
+   against the new ``EMailTemplate`` before upgrading. Calendar emails also no
+   longer pass the ``meeting_*_html`` values to the template; they pass
+   ``meeting_*_previous`` for changed values instead.
 
 You can override the default template by providing a subclass that implements the
 email template interface. Put an autoloadable subclass of
@@ -436,8 +437,12 @@ in an enabled app. Implementing ``OCP\Mail\IEMailTemplate`` alone is not
 enough: Nextcloud falls back to the built-in template if the configured class
 cannot be loaded or does not extend ``EMailTemplate``.
 
-For example, put the following class in ``lib/MyClass.php`` in the ``myapp``
-app to change the header padding while keeping the logo and theme color:
+For example, in an enabled app with ID ``myapp`` and no custom namespace
+declared in ``appinfo/info.xml``, put the following class in
+``lib/MyClass.php``. It replaces the header row with a simplified version
+that changes the padding while retaining the instance logo and theme color.
+If your app declares a custom namespace, use it in both the PHP class and
+the ``mail_template_class`` setting.
 
 .. code-block:: php
 
@@ -462,6 +467,10 @@ Set ``mail_template_class`` to the fully qualified class name in
 ``config/config.php``::
 
    'mail_template_class' => 'OCA\\Myapp\\MyClass',
+
+Send a test email and verify that the custom header appears. If Nextcloud
+cannot load the configured class or it does not extend ``EMailTemplate``, it
+silently uses the built-in template.
 
 .. note::
 
