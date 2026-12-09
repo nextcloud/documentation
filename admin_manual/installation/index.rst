@@ -1,6 +1,6 @@
-=====================================
-Installation and server configuration
-=====================================
+===========================
+Installation and deployment
+===========================
 
 .. toctree::
    :maxdepth: 2
