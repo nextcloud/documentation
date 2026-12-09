@@ -32,7 +32,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Sök" href="../search.html" />
     <link rel="next" title="Lagringskvot" href="quota.html" />
-    <link rel="prev" title="Deleted files" href="deleted_file_management.html" />
+    <link rel="prev" title="Borttagna filer" href="deleted_file_management.html" />
    
   <meta name="robots" content="noindex, follow" />
 
@@ -73,20 +73,20 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../index.html">Introduktion till användarhandboken för Nextcloud 36</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../webinterface.html">The Nextcloud web interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../webinterface.html">Nextclouds webbgränssnitt</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../activity.html">Använda appen Aktivitet</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../ai_assistant.html">AI assistant</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ai_assistant.html">AI-assistenten</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Filer och synkronisering</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="accessing.html">Komma åt dina filer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="accessing.html">Åtkomst till dina filer</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="managing.html">Hantera dina filer</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="deleted_file_management.html">Deleted files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="deleted_file_management.html">Borttagna filer</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Versionshantering</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#naming-a-version">Namnge en version</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#deleting-a-version">Ta bort en version</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="quota.html">Lagringskvot</a></li>
-<li class="toctree-l3"><a class="reference internal" href="tagging.html">System tags</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tagging.html">Systemtaggar</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="collaboration.html">Delning och samarbete</a></li>
@@ -96,9 +96,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../groupware/index.html">Grupprogram</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../talk/index.html">Talk</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../collectives/index.html">Collectives</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../desktop/index.html">Desktop Client</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../desktop/index.html">Skrivbordsklient</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../office_desktop_editors.html">Nextcloud Office Desktop</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../userpreferences.html">Hantera dina inställningar</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../userpreferences.html">Ange dina inställningar</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../universal_access.html">Universell åtkomst</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../user_2fa.html">Använda tvåfaktorsautentisering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../session_management.html">Hantera anslutna webbläsare och enheter</a></li>
@@ -132,20 +132,12 @@
              
   <section id="version-control">
 <h1>Versionshantering<a class="headerlink" href="#version-control" title="Länk till denna rubrik"></a></h1>
-<p>Nextcloud supports a simple version control system for files. Whenever a file
-is changed on the server or uploaded again by a client, Nextcloud keeps the
-previous content as a version so you can restore it later. Versions appear in
-the <strong>Versions</strong> tab on the Details sidebar, where you can restore or download
-any earlier copy. Desktop and mobile clients do not manage the version list
-themselves; they upload a new file and the server records the version.
-Versions are stored under <code class="docutils literal notranslate"><span class="pre">data/[user]/files_versions</span></code>.</p>
+<p>Nextcloud har ett enkelt versionshanteringssystem för filer. Varje gång en fil ändras på servern eller laddas upp igen av en klient sparar Nextcloud det tidigare innehållet som en version, så att du kan återställa det senare. Versionerna visas under fliken <strong>Versioner</strong> i sidopanelen Detaljer. Där kan du återställa eller hämta en tidigare version. Dator- och mobilklienterna hanterar inte själva versionslistan; de laddar bara upp den nya filen, så sparar servern en ny version. Versionerna lagras i <code class="docutils literal notranslate"><span class="pre">data/[user]/files_versions</span></code>.</p>
 <figure class="align-default">
-<img alt="File version history in the Details sidebar" src="../../_images/files_versioning.png" />
+<img alt="Filens versionshistorik i sidopanelen Detaljer" src="../../_images/files_versioning.png" />
 </figure>
 <p>Återställ en viss filversion genom att klicka på den cirkelformade pilen till höger. Klicka på tidsstämpeln för att hämta versionen.</p>
-<p>The versioning app expires old versions automatically to make sure that
-you don’t run out of space. This pattern is used to delete
-old versions:</p>
+<p>Appen för versionshantering tar automatiskt bort äldre versioner för att utrymmet inte ska ta slut. Följande mönster används för att ta bort gamla versioner:</p>
 <ul class="simple">
 <li><p>Under den första sekunden sparas en version</p></li>
 <li><p>Under de första 10 sekunderna sparar Nextcloud en version varannan sekund</p></li>
@@ -156,15 +148,15 @@ old versions:</p>
 <li><p>Efter de första 30 dagarna sparar Nextcloud en version varje vecka</p></li>
 </ul>
 <p>Versionerna anpassas efter det här mönstret varje gång en ny version skapas.</p>
-<p>Versionsappen använder aldrig mer än 50 procent av användarens för tillfället tillgängliga lediga utrymme. Om de lagrade versionerna överskrider gränsen tar Nextcloud bort de äldsta versionerna tills utrymmesgränsen åter uppfylls.</p>
+<p>Versionsappen använder aldrig mer än 50 procent av det lediga utrymme som är tillgängligt för användaren. Om de lagrade versionerna överskrider den gränsen tar Nextcloud bort de äldsta tills utrymmesgränsen är uppfylld igen.</p>
 <section id="naming-a-version">
 <h2>Namnge en version<a class="headerlink" href="#naming-a-version" title="Länk till denna rubrik"></a></h2>
 <p>Du kan ge en version ett namn.</p>
 <figure class="align-default">
-<img alt="Version actions menu" src="../../_images/files_versions_actions.png" />
+<img alt="Meny med versionsåtgärder" src="../../_images/files_versions_actions.png" />
 </figure>
 <figure class="align-default">
-<img alt="Naming a file version" src="../../_images/files_versions_naming.png" />
+<img alt="Namnge en filversion" src="../../_images/files_versions_naming.png" />
 </figure>
 <p>När en version har ett namn undantas den från den automatiska gallringen.</p>
 </section>
@@ -178,7 +170,7 @@ old versions:</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="deleted_file_management.html" class="btn btn-neutral float-left" title="Deleted files" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Tillbaka</a>
+        <a href="deleted_file_management.html" class="btn btn-neutral float-left" title="Borttagna filer" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Tillbaka</a>
         <a href="quota.html" class="btn btn-neutral float-right" title="Lagringskvot" accesskey="n" rel="next">Nästa <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

@@ -7,7 +7,7 @@
   <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Deleted files &mdash; Nextcloud 36 User Manual</title>
+  <title>Borttagna filer &mdash; Nextcloud 36 User Manual</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -73,21 +73,21 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../index.html">Introduktion till användarhandboken för Nextcloud 36</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../webinterface.html">The Nextcloud web interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../webinterface.html">Nextclouds webbgränssnitt</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../activity.html">Använda appen Aktivitet</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../ai_assistant.html">AI assistant</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ai_assistant.html">AI-assistenten</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Filer och synkronisering</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="accessing.html">Komma åt dina filer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="accessing.html">Åtkomst till dina filer</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="managing.html">Hantera dina filer</a><ul class="current">
-<li class="toctree-l3 current"><a class="current reference internal" href="#">Deleted files</a><ul>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Borttagna filer</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#quotas">Kvoter</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#what-happens-when-shared-files-are-deleted">Vad händer när delade filer tas bort?</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#how-the-deleted-files-app-manages-storage-space">How the Deleted Files app manages storage space</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#what-happens-when-shared-files-are-deleted">När delade filer tas bort</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#how-the-deleted-files-app-manages-storage-space">Så hanterar appen Borttagna filer lagringsutrymmet</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="version_control.html">Versionshantering</a></li>
 <li class="toctree-l3"><a class="reference internal" href="quota.html">Lagringskvot</a></li>
-<li class="toctree-l3"><a class="reference internal" href="tagging.html">System tags</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tagging.html">Systemtaggar</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="collaboration.html">Delning och samarbete</a></li>
@@ -97,9 +97,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../groupware/index.html">Grupprogram</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../talk/index.html">Talk</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../collectives/index.html">Collectives</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../desktop/index.html">Desktop Client</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../desktop/index.html">Skrivbordsklient</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../office_desktop_editors.html">Nextcloud Office Desktop</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../userpreferences.html">Hantera dina inställningar</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../userpreferences.html">Ange dina inställningar</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../universal_access.html">Universell åtkomst</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../user_2fa.html">Använda tvåfaktorsautentisering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../session_management.html">Hantera anslutna webbläsare och enheter</a></li>
@@ -121,7 +121,7 @@
       <li><a href="../contents.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="index.html">Filer och synkronisering</a></li>
           <li class="breadcrumb-item"><a href="managing.html">Hantera dina filer</a></li>
-      <li class="breadcrumb-item active">Deleted files</li>
+      <li class="breadcrumb-item active">Borttagna filer</li>
       <li class="wy-breadcrumbs-aside">
               <a href="https://github.com/nextcloud/documentation/edit/master/user_manual/files/deleted_file_management.rst" class="fa fa-github"> Editera på GitHub</a>
       </li>
@@ -132,113 +132,66 @@
            <div itemprop="articleBody">
              
   <section id="deleted-files">
-<h1>Deleted files<a class="headerlink" href="#deleted-files" title="Länk till denna rubrik"></a></h1>
-<p>When you delete a file or folder in Nextcloud, it is normally moved to the
-trash bin instead of being deleted immediately. This allows you to restore it
-later.</p>
-<p>Items in the trash bin are permanently deleted when one of the following
-occurs:</p>
+<h1>Borttagna filer<a class="headerlink" href="#deleted-files" title="Länk till denna rubrik"></a></h1>
+<p>När du tar bort en fil eller mapp i Nextcloud flyttas den vanligtvis till papperskorgen i stället för att raderas direkt. Därifrån kan du återställa den senare.</p>
+<p>Objekt i papperskorgen raderas permanent i något av följande fall:</p>
 <ul class="simple">
-<li><p>You manually select <em>Delete permanently</em>.</p></li>
-<li><p>The Deleted Files app removes the item according to the configured retention
-policy.</p></li>
-<li><p>The effective trash-bin size limit is exceeded and the item is eligible for
-removal to free space.</p></li>
+<li><p>Du väljer manuellt <em>Radera permanent</em>.</p></li>
+<li><p>Appen Borttagna filer tar bort objektet enligt den konfigurerade lagringspolicyn.</p></li>
+<li><p>Den effektiva storleksgränsen för papperskorgen överskrids och objektet kan tas bort för att frigöra utrymme.</p></li>
 </ul>
-<p>Find your deleted files by selecting <strong>Deleted files</strong> in the Files area of the
-Nextcloud Web interface. From there, you can restore items, download them to
-your device, or delete them permanently.</p>
-<p>When you restore an item, Nextcloud normally attempts to return it to its
-original location. If that location no longer exists or is not writable, the
-item is restored to the root of your Files area. If an item with the same name
-already exists, Nextcloud gives the restored item a unique name.</p>
+<p>Hitta borttagna filer genom att välja <strong>Borttagna filer</strong> i filområdet i Nextclouds webbgränssnitt. Där kan du återställa objekt, hämta dem till enheten eller radera dem permanent.</p>
+<p>När du återställer ett objekt försöker Nextcloud vanligtvis lägga tillbaka det på den ursprungliga platsen. Om platsen inte längre finns eller inte går att skriva till återställs objektet till rotmappen i filområdet. Om ett objekt med samma namn redan finns får det återställda objektet ett unikt namn.</p>
 <div class="admonition note">
 <p class="admonition-title">Anteckning</p>
-<p>If the Versions app is enabled, versions associated with a deleted
-file are moved to the trash bin and are restored when the file is restored.</p>
+<p>Om appen Versions är aktiverad flyttas versioner som hör till en borttagen fil till papperskorgen och återställs när filen återställs.</p>
 </div>
 <section id="quotas">
 <h2>Kvoter<a class="headerlink" href="#quotas" title="Länk till denna rubrik"></a></h2>
-<p>Files and folders in your trash bin do not count against your normal storage
-quota.</p>
-<p>See <a class="reference internal" href="quota.html"><span class="doc">Lagringskvot</span></a> for more information about how storage quotas are calculated.</p>
+<p>Filer och mappar i papperskorgen räknas inte mot din vanliga lagringskvot.</p>
+<p>Mer information om hur lagringskvoter beräknas finns i <a class="reference internal" href="quota.html"><span class="doc">kvoter</span></a>.</p>
 </section>
 <section id="what-happens-when-shared-files-are-deleted">
-<h2>Vad händer när delade filer tas bort?<a class="headerlink" href="#what-happens-when-shared-files-are-deleted" title="Länk till denna rubrik"></a></h2>
-<p>The behavior of deleted shared files depends on who deletes the item and who
-owns it.</p>
-<p>For example, User1 shares a folder named <code class="docutils literal notranslate"><span class="pre">TheProject/</span></code> with User2 and User3:</p>
+<h2>När delade filer tas bort<a class="headerlink" href="#what-happens-when-shared-files-are-deleted" title="Länk till denna rubrik"></a></h2>
+<p>Hur borttagna delade filer hanteras beror på vem som tar bort objektet och vem som äger det.</p>
+<p>Till exempel delar Användare1 en mapp med namnet <code class="docutils literal notranslate"><span class="pre">TheProject/</span></code> med Användare2 och Användare3:</p>
 <ol class="arabic">
-<li><p>User2, a share recipient (sharee), deletes a folder or file named
-<code class="docutils literal notranslate"><span class="pre">Phase2</span></code> inside <code class="docutils literal notranslate"><span class="pre">TheProject/</span></code>.</p>
-<p><code class="docutils literal notranslate"><span class="pre">TheProject/Phase2</span></code> is moved to the trash bin of User1, the owner, and a
-copy is placed in User2’s trash bin when possible. The item is removed from
-the shared folder for User3, but User3 does not receive a copy in their
-trash bin.</p>
+<li><p>Användare2, som tar emot delningen, raderar en fil eller mapp med namnet <code class="docutils literal notranslate"><span class="pre">Phase2</span></code> i <code class="docutils literal notranslate"><span class="pre">TheProject/</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">TheProject/Phase2</span></code> flyttas till papperskorgen hos ägaren Användare1. Om det är möjligt placeras även en kopia i papperskorgen hos Användare2. Objektet tas bort ur den delade mappen för Användare3, men Användare3 får ingen kopia i sin papperskorg.</p>
 </li>
-<li><p>User1, the owner, deletes <code class="docutils literal notranslate"><span class="pre">TheProject/Phase2</span></code>.</p>
-<p>The item is moved to User1’s trash bin and removed from the shared folder for
-User2 and User3. It is not placed in their trash bins.</p>
+<li><p>Ägaren Användare1 raderar <code class="docutils literal notranslate"><span class="pre">TheProject/Phase2</span></code>.</p>
+<p>Objektet flyttas till papperskorgen hos Användare1 och tas bort ur den delade mappen för Användare2 och Användare3. De får inga kopior i sina papperskorgar.</p>
 </li>
 </ol>
-<p>The exact behavior can depend on the type of share and the permissions granted
-by the share. Depending on those permissions, other users may be able to copy,
-rename, move, or re-share shared files. These operations can affect which
-account owns the resulting files and which trash bin receives a deleted item.</p>
+<p>Det exakta beteendet kan variera beroende på typen av delning och vilka behörigheter den ger. Beroende på behörigheterna kan andra användare kopiera, byta namn på, flytta eller dela vidare delade filer. Dessa åtgärder kan påverka vilket konto som äger de nya filerna och i vilken papperskorg ett borttaget objekt hamnar.</p>
 <div class="admonition note">
 <p class="admonition-title">Anteckning</p>
-<p>When a sharee deletes an item owned by another user, Nextcloud moves the item
-to the owner’s trash bin. A copy in the deleting user’s trash bin is also
-created (in most cases; the copy is on a best-effort basis and is not
-guaranteed).</p>
+<p>När en användare som tar emot en delning raderar ett objekt som ägs av någon annan flyttar Nextcloud objektet till ägarens papperskorg. I de flesta fall skapas även en kopia i papperskorgen hos användaren som raderade objektet. Detta görs efter bästa förmåga och kan inte garanteras.</p>
 </div>
 </section>
 <section id="how-the-deleted-files-app-manages-storage-space">
-<h2>How the Deleted Files app manages storage space<a class="headerlink" href="#how-the-deleted-files-app-manages-storage-space" title="Länk till denna rubrik"></a></h2>
-<p>The Deleted Files app manages trash-bin contents using two related rules:</p>
+<h2>Så hanterar appen Borttagna filer lagringsutrymmet<a class="headerlink" href="#how-the-deleted-files-app-manages-storage-space" title="Länk till denna rubrik"></a></h2>
+<p>Appen Borttagna filer hanterar innehållet i papperskorgen enligt två regler som samverkar:</p>
 <ul class="simple">
-<li><p>A storage limit determines how much space the trash bin may use.</p></li>
-<li><p>A retention policy determines when deleted items become eligible for
-permanent deletion.</p></li>
+<li><p>En lagringsgräns avgör hur mycket utrymme papperskorgen får använda.</p></li>
+<li><p>En lagringspolicy avgör när borttagna objekt kan raderas permanent.</p></li>
 </ul>
 <section id="trash-bin-storage-limit">
-<h3>Trash-bin storage limit<a class="headerlink" href="#trash-bin-storage-limit" title="Länk till denna rubrik"></a></h3>
-<p>For accounts with a storage quota, the default trash-bin limit is up to 50% of
-the account’s remaining quota space. This is calculated after the account’s
-active files have been taken into account; it is not 50% of the account’s total
-quota.</p>
-<p>For example, if your quota is 10 GB and your active files use 8 GB, the default
-trash-bin allowance is calculated from the remaining 2 GB.</p>
-<p>For accounts without a storage quota, the default limit is calculated using
-available filesystem space instead. Your administrator can override either
-default by configuring a global or per-account trash-bin size.</p>
-<p>When the effective trash-bin limit is exceeded, Nextcloud removes eligible
-deleted items, starting with the oldest items, until the limit is satisfied
-again.</p>
+<h3>Lagringsgräns för papperskorgen<a class="headerlink" href="#trash-bin-storage-limit" title="Länk till denna rubrik"></a></h3>
+<p>För konton med en lagringskvot är papperskorgens standardgräns högst 50 % av kontots återstående kvotutrymme. Beräkningen görs efter att kontots aktiva filer har räknats med; gränsen är alltså inte 50 % av den totala kvoten.</p>
+<p>Till exempel beräknas papperskorgens standardutrymme från de återstående 2 GB om kvoten är 10 GB och de aktiva filerna använder 8 GB.</p>
+<p>För konton utan lagringskvot beräknas standardgränsen i stället utifrån tillgängligt utrymme i filsystemet. Administratören kan åsidosätta båda standardvärdena genom att ange en global storlek eller en storlek per konto för papperskorgen.</p>
+<p>När den effektiva gränsen för papperskorgen överskrids tar Nextcloud bort objekt som får raderas, med de äldsta först, tills gränsen inte längre överskrids.</p>
 </section>
 <section id="retention-and-permanent-deletion">
-<h3>Retention and permanent deletion<a class="headerlink" href="#retention-and-permanent-deletion" title="Länk till denna rubrik"></a></h3>
-<p>By default, deleted files are retained for at least 30 days. After that,
-eligible items may be permanently deleted when space is needed; they are not
-necessarily deleted immediately after 30 days.</p>
-<p>Your administrator can configure different minimum and maximum retention
-periods. Depending on the configuration, items may be permanently deleted
-after a maximum age even when storage space is not currently needed. Automatic
-expiration can also be disabled.</p>
-<p>For policies with a configured minimum retention period, an item is eligible
-for space-based cleanup only after that period has elapsed. Policies without a
-minimum retention period may allow space-based cleanup regardless of the
-item’s age. Items that have exceeded a configured maximum retention period can
-be permanently deleted regardless of whether space is currently needed.</p>
-<p>The relevant configuration setting is
-<code class="docutils literal notranslate"><span class="pre">trashbin_retention_obligation</span></code>. For details about the available values and
-their interaction with quotas and trash-bin sizes, see the
-<a class="reference external" href="https://docs.nextcloud.com/server/latest/admin_manual/configuration_files/trashbin_configuration.html">Deleted Files section of the Administrator Manual</a>.</p>
+<h3>Lagringstid och permanent radering<a class="headerlink" href="#retention-and-permanent-deletion" title="Länk till denna rubrik"></a></h3>
+<p>Som standard bevaras borttagna filer i minst 30 dagar. Därefter kan objekt som uppfyller villkoren raderas permanent när utrymme behövs; de raderas alltså inte nödvändigtvis direkt efter 30 dagar.</p>
+<p>Administratören kan ange både kortaste och längsta lagringstid. Beroende på konfigurationen kan objekt raderas permanent efter en maxtid även om det inte råder platsbrist. Automatisk förfallohantering kan också inaktiveras.</p>
+<p>Om en policy anger en minsta lagringstid kan ett objekt raderas för att frigöra utrymme först när den tiden har löpt ut. Utan en minsta lagringstid kan objekt raderas för att frigöra utrymme oavsett ålder. Objekt som har passerat den angivna maxtiden kan raderas permanent även om det inte råder platsbrist.</p>
+<p>Inställningen heter <code class="docutils literal notranslate"><span class="pre">trashbin_retention_obligation</span></code>. Mer information om tillgängliga värden och hur de samverkar med kvoter och papperskorgens storlek finns i avsnittet <a class="reference external" href="https://docs.nextcloud.com/server/latest/admin_manual/configuration_files/trashbin_configuration.html">Borttagna filer i administratörshandboken</a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Anteckning</p>
-<p>The Deleted Files app may permanently delete an item before its maximum
-retention period when the effective trash-bin limit is exceeded and the
-item’s minimum retention period has elapsed.</p>
+<p>Appen Borttagna filer kan radera ett objekt permanent innan den maximala lagringstiden har löpt ut om den effektiva storleksgränsen för papperskorgen överskrids och objektets minsta lagringstid har löpt ut.</p>
 </div>
 </section>
 </section>

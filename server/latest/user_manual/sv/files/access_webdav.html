@@ -32,7 +32,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Sök" href="../search.html" />
     <link rel="next" title="Synkronisering med datorer och mobila enheter" href="desktop_mobile_sync.html" />
-    <link rel="prev" title="Accessing your files using the Nextcloud web interface" href="access_webgui.html" />
+    <link rel="prev" title="Kom åt dina filer via Nextclouds webbgränssnitt" href="access_webgui.html" />
    
   <meta name="robots" content="noindex, follow" />
 
@@ -73,12 +73,12 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../index.html">Introduktion till användarhandboken för Nextcloud 36</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../webinterface.html">The Nextcloud web interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../webinterface.html">Nextclouds webbgränssnitt</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../activity.html">Använda appen Aktivitet</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../ai_assistant.html">AI assistant</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ai_assistant.html">AI-assistenten</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Filer och synkronisering</a><ul class="current">
-<li class="toctree-l2 current"><a class="reference internal" href="accessing.html">Komma åt dina filer</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="access_webgui.html">Accessing your files using the Nextcloud web interface</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="accessing.html">Åtkomst till dina filer</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="access_webgui.html">Kom åt dina filer via Nextclouds webbgränssnitt</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Komma åt Nextcloud-filer med WebDAV</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#official-nextcloud-desktop-and-mobile-clients">Officiella Nextcloud-klienter för datorer och mobila enheter</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#third-party-webdav-clients">WebDAV-klienter från tredje part</a></li>
@@ -96,7 +96,7 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="desktop_mobile_sync.html">Synkronisering med datorer och mobila enheter</a></li>
 <li class="toctree-l3"><a class="reference internal" href="large_file_upload.html">Uppladdning av stora filer</a></li>
-<li class="toctree-l3"><a class="reference internal" href="external_storage.html">Using external storage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="external_storage.html">Använda extern lagring</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="managing.html">Hantera dina filer</a></li>
@@ -107,9 +107,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../groupware/index.html">Grupprogram</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../talk/index.html">Talk</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../collectives/index.html">Collectives</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../desktop/index.html">Desktop Client</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../desktop/index.html">Skrivbordsklient</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../office_desktop_editors.html">Nextcloud Office Desktop</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../userpreferences.html">Hantera dina inställningar</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../userpreferences.html">Ange dina inställningar</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../universal_access.html">Universell åtkomst</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../user_2fa.html">Använda tvåfaktorsautentisering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../session_management.html">Hantera anslutna webbläsare och enheter</a></li>
@@ -130,7 +130,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../contents.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="index.html">Filer och synkronisering</a></li>
-          <li class="breadcrumb-item"><a href="accessing.html">Komma åt dina filer</a></li>
+          <li class="breadcrumb-item"><a href="accessing.html">Åtkomst till dina filer</a></li>
       <li class="breadcrumb-item active">Komma åt Nextcloud-filer med WebDAV</li>
       <li class="wy-breadcrumbs-aside">
               <a href="https://github.com/nextcloud/documentation/edit/master/user_manual/files/access_webdav.rst" class="fa fa-github"> Editera på GitHub</a>
@@ -143,12 +143,9 @@
              
   <section id="accessing-nextcloud-files-using-webdav">
 <h1>Komma åt Nextcloud-filer med WebDAV<a class="headerlink" href="#accessing-nextcloud-files-using-webdav" title="Länk till denna rubrik"></a></h1>
-<p>Nextcloud fully supports the WebDAV protocol, and you can connect to and synchronize
-with Nextcloud Files over WebDAV. This chapter explains how to connect Linux, macOS,
-Windows, and mobile devices to your Nextcloud server.</p>
+<p>Nextcloud har fullt stöd för WebDAV-protokollet. Du kan ansluta till och synkronisera Nextcloud Filer via WebDAV. I det här kapitlet beskrivs hur du ansluter Linux, macOS, Windows och mobila enheter till Nextcloud-servern.</p>
 <p>WebDAV står för Distributed Authoring and Versioning. Det är ett tillägg till HTTP som gör det enkelt att skapa, läsa och redigera filer på fjärranslutna webbservrar. Med en WebDAV-klient kan du komma åt dina Nextcloud-filer, inklusive delningar, i Linux, macOS och Windows på ungefär samma sätt som en fjärransluten nätverksdelning och hålla dem synkroniserade.</p>
-<p>Before you configure WebDAV, review the recommended way to connect client devices to
-Nextcloud.</p>
+<p>Läs om det rekommenderade sättet att ansluta klientenheter till Nextcloud innan du konfigurerar WebDAV.</p>
 <section id="official-nextcloud-desktop-and-mobile-clients">
 <h2>Officiella Nextcloud-klienter för datorer och mobila enheter<a class="headerlink" href="#official-nextcloud-desktop-and-mobile-clients" title="Länk till denna rubrik"></a></h2>
 <p>Det rekommenderade sättet att synkronisera en dator med en Nextcloud-server är att använda de <a class="reference external" href="https://nextcloud.com/install/#install-clients">officiella synkroniseringsklienterna för Nextcloud</a>. Du kan konfigurera klienten så att den sparar filer i valfri lokal mapp och välja vilka mappar på Nextcloud-servern som ska synkroniseras. Klienten visar aktuell anslutningsstatus och loggar all aktivitet. Därmed vet du alltid vilka fjärrfiler som har hämtats till datorn och kan kontrollera att filer som skapats eller uppdaterats lokalt synkroniseras korrekt med servern.</p>
@@ -182,19 +179,13 @@ Nextcloud.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Anteckning</p>
-<p>When using a third-party WebDAV client (including your operating system’s
-built-in client), you should use an application password for login rather than your
-regular password. In addition to improved security, this <a class="reference external" href="https://github.com/nextcloud/server/issues/32729#issuecomment-1556667151">increases performance significantly</a>. To
-configure an application password, log in to the Nextcloud Web interface, click your avatar,
-and choose <em>Personal settings</em>. Then choose <em>Security</em> in the left
-sidebar and scroll to the very bottom. There you can create an app password (which can
-also be revoked in the future without changing your main user password).</p>
+<p>När du använder en WebDAV-klient från tredje part, även en som är inbyggd i operativsystemet, bör du logga in med ett applösenord i stället för ditt vanliga lösenord. Det förbättrar säkerheten och <a class="reference external" href="https://github.com/nextcloud/server/issues/32729#issuecomment-1556667151">ökar dessutom prestandan avsevärt</a>. Logga in i Nextclouds webbgränssnitt och klicka på din avatar. Välj <em>Personliga inställningar</em> och sedan <em>Säkerhet</em> i det vänstra sidofältet. Längst ned kan du skapa ett applösenord. Det kan återkallas senare utan att du behöver ändra ditt vanliga lösenord.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Anteckning</p>
 <p>I följande exempel ska du ersätta <strong>example.com/nextcloud</strong> med URL:en till din Nextcloud-server. Utelämna mappsökvägen om installationen finns i domänens rot. Ersätt <strong>USERNAME</strong> med användarnamnet för den användare som ansluter.</p>
-<p>You can find the WebDAV URL in <strong>Files settings</strong> under <strong>WebDAV</strong> in your Nextcloud account.</p>
-<img alt="Nextcloud Files settings panel showing the personal WebDAV URL" src="../../_images/webdav_link.png" />
+<p>Du hittar WebDAV-URL:en i ditt Nextcloud-konto under <strong>Filerinställningar</strong> → <strong>WebDAV</strong>.</p>
+<img alt="Filerinställningarna i Nextcloud visar den personliga WebDAV-URL:en" src="../../_images/webdav_link.png" />
 </div>
 </section>
 <section id="accessing-files-using-linux">
@@ -202,8 +193,7 @@ also be revoked in the future without changing your main user password).</p>
 <p>Du kan komma åt filer i Linux-operativsystem med följande metoder.</p>
 <section id="nautilus-file-manager">
 <h3>Filhanteraren Nautilus<a class="headerlink" href="#nautilus-file-manager" title="Länk till denna rubrik"></a></h3>
-<p><strong>When you configure your Nextcloud account in the</strong> <a class="reference internal" href="../groupware/sync_gnome.html"><span class="doc">GNOME Control Center</span></a>, <strong>your files will automatically be mounted
-by Nautilus as a WebDAV share, unless you deselect file access</strong>.</p>
+<p><strong>När du konfigurerar ditt Nextcloud-konto i</strong> <a class="reference internal" href="../groupware/sync_gnome.html"><span class="doc">GNOME Kontrollcenter</span></a>, <strong>monteras filerna automatiskt i Nautilus som en WebDAV-delning, såvida du inte väljer bort filåtkomst.</strong>.</p>
 <p>Du kan också montera Nextcloud-filerna manuellt. Använd protokollet <code class="docutils literal notranslate"><span class="pre">davs://</span></code> för att ansluta filhanteraren Nautilus till Nextcloud-delningen:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">davs</span><span class="p">:</span><span class="o">//</span><span class="n">example</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">nextcloud</span><span class="o">/</span><span class="n">remote</span><span class="o">.</span><span class="n">php</span><span class="o">/</span><span class="n">dav</span><span class="o">/</span><span class="n">files</span><span class="o">/</span><span class="n">USERNAME</span><span class="o">/</span>
 </pre></div>
@@ -212,14 +202,14 @@ by Nautilus as a WebDAV share, unless you deselect file access</strong>.</p>
 <p class="admonition-title">Anteckning</p>
 <p>Om serveranslutningen inte är skyddad med HTTPS använder du <code class="docutils literal notranslate"><span class="pre">dav://</span></code> i stället för <code class="docutils literal notranslate"><span class="pre">davs://</span></code>:</p>
 </div>
-<img alt="GNOME Nautilus file manager Connect to Server dialog with a Nextcloud WebDAV address entered" src="../../_images/webdav_gnome3_nautilus.png" />
+<img alt="Dialogrutan Anslut till server i filhanteraren GNOME Nautilus med en WebDAV-adress till Nextcloud" src="../../_images/webdav_gnome3_nautilus.png" />
 <div class="admonition note">
 <p class="admonition-title">Anteckning</p>
 <p>Samma metod fungerar för andra filhanterare som använder GVFS, till exempel Caja i MATE och Nemo i Cinnamon.</p>
 </div>
 </section>
 <section id="accessing-files-with-kde-and-dolphin">
-<h3>Accessing files with KDE and Dolphin<a class="headerlink" href="#accessing-files-with-kde-and-dolphin" title="Länk till denna rubrik"></a></h3>
+<h3>Komma åt filer med KDE och Dolphin<a class="headerlink" href="#accessing-files-with-kde-and-dolphin" title="Länk till denna rubrik"></a></h3>
 <ol class="arabic simple">
 <li><p>Gå till Systeminställningar → Nätverk → Nätkonton</p></li>
 <li><p>Klicka på ”Lägg till konto …”</p></li>
@@ -228,8 +218,8 @@ by Nautilus as a WebDAV share, unless you deselect file access</strong>.</p>
 <li><p>Följ anvisningarna på skärmen för att logga in</p></li>
 <li><p>När du har loggat in ska du aktivera ”Lagring” i avsnittet ”Använd det här kontot för”</p></li>
 <li><p>Nu kan du komma åt filerna under ”Nätverk” i Dolphins sidofält</p></li>
-<li><p>(Optional) To add this location as a shortcut in the sidebar, right-click ”Nextcloud Storage”, then click ”Add to Places”</p></li>
-<li><p>(Optional) To customize the shortcut, right-click it in the sidebar, then click ”Edit…” and customize the icon and label</p></li>
+<li><p>(Valfritt) Lägg till platsen som ett bokmärke i sidofältet genom att högerklicka på ”Nextcloud Storage” och sedan klicka på ”Lägg till i Platser”</p></li>
+<li><p>(Valfritt) Anpassa bokmärket genom att högerklicka på det i sidofältet och välja ”Redigera …”. Ändra sedan ikonen och etiketten</p></li>
 </ol>
 </section>
 </section>
@@ -255,7 +245,7 @@ by Nautilus as a WebDAV share, unless you deselect file access</strong>.</p>
 </ol>
 <div class="admonition note">
 <p class="admonition-title">Anteckning</p>
-<p>If the davfs2 group doesn’t exist after installing the package, you may need to create it yourself and, possibly, adjust the davfs config file to use the group after you’ve created it.</p>
+<p>Om gruppen davfs2 saknas efter paketinstallationen kan du behöva skapa den själv och eventuellt ändra konfigurationsfilen för davfs så att gruppen används.</p>
 </div>
 <ol class="arabic">
 <li><p>Skapa sedan mappen <code class="docutils literal notranslate"><span class="pre">nextcloud</span></code> i hemkatalogen som monteringspunkt och mappen <code class="docutils literal notranslate"><span class="pre">.davfs2/</span></code> för den personliga konfigurationsfilen:</p>
@@ -332,13 +322,13 @@ for example
 <p>Så här kommer du åt filer via Finder i macOS:</p>
 <ol class="arabic">
 <li><p>Välj <strong>Gå &gt; Anslut till server …</strong> i Finders övre menyrad:</p>
-<img alt="macOS Go menu with Connect to Server option highlighted" src="../../_images/osx_webdav1.png" />
+<img alt="Gå-menyn i macOS med alternativet Anslut till server markerat" src="../../_images/osx_webdav1.png" />
 </li>
 <li><p>När fönstret <strong>Anslut till server …</strong> öppnas anger du Nextcloud-serverns WebDAV-adress i fältet <strong>Serveradress:</strong>, det vill säga:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">cloud</span><span class="o">.</span><span class="n">YOURDOMAIN</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">remote</span><span class="o">.</span><span class="n">php</span><span class="o">/</span><span class="n">dav</span><span class="o">/</span><span class="n">files</span><span class="o">/</span><span class="n">USERNAME</span><span class="o">/</span>
 </pre></div>
 </div>
-<img alt="macOS Connect to Server dialog with a Nextcloud WebDAV URL in the Server Address field" src="../../_images/osx_webdav2.png" />
+<img alt="Dialogrutan Anslut till server i macOS med en WebDAV-URL till Nextcloud i fältet Serveradress" src="../../_images/osx_webdav2.png" />
 </li>
 <li><p>Klicka på <strong>Anslut</strong>. WebDAV-servern bör visas på skrivbordet som en delad diskenhet.</p></li>
 </ol>
@@ -349,7 +339,7 @@ for example
 <p>Funktionen kräver en nätverksanslutning. Vill du lagra filerna offline använder du skrivbordsklienten för att synkronisera alla filer i Nextcloud till en eller flera mappar på den lokala hårddisken.</p>
 <div class="admonition note">
 <p class="admonition-title">Anteckning</p>
-<p>In Windows 10, Basic Authentication is allowed by default when HTTPS is enabled before mapping your drive.</p>
+<p>I Windows 10 är grundläggande autentisering tillåten som standard om HTTPS aktiveras innan nätverksenheten ansluts.</p>
 <p>I äldre Windows-versioner måste du tillåta grundläggande autentisering i Windows-registret:</p>
 <ul class="simple">
 <li><p>Starta <code class="docutils literal notranslate"><span class="pre">regedit</span></code> och gå till <code class="docutils literal notranslate"><span class="pre">HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WebClient\Parameters</span></code>.</p></li>
@@ -407,7 +397,7 @@ for example
 <p>För SSL-skyddade servrar markerar du <strong>Återanslut vid inloggning</strong> så att anslutningen finns kvar efter omstarter. Vill du ansluta till Nextcloud-servern som en annan användare markerar du <strong>Anslut med andra autentiseringsuppgifter</strong>.</p>
 </div>
 <figure class="align-default">
-<a class="reference internal image-reference" href="../../_images/explorer_webdav.png"><img alt="Windows Explorer Map Network Drive wizard with a Nextcloud WebDAV URL entered" src="../../_images/explorer_webdav.png" style="width: 487.20000000000005px; height: 358.40000000000003px;" />
+<a class="reference internal image-reference" href="../../_images/explorer_webdav.png"><img alt="Guiden Anslut nätverksenhet i Utforskaren i Windows med en WebDAV-URL till Nextcloud" src="../../_images/explorer_webdav.png" style="width: 487.20000000000005px; height: 358.40000000000003px;" />
 </a>
 </figure>
 </li>
@@ -451,8 +441,8 @@ for example
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>https://example.com/nextcloud/public.php/dav/files/$TOKEN
 </pre></div>
 </div>
-<p>in a WebDAV client, use <code class="docutils literal notranslate"><span class="pre">$TOKEN</span></code> as the share token. For example, with a share link <a class="reference external" href="https://example.com/s/kFy9Lek5sm928xP">https://example.com/s/kFy9Lek5sm928xP</a>, <code class="docutils literal notranslate"><span class="pre">kFy9Lek5sm928xP</span></code> will be the share token.</p>
-<p>If a password is set for the share then use <code class="docutils literal notranslate"><span class="pre">anonymous</span></code> as the username and the share password as the password.</p>
+<p>Använd <code class="docutils literal notranslate"><span class="pre">$TOKEN</span></code> som delningstoken i en WebDAV-klient. Om delningslänken till exempel är <a class="reference external" href="https://example.com/s/kFy9Lek5sm928xP">https://example.com/s/kFy9Lek5sm928xP</a> är <code class="docutils literal notranslate"><span class="pre">kFy9Lek5sm928xP</span></code> delningstoken.</p>
+<p>Om delningen är lösenordsskyddad anger du <code class="docutils literal notranslate"><span class="pre">anonymous</span></code> som användarnamn och delningens lösenord som lösenord.</p>
 <div class="admonition note">
 <p class="admonition-title">Anteckning</p>
 <p><strong>Inställningar</strong> → <strong>Administration</strong> → <strong>Delning</strong> → <strong>Tillåt användare på den här servern att skicka delningar till andra servrar</strong>. Alternativet tillåter också WebDAV-åtkomst till offentliga delningar och måste vara aktiverat för att funktionen ska fungera, utom när cURL används (se nedan).</p>
@@ -462,20 +452,12 @@ for example
 <h2>Kända problem<a class="headerlink" href="#known-problems" title="Länk till denna rubrik"></a></h2>
 <section id="id3">
 <h3>Problem<a class="headerlink" href="#id3" title="Länk till denna rubrik"></a></h3>
-<p>WebDAV access is very slow or times out.</p>
+<p>WebDAV-åtkomsten är mycket långsam eller tar timeout.</p>
 </section>
 <section id="id4">
 <h3>Lösning<a class="headerlink" href="#id4" title="Länk till denna rubrik"></a></h3>
-<p>When using a third-party WebDAV client (including your operating system’s built-in
-client), you should authenticate with an <strong>application password</strong> rather than your
-regular account password. Using a regular password carries a significant performance
-penalty because Nextcloud must perform additional work to verify it on every request.
-Using an application password removes this overhead and can improve transfer speeds
-substantially.</p>
-<p>To create an application password, log in to the Nextcloud web interface, click your
-avatar, choose <strong>Personal settings</strong>, then open the <strong>Security</strong> section in the left
-sidebar and scroll to the bottom. Create an app password there and use it in your
-WebDAV client instead of your main password.</p>
+<p>När du använder en WebDAV-klient från tredje part, även en som är inbyggd i operativsystemet, bör du autentisera dig med ett <strong>applösenord</strong> i stället för det vanliga kontolösenordet. Vanliga lösenord gör överföringen betydligt långsammare eftersom Nextcloud måste utföra extra arbete för att verifiera dem vid varje förfrågan. Ett applösenord tar bort den belastningen och kan öka överföringshastigheten avsevärt.</p>
+<p>Skapa ett applösenord genom att logga in i Nextclouds webbgränssnitt och klicka på din avatar. Välj <strong>Personliga inställningar</strong> och öppna sedan avsnittet <strong>Säkerhet</strong> i det vänstra sidofältet. Längst ned kan du skapa ett applösenord som du använder i WebDAV-klienten i stället för ditt vanliga lösenord.</p>
 </section>
 <section id="id5">
 <h3>Problem<a class="headerlink" href="#id5" title="Länk till denna rubrik"></a></h3>
@@ -500,15 +482,11 @@ WebDAV client instead of your main password.</p>
 </section>
 <section id="id8">
 <h3>Problem<a class="headerlink" href="#id8" title="Länk till denna rubrik"></a></h3>
-<p>Adding a WebDAV drive on Windows with the steps above does not display the correct
-available Nextcloud space and instead shows the size and free space of the C: drive.</p>
+<p>När du ansluter en WebDAV-enhet i Windows enligt anvisningarna ovan visas inte det tillgängliga utrymmet på Nextcloud-servern korrekt. I stället visas storleken och det lediga utrymmet på C:-enheten.</p>
 </section>
 <section id="answer">
 <h3>Svar<a class="headerlink" href="#answer" title="Länk till denna rubrik"></a></h3>
-<p>Unfortunately, this is a limitation of WebDAV itself, because it does not provide a
-way for the client to retrieve available free space from the server. Windows automatically
-falls back to the size and free space of the C: drive. There is no direct solution
-for this limitation.</p>
+<p>Detta är en begränsning i WebDAV-protokollet. Klienten kan inte hämta information om ledigt utrymme från servern. Windows visar därför automatiskt storleken och det lediga utrymmet på C:-enheten. Det finns ingen direkt lösning på begränsningen.</p>
 </section>
 <section id="id9">
 <h3>Problem<a class="headerlink" href="#id9" title="Länk till denna rubrik"></a></h3>
@@ -525,7 +503,7 @@ for this limitation.</p>
 <section id="id12">
 <h3>Lösning<a class="headerlink" href="#id12" title="Länk till denna rubrik"></a></h3>
 <ol class="arabic simple">
-<li><p>Access your Nextcloud instance in your preferred Web browser.</p></li>
+<li><p>Öppna Nextcloud-instansen i valfri webbläsare.</p></li>
 <li><p>Fortsätt tills certifikatfelet visas på webbläsarens statusrad.</p></li>
 <li><p>Visa certifikatet och välj sedan ”Kopiera till fil” på fliken Detaljer.</p></li>
 <li><p>Spara filen på skrivbordet med ett valfritt namn, till exempel <code class="docutils literal notranslate"><span class="pre">myNextcloud.pem</span></code>.</p></li>
@@ -613,13 +591,9 @@ for this limitation.</p>
 </section>
 <section id="accessing-files-using-winscp">
 <h2>Komma åt filer med WinSCP<a class="headerlink" href="#accessing-files-using-winscp" title="Länk till denna rubrik"></a></h2>
-<p><a class="reference external" href="https://winscp.net/eng/docs/introduction/">WinSCP</a> is a free, open-source SFTP,
-FTP, WebDAV, S3, and SCP client for Windows. Its main function is file transfer
-between a local and a remote computer. WinSCP also offers scripting and basic file
-management functionality.</p>
+<p><a class="reference external" href="https://winscp.net/eng/docs/introduction/">WinSCP</a> är en kostnadsfri klient med öppen källkod för SFTP, FTP, WebDAV, S3 och SCP i Windows. Den används främst för filöverföring mellan en lokal och en fjärransluten dator. WinSCP har även stöd för skript och grundläggande filhantering.</p>
 <p>Du kan <a class="reference external" href="https://winscp.net/eng/downloads.php/">hämta</a> den portabla versionen av WinSCP och köra den i Linux via <a class="reference external" href="https://wiki.winehq.org/Main_Page/">Wine</a>.</p>
-<p>To run WinSCP on Linux, install Wine through your distribution’s package manager,
-then run: <code class="docutils literal notranslate"><span class="pre">wine</span> <span class="pre">WinSCP.exe</span></code>.</p>
+<p>Installera Wine via distributionens pakethanterare för att köra WinSCP i Linux. Kör sedan: <code class="docutils literal notranslate"><span class="pre">wine</span> <span class="pre">WinSCP.exe</span></code>.</p>
 <p>Så här ansluter du till Nextcloud:</p>
 <ul class="simple">
 <li><p>Starta WinSCP</p></li>
@@ -640,8 +614,7 @@ then run: <code class="docutils literal notranslate"><span class="pre">wine</spa
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Anteckning</p>
-<p>If you use TOTP, use an app password. At the time of writing (2022-11-07),
-WinSCP does not support TOTP with Nextcloud.</p>
+<p>Om du använder TOTP ska du använda ett applösenord. När den här texten skrevs (2022-11-07) hade WinSCP inte stöd för TOTP med Nextcloud.</p>
 </div>
 </section>
 </section>
@@ -650,7 +623,7 @@ WinSCP does not support TOTP with Nextcloud.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="access_webgui.html" class="btn btn-neutral float-left" title="Accessing your files using the Nextcloud web interface" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Tillbaka</a>
+        <a href="access_webgui.html" class="btn btn-neutral float-left" title="Kom åt dina filer via Nextclouds webbgränssnitt" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Tillbaka</a>
         <a href="desktop_mobile_sync.html" class="btn btn-neutral float-right" title="Synkronisering med datorer och mobila enheter" accesskey="n" rel="next">Nästa <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

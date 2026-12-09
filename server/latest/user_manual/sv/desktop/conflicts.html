@@ -31,7 +31,7 @@
     <script src="../../_static/js/versions.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Sök" href="../search.html" />
-    <link rel="next" title="Command-line client" href="commandline.html" />
+    <link rel="next" title="Kommandoradsklient" href="commandline.html" />
     <link rel="prev" title="Uppdateringskanaler" href="updatechannel.html" />
    
   <meta name="robots" content="noindex, follow" />
@@ -73,19 +73,19 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../index.html">Introduktion till användarhandboken för Nextcloud 36</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../webinterface.html">The Nextcloud web interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../webinterface.html">Nextclouds webbgränssnitt</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../activity.html">Använda appen Aktivitet</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../ai_assistant.html">AI assistant</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ai_assistant.html">AI-assistenten</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../files/index.html">Filer och synkronisering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../groupware/index.html">Grupprogram</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../talk/index.html">Talk</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../collectives/index.html">Collectives</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="index.html">Desktop Client</a><ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Skrivbordsklient</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="installation.html">Installation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="usage.html">Using the Client</a></li>
-<li class="toctree-l2"><a class="reference internal" href="macosfileprovider.html">Using the macOS File Provider</a></li>
-<li class="toctree-l2"><a class="reference internal" href="client_features.html">Client features</a></li>
-<li class="toctree-l2"><a class="reference internal" href="advanced_configuration.html">Advanced configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html">Använda klienten</a></li>
+<li class="toctree-l2"><a class="reference internal" href="macosfileprovider.html">Använda Filprovider i macOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="client_features.html">Klientfunktioner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="advanced_configuration.html">Avancerad konfiguration</a></li>
 <li class="toctree-l2"><a class="reference internal" href="autoupdate.html">Den automatiska uppdateraren</a></li>
 <li class="toctree-l2"><a class="reference internal" href="updatechannel.html">Uppdateringskanaler</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Konflikter</a><ul>
@@ -94,13 +94,13 @@
 <li class="toctree-l3"><a class="reference internal" href="#uploading-conflicts-experimental">Uppladdning av konfliktfiler (experimentellt)</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="commandline.html">Command-line client</a></li>
+<li class="toctree-l2"><a class="reference internal" href="commandline.html">Kommandoradsklient</a></li>
 <li class="toctree-l2"><a class="reference internal" href="uninstallation.html">Avinstallation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="faq.html">Vanliga frågor</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../office_desktop_editors.html">Nextcloud Office Desktop</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../userpreferences.html">Hantera dina inställningar</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../userpreferences.html">Ange dina inställningar</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../universal_access.html">Universell åtkomst</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../user_2fa.html">Använda tvåfaktorsautentisering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../session_management.html">Hantera anslutna webbläsare och enheter</a></li>
@@ -120,7 +120,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../contents.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="index.html">Desktop Client</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Skrivbordsklient</a></li>
       <li class="breadcrumb-item active">Konflikter</li>
       <li class="wy-breadcrumbs-aside">
               <a href="https://github.com/nextcloud/documentation/edit/master/user_manual/desktop/conflicts.rst" class="fa fa-github"> Editera på GitHub</a>
@@ -139,26 +139,21 @@
 </section>
 <section id="example">
 <h2>Exempel<a class="headerlink" href="#example" title="Länk till denna rubrik"></a></h2>
-<p>Imagine there is a file called <code class="docutils literal notranslate"><span class="pre">mydata.txt</span></code> in your synchronized folder. It has
-not changed for a while and contains the text ”contents” locally and remotely.
-Now, nearly at the same time you update it locally to say ”local contents” while
-the file on the server gets updated to contain ”remote contents” by someone else.</p>
+<p>Tänk dig att det finns en fil som heter <code class="docutils literal notranslate"><span class="pre">mydata.txt</span></code> i din synkroniserade mapp. Den har inte ändrats på ett tag och innehåller texten ”innehåll” både lokalt och på servern. Nu uppdaterar du den lokala filen så att den innehåller ”lokalt innehåll”, nästan samtidigt som någon annan uppdaterar filen på servern så att den innehåller ”innehåll från servern”.</p>
 <p>När skrivbordsklienten försöker ladda upp dina lokala ändringar upptäcker den att även versionen på servern har ändrats. En konflikt skapas och du får nu två filer på den lokala datorn:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">mydata.txt</span></code> med innehållet ”serverinnehåll”</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mydata.txt</span></code> med innehållet ”innehåll från servern”</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">mydata</span> <span class="pre">(konfliktkopia</span> <span class="pre">2018-04-10</span> <span class="pre">093612).txt</span></code> med innehållet ”lokalt innehåll”</p></li>
 </ul>
 <p>I den här situationen innehåller filen <code class="docutils literal notranslate"><span class="pre">mydata.txt</span></code> ändringarna från servern (och fortsätter att uppdateras när fler ändringar görs där), men dina lokala ändringar har inte skickats till servern (om inte servern har aktiverat uppladdning av konfliktfiler, se nedan).</p>
 <p>Skrivbordsklienten meddelar dig om situationen genom systemaviseringar, ikonen i systemfältet och en gul markering för ”olösta konflikter” i fönstret med kontoinställningar. Om du klickar på markeringen visas en lista över de olösta konflikterna. Om du klickar på en konflikt öppnas ett filhanterarfönster som visar den berörda filen.</p>
-<p>Lös konflikten genom att öppna båda filerna, jämföra skillnaderna och vid behov kopiera dina lokala ändringar från filen med ”konfliktkopia” i namnet till ursprungsfilen. I det här exemplet kan du ändra <code class="docutils literal notranslate"><span class="pre">mydata.txt</span></code> så att den innehåller ”lokalt innehåll och serverinnehåll” och sedan ta bort filen med ”konfliktkopia” i namnet. Därefter är konflikten löst.</p>
+<p>Lös konflikten genom att öppna båda filerna, jämföra skillnaderna och vid behov kopiera dina lokala ändringar från filen med ”konfliktkopia” i namnet till ursprungsfilen. I det här exemplet kan du ändra <code class="docutils literal notranslate"><span class="pre">mydata.txt</span></code> så att den innehåller ”lokalt innehåll och innehåll från servern” och sedan ta bort filen med ”konfliktkopia” i namnet. Därefter är konflikten löst.</p>
 </section>
 <section id="uploading-conflicts-experimental">
 <h2>Uppladdning av konfliktfiler (experimentellt)<a class="headerlink" href="#uploading-conflicts-experimental" title="Länk till denna rubrik"></a></h2>
 <p>Som standard laddas konfliktfilen inte upp till servern. Det är filen med ”konfliktkopia” i namnet som innehåller dina motstridiga lokala ändringar. Tanken är att du som har gjort ändringarna är bäst lämpad att lösa konflikten och att det kan skapa förvirring om konflikten visas för andra användare.</p>
 <p>I vissa situationer är det dock lämpligt att ladda upp de motstridiga ändringarna, så att det lokala arbetet blir synligt även om konflikten inte kan lösas omedelbart.</p>
-<p>The server can enable conflict uploads. To override the server setting, use
-<code class="docutils literal notranslate"><span class="pre">OWNCLOUD_UPLOAD_CONFLICT_FILES=1</span></code> to enable uploads or <code class="docutils literal notranslate"><span class="pre">OWNCLOUD_UPLOAD_CONFLICT_FILES=0</span></code> to disable them.
-See <a class="reference internal" href="advanced_configuration.html#desktop-environment-variables"><span class="std std-ref">Environment variables</span></a> for how to apply environment variables.</p>
+<p>Servern kan aktivera uppladdning av konfliktkopior. Om du vill åsidosätta serverinställningen använder du <code class="docutils literal notranslate"><span class="pre">OWNCLOUD_UPLOAD_CONFLICT_FILES=1</span></code> för att aktivera uppladdning eller <code class="docutils literal notranslate"><span class="pre">OWNCLOUD_UPLOAD_CONFLICT_FILES=0</span></code> för att inaktivera den. Läs <a class="reference internal" href="advanced_configuration.html#desktop-environment-variables"><span class="std std-ref">Miljövariabler</span></a> om hur du anger miljövariabler.</p>
 </section>
 </section>
 
@@ -167,7 +162,7 @@ See <a class="reference internal" href="advanced_configuration.html#desktop-envi
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="updatechannel.html" class="btn btn-neutral float-left" title="Uppdateringskanaler" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Tillbaka</a>
-        <a href="commandline.html" class="btn btn-neutral float-right" title="Command-line client" accesskey="n" rel="next">Nästa <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="commandline.html" class="btn btn-neutral float-right" title="Kommandoradsklient" accesskey="n" rel="next">Nästa <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
