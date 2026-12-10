@@ -70,6 +70,27 @@ That would sync the translations for the branches (``main`` and ``master`` are a
 * develop
 * stable
 
+Languages maintained in the repository ``.tx/keep-languages``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The bot replaces the files in :file:`l10n` with the translations from Transifex, and removes the files of a language that Transifex does not deliver.
+If you maintain a language in the repository yourself, list it in a file ``.tx/keep-languages`` with one language code per line::
+
+    de
+    de_DE
+
+The bot then leaves :file:`l10n/<lang>.js` and :file:`l10n/<lang>.json` of these languages as they are in the repository.
+For ExApps the same applies to :file:`translationfiles/<lang>/*.po`. All other languages are synced as before.
+
+* Use the code from the file name in :file:`l10n`, so ``nb`` and not ``nb_NO``.
+* The file is read from each branch, so a branch without it is synced as before.
+* Lines that are not a language code, like comments and empty lines, are skipped.
+* A listed language that has no file in the repository ends up without one, the translation from Transifex is not added.
+
+.. note::
+
+    The listed languages can still be translated on Transifex. Those translations are not shipped with your app.
+
 Excluding files ``.l10nignore``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
