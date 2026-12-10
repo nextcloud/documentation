@@ -40,6 +40,13 @@ For best performance, stability and functionality we have documented some recomm
 |                  | - **8.5** (*recommended*)                                             |
 |                  | - 8.6                                                                 |
 +------------------+-----------------------------------------------------------------------+
+| Cache / locking  | - **Redis Open Source 4.0+** (minimum)                                |
+| (optional)       |   latest stable release (currently 8.x) tested for distributed cache  |
+|                  |   and file locking                                                    |
+|                  | - **Valkey 8** (tested as a Redis-compatible backend)                 |
+|                  | - APCu for local memory cache                                         |
+|                  | - See :doc:`../configuration_server/caching_configuration`            |
++------------------+-----------------------------------------------------------------------+
 
 See :doc:`source_installation` for minimum PHP-modules and additional software for installing Nextcloud.
 
