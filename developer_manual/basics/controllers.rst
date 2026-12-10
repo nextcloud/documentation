@@ -983,6 +983,8 @@ A controller method that turns off all checks would look like this:
         }
     }
 
+.. _controller-rate-limiting:
+
 Rate limiting
 ^^^^^^^^^^^^^
 
