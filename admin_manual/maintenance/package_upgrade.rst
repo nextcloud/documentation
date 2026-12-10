@@ -53,6 +53,19 @@ manually too by issuing the command:
 
 ``sudo snap refresh nextcloud``
 
+.. note::
+
+   The default ``latest/stable`` channel follows supported major upgrades
+   automatically; ``stable`` is the risk level, not a major-version track.
+   If you deliberately follow a major-version channel such as ``32/stable``,
+   ``snap refresh`` alone only updates within that major version. Move to the
+   next major channel explicitly::
+
+      sudo snap refresh nextcloud --channel=<target-major>/stable
+
+   Do not skip major versions. Choose the target channel from the
+   `release strategy <https://github.com/nextcloud-snap/nextcloud-snap/wiki/Release-strategy>`_.
+
 If the upgrade fails you can easily revert to the last working version by issuing the command:
 
 ``sudo snap revert nextcloud``
