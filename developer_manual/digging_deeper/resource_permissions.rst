@@ -347,13 +347,15 @@ Checking a resource
 ^^^^^^^^^^^^^^^^^^^
 
 Ask ``\NCU\Resource\Permission\IPermissionManager`` which permissions are left
-for the actor. Pass only the resource and the server asks your resource type
-for the access of the actor:
+for the actor. Wrap the resource in a ``\NCU\Resource\Permission\ResourceAccess``
+without access entries and the server asks your resource type for the access
+of the actor:
 
 .. code-block:: php
 
     use NCU\Resource\Permission\CorePermission;
     use NCU\Resource\Permission\IPermissionManager;
+    use NCU\Resource\Permission\ResourceAccess;
     use NCU\Resource\ResourceReference;
     use OCP\Actor\Principal;
 
@@ -363,7 +365,7 @@ for the access of the actor:
         Principal::user($table->getOwnership()),
     );
 
-    $permissions = $this->permissionManager->check($actor, $resource);
+    $permissions = $this->permissionManager->check($actor, ResourceAccess::entries($resource));
     if (!$permissions->isAllowed(CorePermission::Update)) {
         // No access, not granted or not allowed by another app
     }
@@ -373,12 +375,12 @@ so it can be used directly. If the actor has no access to the resource, no
 permission is allowed.
 
 If your app has already loaded the access, for example the shares of the
-tables it is about to list, pass the entries as third argument. The resource
-type is then not asked:
+tables it is about to list, pass the entries to ``ResourceAccess::entries()``.
+The resource type is then not asked:
 
 .. code-block:: php
 
-    $permissions = $this->permissionManager->check($actor, $resource, $entries);
+    $permissions = $this->permissionManager->check($actor, ResourceAccess::entries($resource, $entries));
 
 .. list-table::
    :header-rows: 1
@@ -405,11 +407,9 @@ actor is the same for all of them. The result is keyed by
 
 .. code-block:: php
 
-    use NCU\Resource\Permission\ResourceAccess;
-
     $accesses = [];
     foreach ($rows as $row) {
-        $accesses[] = new ResourceAccess(
+        $accesses[] = ResourceAccess::entries(
             new ResourceReference(RowResourceType::ID, (string)$row->getId()),
         );
     }
@@ -420,8 +420,8 @@ actor is the same for all of them. The result is keyed by
             ->isAllowed(CorePermission::Delete);
     }
 
-A ``ResourceAccess`` takes the access entries as optional second argument,
-with the same meaning as for ``check``. Every resource type is asked once for
+``ResourceAccess::entries()`` takes the access entries as optional second
+argument, with the same meaning as for ``check``. Every resource type is asked once for
 all its resources that were passed without entries.
 
 ``check`` and ``checkAll`` throw an ``InvalidArgumentException`` if a resource
@@ -455,7 +455,8 @@ ID of the resource and call ``check`` or ``checkAll`` without access entries:
 .. code-block:: php
 
     $resource = new ResourceReference('tables:table', $tableId);
-    if (!$this->permissionManager->check($actor, $resource)->isAllowed(CorePermission::Read)) {
+    $permissions = $this->permissionManager->check($actor, ResourceAccess::entries($resource));
+    if (!$permissions->isAllowed(CorePermission::Read)) {
         // The actor has no access to the table or reading is restricted
     }
 
@@ -535,13 +536,17 @@ Things to know:
 
 * The provider is called for resources of every type. Return nothing for
   resources you have no rules for.
-* The provider is only called for resources the actor has access to. The
-  access entries of every ``ResourceAccess`` are set.
+* The provider is only called for resources the actor has access to. Every
+  ``ResourceAccess`` has either its access entries (``$access->entries``) or
+  the permissions of the actor merged into one list
+  (``$access->aggregatedPermissionIds``) set, never both. Do not rely on the
+  access entries being known.
 * A restriction is a list of permission IDs. Restricting a core permission
   also restricts every permission that is a kind of it. Unknown IDs are
   ignored.
 * To allow only some core permissions, restrict the others.
-  ``CorePermission::cases()`` gives you all of them.
+  ``CorePermission::cases()`` gives you all of them as enum cases, their
+  ``value`` is the permission ID.
 * Load your data for the whole batch at once where possible, a listing can
   contain hundreds of resources.
 * Whether the owner of a resource, administrators or system actors are exempt
@@ -556,30 +561,39 @@ Restricting one recipient
 
 ``Restriction::forResource`` restricts permissions however the actor has
 access. ``Restriction::forRecipient`` restricts only the access the actor has
-through one recipient, that is through one of the access entries:
+through one recipient, that is through one of the access entries.
+
+Return the restriction for every recipient it may apply to, based on your own
+data. A restriction for a recipient the actor has no access through has no
+effect. Do not look the recipients up in ``$access->entries``: they are not
+set when the owning app passes merged permissions, and the restriction would
+be lost.
 
 .. code-block:: php
 
     use NCU\Resource\Permission\AccessEntry;
+    use OCP\Actor\PrincipalType;
+
+    if ($actor->principal->type !== PrincipalType::User) {
+        return;
+    }
+
+    // Teams in which the user is a visitor, loaded once for the whole batch
+    $teamIds = $this->teamService->getTeamsWithVisitor($actor->principal->id);
 
     foreach ($accesses as $access) {
-        foreach ($access->entries as $entry) {
-            if ($entry->recipientKind !== AccessEntry::RECIPIENT_TEAM) {
-                continue;
-            }
-            if ($this->isVisitor($actor, $entry->recipientId)) {
-                yield Restriction::forRecipient(
-                    $access->resource,
-                    $entry->recipientKind,
-                    $entry->recipientId,
-                    [
-                        CorePermission::Update->value,
-                        CorePermission::Create->value,
-                        CorePermission::Delete->value,
-                        CorePermission::Share->value,
-                    ],
-                );
-            }
+        foreach ($teamIds as $teamId) {
+            yield Restriction::forRecipient(
+                $access->resource,
+                AccessEntry::RECIPIENT_TEAM,
+                $teamId,
+                [
+                    CorePermission::Update->value,
+                    CorePermission::Create->value,
+                    CorePermission::Delete->value,
+                    CorePermission::Share->value,
+                ],
+            );
         }
     }
 
