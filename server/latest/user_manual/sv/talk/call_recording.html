@@ -31,7 +31,7 @@
     <script src="../../_static/js/versions.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Sök" href="../search.html" />
-    <link rel="next" title="Call from anywhere" href="call_from_anywhere.html" />
+    <link rel="next" title="Ring var du än befinner dig" href="call_from_anywhere.html" />
     <link rel="prev" title="Transkribering och översättning" href="call_transcription.html" />
    
   <meta name="robots" content="noindex, follow" />
@@ -73,19 +73,19 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../index.html">Introduktion till användarhandboken för Nextcloud 36</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../webinterface.html">The Nextcloud web interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../webinterface.html">Nextclouds webbgränssnitt</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../activity.html">Använda appen Aktivitet</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../ai_assistant.html">AI assistant</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ai_assistant.html">AI-assistenten</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../files/index.html">Filer och synkronisering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../groupware/index.html">Grupprogram</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Talk</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="chat_index.html">Chatt</a></li>
 <li class="toctree-l2"><a class="reference internal" href="conversation_index.html">Samtal</a></li>
-<li class="toctree-l2"><a class="reference internal" href="call_index.html">Samtal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="call_index.html">Samtalsfunktioner</a></li>
 <li class="toctree-l2"><a class="reference internal" href="federation_index.html">Federering</a></li>
-<li class="toctree-l2"><a class="reference internal" href="integrations_index.html">Integrations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="integrations_index.html">Integrationer</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="moderator_index.html">För moderatorer</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="webinar.html">Webbseminarium och lobby</a></li>
+<li class="toctree-l3"><a class="reference internal" href="webinar.html">Webbseminarium och väntrum</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Samtalsinspelning</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#manage-a-recording">Hantera en inspelning</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#recording-consent">Samtycke till inspelning</a></li>
@@ -100,9 +100,9 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../collectives/index.html">Collectives</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../desktop/index.html">Desktop Client</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../desktop/index.html">Skrivbordsklient</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../office_desktop_editors.html">Nextcloud Office Desktop</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../userpreferences.html">Hantera dina inställningar</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../userpreferences.html">Ange dina inställningar</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../universal_access.html">Universell åtkomst</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../user_2fa.html">Använda tvåfaktorsautentisering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../session_management.html">Hantera anslutna webbläsare och enheter</a></li>
@@ -123,7 +123,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../contents.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="index.html">Talk</a></li>
-          <li class="breadcrumb-item"><a href="call_index.html">Samtal</a></li>
+          <li class="breadcrumb-item"><a href="call_index.html">Samtalsfunktioner</a></li>
       <li class="breadcrumb-item active">Samtalsinspelning</li>
       <li class="wy-breadcrumbs-aside">
               <a href="https://github.com/nextcloud/documentation/edit/master/user_manual/talk/call_recording.rst" class="fa fa-github"> Editera på GitHub</a>
@@ -139,34 +139,34 @@
 <p>Med inspelningsfunktionen kan du:</p>
 <ul class="simple">
 <li><p>Starta och stoppa inspelningar under ett samtal.</p></li>
-<li><p>Spela in talarens video- och ljudström samt skärmdelningen.</p></li>
-<li><p>Öppna, dela och hämta inspelade filer för framtida referens eller distribution.</p></li>
+<li><p>Spela in video och ljud från talaren samt skärmdelningen.</p></li>
+<li><p>Öppna, dela och hämta inspelade filer för framtida bruk eller spridning.</p></li>
 </ul>
 <p>För att aktivera funktionen måste systemadministratören konfigurera inspelningsservern.</p>
 <section id="manage-a-recording">
 <h2>Hantera en inspelning<a class="headerlink" href="#manage-a-recording" title="Länk till denna rubrik"></a></h2>
 <p>Samtalets moderator kan starta en inspelning samtidigt som samtalet startas eller när som helst under samtalet:</p>
 <ul class="simple">
-<li><p><strong>Before the call</strong>: tick the checkbox ”Start recording immediately with the call” in the ”Check devices” dialog, then click on ”Start call”.</p></li>
+<li><p><strong>Före samtalet</strong>: markera kryssrutan ”Starta inspelning direkt när samtalet börjar” i dialogrutan ”Kontrollera enheter” och klicka sedan på ”Starta samtal”.</p></li>
 <li><p><strong>Under samtalet</strong>: öppna menyn i det övre fältet och klicka sedan på ”Starta inspelning”.</p></li>
 </ul>
-<a class="reference internal image-reference" href="../../_images/start-recording-before-call.png"><img alt="Talk Check devices dialog showing start recording option before joining a call" src="../../_images/start-recording-before-call.png" style="width: 400px;" />
+<a class="reference internal image-reference" href="../../_images/start-recording-before-call.png"><img alt="Talks dialogruta ”Kontrollera enheter” med alternativet att starta inspelningen innan du ansluter till ett samtal" src="../../_images/start-recording-before-call.png" style="width: 400px;" />
 </a>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<a class="reference internal image-reference" href="../../_images/start-recording-in-call.png"><img alt="Talk in-call top bar menu showing Start recording option" src="../../_images/start-recording-in-call.png" style="width: 300px;" />
+<a class="reference internal image-reference" href="../../_images/start-recording-in-call.png"><img alt="Talks meny i det övre fältet under ett samtal med alternativet Starta inspelning" src="../../_images/start-recording-in-call.png" style="width: 300px;" />
 </a>
 <p>Inspelningen startar inom kort och en röd indikator visas bredvid samtalstiden. Du kan stoppa inspelningen när som helst medan samtalet pågår genom att klicka på indikatorn och välja ”Stoppa inspelning”, eller genom att använda samma åtgärd i menyn i det övre fältet. Om du inte stoppar inspelningen manuellt avslutas den automatiskt när samtalet avslutas.</p>
-<a class="reference internal image-reference" href="../../_images/stop-recording.png"><img alt="Talk active call with red recording indicator and stop recording option" src="../../_images/stop-recording.png" style="width: 500px;" />
+<a class="reference internal image-reference" href="../../_images/stop-recording.png"><img alt="Aktivt Talk-samtal med röd inspelningsindikator och ett alternativ för att stoppa inspelningen" src="../../_images/stop-recording.png" style="width: 500px;" />
 </a>
-<p>After stopping a recording, the server will take a few seconds to prepare and save the recorded file. The moderator, who started the recording, receives a notification when the file is uploaded. From there, it can be shared in the chat.</p>
-<a class="reference internal image-reference" href="../../_images/share-recording-notification.png"><img alt="Talk notification that a call recording is ready to share" src="../../_images/share-recording-notification.png" style="width: 300px;" />
+<p>När inspelningen har stoppats behöver servern några sekunder på sig att förbereda och spara filen. Moderatorn som startade inspelningen får en avisering när filen har överförts. Därefter kan inspelningen delas i chatten.</p>
+<a class="reference internal image-reference" href="../../_images/share-recording-notification.png"><img alt="Talk-avisering om att en samtalsinspelning är klar att delas" src="../../_images/share-recording-notification.png" style="width: 300px;" />
 </a>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<a class="reference internal image-reference" href="../../_images/shared-recordings.png"><img alt="Talk chat showing a shared call recording file" src="../../_images/shared-recordings.png" style="width: 400px;" />
+<a class="reference internal image-reference" href="../../_images/shared-recordings.png"><img alt="Talk-chatt med en delad samtalsinspelning" src="../../_images/shared-recordings.png" style="width: 400px;" />
 </a>
 </section>
 <section id="recording-consent">
@@ -177,11 +177,10 @@
 <li><p>Aktivera obligatoriskt samtycke i hela systemet, så att samtycke krävs för alla samtal.</p></li>
 <li><p>Låta moderatorer konfigurera alternativet separat för varje samtal. Moderatorerna kan då öppna samtalsinställningarna och konfigurera alternativet:</p></li>
 </ul>
-<a class="reference internal image-reference" href="../../_images/enable-recording-consent.png"><img alt="Talk admin settings for enabling recording consent requirement" src="../../_images/enable-recording-consent.png" style="width: 500px;" />
+<a class="reference internal image-reference" href="../../_images/enable-recording-consent.png"><img alt="Talks administratörsinställningar för att aktivera krav på samtycke till inspelning" src="../../_images/enable-recording-consent.png" style="width: 500px;" />
 </a>
-<p>If recording consent is enabled, every participant, including moderators, will see a highlighted section in the ”Check devices” dialog before joining a call.
-This section informs participants that the call may be recorded. To give explicit consent for recording, participants must check the box. If they do not give consent, they will not be allowed to join the call.</p>
-<a class="reference internal image-reference" href="../../_images/give-recording-consent-checked.png"><img alt="Talk recording consent dialog with checkbox to accept recording" src="../../_images/give-recording-consent-checked.png" style="width: 500px;" />
+<p>Om samtycke till inspelning är aktiverat visas ett markerat avsnitt i dialogrutan ”Kontrollera enheter” för alla deltagare, inklusive moderatorer, innan de ansluter till ett samtal. Avsnittet informerar deltagarna om att samtalet kan spelas in. Deltagarna måste markera kryssrutan för att uttryckligen samtycka till inspelningen. De som inte samtycker får inte ansluta till samtalet.</p>
+<a class="reference internal image-reference" href="../../_images/give-recording-consent-checked.png"><img alt="Talk-dialogruta för samtycke till inspelning med kryssruta för att godkänna inspelningen" src="../../_images/give-recording-consent-checked.png" style="width: 500px;" />
 </a>
 <p>När ett samtal har avslutats bearbetas inspelningen och sparas i chatten som en delad fil. Deltagarna kan spela upp den direkt från chatten eller hämta den från samtalets delade objekt.</p>
 </section>
@@ -192,7 +191,7 @@ This section informs participants that the call may be recorded. To give explici
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="call_transcription.html" class="btn btn-neutral float-left" title="Transkribering och översättning" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Tillbaka</a>
-        <a href="call_from_anywhere.html" class="btn btn-neutral float-right" title="Call from anywhere" accesskey="n" rel="next">Nästa <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="call_from_anywhere.html" class="btn btn-neutral float-right" title="Ring var du än befinner dig" accesskey="n" rel="next">Nästa <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

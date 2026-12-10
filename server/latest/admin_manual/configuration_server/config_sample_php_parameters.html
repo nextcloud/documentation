@@ -3680,7 +3680,7 @@ does not verify the server cert except <code class="docutils literal notranslate
 </section>
 <section id="sqlite-journal-mode">
 <h3>sqlite.journal_mode<a class="headerlink" href="#sqlite-journal-mode" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'sqlite.journal_mode'</span> <span class="o">=&gt;</span> <span class="s1">'DELETE'</span><span class="p">,</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'sqlite.journal_mode'</span> <span class="o">=&gt;</span> <span class="s1">'WAL'</span><span class="p">,</span>
 </pre></div>
 </div>
 <p>SQLite3 journal mode can be specified using this configuration parameter -
@@ -3695,6 +3695,11 @@ can be <code class="docutils literal notranslate"><span class="pre">'WAL'</span>
 another connection to clear before giving up with a “database is locked”
 error. See <a class="reference external" href="https://www.sqlite.org/pragma.html#pragma_busy_timeout">https://www.sqlite.org/pragma.html#pragma_busy_timeout</a> for
 more details.</p>
+<p>With the journal mode <code class="docutils literal notranslate"><span class="pre">'WAL'</span></code>, starting a transaction also waits for the write
+lock for up to this time and then starts without it.</p>
+<p>A transaction without the write lock doesn’t wait again if it has read something
+before. Its first write fails right away if another connection is writing, or has
+written since in the journal mode <code class="docutils literal notranslate"><span class="pre">'WAL'</span></code>.</p>
 </section>
 <section id="mysql-utf8mb4">
 <h3>mysql.utf8mb4<a class="headerlink" href="#mysql-utf8mb4" title="Link to this heading"></a></h3>
@@ -4650,38 +4655,39 @@ Restricts the IP addresses able to make requests on the <code class="docutils li
 </section>
 <section id="lexicon-default-userconfig">
 <h3>lexicon.default.userconfig<a class="headerlink" href="#lexicon-default-userconfig" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'lexicon.default.userconfig'</span> <span class="o">=&gt;</span> <span class="p">[],</span>
-</pre></div>
-</div>
-<p>Set server-wide default values for user config keys managed by the Config
-Lexicon. These defaults are used when the user has not explicitly set a value.</p>
-<p>The structure mirrors the app config lexicon: <code class="docutils literal notranslate"><span class="pre">appId</span> <span class="pre">=&gt;</span> <span class="pre">[</span> <span class="pre">configKey</span> <span class="pre">=&gt;</span> <span class="pre">value</span> <span class="pre">]</span></code>.</p>
-<p>Example:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'lexicon.default.userconfig'</span> <span class="o">=&gt;</span> <span class="p">[</span>
-    <span class="s1">'files'</span> <span class="o">=&gt;</span> <span class="p">[</span>
-        <span class="s1">'show_hidden'</span> <span class="o">=&gt;</span> <span class="s1">'false'</span><span class="p">,</span>
+        <span class="s1">'viewer'</span> <span class="o">=&gt;</span> <span class="p">[</span>
+            <span class="s1">'slideshow_delay'</span> <span class="o">=&gt;</span> <span class="mi">10</span><span class="p">,</span>
+        <span class="p">],</span>
     <span class="p">],</span>
-<span class="p">],</span>
 </pre></div>
 </div>
+<p>Set default values for user config keys that an app declares in its
+config lexicon. Only keys declared in the app’s lexicon are affected.</p>
+<p>The default is used when reading a single key and the user has not
+stored a value for it.</p>
+<p>Use native PHP types matching the lexicon entry (<code class="docutils literal notranslate"><span class="pre">true</span></code>, <code class="docutils literal notranslate"><span class="pre">10</span></code>),
+not quoted strings. Values are cast without validation, so <code class="docutils literal notranslate"><span class="pre">'false'</span></code>
+for a boolean entry is read as <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p>
+<p>Format: <code class="docutils literal notranslate"><span class="pre">'&lt;appId&gt;'</span> <span class="pre">=&gt;</span> <span class="pre">['&lt;configKey&gt;'</span> <span class="pre">=&gt;</span> <span class="pre">&lt;value&gt;]</span></code></p>
 <p>Defaults to <code class="docutils literal notranslate"><span class="pre">[]</span></code></p>
 </section>
 <section id="lexicon-default-userconfig-enforced">
 <h3>lexicon.default.userconfig.enforced<a class="headerlink" href="#lexicon-default-userconfig-enforced" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'lexicon.default.userconfig.enforced'</span> <span class="o">=&gt;</span> <span class="p">[],</span>
-</pre></div>
-</div>
-<p>Enforce server-wide values for user config keys managed by the Config
-Lexicon. Users cannot override enforced values. The structure is the same
-as <code class="docutils literal notranslate"><span class="pre">lexicon.default.userconfig</span></code>.</p>
-<p>Example:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'lexicon.default.userconfig.enforced'</span> <span class="o">=&gt;</span> <span class="p">[</span>
-    <span class="s1">'files'</span> <span class="o">=&gt;</span> <span class="p">[</span>
-        <span class="s1">'show_hidden'</span> <span class="o">=&gt;</span> <span class="s1">'false'</span><span class="p">,</span>
+        <span class="s1">'viewer'</span> <span class="o">=&gt;</span> <span class="p">[</span>
+            <span class="s1">'slideshow_delay'</span> <span class="o">=&gt;</span> <span class="n">true</span><span class="p">,</span>
+        <span class="p">],</span>
     <span class="p">],</span>
-<span class="p">],</span>
 </pre></div>
 </div>
+<p>Enforce the defaults of user config keys that an app declares in its
+config lexicon. Only keys declared in the app’s lexicon are affected.</p>
+<p>When reading a single key, the value from <code class="docutils literal notranslate"><span class="pre">lexicon.default.userconfig</span></code>
+(or the lexicon’s own default) is returned and any value stored for the
+user is ignored, but not deleted. Attempts to change the value through
+the user config API are ignored.</p>
+<p>Format: <code class="docutils literal notranslate"><span class="pre">'&lt;appId&gt;'</span> <span class="pre">=&gt;</span> <span class="pre">['&lt;configKey&gt;'</span> <span class="pre">=&gt;</span> <span class="pre">true]</span></code></p>
 <p>Defaults to <code class="docutils literal notranslate"><span class="pre">[]</span></code></p>
 </section>
 </section>

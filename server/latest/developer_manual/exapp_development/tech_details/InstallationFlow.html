@@ -166,6 +166,12 @@ you can push the extended images to the registry in addition to the base one.</p
 <p class="admonition-title">Note</p>
 <p>The request to the <code class="docutils literal notranslate"><span class="pre">/heartbeat</span></code> endpoint is made without AppAPI authentication.</p>
 </div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If the deployment, including the heartbeat, has not finished after the deploy timeout (<code class="docutils literal notranslate"><span class="pre">deploy_timeout</span></code>,
+90 minutes by default), AppAPI marks it as failed, so an ExApp whose deployment was interrupted can be removed.
+It can be changed with <code class="docutils literal notranslate"><span class="pre">occ</span> <span class="pre">config:app:set</span> <span class="pre">app_api</span> <span class="pre">deploy_timeout</span> <span class="pre">--value</span> <span class="pre">90</span> <span class="pre">--type</span> <span class="pre">mixed</span></code>.</p>
+</div>
 </section>
 <section id="init">
 <h2>Init<a class="headerlink" href="#init" title="Link to this heading"></a></h2>
@@ -253,7 +259,7 @@ so the app should determine what is going on using the <code class="docutils lit
 
   <div role="contentinfo">
     <p>&#169; Copyright 2016-2026 Nextcloud GmbH and Nextcloud contributors.
-      <span class="lastupdated">Last updated on Nov 24, 2026.
+      <span class="lastupdated">Last updated on Dec 09, 2026.
       </span></p>
   </div>
 

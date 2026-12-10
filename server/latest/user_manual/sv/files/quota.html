@@ -31,7 +31,7 @@
     <script src="../../_static/js/versions.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Sök" href="../search.html" />
-    <link rel="next" title="System tags" href="tagging.html" />
+    <link rel="next" title="Systemtaggar" href="tagging.html" />
     <link rel="prev" title="Versionshantering" href="version_control.html" />
    
   <meta name="robots" content="noindex, follow" />
@@ -73,19 +73,19 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../index.html">Introduktion till användarhandboken för Nextcloud 36</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../webinterface.html">The Nextcloud web interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../webinterface.html">Nextclouds webbgränssnitt</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../activity.html">Använda appen Aktivitet</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../ai_assistant.html">AI assistant</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ai_assistant.html">AI-assistenten</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Filer och synkronisering</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="accessing.html">Komma åt dina filer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="accessing.html">Åtkomst till dina filer</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="managing.html">Hantera dina filer</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="deleted_file_management.html">Deleted files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="deleted_file_management.html">Borttagna filer</a></li>
 <li class="toctree-l3"><a class="reference internal" href="version_control.html">Versionshantering</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Lagringskvot</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#deleted-files-and-the-trash-bin">Deleted files and the trash bin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#deleted-files-and-the-trash-bin">Borttagna filer och papperskorgen</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="tagging.html">System tags</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tagging.html">Systemtaggar</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="collaboration.html">Delning och samarbete</a></li>
@@ -95,9 +95,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../groupware/index.html">Grupprogram</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../talk/index.html">Talk</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../collectives/index.html">Collectives</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../desktop/index.html">Desktop Client</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../desktop/index.html">Skrivbordsklient</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../office_desktop_editors.html">Nextcloud Office Desktop</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../userpreferences.html">Hantera dina inställningar</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../userpreferences.html">Ange dina inställningar</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../universal_access.html">Universell åtkomst</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../user_2fa.html">Använda tvåfaktorsautentisering</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../session_management.html">Hantera anslutna webbläsare och enheter</a></li>
@@ -131,43 +131,22 @@
              
   <section id="storage-quota">
 <h1>Lagringskvot<a class="headerlink" href="#storage-quota" title="Länk till denna rubrik"></a></h1>
-<p>Your Nextcloud administrator can set a storage quota for your account. Open
-your Personal settings page to see your quota and how much storage you have
-used.</p>
+<p>Din Nextcloud-administratör kan ange en lagringskvot för ditt konto. Öppna sidan Personliga inställningar för att se din kvot och hur mycket lagringsutrymme du har använt.</p>
 <figure class="align-default">
-<img alt="Storage quota indicator on the Personal page" src="../../_images/quota1.png" />
+<img alt="Indikator för lagringskvot på sidan Personligt" src="../../_images/quota1.png" />
 </figure>
 <p>Det kan vara bra att känna till hur kvoten beräknas.</p>
-<p>Metadata such as thumbnails, temporary files, caches, and encryption keys can
-use disk space without counting against your user quota. Some apps store data
-in the database, such as the Calendar and Contacts apps. This data is not
-included in the file-storage quota.</p>
-<p>When other users share files with you, the shared files normally count against
-the original owner’s quota. When you share a folder and allow other users or
-groups to upload or edit files in it, those files count against your quota.
-When you re-share files shared with you, the re-share normally continues to
-count against the original owner’s quota.</p>
-<p>Encrypted files can use more physical storage than unencrypted files. The
-quota calculation uses the file size reported by Nextcloud’s storage layer.</p>
-<p>When the Versions app is enabled, older file versions are managed separately
-from the normal storage quota according to the app’s retention and storage
-rules.</p>
-<p>If you create a public share through a URL and allow uploads, uploaded files
-count against your quota.</p>
+<p>Metadata som miniatyrbilder, temporära filer, cachefiler och krypteringsnycklar kan ta upp diskutrymme utan att räknas in i användarkvoten. Vissa appar lagrar data i databasen, till exempel apparna Kalender och Kontakter. Dessa data ingår inte i filernas lagringskvot.</p>
+<p>När andra användare delar filer med dig räknas de delade filerna normalt mot den ursprungliga ägarens kvot. När du delar en mapp och låter andra användare eller grupper överföra eller redigera filer i den räknas filerna mot din kvot. När du delar vidare filer som delats med dig fortsätter de normalt att räknas mot den ursprungliga ägarens kvot.</p>
+<p>Krypterade filer kan ta upp mer fysiskt lagringsutrymme än okrypterade filer. Kvoten beräknas utifrån filstorleken som rapporteras av Nextclouds lagringslager.</p>
+<p>När appen Versions är aktiverad hanteras äldre filversioner separat från den vanliga lagringskvoten, enligt appens regler för bevarande och lagring.</p>
+<p>Om du skapar en offentlig delning via en URL och tillåter överföringar räknas de uppladdade filerna mot din kvot.</p>
 <section id="deleted-files-and-the-trash-bin">
-<h2>Deleted files and the trash bin<a class="headerlink" href="#deleted-files-and-the-trash-bin" title="Länk till denna rubrik"></a></h2>
-<p>Files and folders in your trash bin do not count against your normal storage
-quota. The trash bin nevertheless has its own storage limit.</p>
-<p>For accounts with a quota, the default amount of space available to the trash
-bin is calculated as 50% of the account’s remaining quota space. This is
-calculated after the account’s active files have been taken into account; it is
-not 50% of the total quota.</p>
-<p>For accounts without a quota, the default trash-bin limit is calculated using
-available filesystem space instead. An administrator can configure a global or
-per-account trash-bin size that overrides the calculated default.</p>
-<p>Your administrator can also configure minimum and maximum trash-bin retention
-periods, or disable automatic expiration. See the <a class="reference external" href="https://docs.nextcloud.com/server/latest/admin_manual/configuration_files/trashbin_configuration.html">Deleted Files section of the Administrator Manual</a>
-for details.</p>
+<h2>Borttagna filer och papperskorgen<a class="headerlink" href="#deleted-files-and-the-trash-bin" title="Länk till denna rubrik"></a></h2>
+<p>Filer och mappar i papperskorgen räknas inte mot din vanliga lagringskvot. Papperskorgen har dock en egen lagringsgräns.</p>
+<p>För konton med en kvot beräknas papperskorgens standardutrymme som 50 % av kontots återstående kvotutrymme. Beräkningen görs efter att kontots aktiva filer har räknats med; det är alltså inte 50 % av den totala kvoten.</p>
+<p>För konton utan kvot beräknas papperskorgens standardgräns i stället utifrån tillgängligt utrymme i filsystemet. En administratör kan ange en global storlek eller en storlek per konto för papperskorgen, som ersätter det beräknade standardvärdet.</p>
+<p>Mer information finns i avsnittet <a class="reference external" href="https://docs.nextcloud.com/server/latest/admin_manual/configuration_files/trashbin_configuration.html">Borttagna filer i administratörshandboken</a>.</p>
 </section>
 </section>
 
@@ -176,7 +155,7 @@ for details.</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="version_control.html" class="btn btn-neutral float-left" title="Versionshantering" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Tillbaka</a>
-        <a href="tagging.html" class="btn btn-neutral float-right" title="System tags" accesskey="n" rel="next">Nästa <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="tagging.html" class="btn btn-neutral float-right" title="Systemtaggar" accesskey="n" rel="next">Nästa <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
