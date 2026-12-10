@@ -323,7 +323,8 @@ resources the actor has no access to. Things to know:
 * Load your data for the whole batch at once where possible, a listing can
   contain hundreds of resources.
 * Permissions in an entry that do not apply to the resource type are ignored
-  and logged.
+  and logged. Permissions the resource type lists but nobody registered, for
+  example because the app registering them is disabled, are ignored as well.
 * If the method throws an exception, the actor is treated as having no access
   to any of the resources and the error is logged.
 * The entries are remembered while the process runs. Call
@@ -428,6 +429,56 @@ all its resources that were passed without entries.
 type is not registered. ``checkAll`` also throws if the same resource is
 passed more than once.
 
+.. _resource_permissions_aggregated:
+
+Passing merged permissions
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Some apps do not keep the access entries at hand, only the permissions of the
+actor merged from all the ways they have access, for example a permission mask
+in a cache. Pass these with ``ResourceAccess::aggregated()`` instead of
+looking up every entry:
+
+.. code-block:: php
+
+    $access = ResourceAccess::aggregated($resource, [
+        CorePermission::Read->value,
+        CorePermission::Update->value,
+    ]);
+    $permissions = $this->permissionManager->check($actor, $access);
+
+Things to know:
+
+* The result never contains more than the permissions you pass. An empty list
+  means the actor has no access and no permission is allowed.
+* Restrictions for the whole resource are applied to the merged permissions
+  directly.
+* Merged permissions do not tell through which recipients the actor has
+  access. If a restriction applies only to one recipient, the server asks your
+  resource type for the access entries and applies the restriction to them.
+  ``getAccess`` therefore still has to return the entries.
+* If the resource type fails or has no entries for the actor, a restriction for
+  one recipient applies to the whole resource and a warning is logged.
+
+Deleting resources
+^^^^^^^^^^^^^^^^^^
+
+Other apps may store data for your resources, for example the labels or the
+restrictions of a restricting app. Dispatch a
+``\NCU\Resource\Events\ResourceDeletedEvent`` once a resource is deleted for
+good, so that they can remove it:
+
+.. code-block:: php
+
+    use NCU\Resource\Events\ResourceDeletedEvent;
+
+    $this->eventDispatcher->dispatchTyped(new ResourceDeletedEvent(
+        new ResourceReference(TableResourceType::ID, (string)$table->getId()),
+    ));
+
+Do not dispatch it when a resource is only moved to a trash bin it can be
+restored from.
+
 Enforcing the result
 ^^^^^^^^^^^^^^^^^^^^
 
@@ -470,7 +521,8 @@ access the actor was given, before any restriction, ask
     $entries = $access[$resource->key()] ?? [];
 
 The result is keyed by ``ResourceReference::key()``, resources the actor has no
-access to are left out. A restricting app needs this for its own rules, such as
+access to are left out. An ``InvalidArgumentException`` is thrown if a resource
+type is not registered. A restricting app needs this for its own rules, such as
 who may change a restriction: a rule based on the permissions that are left
 could prevent lifting the restriction that removed them.
 
@@ -539,8 +591,9 @@ Things to know:
 * The provider is only called for resources the actor has access to. Every
   ``ResourceAccess`` has either its access entries (``$access->entries``) or
   the permissions of the actor merged into one list
-  (``$access->aggregatedPermissionIds``) set, never both. Do not rely on the
-  access entries being known.
+  (``$access->aggregatedPermissionIds``) set, never both, see
+  :ref:`resource_permissions_aggregated`. Do not rely on the access entries
+  being known.
 * A restriction is a list of permission IDs. Restricting a core permission
   also restricts every permission that is a kind of it. Unknown IDs are
   ignored.
@@ -555,6 +608,8 @@ Things to know:
   ``IPermissionManager::clearCache()`` whenever your restrictions change, for
   example when a label is assigned or a role is changed, so that later checks
   in the same process see the change.
+* Listen to the ``\NCU\Resource\Events\ResourceDeletedEvent`` to remove what
+  you stored for a resource once it is deleted.
 
 Restricting one recipient
 ^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -628,6 +683,11 @@ For every resource the server
    type without those restricted for the recipient of the entry, and merges
    the entries,
 #. removes the permissions restricted for the resource as a whole.
+
+For merged permissions passed with ``ResourceAccess::aggregated()`` the server
+removes the permissions restricted for the resource as a whole from them. A
+permission restricted for a recipient is only removed if no access entry of
+the resource type still allows it, computed as above.
 
 A permission restricted by one restricting app is restricted, no matter what
 other restricting apps say.
