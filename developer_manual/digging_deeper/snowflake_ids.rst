@@ -39,6 +39,9 @@ In Nextcloud migrations it looks like:
             // TODO Add other fields
         }
 
+        return $schema;
+    }
+
 
 Generate a Snowflake ID
 -----------------------
@@ -52,11 +55,11 @@ To generate a new ID, call ``nextId`` function on the generator:
 
     namespace OCA\MyApp;
 
-    use OCP\Snowflake\IGenerator;
+    use OCP\Snowflake\ISnowflakeGenerator;
 
     class MyObjectFactory {
         public function __construct(
-                private readonly IGenerator $generator,
+                private readonly ISnowflakeGenerator $generator,
         ) {
           // TODO Add your implementation
         }
@@ -76,17 +79,20 @@ Decode a Snowflake ID
 Use the ``occ snowflake:decode`` command to inspect a Snowflake ID from the
 command line::
 
- sudo -E -u www-data php occ snowflake:decode 6768789079123765868
+ sudo -E -u www-data php occ snowflake:decode 153045757043613708
  +--------------------+-------------------------+
- | Snowflake ID       | 6768789079123765868     |
- | Seconds            | 1575981518              |
- | Milliseconds       | 50                      |
+ | Snowflake ID       | 153045757043613708      |
+ | Seconds            | 35633742                |
+ | Milliseconds       | 123                     |
  | Created from CLI   | no                      |
  | Server ID          | 441                     |
  | Sequence ID        | 12                      |
- | Creation timestamp | 1575981518.050          |
- | Creation date      | 2019-12-10 13:38:38.050 |
+ | Creation timestamp | 1794910542.123          |
+ | Creation date      | 2026-11-17 10:15:42.123 |
  +--------------------+-------------------------+
+
+**Seconds** are counted from 2025-10-01 00:00:00 UTC (``ISnowflakeGenerator::TS_OFFSET``), while
+**Creation timestamp** is a regular Unix timestamp.
 
 It’s also possible to decode IDs in your code, for example to get the creation time of your object:
 
@@ -99,18 +105,18 @@ It’s also possible to decode IDs in your code, for example to get the creation
     namespace OCA\MyApp;
 
     use DateTimeImmutable;
-    use OCP\Snowflake\IDecoder;
+    use OCP\Snowflake\ISnowflakeDecoder;
 
     class MyObject {
         private string $id;
 
         public function __construct(
-                private readonly IDecoder $decoder,
+                private readonly ISnowflakeDecoder $decoder,
         ) {
           // TODO Add your implementation
         }
 
         public function createdAt(): DateTimeImmutable {
-            return $this->decoder->decode($this->id)['createdAt'];
+            return $this->decoder->decode($this->id)->getCreatedAt();
         }
     }
