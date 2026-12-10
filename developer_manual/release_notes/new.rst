@@ -56,5 +56,7 @@ ask ``\NCU\Resource\Permission\IPermissionManager`` which permissions are left f
 and enforce the result.
 Apps that restrict permissions, for example based on a label or a team role,
 implement ``\NCU\Resource\Permission\IRestrictionProvider``.
+Owning apps dispatch ``\NCU\Resource\Events\ResourceDeletedEvent`` once a resource is deleted for good,
+so that other apps can remove what they stored for it.
 
 See :ref:`resource_permissions` for details.

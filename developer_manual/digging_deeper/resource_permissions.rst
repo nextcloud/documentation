@@ -323,7 +323,8 @@ resources the actor has no access to. Things to know:
 * Load your data for the whole batch at once where possible, a listing can
   contain hundreds of resources.
 * Permissions in an entry that do not apply to the resource type are ignored
-  and logged.
+  and logged. Permissions the resource type lists but nobody registered, for
+  example because the app registering them is disabled, are ignored as well.
 * If the method throws an exception, the actor is treated as having no access
   to any of the resources and the error is logged.
 * The entries are remembered while the process runs. Call
@@ -347,13 +348,15 @@ Checking a resource
 ^^^^^^^^^^^^^^^^^^^
 
 Ask ``\NCU\Resource\Permission\IPermissionManager`` which permissions are left
-for the actor. Pass only the resource and the server asks your resource type
-for the access of the actor:
+for the actor. Wrap the resource in a ``\NCU\Resource\Permission\ResourceAccess``
+without access entries and the server asks your resource type for the access
+of the actor:
 
 .. code-block:: php
 
     use NCU\Resource\Permission\CorePermission;
     use NCU\Resource\Permission\IPermissionManager;
+    use NCU\Resource\Permission\ResourceAccess;
     use NCU\Resource\ResourceReference;
     use OCP\Actor\Principal;
 
@@ -363,7 +366,7 @@ for the access of the actor:
         Principal::user($table->getOwnership()),
     );
 
-    $permissions = $this->permissionManager->check($actor, $resource);
+    $permissions = $this->permissionManager->check($actor, ResourceAccess::entries($resource));
     if (!$permissions->isAllowed(CorePermission::Update)) {
         // No access, not granted or not allowed by another app
     }
@@ -373,12 +376,12 @@ so it can be used directly. If the actor has no access to the resource, no
 permission is allowed.
 
 If your app has already loaded the access, for example the shares of the
-tables it is about to list, pass the entries as third argument. The resource
-type is then not asked:
+tables it is about to list, pass the entries to ``ResourceAccess::entries()``.
+The resource type is then not asked:
 
 .. code-block:: php
 
-    $permissions = $this->permissionManager->check($actor, $resource, $entries);
+    $permissions = $this->permissionManager->check($actor, ResourceAccess::entries($resource, $entries));
 
 .. list-table::
    :header-rows: 1
@@ -405,11 +408,9 @@ actor is the same for all of them. The result is keyed by
 
 .. code-block:: php
 
-    use NCU\Resource\Permission\ResourceAccess;
-
     $accesses = [];
     foreach ($rows as $row) {
-        $accesses[] = new ResourceAccess(
+        $accesses[] = ResourceAccess::entries(
             new ResourceReference(RowResourceType::ID, (string)$row->getId()),
         );
     }
@@ -420,13 +421,63 @@ actor is the same for all of them. The result is keyed by
             ->isAllowed(CorePermission::Delete);
     }
 
-A ``ResourceAccess`` takes the access entries as optional second argument,
-with the same meaning as for ``check``. Every resource type is asked once for
+``ResourceAccess::entries()`` takes the access entries as optional second
+argument, with the same meaning as for ``check``. Every resource type is asked once for
 all its resources that were passed without entries.
 
 ``check`` and ``checkAll`` throw an ``InvalidArgumentException`` if a resource
 type is not registered. ``checkAll`` also throws if the same resource is
 passed more than once.
+
+.. _resource_permissions_aggregated:
+
+Passing merged permissions
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Some apps do not keep the access entries at hand, only the permissions of the
+actor merged from all the ways they have access, for example a permission mask
+in a cache. Pass these with ``ResourceAccess::aggregated()`` instead of
+looking up every entry:
+
+.. code-block:: php
+
+    $access = ResourceAccess::aggregated($resource, [
+        CorePermission::Read->value,
+        CorePermission::Update->value,
+    ]);
+    $permissions = $this->permissionManager->check($actor, $access);
+
+Things to know:
+
+* The result never contains more than the permissions you pass. An empty list
+  means the actor has no access and no permission is allowed.
+* Restrictions for the whole resource are applied to the merged permissions
+  directly.
+* Merged permissions do not tell through which recipients the actor has
+  access. If a restriction applies only to one recipient, the server asks your
+  resource type for the access entries and applies the restriction to them.
+  ``getAccess`` therefore still has to return the entries.
+* If the resource type fails or has no entries for the actor, a restriction for
+  one recipient applies to the whole resource and a warning is logged.
+
+Deleting resources
+^^^^^^^^^^^^^^^^^^
+
+Other apps may store data for your resources, for example the labels or the
+restrictions of a restricting app. Dispatch a
+``\NCU\Resource\Events\ResourceDeletedEvent`` once a resource is deleted for
+good, so that they can remove it:
+
+.. code-block:: php
+
+    use NCU\Resource\Events\ResourceDeletedEvent;
+
+    $this->eventDispatcher->dispatchTyped(new ResourceDeletedEvent(
+        new ResourceReference(TableResourceType::ID, (string)$table->getId()),
+    ));
+
+Do not dispatch it when a resource is only moved to a trash bin it can be
+restored from.
 
 Enforcing the result
 ^^^^^^^^^^^^^^^^^^^^
@@ -455,7 +506,8 @@ ID of the resource and call ``check`` or ``checkAll`` without access entries:
 .. code-block:: php
 
     $resource = new ResourceReference('tables:table', $tableId);
-    if (!$this->permissionManager->check($actor, $resource)->isAllowed(CorePermission::Read)) {
+    $permissions = $this->permissionManager->check($actor, ResourceAccess::entries($resource));
+    if (!$permissions->isAllowed(CorePermission::Read)) {
         // The actor has no access to the table or reading is restricted
     }
 
@@ -469,7 +521,8 @@ access the actor was given, before any restriction, ask
     $entries = $access[$resource->key()] ?? [];
 
 The result is keyed by ``ResourceReference::key()``, resources the actor has no
-access to are left out. A restricting app needs this for its own rules, such as
+access to are left out. An ``InvalidArgumentException`` is thrown if a resource
+type is not registered. A restricting app needs this for its own rules, such as
 who may change a restriction: a rule based on the permissions that are left
 could prevent lifting the restriction that removed them.
 
@@ -535,13 +588,18 @@ Things to know:
 
 * The provider is called for resources of every type. Return nothing for
   resources you have no rules for.
-* The provider is only called for resources the actor has access to. The
-  access entries of every ``ResourceAccess`` are set.
+* The provider is only called for resources the actor has access to. Every
+  ``ResourceAccess`` has either its access entries (``$access->entries``) or
+  the permissions of the actor merged into one list
+  (``$access->aggregatedPermissionIds``) set, never both, see
+  :ref:`resource_permissions_aggregated`. Do not rely on the access entries
+  being known.
 * A restriction is a list of permission IDs. Restricting a core permission
   also restricts every permission that is a kind of it. Unknown IDs are
   ignored.
 * To allow only some core permissions, restrict the others.
-  ``CorePermission::cases()`` gives you all of them.
+  ``CorePermission::cases()`` gives you all of them as enum cases, their
+  ``value`` is the permission ID.
 * Load your data for the whole batch at once where possible, a listing can
   contain hundreds of resources.
 * Whether the owner of a resource, administrators or system actors are exempt
@@ -550,36 +608,47 @@ Things to know:
   ``IPermissionManager::clearCache()`` whenever your restrictions change, for
   example when a label is assigned or a role is changed, so that later checks
   in the same process see the change.
+* Listen to the ``\NCU\Resource\Events\ResourceDeletedEvent`` to remove what
+  you stored for a resource once it is deleted.
 
 Restricting one recipient
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ``Restriction::forResource`` restricts permissions however the actor has
 access. ``Restriction::forRecipient`` restricts only the access the actor has
-through one recipient, that is through one of the access entries:
+through one recipient, that is through one of the access entries.
+
+Return the restriction for every recipient it may apply to, based on your own
+data. A restriction for a recipient the actor has no access through has no
+effect. Do not look the recipients up in ``$access->entries``: they are not
+set when the owning app passes merged permissions, and the restriction would
+be lost.
 
 .. code-block:: php
 
     use NCU\Resource\Permission\AccessEntry;
+    use OCP\Actor\PrincipalType;
+
+    if ($actor->principal->type !== PrincipalType::User) {
+        return;
+    }
+
+    // Teams in which the user is a visitor, loaded once for the whole batch
+    $teamIds = $this->teamService->getTeamsWithVisitor($actor->principal->id);
 
     foreach ($accesses as $access) {
-        foreach ($access->entries as $entry) {
-            if ($entry->recipientKind !== AccessEntry::RECIPIENT_TEAM) {
-                continue;
-            }
-            if ($this->isVisitor($actor, $entry->recipientId)) {
-                yield Restriction::forRecipient(
-                    $access->resource,
-                    $entry->recipientKind,
-                    $entry->recipientId,
-                    [
-                        CorePermission::Update->value,
-                        CorePermission::Create->value,
-                        CorePermission::Delete->value,
-                        CorePermission::Share->value,
-                    ],
-                );
-            }
+        foreach ($teamIds as $teamId) {
+            yield Restriction::forRecipient(
+                $access->resource,
+                AccessEntry::RECIPIENT_TEAM,
+                $teamId,
+                [
+                    CorePermission::Update->value,
+                    CorePermission::Create->value,
+                    CorePermission::Delete->value,
+                    CorePermission::Share->value,
+                ],
+            );
         }
     }
 
@@ -614,6 +683,11 @@ For every resource the server
    type without those restricted for the recipient of the entry, and merges
    the entries,
 #. removes the permissions restricted for the resource as a whole.
+
+For merged permissions passed with ``ResourceAccess::aggregated()`` the server
+removes the permissions restricted for the resource as a whole from them. A
+permission restricted for a recipient is only removed if no access entry of
+the resource type still allows it, computed as above.
 
 A permission restricted by one restricting app is restricted, no matter what
 other restricting apps say.
