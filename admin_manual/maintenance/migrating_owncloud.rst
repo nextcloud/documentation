@@ -28,6 +28,7 @@ See the table below for a version map, where migrating is easily possible:
           Nextcloud since PHP versions prior PHP 8 are end of life, see
           `<https://www.php.net/supported-versions.php>`_.
 
+
 1. First download the correct version of Nextcloud from our `releases page <https://nextcloud.com/changelog/>`_,
 
 2. Make sure to have do a :doc:`backup<backup>` before migrating.
@@ -48,6 +49,9 @@ See the table below for a version map, where migrating is easily possible:
 
 7. In case, use the :doc:`Nextcloud built-in updater<update>` to update your instance to the newest version.
    This must be done for every major version, since updates between multiple major versions are not supported.
+
+   Before starting the next major upgrade, wait for background migrations as
+   described in :doc:`upgrade`.
 
 8. If multiple major version upgrades are done, it might be needed to upgrade PHP again in between.
 
