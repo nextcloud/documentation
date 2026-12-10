@@ -54,6 +54,25 @@ Address Book Sync
 
 The address book is updated automatically with every added, modified, disabled or removed user. Admins can also trigger a full rewrite of the address book :ref:`with occ<dav-sync-system-address-book>`.
 
+Organization chart
+------------------
+
+The Contacts app can show an **Organization chart** for each address book. It
+uses each contact's first manager relationship to place reports under their
+manager; organization and job title labels come from the contact properties.
+The chart view appears only when at least one contact has a manager.
+
+For user accounts, administrators can set the **Manager** field in
+**Administration settings** → **Users** as described in
+:doc:`../configuration_user/user_configuration`. Setting a manager does **not**
+grant admin rights. Users can set **Organisation** and **Role** under
+**Personal settings** → **Personal info**.
+
+Contacts without a manager are not automatically chart roots. Only a contact
+who manages at least one other contact and has no manager themselves appears
+as a root; contacts without reports are not shown in the chart. Manager links
+only resolve within the same address book.
+
 Shared items
 ------------
 
