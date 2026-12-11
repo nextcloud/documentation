@@ -22,7 +22,7 @@ every time they are called. PHP bundles the Zend OPcache in core since version
 caching backends, so you can choose the type of memcache that best fits your
 needs. The supported caching backends are:
 
-* `APCu <https://pecl.php.net/package/APCu>`__ (APCu 4.0.6 and up required).
+* `APCu <https://pecl.php.net/package/APCu>`__ (APCu 5.1.0 and up required).
 
   A local cache for systems.
 
@@ -320,7 +320,7 @@ communicating with Redis-compatible key-value stores. Redis Open Source is the
 formally tested backend; Valkey and KeyDB are expected to work as compatible
 backends as well.
 
-The Redis PHP module must be version 2.2.6+. If you are running a Linux
+The PhpRedis PHP extension must be version 4.0.0 or later. If you are running a Linux
 distribution that does not package the supported versions of this module,
 or does not package Redis at all, see :ref:`install_redis_label`.
 
