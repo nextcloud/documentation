@@ -129,6 +129,14 @@
 </div>
 <p>This event is triggered when an app is enabled.</p>
 </section>
+<section id="ocp-app-events-appsloadedevent">
+<h1><code class="docutils literal notranslate"><span class="pre">OCP\App\Events\AppsLoadedEvent</span></code><a class="headerlink" href="#ocp-app-events-appsloadedevent" title="Link to this heading"></a></h1>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 35.</span></p>
+</div>
+<p>This event is triggered when all enabled apps are loaded and available.
+So this can be used if your app needs to interact with other apps, which is not guaranteed to be available during the app bootstrapping phase.</p>
+</section>
 <section id="ocp-app-events-appupdateevent">
 <h1><code class="docutils literal notranslate"><span class="pre">OCP\App\Events\AppUpdateEvent</span></code><a class="headerlink" href="#ocp-app-events-appupdateevent" title="Link to this heading"></a></h1>
 <div class="versionadded">
@@ -177,7 +185,7 @@ flag that specifies if an user is logged in.</p>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 32.</span></p>
 </div>
-<p>Emitted when an authentication token is invalidated.</p>
+<p>Emitted when an authentication token is invalidated</p>
 </section>
 <section id="ocp-authentication-twofactorauth-registryevent">
 <h1><code class="docutils literal notranslate"><span class="pre">OCP\Authentication\TwoFactorAuth\RegistryEvent</span></code><a class="headerlink" href="#ocp-authentication-twofactorauth-registryevent" title="Link to this heading"></a></h1>
@@ -277,12 +285,6 @@ This can be used to inject a Sabre plugin for example</p>
 <p><span class="versionmodified added">Added in version 32.</span></p>
 </div>
 </section>
-<section id="ocp-collaboration-autocomplete-autocompleteevent">
-<h1><code class="docutils literal notranslate"><span class="pre">OCP\Collaboration\AutoComplete\AutoCompleteEvent</span></code><a class="headerlink" href="#ocp-collaboration-autocomplete-autocompleteevent" title="Link to this heading"></a></h1>
-<div class="versionadded">
-<p><span class="versionmodified added">Added in version 16.</span></p>
-</div>
-</section>
 <section id="ocp-collaboration-autocomplete-autocompletefilterevent">
 <h1><code class="docutils literal notranslate"><span class="pre">OCP\Collaboration\AutoComplete\AutoCompleteFilterEvent</span></code><a class="headerlink" href="#ocp-collaboration-autocomplete-autocompletefilterevent" title="Link to this heading"></a></h1>
 <div class="versionadded">
@@ -313,28 +315,74 @@ scripts during page load</p>
 <p><span class="versionmodified added">Added in version 9.1.</span></p>
 </div>
 <div class="versionchanged">
-<p><span class="versionmodified changed">Changed in version 28.0.0: </span>Dispatched as a typed event</p>
+<p><span class="versionmodified changed">Changed in version 28: </span>Dispatched as a typed event</p>
 </div>
 <p>Class CommentsEntityEvent</p>
 </section>
 <section id="ocp-comments-commentsevent">
 <h1><code class="docutils literal notranslate"><span class="pre">OCP\Comments\CommentsEvent</span></code><a class="headerlink" href="#ocp-comments-commentsevent" title="Link to this heading"></a></h1>
 <div class="versionadded">
-<p><span class="versionmodified added">Added in version 9.</span></p>
+<p><span class="versionmodified added">Added in version 9: </span>In the future, once the deprecated methods are removed, this class will be abstract.</p>
 </div>
 <p>Class CommentsEvent</p>
+</section>
+<section id="ocp-comments-events-beforecommentupdatedevent">
+<h1><code class="docutils literal notranslate"><span class="pre">OCP\Comments\Events\BeforeCommentUpdatedEvent</span></code><a class="headerlink" href="#ocp-comments-events-beforecommentupdatedevent" title="Link to this heading"></a></h1>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 33.</span></p>
+</div>
+<p>Class BeforeCommentAddedEvent</p>
+</section>
+<section id="ocp-comments-events-commentaddedevent">
+<h1><code class="docutils literal notranslate"><span class="pre">OCP\Comments\Events\CommentAddedEvent</span></code><a class="headerlink" href="#ocp-comments-events-commentaddedevent" title="Link to this heading"></a></h1>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 33.</span></p>
+</div>
+<p>Class CommentAddedEvent</p>
+</section>
+<section id="ocp-comments-events-commentdeletedevent">
+<h1><code class="docutils literal notranslate"><span class="pre">OCP\Comments\Events\CommentDeletedEvent</span></code><a class="headerlink" href="#ocp-comments-events-commentdeletedevent" title="Link to this heading"></a></h1>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 33.</span></p>
+</div>
+<p>Class CommentRemovedEvent</p>
+</section>
+<section id="ocp-comments-events-commentupdatedevent">
+<h1><code class="docutils literal notranslate"><span class="pre">OCP\Comments\Events\CommentUpdatedEvent</span></code><a class="headerlink" href="#ocp-comments-events-commentupdatedevent" title="Link to this heading"></a></h1>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 33.</span></p>
+</div>
+<p>Class CommentUpdatedEvent</p>
+</section>
+<section id="ocp-config-beforeappconfigdeletedevent">
+<h1><code class="docutils literal notranslate"><span class="pre">OCP\Config\BeforeAppConfigDeletedEvent</span></code><a class="headerlink" href="#ocp-config-beforeappconfigdeletedevent" title="Link to this heading"></a></h1>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 36.</span></p>
+</div>
+<p>Emitted before an admin deletes an app config value via occ or the provisioning API.
+Listeners can refuse the change with setValid(false).</p>
+</section>
+<section id="ocp-config-beforeappconfigsetevent">
+<h1><code class="docutils literal notranslate"><span class="pre">OCP\Config\BeforeAppConfigSetEvent</span></code><a class="headerlink" href="#ocp-config-beforeappconfigsetevent" title="Link to this heading"></a></h1>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 36.</span></p>
+</div>
+<p>Emitted before an admin sets an app config value via occ or the provisioning API.
+Listeners can refuse the change with setValid(false).</p>
 </section>
 <section id="ocp-config-beforepreferencedeletedevent">
 <h1><code class="docutils literal notranslate"><span class="pre">OCP\Config\BeforePreferenceDeletedEvent</span></code><a class="headerlink" href="#ocp-config-beforepreferencedeletedevent" title="Link to this heading"></a></h1>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 25.</span></p>
 </div>
+<p>Dispatched before a user preference is deleted via the preferences API; the deletion is rejected unless a listener marks it valid.</p>
 </section>
 <section id="ocp-config-beforepreferencesetevent">
 <h1><code class="docutils literal notranslate"><span class="pre">OCP\Config\BeforePreferenceSetEvent</span></code><a class="headerlink" href="#ocp-config-beforepreferencesetevent" title="Link to this heading"></a></h1>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 25.</span></p>
 </div>
+<p>Dispatched before a user preference is set via the preferences API; the change is rejected unless a listener marks it valid.</p>
 </section>
 <section id="ocp-console-consoleevent">
 <h1><code class="docutils literal notranslate"><span class="pre">OCP\Console\ConsoleEvent</span></code><a class="headerlink" href="#ocp-console-consoleevent" title="Link to this heading"></a></h1>
@@ -353,6 +401,12 @@ between two users. This can be used to build better recommendations and
 suggestions in user interfaces.
 Emitters should add at least one identifier (uid, email, federated cloud ID)
 of the recipient of the interaction.</p>
+</section>
+<section id="ocp-contextchat-events-contentproviderregisterevent">
+<h1><code class="docutils literal notranslate"><span class="pre">OCP\ContextChat\Events\ContentProviderRegisterEvent</span></code><a class="headerlink" href="#ocp-contextchat-events-contentproviderregisterevent" title="Link to this heading"></a></h1>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 32.</span></p>
+</div>
 </section>
 <section id="ocp-db-events-addmissingcolumnsevent">
 <h1><code class="docutils literal notranslate"><span class="pre">OCP\DB\Events\AddMissingColumnsEvent</span></code><a class="headerlink" href="#ocp-db-events-addmissingcolumnsevent" title="Link to this heading"></a></h1>
@@ -409,6 +463,14 @@ OCPEventDispatcherEvent</p>
 <p><span class="versionmodified added">Added in version 22.</span></p>
 </div>
 </section>
+<section id="ocp-files-cache-cacheentriesremovedevent">
+<h1><code class="docutils literal notranslate"><span class="pre">OCP\Files\Cache\CacheEntriesRemovedEvent</span></code><a class="headerlink" href="#ocp-files-cache-cacheentriesremovedevent" title="Link to this heading"></a></h1>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 34.</span></p>
+</div>
+<p>Meta-event wrapping multiple CacheEntryRemovedEvent for when an existing
+entry in the cache gets removed.</p>
+</section>
 <section id="ocp-files-cache-cacheentryinsertedevent">
 <h1><code class="docutils literal notranslate"><span class="pre">OCP\Files\Cache\CacheEntryInsertedEvent</span></code><a class="headerlink" href="#ocp-files-cache-cacheentryinsertedevent" title="Link to this heading"></a></h1>
 <div class="versionadded">
@@ -421,7 +483,9 @@ OCPEventDispatcherEvent</p>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 21.</span></p>
 </div>
-<p>Event for when an existing entry in the cache gets removed</p>
+<p>Event for when an existing entry in the cache gets removed
+Prefer using CacheEntriesRemovedEvent as it is more efficient when deleting
+multiple files at the same time.</p>
 </section>
 <section id="ocp-files-cache-cacheentryupdatedevent">
 <h1><code class="docutils literal notranslate"><span class="pre">OCP\Files\Cache\CacheEntryUpdatedEvent</span></code><a class="headerlink" href="#ocp-files-cache-cacheentryupdatedevent" title="Link to this heading"></a></h1>
@@ -430,38 +494,24 @@ OCPEventDispatcherEvent</p>
 </div>
 <p>Event for when an existing entry in the cache gets updated</p>
 </section>
-<section id="ocp-files-cache-cacheinsertevent">
-<h1><code class="docutils literal notranslate"><span class="pre">OCP\Files\Cache\CacheInsertEvent</span></code><a class="headerlink" href="#ocp-files-cache-cacheinsertevent" title="Link to this heading"></a></h1>
-<div class="versionadded">
-<p><span class="versionmodified added">Added in version 16.</span></p>
-</div>
-<p>Event for when a new entry gets added to the cache</p>
-</section>
-<section id="ocp-files-cache-cacheupdateevent">
-<h1><code class="docutils literal notranslate"><span class="pre">OCP\Files\Cache\CacheUpdateEvent</span></code><a class="headerlink" href="#ocp-files-cache-cacheupdateevent" title="Link to this heading"></a></h1>
-<div class="versionadded">
-<p><span class="versionmodified added">Added in version 16.</span></p>
-</div>
-<p>Event for when an existing entry in the cache gets updated</p>
-</section>
 <section id="ocp-files-config-event-usermountaddedevent">
 <h1><code class="docutils literal notranslate"><span class="pre">OCP\Files\Config\Event\UserMountAddedEvent</span></code><a class="headerlink" href="#ocp-files-config-event-usermountaddedevent" title="Link to this heading"></a></h1>
 <div class="versionadded">
-<p><span class="versionmodified added">Added in version 31.</span></p>
+<p><span class="versionmodified added">Added in version 32.</span></p>
 </div>
 <p>Event emitted when a user mount was added.</p>
 </section>
 <section id="ocp-files-config-event-usermountremovedevent">
 <h1><code class="docutils literal notranslate"><span class="pre">OCP\Files\Config\Event\UserMountRemovedEvent</span></code><a class="headerlink" href="#ocp-files-config-event-usermountremovedevent" title="Link to this heading"></a></h1>
 <div class="versionadded">
-<p><span class="versionmodified added">Added in version 31.</span></p>
+<p><span class="versionmodified added">Added in version 32.</span></p>
 </div>
 <p>Event emitted when a user mount was removed.</p>
 </section>
 <section id="ocp-files-config-event-usermountupdatedevent">
 <h1><code class="docutils literal notranslate"><span class="pre">OCP\Files\Config\Event\UserMountUpdatedEvent</span></code><a class="headerlink" href="#ocp-files-config-event-usermountupdatedevent" title="Link to this heading"></a></h1>
 <div class="versionadded">
-<p><span class="versionmodified added">Added in version 31.</span></p>
+<p><span class="versionmodified added">Added in version 32.</span></p>
 </div>
 <p>Event emitted when a user mount was moved.</p>
 </section>
@@ -484,7 +534,7 @@ directly.</p>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 31.</span></p>
 </div>
-<p>Event triggered before the file system is setup</p>
+<p>Event triggered before the file system is set up.</p>
 </section>
 <section id="ocp-files-events-beforefolderscannedevent">
 <h1><code class="docutils literal notranslate"><span class="pre">OCP\Files\Events\BeforeFolderScannedEvent</span></code><a class="headerlink" href="#ocp-files-events-beforefolderscannedevent" title="Link to this heading"></a></h1>
@@ -492,14 +542,26 @@ directly.</p>
 <p><span class="versionmodified added">Added in version 18.</span></p>
 </div>
 </section>
+<section id="ocp-files-events-beforeremotepropfindevent">
+<h1><code class="docutils literal notranslate"><span class="pre">OCP\Files\Events\BeforeRemotePropfindEvent</span></code><a class="headerlink" href="#ocp-files-events-beforeremotepropfindevent" title="Link to this heading"></a></h1>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 33.</span></p>
+</div>
+<p>This event is fired before a PROPFIND request is sent to remote WebDAV storage
+Used to extend the list of properties to request additional data from the remote server</p>
+</section>
 <section id="ocp-files-events-beforezipcreatedevent">
 <h1><code class="docutils literal notranslate"><span class="pre">OCP\Files\Events\BeforeZipCreatedEvent</span></code><a class="headerlink" href="#ocp-files-events-beforezipcreatedevent" title="Link to this heading"></a></h1>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 25.</span></p>
 </div>
-<p>This event is triggered before a archive is created when a user requested
+<p>This event is triggered before an archive is created when a user requested
 downloading a folder or multiple files.
 By setting <cite>successful</cite> to false the tar creation can be aborted and the download denied.</p>
+<p>If <cite>allowsPartialArchive</cite> returns true, listeners should only block the
+archive creation if access to the entire directory or all files is denied.
+Single nodes can be excluded from the archive with <cite>addNodeFilter</cite>.
+Listeners can always block the whole archive with <cite>setSuccessful(false)</cite>.</p>
 </section>
 <section id="ocp-files-events-filecacheupdated">
 <h1><code class="docutils literal notranslate"><span class="pre">OCP\Files\Events\FileCacheUpdated</span></code><a class="headerlink" href="#ocp-files-events-filecacheupdated" title="Link to this heading"></a></h1>
@@ -593,6 +655,20 @@ By setting <cite>successful</cite> to false the tar creation can be aborted and 
 <p><span class="versionmodified added">Added in version 20.</span></p>
 </div>
 </section>
+<section id="ocp-files-events-node-nodeopenedevent">
+<h1><code class="docutils literal notranslate"><span class="pre">OCP\Files\Events\Node\NodeOpenedEvent</span></code><a class="headerlink" href="#ocp-files-events-node-nodeopenedevent" title="Link to this heading"></a></h1>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 36.</span></p>
+</div>
+<p>A user opened a node in a client, as reported by that client.
+Unlike <code class="docutils literal notranslate"><span class="pre">OCP\Files\Events\Node\BeforeNodeReadEvent</span></code>, this is not dispatched when the content
+is read (sync, previews, downloads) but only when a client says the user
+actually opened it.</p>
+<p>It is meant for statistics only, like recommending the files a user works
+with. Clients report it when they choose to, so it can be missing, repeated
+or sent for a node the user never looked at. Never use it for permissions,
+access control, auditing, or anything else that has to be reliable.</p>
+</section>
 <section id="ocp-files-events-node-noderenamedevent">
 <h1><code class="docutils literal notranslate"><span class="pre">OCP\Files\Events\Node\NodeRenamedEvent</span></code><a class="headerlink" href="#ocp-files-events-node-noderenamedevent" title="Link to this heading"></a></h1>
 <div class="versionadded">
@@ -634,6 +710,14 @@ By setting <cite>successful</cite> to false the tar creation can be aborted and 
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 28.</span></p>
 </div>
+</section>
+<section id="ocp-files-events-userhomesetupevent">
+<h1><code class="docutils literal notranslate"><span class="pre">OCP\Files\Events\UserHomeSetupEvent</span></code><a class="headerlink" href="#ocp-files-events-userhomesetupevent" title="Link to this heading"></a></h1>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 34.</span></p>
+</div>
+<p>Event triggered after the users home mount has been setup, before any other
+mounts are setup.</p>
 </section>
 <section id="ocp-files-objectstore-events-bucketcreatedevent">
 <h1><code class="docutils literal notranslate"><span class="pre">OCP\Files\ObjectStore\Events\BucketCreatedEvent</span></code><a class="headerlink" href="#ocp-files-objectstore-events-bucketcreatedevent" title="Link to this heading"></a></h1>
@@ -765,6 +849,37 @@ name returned by getName()</p>
 <p><span class="versionmodified added">Added in version 18.</span></p>
 </div>
 </section>
+<section id="ocp-install-events-installationcompletedevent">
+<h1><code class="docutils literal notranslate"><span class="pre">OCP\Install\Events\InstallationCompletedEvent</span></code><a class="headerlink" href="#ocp-install-events-installationcompletedevent" title="Link to this heading"></a></h1>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 33.</span></p>
+</div>
+<p>Emitted when the Nextcloud installation has been completed successfully.
+This event is dispatched after:
+- The database has been configured and migrations have run
+- The admin user has been created (if applicable)
+- Default apps have been installed
+- Background jobs have been configured
+- The system has been marked as installed</p>
+<p>Apps can listen to this event to perform additional actions after installation,
+such as:
+- Sending notification emails
+- Triggering external APIs
+- Initializing app-specific data
+- Setting up integrations</p>
+</section>
+<section id="ocp-interaction-restrictinteractionevent">
+<h1><code class="docutils literal notranslate"><span class="pre">OCP\Interaction\RestrictInteractionEvent</span></code><a class="headerlink" href="#ocp-interaction-restrictinteractionevent" title="Link to this heading"></a></h1>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 34.0.2.</span></p>
+</div>
+<p>This event can be emitted to check if a user is allowed to perform an action, such that the receivers would become aware of the resources.
+If the resources have a distinction between an owner and a initiator, the event must be emitted for each separately.
+Emitters may omit one or multiple properties, if they are not known.
+Emitters must call <code class="docutils literal notranslate"><span class="pre">OCP\Interaction\RestrictInteractionEvent::isInteractionRestricted()</span></code> instead of dispatching the event manually, to ensure exception handling and audit logging is done correctly.
+Listeners may ignore any of the properties and only check the ones that are relevant to them.
+Listeners must throw an <code class="docutils literal notranslate"><span class="pre">OCP\Interaction\InteractionRestrictedException</span></code>, if they want to restrict the interaction.</p>
+</section>
 <section id="ocp-log-audit-criticalactionperformedevent">
 <h1><code class="docutils literal notranslate"><span class="pre">OCP\Log\Audit\CriticalActionPerformedEvent</span></code><a class="headerlink" href="#ocp-log-audit-criticalactionperformedevent" title="Link to this heading"></a></h1>
 <div class="versionadded">
@@ -792,6 +907,27 @@ name returned by getName()</p>
 <p><span class="versionmodified added">Added in version 31.</span></p>
 </div>
 </section>
+<section id="ocp-ocm-events-localocmdiscoveryevent">
+<h1><code class="docutils literal notranslate"><span class="pre">OCP\OCM\Events\LocalOCMDiscoveryEvent</span></code><a class="headerlink" href="#ocp-ocm-events-localocmdiscoveryevent" title="Link to this heading"></a></h1>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 33.</span></p>
+</div>
+<p>Use this event to register additional resources before the API returns
+them in the OCM provider list and capability</p>
+</section>
+<section id="ocp-ocm-events-ocmendpointrequestevent">
+<h1><code class="docutils literal notranslate"><span class="pre">OCP\OCM\Events\OCMEndpointRequestEvent</span></code><a class="headerlink" href="#ocp-ocm-events-ocmendpointrequestevent" title="Link to this heading"></a></h1>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 33.</span></p>
+</div>
+<p>Use this event to catch and manage incoming OCM request</p>
+</section>
+<section id="ocp-ocm-events-ocmnotificationreceivedevent">
+<h1><code class="docutils literal notranslate"><span class="pre">OCP\OCM\Events\OCMNotificationReceivedEvent</span></code><a class="headerlink" href="#ocp-ocm-events-ocmnotificationreceivedevent" title="Link to this heading"></a></h1>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 35.</span></p>
+</div>
+</section>
 <section id="ocp-ocm-events-resourcetyperegisterevent">
 <h1><code class="docutils literal notranslate"><span class="pre">OCP\OCM\Events\ResourceTypeRegisterEvent</span></code><a class="headerlink" href="#ocp-ocm-events-resourcetyperegisterevent" title="Link to this heading"></a></h1>
 <div class="versionadded">
@@ -806,10 +942,10 @@ them in the OCM provider list and capability</p>
 <p><span class="versionmodified added">Added in version 25.0.1.</span></p>
 </div>
 <div class="versionchanged">
-<p><span class="versionmodified changed">Changed in version 28.0.0: </span>the constructor arguments <code class="docutils literal notranslate"><span class="pre">$width</span></code>, <code class="docutils literal notranslate"><span class="pre">$height</span></code>, <code class="docutils literal notranslate"><span class="pre">$crop</span></code> and <code class="docutils literal notranslate"><span class="pre">$mode</span></code> are no longer nullable.</p>
+<p><span class="versionmodified changed">Changed in version 28: </span>the constructor arguments <code class="docutils literal notranslate"><span class="pre">$width</span></code>, <code class="docutils literal notranslate"><span class="pre">$height</span></code>, <code class="docutils literal notranslate"><span class="pre">$crop</span></code> and <code class="docutils literal notranslate"><span class="pre">$mode</span></code> are no longer nullable.</p>
 </div>
 <div class="versionchanged">
-<p><span class="versionmodified changed">Changed in version 31.0.0: </span>the constructor arguments <code class="docutils literal notranslate"><span class="pre">$mimeType</span></code> was added</p>
+<p><span class="versionmodified changed">Changed in version 31: </span>the constructor arguments <code class="docutils literal notranslate"><span class="pre">$mimeType</span></code> was added</p>
 </div>
 <p>Emitted before a file preview is being fetched.
 It can be used to block preview rendering by throwing a <code class="docutils literal notranslate"><span class="pre">OCP\Files\NotFoundException</span></code></p>
@@ -846,20 +982,22 @@ that it is not possible to use the <cite>disallowXYZ</cite> functions.</p>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 18.</span></p>
 </div>
-<p>Event to request a secure password to be generated.</p>
-<p>Since Nextcloud 31 this event also provides a <code class="docutils literal notranslate"><span class="pre">getContext</span></code> method
-allowing to apply different rules for different password context like account passwords or share passwords.</p>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 31: </span>Provides <code class="docutils literal notranslate"><span class="pre">getContext</span></code> to apply different rules per password context, e.g. account or share passwords.</p>
+</div>
+<p>Event to request a secure password to be generated</p>
 </section>
 <section id="ocp-security-events-validatepasswordpolicyevent">
 <h1><code class="docutils literal notranslate"><span class="pre">OCP\Security\Events\ValidatePasswordPolicyEvent</span></code><a class="headerlink" href="#ocp-security-events-validatepasswordpolicyevent" title="Link to this heading"></a></h1>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 18.</span></p>
 </div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 31: </span>Provides <code class="docutils literal notranslate"><span class="pre">getContext</span></code> to apply different rules per password context, e.g. account or share passwords.</p>
+</div>
 <p>This event can be emitted to request a validation of a password.
 If a password policy app is installed and the password
 is invalid, an <cite>OCPHintException</cite> will be thrown.</p>
-<p>Since Nextcloud 31 this event also provides a <code class="docutils literal notranslate"><span class="pre">getContext</span></code> method
-allowing to apply different rules for different password context like account passwords or share passwords.</p>
 </section>
 <section id="ocp-security-featurepolicy-addfeaturepolicyevent">
 <h1><code class="docutils literal notranslate"><span class="pre">OCP\Security\FeaturePolicy\AddFeaturePolicyEvent</span></code><a class="headerlink" href="#ocp-security-featurepolicy-addfeaturepolicyevent" title="Link to this heading"></a></h1>
@@ -922,6 +1060,18 @@ allowing to apply different rules for different password context like account pa
 <p><span class="versionmodified added">Added in version 28.</span></p>
 </div>
 </section>
+<section id="ocp-share-events-sharemovedevent">
+<h1><code class="docutils literal notranslate"><span class="pre">OCP\Share\Events\ShareMovedEvent</span></code><a class="headerlink" href="#ocp-share-events-sharemovedevent" title="Link to this heading"></a></h1>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 33.</span></p>
+</div>
+</section>
+<section id="ocp-share-events-sharetransferredevent">
+<h1><code class="docutils literal notranslate"><span class="pre">OCP\Share\Events\ShareTransferredEvent</span></code><a class="headerlink" href="#ocp-share-events-sharetransferredevent" title="Link to this heading"></a></h1>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 33.</span></p>
+</div>
+</section>
 <section id="ocp-share-events-verifymountpointevent">
 <h1><code class="docutils literal notranslate"><span class="pre">OCP\Share\Events\VerifyMountPointEvent</span></code><a class="headerlink" href="#ocp-share-events-verifymountpointevent" title="Link to this heading"></a></h1>
 <div class="versionadded">
@@ -933,21 +1083,68 @@ allowing to apply different rules for different password context like account pa
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 34.0.2.</span></p>
 </div>
-<p>Authorization gate for deleting an app-managed share through a share-review app. Dispatched by the app that owns
-the share (its <code class="docutils literal notranslate"><span class="pre">OCP\Share\ShareReview\IShareReviewSource</span></code> implementation) at the beginning of <code class="docutils literal notranslate"><span class="pre">deleteShare()</span></code>,
-before anything is deleted. The share-review app listens to this event and answers with <code class="docutils literal notranslate"><span class="pre">grantAccess()</span></code> or
-<code class="docutils literal notranslate"><span class="pre">denyAccess()</span></code> depending on whether the current user is an authorized share-review operator; apps that merely
-expose shares must not listen to it. The event is default-deny: if no listener responds, the share must not be
-deleted. Once denied, further grants are ignored and event propagation is stopped.</p>
+<p>Authorization gate for deleting an app-managed share through a share-review app.
+Background: Apps such as Deck or Tables manage their own shares outside of
+the regular sharing backend (<code class="docutils literal notranslate"><span class="pre">OCP\Share\IManager</span></code>). They can expose
+those shares to a share-review app — a compliance tool that lets designated
+operators audit and revoke shares across all apps — by implementing
+<code class="docutils literal notranslate"><span class="pre">OCP\Share\ShareReview\IShareReviewSource</span></code>. When a share-review
+operator requests the deletion of such a share, the deletion is executed by
+the app that owns the share, not by the share-review app. The owning app
+has no way of knowing whether the acting user is actually authorized to
+perform share reviews — only the share-review app knows that. This event
+closes that gap: it lets the owning app ask “may the current user delete
+this share on behalf of a share review?” before deleting anything.</p>
+<p>Dispatched by: the app that owns the share, i.e. the
+<code class="docutils literal notranslate"><span class="pre">OCP\Share\ShareReview\IShareReviewSource</span></code> implementation, at the
+beginning of its deleteShare() method:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>public function deleteShare(string $shareId): bool {
+    $event = new ShareReviewAccessCheckEvent('MyApp', $shareId);
+    $this-&gt;dispatcher-&gt;dispatchTyped($event);
+    if (!$event-&gt;isHandled() || !$event-&gt;isGranted()) {
+        return false; // default-deny: no listener means no access
+    }
+    // ... actually delete the share ...
+}
+</pre></div>
+</div>
+<p>Listened to by: the share-review app. Its listener decides whether the
+current user is an authorized share-review operator (e.g. the app is
+enabled for the user) and answers with grantAccess() or denyAccess():</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>public function handle(Event $event): void {
+    if (!$event instanceof ShareReviewAccessCheckEvent) {
+        return;
+    }
+    if ($this-&gt;isShareReviewOperator()) {
+        $event-&gt;grantAccess();
+    } else {
+        $event-&gt;denyAccess('User is not a share-review operator.');
+    }
+}
+</pre></div>
+</div>
+<p>Apps that merely expose shares must not listen to this event; answering it
+is the responsibility of the share-review app that triggered the deletion.</p>
+<dl class="simple">
+<dt>Semantics:</dt><dd><ul class="simple">
+<li><p>Default-deny: if no listener responds (isHandled() is false, e.g. no
+share-review app is installed), the dispatcher must not delete the share.</p></li>
+<li><p>Deny wins: once denyAccess() is called, further grantAccess() calls are
+ignored and propagation is stopped immediately.</p></li>
+<li><p>Multiple grants are harmless; the last listener to deny is authoritative.</p></li>
+</ul>
+</dd>
+</dl>
 </section>
 <section id="ocp-share-sharereview-registersharereviewsourceevent">
 <h1><code class="docutils literal notranslate"><span class="pre">OCP\Share\ShareReview\RegisterShareReviewSourceEvent</span></code><a class="headerlink" href="#ocp-share-sharereview-registersharereviewsourceevent" title="Link to this heading"></a></h1>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 34.0.2.</span></p>
 </div>
-<p>Event dispatched by a share-review app to collect share sources from other apps. Listeners register the class name
-of their <code class="docutils literal notranslate"><span class="pre">OCP\Share\ShareReview\IShareReviewSource</span></code> implementation, whose <code class="docutils literal notranslate"><span class="pre">getShares()</span></code> method returns a list of
-<code class="docutils literal notranslate"><span class="pre">OCP\Share\ShareReview\ShareReviewEntry</span></code> objects.</p>
+<p>Event dispatched by a share-review app to collect share sources from other apps.
+Listeners register the class name of their <code class="docutils literal notranslate"><span class="pre">OCP\Share\ShareReview\IShareReviewSource</span></code>
+implementation; the share-review app resolves it from the dependency
+injection container.</p>
 </section>
 <section id="ocp-speechtotext-events-transcriptionfailedevent">
 <h1><code class="docutils literal notranslate"><span class="pre">OCP\SpeechToText\Events\TranscriptionFailedEvent</span></code><a class="headerlink" href="#ocp-speechtotext-events-transcriptionfailedevent" title="Link to this heading"></a></h1>
@@ -962,6 +1159,27 @@ of their <code class="docutils literal notranslate"><span class="pre">OCP\Share\
 <p><span class="versionmodified added">Added in version 27.</span></p>
 </div>
 <p>This Event is emitted when a transcription of a media file happened successfully</p>
+</section>
+<section id="ocp-systemtag-events-tagcreatedevent">
+<h1><code class="docutils literal notranslate"><span class="pre">OCP\SystemTag\Events\TagCreatedEvent</span></code><a class="headerlink" href="#ocp-systemtag-events-tagcreatedevent" title="Link to this heading"></a></h1>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 35.</span></p>
+</div>
+<p>Event triggered when creating a new tag.</p>
+</section>
+<section id="ocp-systemtag-events-tagdeletedevent">
+<h1><code class="docutils literal notranslate"><span class="pre">OCP\SystemTag\Events\TagDeletedEvent</span></code><a class="headerlink" href="#ocp-systemtag-events-tagdeletedevent" title="Link to this heading"></a></h1>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 35.</span></p>
+</div>
+<p>Event triggered when deleting a new tag.</p>
+</section>
+<section id="ocp-systemtag-events-tagupdatedevent">
+<h1><code class="docutils literal notranslate"><span class="pre">OCP\SystemTag\Events\TagUpdatedEvent</span></code><a class="headerlink" href="#ocp-systemtag-events-tagupdatedevent" title="Link to this heading"></a></h1>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 35.</span></p>
+</div>
+<p>Event triggered when updated a tag.</p>
 </section>
 <section id="ocp-systemtag-managerevent">
 <h1><code class="docutils literal notranslate"><span class="pre">OCP\SystemTag\ManagerEvent</span></code><a class="headerlink" href="#ocp-systemtag-managerevent" title="Link to this heading"></a></h1>
@@ -983,9 +1201,23 @@ of their <code class="docutils literal notranslate"><span class="pre">OCP\Share\
 <p><span class="versionmodified added">Added in version 9.1.</span></p>
 </div>
 <div class="versionchanged">
-<p><span class="versionmodified changed">Changed in version 28.0.0: </span>Dispatched as a typed event</p>
+<p><span class="versionmodified changed">Changed in version 28: </span>Dispatched as a typed event</p>
 </div>
 <p>Class SystemTagsEntityEvent</p>
+</section>
+<section id="ocp-systemtag-tagassignedevent">
+<h1><code class="docutils literal notranslate"><span class="pre">OCP\SystemTag\TagAssignedEvent</span></code><a class="headerlink" href="#ocp-systemtag-tagassignedevent" title="Link to this heading"></a></h1>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 32.</span></p>
+</div>
+<p>Event class for when a system tag is assigned to an object</p>
+</section>
+<section id="ocp-systemtag-tagunassignedevent">
+<h1><code class="docutils literal notranslate"><span class="pre">OCP\SystemTag\TagUnassignedEvent</span></code><a class="headerlink" href="#ocp-systemtag-tagunassignedevent" title="Link to this heading"></a></h1>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 32.</span></p>
+</div>
+<p>Event class for when a system tag is unassigned from an object</p>
 </section>
 <section id="ocp-taskprocessing-events-gettaskprocessingprovidersevent">
 <h1><code class="docutils literal notranslate"><span class="pre">OCP\TaskProcessing\Events\GetTaskProcessingProvidersEvent</span></code><a class="headerlink" href="#ocp-taskprocessing-events-gettaskprocessingprovidersevent" title="Link to this heading"></a></h1>
@@ -1139,8 +1371,6 @@ addProvider() and addTaskType() methods.</p>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 33.</span></p>
 </div>
-<p>Emitted when a user preference / config value changes (<code class="docutils literal notranslate"><span class="pre">userId</span></code>, <code class="docutils literal notranslate"><span class="pre">appId</span></code>,
-<code class="docutils literal notranslate"><span class="pre">key</span></code>, new <code class="docutils literal notranslate"><span class="pre">value</span></code>, and optional <code class="docutils literal notranslate"><span class="pre">oldValue</span></code>).</p>
 </section>
 <section id="ocp-user-events-usercreatedevent">
 <h1><code class="docutils literal notranslate"><span class="pre">OCP\User\Events\UserCreatedEvent</span></code><a class="headerlink" href="#ocp-user-events-usercreatedevent" title="Link to this heading"></a></h1>
@@ -1153,6 +1383,12 @@ addProvider() and addTaskType() methods.</p>
 <h1><code class="docutils literal notranslate"><span class="pre">OCP\User\Events\UserDeletedEvent</span></code><a class="headerlink" href="#ocp-user-events-userdeletedevent" title="Link to this heading"></a></h1>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 18.</span></p>
+</div>
+</section>
+<section id="ocp-user-events-userenumerationfilterevent">
+<h1><code class="docutils literal notranslate"><span class="pre">OCP\User\Events\UserEnumerationFilterEvent</span></code><a class="headerlink" href="#ocp-user-events-userenumerationfilterevent" title="Link to this heading"></a></h1>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 31.0.14.</span></p>
 </div>
 </section>
 <section id="ocp-user-events-userfirsttimeloggedinevent">
@@ -1243,7 +1479,7 @@ addProvider() and addTaskType() methods.</p>
 
   <div role="contentinfo">
     <p>&#169; Copyright 2016-2026 Nextcloud GmbH and Nextcloud contributors.
-      <span class="lastupdated">Last updated on Nov 22, 2026.
+      <span class="lastupdated">Last updated on Dec 11, 2026.
       </span></p>
   </div>
 

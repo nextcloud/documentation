@@ -163,7 +163,9 @@ tell which access an actor has to their resources,
 ask <code class="docutils literal notranslate"><span class="pre">\NCU\Resource\Permission\IPermissionManager</span></code> which permissions are left for an <code class="docutils literal notranslate"><span class="pre">\OCP\Actor\Actor</span></code>,
 and enforce the result.
 Apps that restrict permissions, for example based on a label or a team role,
-implement <code class="docutils literal notranslate"><span class="pre">\NCU\Resource\Permission\IRestrictionProvider</span></code>.</p>
+implement <code class="docutils literal notranslate"><span class="pre">\NCU\Resource\Permission\IRestrictionProvider</span></code>.
+Owning apps dispatch <code class="docutils literal notranslate"><span class="pre">\NCU\Resource\Events\ResourceDeletedEvent</span></code> once a resource is deleted for good,
+so that other apps can remove what they stored for it.</p>
 <p>See <a class="reference internal" href="../digging_deeper/resource_permissions.html#resource-permissions"><span class="std std-ref">Resource permissions</span></a> for details.</p>
 </section>
 </section>
@@ -180,7 +182,7 @@ implement <code class="docutils literal notranslate"><span class="pre">\NCU\Reso
 
   <div role="contentinfo">
     <p>&#169; Copyright 2016-2026 Nextcloud GmbH and Nextcloud contributors.
-      <span class="lastupdated">Last updated on Dec 08, 2026.
+      <span class="lastupdated">Last updated on Dec 11, 2026.
       </span></p>
   </div>
 

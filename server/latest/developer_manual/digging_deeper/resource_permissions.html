@@ -818,7 +818,8 @@ filled in by the caller, which can be another app.</p></li>
 <li><p>Load your data for the whole batch at once where possible, a listing can
 contain hundreds of resources.</p></li>
 <li><p>Permissions in an entry that do not apply to the resource type are ignored
-and logged.</p></li>
+and logged. Permissions the resource type lists but nobody registered, for
+example because the app registering them is disabled, are ignored as well.</p></li>
 <li><p>If the method throws an exception, the actor is treated as having no access
 to any of the resources and the error is logged.</p></li>
 <li><p>The entries are remembered while the process runs. Call
@@ -839,10 +840,12 @@ does not start with the ID of your app are logged and skipped.</p>
 <section id="checking-a-resource">
 <h3>Checking a resource<a class="headerlink" href="#checking-a-resource" title="Link to this heading"></a></h3>
 <p>Ask <code class="docutils literal notranslate"><span class="pre">\NCU\Resource\Permission\IPermissionManager</span></code> which permissions are left
-for the actor. Pass only the resource and the server asks your resource type
-for the access of the actor:</p>
+for the actor. Wrap the resource in a <code class="docutils literal notranslate"><span class="pre">\NCU\Resource\Permission\ResourceAccess</span></code>
+without access entries and the server asks your resource type for the access
+of the actor:</p>
 <div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="k">use</span> <span class="nx">NCU\Resource\Permission\CorePermission</span><span class="p">;</span>
 <span class="k">use</span> <span class="nx">NCU\Resource\Permission\IPermissionManager</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">NCU\Resource\Permission\ResourceAccess</span><span class="p">;</span>
 <span class="k">use</span> <span class="nx">NCU\Resource\ResourceReference</span><span class="p">;</span>
 <span class="k">use</span> <span class="nx">OCP\Actor\Principal</span><span class="p">;</span>
 
@@ -852,7 +855,7 @@ for the access of the actor:</p>
     <span class="nx">Principal</span><span class="o">::</span><span class="na">user</span><span class="p">(</span><span class="nv">$table</span><span class="o">-&gt;</span><span class="na">getOwnership</span><span class="p">()),</span>
 <span class="p">);</span>
 
-<span class="nv">$permissions</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">permissionManager</span><span class="o">-&gt;</span><span class="na">check</span><span class="p">(</span><span class="nv">$actor</span><span class="p">,</span> <span class="nv">$resource</span><span class="p">);</span>
+<span class="nv">$permissions</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">permissionManager</span><span class="o">-&gt;</span><span class="na">check</span><span class="p">(</span><span class="nv">$actor</span><span class="p">,</span> <span class="nx">ResourceAccess</span><span class="o">::</span><span class="na">entries</span><span class="p">(</span><span class="nv">$resource</span><span class="p">));</span>
 <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nv">$permissions</span><span class="o">-&gt;</span><span class="na">isAllowed</span><span class="p">(</span><span class="nx">CorePermission</span><span class="o">::</span><span class="na">Update</span><span class="p">))</span> <span class="p">{</span>
     <span class="c1">// No access, not granted or not allowed by another app</span>
 <span class="p">}</span>
@@ -862,9 +865,9 @@ for the access of the actor:</p>
 so it can be used directly. If the actor has no access to the resource, no
 permission is allowed.</p>
 <p>If your app has already loaded the access, for example the shares of the
-tables it is about to list, pass the entries as third argument. The resource
-type is then not asked:</p>
-<div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="nv">$permissions</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">permissionManager</span><span class="o">-&gt;</span><span class="na">check</span><span class="p">(</span><span class="nv">$actor</span><span class="p">,</span> <span class="nv">$resource</span><span class="p">,</span> <span class="nv">$entries</span><span class="p">);</span>
+tables it is about to list, pass the entries to <code class="docutils literal notranslate"><span class="pre">ResourceAccess::entries()</span></code>.
+The resource type is then not asked:</p>
+<div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="nv">$permissions</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">permissionManager</span><span class="o">-&gt;</span><span class="na">check</span><span class="p">(</span><span class="nv">$actor</span><span class="p">,</span> <span class="nx">ResourceAccess</span><span class="o">::</span><span class="na">entries</span><span class="p">(</span><span class="nv">$resource</span><span class="p">,</span> <span class="nv">$entries</span><span class="p">));</span>
 </pre></div>
 </div>
 <table class="docutils align-default">
@@ -897,11 +900,9 @@ checking the same resource get the answer of the resource type.</p>
 <p>For listings use <code class="docutils literal notranslate"><span class="pre">checkAll</span></code>. The resources can be of different types, the
 actor is the same for all of them. The result is keyed by
 <code class="docutils literal notranslate"><span class="pre">ResourceReference::key()</span></code>.</p>
-<div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="k">use</span> <span class="nx">NCU\Resource\Permission\ResourceAccess</span><span class="p">;</span>
-
-<span class="nv">$accesses</span> <span class="o">=</span> <span class="p">[];</span>
+<div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="nv">$accesses</span> <span class="o">=</span> <span class="p">[];</span>
 <span class="k">foreach</span> <span class="p">(</span><span class="nv">$rows</span> <span class="k">as</span> <span class="nv">$row</span><span class="p">)</span> <span class="p">{</span>
-    <span class="nv">$accesses</span><span class="p">[]</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">ResourceAccess</span><span class="p">(</span>
+    <span class="nv">$accesses</span><span class="p">[]</span> <span class="o">=</span> <span class="nx">ResourceAccess</span><span class="o">::</span><span class="na">entries</span><span class="p">(</span>
         <span class="k">new</span> <span class="nx">ResourceReference</span><span class="p">(</span><span class="nx">RowResourceType</span><span class="o">::</span><span class="na">ID</span><span class="p">,</span> <span class="p">(</span><span class="nx">string</span><span class="p">)</span><span class="nv">$row</span><span class="o">-&gt;</span><span class="na">getId</span><span class="p">()),</span>
     <span class="p">);</span>
 <span class="p">}</span>
@@ -913,12 +914,55 @@ actor is the same for all of them. The result is keyed by
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>A <code class="docutils literal notranslate"><span class="pre">ResourceAccess</span></code> takes the access entries as optional second argument,
-with the same meaning as for <code class="docutils literal notranslate"><span class="pre">check</span></code>. Every resource type is asked once for
+<p><code class="docutils literal notranslate"><span class="pre">ResourceAccess::entries()</span></code> takes the access entries as optional second
+argument, with the same meaning as for <code class="docutils literal notranslate"><span class="pre">check</span></code>. Every resource type is asked once for
 all its resources that were passed without entries.</p>
 <p><code class="docutils literal notranslate"><span class="pre">check</span></code> and <code class="docutils literal notranslate"><span class="pre">checkAll</span></code> throw an <code class="docutils literal notranslate"><span class="pre">InvalidArgumentException</span></code> if a resource
 type is not registered. <code class="docutils literal notranslate"><span class="pre">checkAll</span></code> also throws if the same resource is
 passed more than once.</p>
+</section>
+<section id="passing-merged-permissions">
+<span id="resource-permissions-aggregated"></span><h3>Passing merged permissions<a class="headerlink" href="#passing-merged-permissions" title="Link to this heading"></a></h3>
+<p>Some apps do not keep the access entries at hand, only the permissions of the
+actor merged from all the ways they have access, for example a permission mask
+in a cache. Pass these with <code class="docutils literal notranslate"><span class="pre">ResourceAccess::aggregated()</span></code> instead of
+looking up every entry:</p>
+<div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="nv">$access</span> <span class="o">=</span> <span class="nx">ResourceAccess</span><span class="o">::</span><span class="na">aggregated</span><span class="p">(</span><span class="nv">$resource</span><span class="p">,</span> <span class="p">[</span>
+    <span class="nx">CorePermission</span><span class="o">::</span><span class="na">Read</span><span class="o">-&gt;</span><span class="na">value</span><span class="p">,</span>
+    <span class="nx">CorePermission</span><span class="o">::</span><span class="na">Update</span><span class="o">-&gt;</span><span class="na">value</span><span class="p">,</span>
+<span class="p">]);</span>
+<span class="nv">$permissions</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">permissionManager</span><span class="o">-&gt;</span><span class="na">check</span><span class="p">(</span><span class="nv">$actor</span><span class="p">,</span> <span class="nv">$access</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Things to know:</p>
+<ul class="simple">
+<li><p>The result never contains more than the permissions you pass. An empty list
+means the actor has no access and no permission is allowed.</p></li>
+<li><p>Restrictions for the whole resource are applied to the merged permissions
+directly.</p></li>
+<li><p>Merged permissions do not tell through which recipients the actor has
+access. If a restriction applies only to one recipient, the server asks your
+resource type for the access entries and applies the restriction to them.
+<code class="docutils literal notranslate"><span class="pre">getAccess</span></code> therefore still has to return the entries.</p></li>
+<li><p>If the resource type fails or has no entries for the actor, a restriction for
+one recipient applies to the whole resource and a warning is logged.</p></li>
+</ul>
+</section>
+<section id="deleting-resources">
+<h3>Deleting resources<a class="headerlink" href="#deleting-resources" title="Link to this heading"></a></h3>
+<p>Other apps may store data for your resources, for example the labels or the
+restrictions of a restricting app. Dispatch a
+<code class="docutils literal notranslate"><span class="pre">\NCU\Resource\Events\ResourceDeletedEvent</span></code> once a resource is deleted for
+good, so that they can remove it:</p>
+<div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="k">use</span> <span class="nx">NCU\Resource\Events\ResourceDeletedEvent</span><span class="p">;</span>
+
+<span class="nv">$this</span><span class="o">-&gt;</span><span class="na">eventDispatcher</span><span class="o">-&gt;</span><span class="na">dispatchTyped</span><span class="p">(</span><span class="k">new</span> <span class="nx">ResourceDeletedEvent</span><span class="p">(</span>
+    <span class="k">new</span> <span class="nx">ResourceReference</span><span class="p">(</span><span class="nx">TableResourceType</span><span class="o">::</span><span class="na">ID</span><span class="p">,</span> <span class="p">(</span><span class="nx">string</span><span class="p">)</span><span class="nv">$table</span><span class="o">-&gt;</span><span class="na">getId</span><span class="p">()),</span>
+<span class="p">));</span>
+</pre></div>
+</div>
+<p>Do not dispatch it when a resource is only moved to a trash bin it can be
+restored from.</p>
 </section>
 <section id="enforcing-the-result">
 <h3>Enforcing the result<a class="headerlink" href="#enforcing-the-result" title="Link to this heading"></a></h3>
@@ -942,7 +986,8 @@ external recipients”, are not covered by this API. They are handled by the
 the actor may do. Build the reference from the ID of the resource type and the
 ID of the resource and call <code class="docutils literal notranslate"><span class="pre">check</span></code> or <code class="docutils literal notranslate"><span class="pre">checkAll</span></code> without access entries:</p>
 <div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="nv">$resource</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">ResourceReference</span><span class="p">(</span><span class="s1">'tables:table'</span><span class="p">,</span> <span class="nv">$tableId</span><span class="p">);</span>
-<span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">permissionManager</span><span class="o">-&gt;</span><span class="na">check</span><span class="p">(</span><span class="nv">$actor</span><span class="p">,</span> <span class="nv">$resource</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">isAllowed</span><span class="p">(</span><span class="nx">CorePermission</span><span class="o">::</span><span class="na">Read</span><span class="p">))</span> <span class="p">{</span>
+<span class="nv">$permissions</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">permissionManager</span><span class="o">-&gt;</span><span class="na">check</span><span class="p">(</span><span class="nv">$actor</span><span class="p">,</span> <span class="nx">ResourceAccess</span><span class="o">::</span><span class="na">entries</span><span class="p">(</span><span class="nv">$resource</span><span class="p">));</span>
+<span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nv">$permissions</span><span class="o">-&gt;</span><span class="na">isAllowed</span><span class="p">(</span><span class="nx">CorePermission</span><span class="o">::</span><span class="na">Read</span><span class="p">))</span> <span class="p">{</span>
     <span class="c1">// The actor has no access to the table or reading is restricted</span>
 <span class="p">}</span>
 </pre></div>
@@ -955,7 +1000,8 @@ access the actor was given, before any restriction, ask
 </pre></div>
 </div>
 <p>The result is keyed by <code class="docutils literal notranslate"><span class="pre">ResourceReference::key()</span></code>, resources the actor has no
-access to are left out. A restricting app needs this for its own rules, such as
+access to are left out. An <code class="docutils literal notranslate"><span class="pre">InvalidArgumentException</span></code> is thrown if a resource
+type is not registered. A restricting app needs this for its own rules, such as
 who may change a restriction: a rule based on the permissions that are left
 could prevent lifting the restriction that removed them.</p>
 <p>Always ask the access manager, not the resource type directly. The resource
@@ -1013,13 +1059,18 @@ it restricts.</p>
 <ul class="simple">
 <li><p>The provider is called for resources of every type. Return nothing for
 resources you have no rules for.</p></li>
-<li><p>The provider is only called for resources the actor has access to. The
-access entries of every <code class="docutils literal notranslate"><span class="pre">ResourceAccess</span></code> are set.</p></li>
+<li><p>The provider is only called for resources the actor has access to. Every
+<code class="docutils literal notranslate"><span class="pre">ResourceAccess</span></code> has either its access entries (<code class="docutils literal notranslate"><span class="pre">$access-&gt;entries</span></code>) or
+the permissions of the actor merged into one list
+(<code class="docutils literal notranslate"><span class="pre">$access-&gt;aggregatedPermissionIds</span></code>) set, never both, see
+<a class="reference internal" href="#resource-permissions-aggregated"><span class="std std-ref">Passing merged permissions</span></a>. Do not rely on the access entries
+being known.</p></li>
 <li><p>A restriction is a list of permission IDs. Restricting a core permission
 also restricts every permission that is a kind of it. Unknown IDs are
 ignored.</p></li>
 <li><p>To allow only some core permissions, restrict the others.
-<code class="docutils literal notranslate"><span class="pre">CorePermission::cases()</span></code> gives you all of them.</p></li>
+<code class="docutils literal notranslate"><span class="pre">CorePermission::cases()</span></code> gives you all of them as enum cases, their
+<code class="docutils literal notranslate"><span class="pre">value</span></code> is the permission ID.</p></li>
 <li><p>Load your data for the whole batch at once where possible, a listing can
 contain hundreds of resources.</p></li>
 <li><p>Whether the owner of a resource, administrators or system actors are exempt
@@ -1028,32 +1079,42 @@ is up to you.</p></li>
 <code class="docutils literal notranslate"><span class="pre">IPermissionManager::clearCache()</span></code> whenever your restrictions change, for
 example when a label is assigned or a role is changed, so that later checks
 in the same process see the change.</p></li>
+<li><p>Listen to the <code class="docutils literal notranslate"><span class="pre">\NCU\Resource\Events\ResourceDeletedEvent</span></code> to remove what
+you stored for a resource once it is deleted.</p></li>
 </ul>
 <section id="restricting-one-recipient">
 <h3>Restricting one recipient<a class="headerlink" href="#restricting-one-recipient" title="Link to this heading"></a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">Restriction::forResource</span></code> restricts permissions however the actor has
 access. <code class="docutils literal notranslate"><span class="pre">Restriction::forRecipient</span></code> restricts only the access the actor has
-through one recipient, that is through one of the access entries:</p>
+through one recipient, that is through one of the access entries.</p>
+<p>Return the restriction for every recipient it may apply to, based on your own
+data. A restriction for a recipient the actor has no access through has no
+effect. Do not look the recipients up in <code class="docutils literal notranslate"><span class="pre">$access-&gt;entries</span></code>: they are not
+set when the owning app passes merged permissions, and the restriction would
+be lost.</p>
 <div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="k">use</span> <span class="nx">NCU\Resource\Permission\AccessEntry</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">OCP\Actor\PrincipalType</span><span class="p">;</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="nv">$actor</span><span class="o">-&gt;</span><span class="na">principal</span><span class="o">-&gt;</span><span class="na">type</span> <span class="o">!==</span> <span class="nx">PrincipalType</span><span class="o">::</span><span class="na">User</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">return</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// Teams in which the user is a visitor, loaded once for the whole batch</span>
+<span class="nv">$teamIds</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">teamService</span><span class="o">-&gt;</span><span class="na">getTeamsWithVisitor</span><span class="p">(</span><span class="nv">$actor</span><span class="o">-&gt;</span><span class="na">principal</span><span class="o">-&gt;</span><span class="na">id</span><span class="p">);</span>
 
 <span class="k">foreach</span> <span class="p">(</span><span class="nv">$accesses</span> <span class="k">as</span> <span class="nv">$access</span><span class="p">)</span> <span class="p">{</span>
-    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$access</span><span class="o">-&gt;</span><span class="na">entries</span> <span class="k">as</span> <span class="nv">$entry</span><span class="p">)</span> <span class="p">{</span>
-        <span class="k">if</span> <span class="p">(</span><span class="nv">$entry</span><span class="o">-&gt;</span><span class="na">recipientKind</span> <span class="o">!==</span> <span class="nx">AccessEntry</span><span class="o">::</span><span class="na">RECIPIENT_TEAM</span><span class="p">)</span> <span class="p">{</span>
-            <span class="k">continue</span><span class="p">;</span>
-        <span class="p">}</span>
-        <span class="k">if</span> <span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">isVisitor</span><span class="p">(</span><span class="nv">$actor</span><span class="p">,</span> <span class="nv">$entry</span><span class="o">-&gt;</span><span class="na">recipientId</span><span class="p">))</span> <span class="p">{</span>
-            <span class="k">yield</span> <span class="nx">Restriction</span><span class="o">::</span><span class="na">forRecipient</span><span class="p">(</span>
-                <span class="nv">$access</span><span class="o">-&gt;</span><span class="na">resource</span><span class="p">,</span>
-                <span class="nv">$entry</span><span class="o">-&gt;</span><span class="na">recipientKind</span><span class="p">,</span>
-                <span class="nv">$entry</span><span class="o">-&gt;</span><span class="na">recipientId</span><span class="p">,</span>
-                <span class="p">[</span>
-                    <span class="nx">CorePermission</span><span class="o">::</span><span class="na">Update</span><span class="o">-&gt;</span><span class="na">value</span><span class="p">,</span>
-                    <span class="nx">CorePermission</span><span class="o">::</span><span class="na">Create</span><span class="o">-&gt;</span><span class="na">value</span><span class="p">,</span>
-                    <span class="nx">CorePermission</span><span class="o">::</span><span class="na">Delete</span><span class="o">-&gt;</span><span class="na">value</span><span class="p">,</span>
-                    <span class="nx">CorePermission</span><span class="o">::</span><span class="na">Share</span><span class="o">-&gt;</span><span class="na">value</span><span class="p">,</span>
-                <span class="p">],</span>
-            <span class="p">);</span>
-        <span class="p">}</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nv">$teamIds</span> <span class="k">as</span> <span class="nv">$teamId</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">yield</span> <span class="nx">Restriction</span><span class="o">::</span><span class="na">forRecipient</span><span class="p">(</span>
+            <span class="nv">$access</span><span class="o">-&gt;</span><span class="na">resource</span><span class="p">,</span>
+            <span class="nx">AccessEntry</span><span class="o">::</span><span class="na">RECIPIENT_TEAM</span><span class="p">,</span>
+            <span class="nv">$teamId</span><span class="p">,</span>
+            <span class="p">[</span>
+                <span class="nx">CorePermission</span><span class="o">::</span><span class="na">Update</span><span class="o">-&gt;</span><span class="na">value</span><span class="p">,</span>
+                <span class="nx">CorePermission</span><span class="o">::</span><span class="na">Create</span><span class="o">-&gt;</span><span class="na">value</span><span class="p">,</span>
+                <span class="nx">CorePermission</span><span class="o">::</span><span class="na">Delete</span><span class="o">-&gt;</span><span class="na">value</span><span class="p">,</span>
+                <span class="nx">CorePermission</span><span class="o">::</span><span class="na">Share</span><span class="o">-&gt;</span><span class="na">value</span><span class="p">,</span>
+            <span class="p">],</span>
+        <span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
@@ -1087,6 +1148,10 @@ type without those restricted for the recipient of the entry, and merges
 the entries,</p></li>
 <li><p>removes the permissions restricted for the resource as a whole.</p></li>
 </ol>
+<p>For merged permissions passed with <code class="docutils literal notranslate"><span class="pre">ResourceAccess::aggregated()</span></code> the server
+removes the permissions restricted for the resource as a whole from them. A
+permission restricted for a recipient is only removed if no access entry of
+the resource type still allows it, computed as above.</p>
 <p>A permission restricted by one restricting app is restricted, no matter what
 other restricting apps say.</p>
 <p>In the following example a resource is shared with the actor directly and
@@ -1128,7 +1193,7 @@ no permission is allowed on its resources of that check.</p>
 
   <div role="contentinfo">
     <p>&#169; Copyright 2016-2026 Nextcloud GmbH and Nextcloud contributors.
-      <span class="lastupdated">Last updated on Dec 08, 2026.
+      <span class="lastupdated">Last updated on Dec 11, 2026.
       </span></p>
   </div>
 
