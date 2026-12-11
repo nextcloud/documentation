@@ -133,6 +133,17 @@ server-side DNS, firewall rules, and routing. Verify that the URL in
 ``trusted_domains`` includes the expected host. Test the public endpoint
 separately.
 
+If you configured an outbound ``proxy`` in ``config/config.php`` and it
+cannot reach your Nextcloud instance, add the hostname of a directly
+reachable instance URL to ``proxyexclude``. Keep the proxy configured for
+other destinations, and add the hostname to any existing exclusions:
+
+.. code-block:: php
+
+   'proxyexclude' => ['cloud.example.com'],
+
+See :doc:`config_sample_php_parameters` for details.
+
 System
 ------
 
