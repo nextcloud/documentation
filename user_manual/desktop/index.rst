@@ -10,6 +10,7 @@ synchronized between your computer and your Nextcloud server.
 
    installation
    usage
+   autostart
    macosfileprovider
    client_features
    advanced_configuration
