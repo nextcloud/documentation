@@ -31,6 +31,11 @@ files in the apps `lib/Migration` folder.
           it still executes, but additional changes to the database should be done
           in a new migration.
 
+.. note:: To reduce the workload on admins, we keep the number of migrations in
+          non-major releases to a minimum. For the server repository and shipped apps,
+          migrations in stable branches are blocked by default and accepted on a
+          case-by-case basis.
+
 1. Migration 1: Schema change
 -----------------------------
 
