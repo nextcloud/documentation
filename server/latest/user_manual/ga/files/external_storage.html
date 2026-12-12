@@ -7,7 +7,7 @@
   <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Using external storage &mdash; Nextcloud 36 User Manual</title>
+  <title>Ag úsáid stóráil sheachtrach &mdash; Nextcloud 36 User Manual</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -74,19 +74,19 @@
 <li class="toctree-l1"><a class="reference internal" href="../index.html">Nextcloud 36 réamhrá lámhleabhar úsáideora</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../webinterface.html">Comhéadan gréasáin Nextcloud</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../activity.html">Ag baint úsáide as an aip Gníomhaíochta</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../ai_assistant.html">AI assistant</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ai_assistant.html">Cúntóir AI</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Comhaid &amp; sioncronú</a><ul class="current">
 <li class="toctree-l2 current"><a class="reference internal" href="accessing.html">Rochtain a fháil ar do chuid comhad</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="access_webgui.html">Teacht ar do chuid comhad trí chomhéadan gréasáin Nextcloud</a></li>
 <li class="toctree-l3"><a class="reference internal" href="access_webdav.html">Rochtain ar chomhaid Nextcloud a fháil ag baint úsáide as WebDAV</a></li>
 <li class="toctree-l3"><a class="reference internal" href="desktop_mobile_sync.html">Sioncronú deisce agus soghluaiste</a></li>
 <li class="toctree-l3"><a class="reference internal" href="large_file_upload.html">Uaslódálacha comhaid mhóra</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">Using external storage</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#accessing-external-storage">Accessing external storage</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#sharing-files-from-external-storage">Sharing files from external storage</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#adding-your-own-external-storage">Adding your own external storage</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#supported-backends">Supported backends</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#file-change-detection">File change detection</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Ag úsáid stóráil sheachtrach</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#accessing-external-storage">Ag rochtain stórála seachtraí</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#sharing-files-from-external-storage">Comhaid a roinnt ó stóráil sheachtrach</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#adding-your-own-external-storage">Do stóráil sheachtrach féin a chur leis</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#supported-backends">Cúlchórais tacaithe</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#file-change-detection">Brath athruithe ar chomhaid</a></li>
 </ul>
 </li>
 </ul>
@@ -100,7 +100,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../talk/index.html">Caint</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../collectives/index.html">Comhchoistí</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../desktop/index.html">Cliant Deisce</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../office_desktop_editors.html">Nextcloud Office Desktop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../office_desktop_editors.html">Nextcloud Office don Deasc</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../userpreferences.html">Ag socrú do shainroghanna</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../universal_access.html">Rochtain uilíoch</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../user_2fa.html">Ag baint úsáide as fíordheimhniú dhá-fhachtóir</a></li>
@@ -123,7 +123,7 @@
       <li><a href="../contents.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="index.html">Comhaid &amp; sioncronú</a></li>
           <li class="breadcrumb-item"><a href="accessing.html">Rochtain a fháil ar do chuid comhad</a></li>
-      <li class="breadcrumb-item active">Using external storage</li>
+      <li class="breadcrumb-item active">Ag úsáid stóráil sheachtrach</li>
       <li class="wy-breadcrumbs-aside">
               <a href="https://github.com/nextcloud/documentation/edit/master/user_manual/files/external_storage.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
@@ -134,91 +134,69 @@
            <div itemprop="articleBody">
              
   <section id="using-external-storage">
-<span id="external-storage-user-label"></span><h1>Using external storage<a class="headerlink" href="#using-external-storage" title="Link to this heading"></a></h1>
-<p>The External Storage application lets your Nextcloud server connect to remote file
-systems — such as Amazon S3, SFTP servers, SMB/CIFS shares, or WebDAV servers — and
-present them as folders inside your Files view. Your administration team configures
-which backends are available and which mounts are shared with you.</p>
-<p>If your administrator has enabled user-managed external storage, you can also add
-your own connections under Personal Settings.</p>
+<span id="external-storage-user-label"></span><h1>Ag úsáid stóráil sheachtrach<a class="headerlink" href="#using-external-storage" title="Link to this heading"></a></h1>
+<p>Cuireann an feidhmchlár Stórála Seachtraí ar chumas do fhfreastalaí Nextcloud nascadh le córais chomhad iargúlta — ar nós Amazon S3, freastalaithe SFTP, comhroinnte SMB/CIFS, nó freastalaithe WebDAV — agus iad a chur i láthair mar fhillteáin laistigh de d’amharc Comhad. Socraíonn d’fhoireann riaracháin cé na córais chúlra atá ar fáil agus cé na hacmhainní atá curtha ar fáil duit.</p>
+<p>Má tá stóráil sheachtrach atá á bainistiú ag úsáideoirí cumasaithe ag do riarthóir, is féidir leat do naisc féin a chur leis freisin faoi Socruithe Pearsanta.</p>
 <section id="accessing-external-storage">
-<h2>Accessing external storage<a class="headerlink" href="#accessing-external-storage" title="Link to this heading"></a></h2>
-<p>External storage mounts appear as regular folders in your Files view. You can
-browse, upload, download, and delete files in them just as you would any other
-folder. Whether sharing is available depends on whether your administrator has
-enabled it for each individual mount.</p>
-<p>A colored indicator next to the folder name shows the connection status:</p>
+<h2>Ag rochtain stórála seachtraí<a class="headerlink" href="#accessing-external-storage" title="Link to this heading"></a></h2>
+<p>Feictear feistis stórála seachtracha mar ghnáthfhillteáin i d’amharc Comhad. Is féidir leat comhaid a bhrabhsáil, a uaslódáil, a íoslódáil agus a scriosadh iontu, díreach mar a dhéanfá in aon fhillteán eile. Braitheann sé ar cibé acu an bhfuil sé ar chumas an riarthóra rogha na comhroinnte a chumasú do gach feisteas ar leith.</p>
+<p>Léiríonn táscaire daite in aice le hainm an fhillteáin stádas an naisc:</p>
 <ul class="simple">
-<li><p>Green — the storage is connected and ready to use.</p></li>
-<li><p>Yellow — the storage could not be reached; Nextcloud will retry automatically.</p></li>
-<li><p>Red — the storage is unavailable. Contact your administrator if this persists.</p></li>
+<li><p>Glas — tá an stóras ceangailte agus réidh le húsáid.</p></li>
+<li><p>Buí — níorbh fhéidir teacht ar an stóras; déanfaidh Nextcloud iarracht eile go huathoibríoch.</p></li>
+<li><p>Dearg — níl an stóráil ar fáil. Déan teagmháil le do riarthóir má leanann an scéal seo ar aghaidh.</p></li>
 </ul>
-<p>When a mount is unavailable, Nextcloud marks it as offline for ten minutes before
-retrying. You can trigger a manual recheck by clicking the status indicator.</p>
+<p>Nuair nach mbíonn pointe gléasta ar fáil, marcálann Nextcloud é mar rud atá as líne ar feadh deich nóiméad sula ndéanann sé iarracht arís. Is féidir leat athsheiceáil láimhe a thionscnamh trí chliceáil ar an táscaire stádais.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Some external storage mounts may be read-only. You will not be able to upload
-or delete files on a read-only mount.</p>
+<p>D’fhéadfadh sé go mbeadh roinnt feistí stórála seachtracha socraithe mar ‘léamh amháin’. Ní bheidh tú in ann comhaid a uaslódáil ná a scriosadh ar fheiste atá socraithe mar ‘léamh amháin’.</p>
 </div>
 </section>
 <section id="sharing-files-from-external-storage">
-<h2>Sharing files from external storage<a class="headerlink" href="#sharing-files-from-external-storage" title="Link to this heading"></a></h2>
-<p>Sharing from an external storage mount works the same as sharing any other file or
-folder — use the share icon in the Files view. Sharing must be explicitly enabled on
-each mount by your administrator, so the share icon may not be available on all
-mounts.</p>
+<h2>Comhaid a roinnt ó stóráil sheachtrach<a class="headerlink" href="#sharing-files-from-external-storage" title="Link to this heading"></a></h2>
+<p>Oibríonn comhroinnt ó ghléas stórála seachtrach ar an gcaoi chéanna le comhroinnt aon chomhaid nó fillteáin eile — bain úsáid as an deilbhín comhroinnte sa radharc Comhaid. Ní mór don riarthóir an chomhroinnt a chumasú go sainráite ar gach gléas stórála, mar sin d’fhéadfadh sé nach mbeadh an deilbhín comhroinnte ar fáil ar gach ceann acu.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Server-side encryption is not available for external mounts pointing to other
-Nextcloud instances.</p>
+<p>Níl criptiú ar thaobh an fhreastalaí ar fáil le haghaidh feistithe sheachtracha a dhíríonn ar instáinsí eile de chuid Nextcloud.</p>
 </div>
 </section>
 <section id="adding-your-own-external-storage">
-<h2>Adding your own external storage<a class="headerlink" href="#adding-your-own-external-storage" title="Link to this heading"></a></h2>
-<p>If your administrator has enabled user-managed external storage, you can connect
-your own storage services under <strong>Personal Settings → External Storage</strong>.</p>
-<p>To add a new mount:</p>
+<h2>Do stóráil sheachtrach féin a chur leis<a class="headerlink" href="#adding-your-own-external-storage" title="Link to this heading"></a></h2>
+<p>Má tá stóráil sheachtrach atá á bainistiú ag an úsáideoir cumasaithe ag do riarthóir, is féidir leat do sheirbhísí stórála féin a nascadh faoi <strong>Socruithe Pearsanta → Stóráil Sheachtrach</strong>.</p>
+<p>Chun gléas nua a chur leis:</p>
 <ol class="arabic simple">
-<li><p>Click your profile icon and select <strong>Personal Settings</strong>.</p></li>
-<li><p>Select <strong>External Storage</strong> from the left sidebar.</p></li>
-<li><p>Choose a backend from the <strong>Add storage</strong> dropdown.</p></li>
-<li><p>Fill in the required fields for the backend (server address, path, credentials, etc.).</p></li>
-<li><p>Select an authentication method from the <strong>Authentication</strong> dropdown.</p></li>
+<li><p>Cliceáil ar dheilbhín do phróifíle agus roghnaigh <strong>Socruithe Pearsanta</strong>.</p></li>
+<li><p>Roghnaigh <strong>Stóráil Sheachtrach</strong> ón mbarra taoibh ar chlé.</p></li>
+<li><p>Roghnaigh cúlchóras ón roghchlár anuas <strong>Cuir stóráil leis</strong>.</p></li>
+<li><p>Líon isteach na réimsí riachtanacha don chúlchóras (seoladh an fhreastalaí, an cosán, na dintiúir, srl.).</p></li>
+<li><p>Roghnaigh modh fíordheimhnithe ón roghchlár anuas <strong>Fíordheimhniú</strong>.</p></li>
 </ol>
-<p>Required fields are marked with a red border. Once all required fields are filled,
-the mount is saved automatically.</p>
-<p>A green dot next to the mount confirms a successful connection. A red or yellow icon
-means Nextcloud could not connect — check your credentials and network settings.</p>
-<p>To remove a mount, open the three-dot overflow menu next to it and select <strong>Delete</strong>.</p>
+<p>Tá teorainn dhearg ar na réimsí riachtanacha. Nuair a bhíonn na réimsí riachtanacha go léir líonta, sábháltar an gléas go huathoibríoch.</p>
+<p>Deimhníonn ponc glas in aice leis an bpointe gléasta go bhfuil an nasc rathúil. Má tá deilbhín dearg nó buí ann, ciallaíonn sé nach raibh Nextcloud in ann nascadh — seiceáil do chuid dintiúir agus socruithe líonra.</p>
+<p>Chun gléas a bhaint, oscail an roghchlár breise (an roghchlár leis na trí phonc) in aice leis agus roghnaigh <strong>Scrios</strong>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Mounts you add under Personal Settings are visible only to your account.</p>
+<p>Ní fheictear na feithiclí a chuireann tú leis faoi Socruithe Pearsanta ach ag do chuntas féin.</p>
 </div>
 </section>
 <section id="supported-backends">
-<h2>Supported backends<a class="headerlink" href="#supported-backends" title="Link to this heading"></a></h2>
-<p>The following backends may be available, depending on what your administrator has
-enabled:</p>
+<h2>Cúlchórais tacaithe<a class="headerlink" href="#supported-backends" title="Link to this heading"></a></h2>
+<p>D’fhéadfadh na cúlchórais seo a leanas a bheith ar fáil, ag brath ar an méid atá cumasaithe ag do riarthóir:</p>
 <ul class="simple">
-<li><p><strong>Amazon S3</strong> — Amazon Simple Storage Service buckets and S3-compatible storage.</p></li>
-<li><p><strong>FTP</strong> — FTP and FTPS servers.</p></li>
-<li><p><strong>Nextcloud / ownCloud</strong> — Another Nextcloud or ownCloud instance over WebDAV.</p></li>
-<li><p><strong>OpenStack Object Storage</strong> — OpenStack Swift buckets.</p></li>
-<li><p><strong>SFTP</strong> — SSH File Transfer Protocol servers.</p></li>
-<li><p><strong>SMB / CIFS</strong> — Windows file shares and Samba servers.</p></li>
-<li><p><strong>WebDAV</strong> — Any WebDAV-compatible server.</p></li>
+<li><p><strong>Amazon S3</strong> — Buicéid Amazon Simple Storage Service agus stóráil atá comhoiriúnach le S3.</p></li>
+<li><p><strong>FTP</strong> — Freastalaithe FTP agus FTPS.</p></li>
+<li><p><strong>Nextcloud / ownCloud</strong> — Sampla eile de Nextcloud nó ownCloud trí WebDAV.</p></li>
+<li><p><strong>Stóráil Oibiacht OpenStack</strong> — Buicéid OpenStack Swift.</p></li>
+<li><p><strong>SFTP</strong> — Freastalaithe Prótacail Aistrithe Comhad SSH.</p></li>
+<li><p><strong>SMB / CIFS</strong> — Comhroinn comhad Windows agus freastalaithe Samba.</p></li>
+<li><p><strong>WebDAV</strong> — Freastalaí ar bith atá comhoiriúnach le WebDAV.</p></li>
 </ul>
-<p>For backend-specific configuration details, see
-<a class="reference external" href="https://docs.nextcloud.com/server/latest/admin_manual/configuration_files/external_storage_configuration_gui.html">Configuring External Storage (GUI)</a>
-in the Administrator's manual.</p>
+<p>Le haghaidh sonraí cumraíochta a bhaineann go sonrach leis an gcúlchóras, féach <a class="reference external" href="https://docs.nextcloud.com/server/latest/admin_manual/configuration_files/external_storage_configuration_gui.html">Configuring External Storage (GUI)</a> i lámhleabhar an riarthóra.</p>
 </section>
 <section id="file-change-detection">
-<h2>File change detection<a class="headerlink" href="#file-change-detection" title="Link to this heading"></a></h2>
-<p>Files you add or change through Nextcloud are reflected immediately. Files added
-or changed directly on the external storage — without going through Nextcloud — may
-not appear until the next background scan.</p>
-<p>If externally added files are not appearing, ask your administrator to run
-<code class="docutils literal notranslate"><span class="pre">occ</span> <span class="pre">files:scan</span></code> or to configure a periodic background scan for the mount.</p>
+<h2>Brath athruithe ar chomhaid<a class="headerlink" href="#file-change-detection" title="Link to this heading"></a></h2>
+<p>Léirítear láithreach aon chomhaid a chuireann tú leis nó a athraíonn tú trí Nextcloud. D’fhéadfadh sé nach mbeadh comhaid a chuirtear leis nó a athraítear go díreach ar an stóráil sheachtrach — gan dul trí Nextcloud — le feiceáil go dtí an chéad scanadh cúlra eile.</p>
+<p>Mura bhfuil comhaid a cuireadh leis ón taobh amuigh le feiceáil, iarr ar do riarthóir an t-ordú <code class="docutils literal notranslate"><span class="pre">occ</span> <span class="pre">files:scan</span></code> a rith, nó scanadh cúlra tréimhsiúil a chumrú don phointe gléasta.</p>
 </section>
 </section>
 

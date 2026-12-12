@@ -7,7 +7,7 @@
   <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Using the macOS File Provider &mdash; Nextcloud 36 User Manual</title>
+  <title>Ag úsáid Soláthraí Comhad macOS &mdash; Nextcloud 36 User Manual</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -30,8 +30,8 @@
     <script src="../../_static/js/versions.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Client features" href="client_features.html" />
-    <link rel="prev" title="Ag Úsáid an Chliaint" href="usage.html" />
+    <link rel="next" title="Gnéithe don chliant" href="client_features.html" />
+    <link rel="prev" title="Starting the client automatically" href="autostart.html" />
    
   <meta name="robots" content="noindex, follow" />
 
@@ -74,7 +74,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../index.html">Nextcloud 36 réamhrá lámhleabhar úsáideora</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../webinterface.html">Comhéadan gréasáin Nextcloud</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../activity.html">Ag baint úsáide as an aip Gníomhaíochta</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../ai_assistant.html">AI assistant</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ai_assistant.html">Cúntóir AI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../files/index.html">Comhaid &amp; sioncronú</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../groupware/index.html">Earraí grúpa</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../talk/index.html">Caint</a></li>
@@ -82,44 +82,45 @@
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Cliant Deisce</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="installation.html">Suiteáil</a></li>
 <li class="toctree-l2"><a class="reference internal" href="usage.html">Ag Úsáid an Chliaint</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Using the macOS File Provider</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#supported-features">Supported features</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#configuration">Configuration</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#finder-integration">Finder integration</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#sync-status-indicators">Sync status indicators</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#context-menu-actions">Context menu actions</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#keep-downloaded">Keep Downloaded</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#locking">Locking</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#sharing">Sharing</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#remove-download">Remove download</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#copy-internal-link">Copy internal link</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#open-in-browser">Open in browser</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#file-actions">File actions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="autostart.html">Starting the client automatically</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Ag úsáid Soláthraí Comhad macOS</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#supported-features">Gnéithe tacaithe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#configuration">Cumraíocht</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#finder-integration">Comhtháthú le Finder</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sync-status-indicators">Táscairí stádais sioncronaithe</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#context-menu-actions">Gníomhartha an roghchláir chomhthéacs</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#keep-downloaded">Coinnigh an rud íoslódáilte</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#locking">Glasáil</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#sharing">Comhroinnt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#remove-download">Bain an íoslódáil</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#copy-internal-link">Cóipeáil nasc inmheánach</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#open-in-browser">Oscail sa bhrabhsálaí</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#file-actions">Gníomhartha comhaid</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#known-issues">Known issues</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#macos-extensions-conflict">macOS Extensions conflict</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#alias-files">Alias files</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#edit-locally">Edit locally</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#known-issues">Fadhbanna aitheanta</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#macos-extensions-conflict">Coinbhleacht idir síntí macOS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#alias-files">Comhaid ailias</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#edit-locally">Cuir in eagar go háitiúil</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#troubleshooting">Troubleshooting</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#debug-level-logging">Debug-level Logging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#troubleshooting">Fabhtcheartú</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#debug-level-logging">Logáil ag leibhéal an dífhabhtaithe</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="client_features.html">Client features</a></li>
-<li class="toctree-l2"><a class="reference internal" href="advanced_configuration.html">Advanced configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="client_features.html">Gnéithe don chliant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="advanced_configuration.html">Cumraíocht ardleibhéil</a></li>
 <li class="toctree-l2"><a class="reference internal" href="autoupdate.html">An Nuashonrú Uathoibríoch</a></li>
 <li class="toctree-l2"><a class="reference internal" href="updatechannel.html">Nuashonraigh cainéil</a></li>
 <li class="toctree-l2"><a class="reference internal" href="conflicts.html">Coinbhleachtaí</a></li>
-<li class="toctree-l2"><a class="reference internal" href="commandline.html">Command-line client</a></li>
+<li class="toctree-l2"><a class="reference internal" href="commandline.html">Cliant líne ordaithe</a></li>
 <li class="toctree-l2"><a class="reference internal" href="uninstallation.html">Díshuiteáil</a></li>
 <li class="toctree-l2"><a class="reference internal" href="faq.html">CCanna</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../office_desktop_editors.html">Nextcloud Office Desktop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../office_desktop_editors.html">Nextcloud Office don Deasc</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../userpreferences.html">Ag socrú do shainroghanna</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../universal_access.html">Rochtain uilíoch</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../user_2fa.html">Ag baint úsáide as fíordheimhniú dhá-fhachtóir</a></li>
@@ -141,7 +142,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../contents.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="index.html">Cliant Deisce</a></li>
-      <li class="breadcrumb-item active">Using the macOS File Provider</li>
+      <li class="breadcrumb-item active">Ag úsáid Soláthraí Comhad macOS</li>
       <li class="wy-breadcrumbs-aside">
               <a href="https://github.com/nextcloud/documentation/edit/master/user_manual/desktop/macosfileprovider.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
@@ -152,193 +153,119 @@
            <div itemprop="articleBody">
              
   <section id="using-the-macos-file-provider">
-<h1>Using the macOS File Provider<a class="headerlink" href="#using-the-macos-file-provider" title="Link to this heading"></a></h1>
-<p>On macOS, our client can also seamlessly integrate Nextcloud files into macOS
-as a File Provider extension. Any newly configured Nextcloud account will have
-the integration enabled by default.</p>
+<h1>Ag úsáid Soláthraí Comhad macOS<a class="headerlink" href="#using-the-macos-file-provider" title="Link to this heading"></a></h1>
+<p>Ar macOS, is féidir lenár gcliant comhaid Nextcloud a chomhtháthú go réidh sa chóras freisin, mar shíneadh 'Soláthraí Comhad' (File Provider). I gcás aon chuntas Nextcloud a chumraítear as an nua, beidh an comhtháthú sin cumasaithe de réir réamhshocraithe.</p>
 <section id="supported-features">
-<h2>Supported features<a class="headerlink" href="#supported-features" title="Link to this heading"></a></h2>
+<h2>Gnéithe tacaithe<a class="headerlink" href="#supported-features" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>Keeping files or whole folders available offline</p></li>
-<li><p>Freeing up local disk space by evicting local copies without deleting items</p></li>
-<li><p>Intelligent and automatic local data eviction</p></li>
-<li><p>File previews within Finder for files which are not downloaded yet</p></li>
-<li><p>Support for Apple-specific formats, for example Pages, Numbers or Keynote bundles</p></li>
-<li><p>Support for server-side file locking (if supported by the connected server)</p></li>
-<li><p>“Edit locally” support</p></li>
-<li><p>Sharing with other users</p></li>
-<li><p>Server-side actions integrated directly in Finder's context menu</p></li>
-<li><p>Automatic discovery of server-side changes</p></li>
+<li><p>Comhaid nó fillteáin iomlána a choinneáil ar fáil as líne</p></li>
+<li><p>Spás diosca áitiúil a shaoradh trí chóipeanna áitiúla a bhaint, gan míreanna a scriosadh</p></li>
+<li><p>Díshealbhú sonraí áitiúla go huathoibríoch agus go cliste</p></li>
+<li><p>Réamhamhairc ar chomhaid laistigh de Finder, i gcás comhad nach bhfuil íoslódáilte go fóill</p></li>
+<li><p>Tacaíocht do fhormáidí atá sainiúil d'Apple, mar shampla pacáistí Pages, Numbers nó Keynote</p></li>
+<li><p>Tacaíocht do ghlasáil comhad ar thaobh an fhreastalaí (má thacaíonn an freastalaí ceangailte leis)</p></li>
+<li><p>Tacaíocht do “eagar áitiúil”</p></li>
+<li><p>Ag roinnt le húsáideoirí eile</p></li>
+<li><p>Gníomhartha ar thaobh an fhreastalaí comhtháite go díreach i roghchlár comhthéacs Finder</p></li>
+<li><p>Aimsiú uathoibríoch ar athruithe ar thaobh an fhreastalaí</p></li>
 </ul>
 </section>
 <section id="configuration">
-<h2>Configuration<a class="headerlink" href="#configuration" title="Link to this heading"></a></h2>
-<p>Settings related to the File Provider extension can be adjusted on a
-per-account basis via the Nextcloud desktop client's settings window.</p>
-<a class="reference internal image-reference" href="../../_images/macosfileprovider-settings.jpg"><img alt="Nextcloud desktop client settings showing the macOS File Provider extension toggle" class="align-center" src="../../_images/macosfileprovider-settings.jpg" style="width: 50%;" />
+<h2>Cumraíocht<a class="headerlink" href="#configuration" title="Link to this heading"></a></h2>
+<p>Is féidir socruithe a bhaineann leis an síneadh 'File Provider' a choigeartú ar bhonn cuntais trí fhuinneog socruithe chliant deisce Nextcloud.</p>
+<a class="reference internal image-reference" href="../../_images/macosfileprovider-settings.jpg"><img alt="Socruithe an chliaint deisce Nextcloud, ina dtaispeántar an lasc don síneadh 'File Provider' ar macOS" class="align-center" src="../../_images/macosfileprovider-settings.jpg" style="width: 50%;" />
 </a>
-<p>Here the integration into Finder can be enabled or disabled.</p>
-<p>When disabling the File Provider extension while still having unsynchronized
-changes, macOS will save the unsynchronized items in a folder that is
-automatically revealed after the integration is disabled.</p>
+<p>Anseo is féidir an comhtháthú le Finder a chumasú nó a dhíchumasú.</p>
+<p>Nuair a dhíchumasaítear an síneadh File Provider agus athruithe ann fós nár sioncronaíodh, sábhálfaidh macOS na míreanna neamhshioncronaithe sin i bhfillteán a thaispeántar go huathoibríoch tar éis an comhtháthú a dhíchumasú.</p>
 </section>
 <section id="finder-integration">
-<h2>Finder integration<a class="headerlink" href="#finder-integration" title="Link to this heading"></a></h2>
-<p>On macOS, remote storage like a Nextcloud files account appears like a
-dedicated location in the Finder sidebar. The actual location of the
-content on disk is defined by macOS.</p>
-<a class="reference internal image-reference" href="../../_images/macosfileprovider-finder-sidebar.jpg"><img alt="Finder sidebar showing a Nextcloud File Provider domain" class="align-center" src="../../_images/macosfileprovider-finder-sidebar.jpg" style="width: 50%;" />
+<h2>Comhtháthú le Finder<a class="headerlink" href="#finder-integration" title="Link to this heading"></a></h2>
+<p>Ar macOS, feictear stóráil iargúlta cosúil le cuntas comhad Nextcloud mar shuíomh tiomnaithe i mbarra taoibh Finder. Is é macOS a shocraíonn suíomh iarbhír an ábhair ar an diosca.</p>
+<a class="reference internal image-reference" href="../../_images/macosfileprovider-finder-sidebar.jpg"><img alt="Barra taoibh Finder a thaispeánann fearann ​​Soláthraí Comhad Nextcloud" class="align-center" src="../../_images/macosfileprovider-finder-sidebar.jpg" style="width: 50%;" />
 </a>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>To accelerate server-side change detection, we recommend enabling the
-<code class="docutils literal notranslate"><span class="pre">notify_push</span></code> app on your Nextcloud server. This app will notify
-the desktop client of changes on the server as soon as they happen,
-reducing the time it takes for changes to appear in Finder.
-Otherwise the client needs to poll the server which will result in an
-increased delay between a change on the server and its local visibility.</p>
+<p>Chun luas a chur le haithint athruithe ar thaobh an fhreastalaí, molaimid an aip <code class="docutils literal notranslate"><span class="pre">notify_push</span></code> a chumasú ar do fhreastalaí Nextcloud. Cuirfidh an aip seo in iúl don chliant deisce go bhfuil athruithe déanta ar an bhfreastalaí a luaithe a tharlaíonn siad; laghdóidh sé seo an t-am a thógann sé ar athruithe a bheith le feiceáil i Finder. Mura ndéantar amhlaidh, beidh ar an gcliant fiosrúchán a dhéanamh ar an bhfreastalaí go rialta, rud a fhágfaidh go mbeidh moill níos faide ann idir an t-athrú ar an bhfreastalaí agus an uair a thiocfaidh sé chun solais go háitiúil.</p>
 </div>
 </section>
 <section id="sync-status-indicators">
-<h2>Sync status indicators<a class="headerlink" href="#sync-status-indicators" title="Link to this heading"></a></h2>
-<p>Similar to classic synchronization folders, Finder displays status
-indicators next to items. Unlike the custom indicators in classic
-synchronization folders, these standardized indicators are provided by macOS to
-ensure a consistent appearance across all cloud storage apps which a user may
-use on their system.</p>
+<h2>Táscairí stádais sioncronaithe<a class="headerlink" href="#sync-status-indicators" title="Link to this heading"></a></h2>
+<p>Ar nós fillteáin shioncronaithe thraidisiúnta, taispeánann Finder táscairí stádais in aice le míreanna. Murab ionann agus na táscairí saincheaptha i bhfillteáin shioncronaithe thraidisiúnta, is é macOS a sholáthraíonn na táscairí caighdeánaithe seo, chun a chinntiú go mbíonn cuma chomhsheasmhach ar gach aip stórála néil a d’fhéadfadh úsáideoir a bheith ag baint úsáide as ar a chóras.</p>
 <ul class="simple">
-<li><p><em>Cloud with downward arrow</em>: The item and its descendants are not downloaded
-yet. They can be downloaded, assuming a network connection is available.</p></li>
-<li><p><em>Outlined cloud</em>: The item is not fully uploaded yet in its current local
-state.</p></li>
-<li><p><em>Strikethrough cloud</em>: The item is excluded from synchronization.</p></li>
-<li><p><em>Pie chart</em>: The item is currently being uploaded or downloaded, and the progress
-is visualized.</p></li>
-<li><p><em>Filled circle with a pin</em>: The item is available offline and will
-be kept locally.</p></li>
-<li><p><em>No icon</em>: The item is available offline and up to date.</p></li>
+<li><p><em>Scamaill le saighead ag díriú síos</em>: Níl an t-earra ná a shliocht íoslódáilte go fóill. Is féidir iad a íoslódáil, ar choinníoll go bhfuil nasc líonra ar fáil.</p></li>
+<li><p><em>Scamall imlínithe</em>: Níl an t-earra uaslódáiltha go hiomlán fós ina staid áitiúil reatha.</p></li>
+<li><p><em>Scamall le líne tríothu</em>: Tá an mhír eisiata ón sioncronú.</p></li>
+<li><p><em>Cairt phíosa</em>: Tá an mhír á huaslódáil nó á híoslódáil faoi láthair, agus léirítear an dul chun cinn go físiúil.</p></li>
+<li><p><em>Ciorcal líonta le biorán</em>: Tá an mhír ar fáil as líne agus coimeádfar go háitiúil í.</p></li>
+<li><p><em>Gan deilbhín</em>: Tá an mhír ar fáil as líne agus tá sí cothrom le dáta.</p></li>
 </ul>
 </section>
 <section id="context-menu-actions">
-<h2>Context menu actions<a class="headerlink" href="#context-menu-actions" title="Link to this heading"></a></h2>
-<a class="reference internal image-reference" href="../../_images/macosfileprovider-context-menu.jpg"><img alt="macOS Finder context menu on a Nextcloud file showing Keep Downloaded, Lock, and Share options" class="align-center" src="../../_images/macosfileprovider-context-menu.jpg" style="width: 50%;" />
+<h2>Gníomhartha an roghchláir chomhthéacs<a class="headerlink" href="#context-menu-actions" title="Link to this heading"></a></h2>
+<a class="reference internal image-reference" href="../../_images/macosfileprovider-context-menu.jpg"><img alt="Roghchlár comhthéacs an Finder i macOS ar chomhad Nextcloud, ina dtaispeántar na roghanna ‘Coinnigh íoslódáilte’, ‘Glasáil’, agus ‘Comhroinn’" class="align-center" src="../../_images/macosfileprovider-context-menu.jpg" style="width: 50%;" />
 </a>
-<p>The File Provider extension also provides special Nextcloud features through
-the context menu in Finder.</p>
+<p>Cuireann an síneadh File Provider gnéithe speisialta Nextcloud ar fáil freisin tríd an roghchlár comhthéacs i Finder.</p>
 <section id="keep-downloaded">
-<h3>Keep Downloaded<a class="headerlink" href="#keep-downloaded" title="Link to this heading"></a></h3>
-<p>Files and folders can be marked to be kept downloaded and available offline
-permanently. If this is chosen on folders, it will also apply to all their
-contents. This is especially useful for users with limited or no network
-access, as it ensures that they can always access their important files without
-needing to worry about connectivity. macOS will <strong>not</strong> free up local disk
-space by evicting items which are marked to be kept downloaded, even if they
-have not been accessed for a long time.</p>
-<p>This can be undone by selecting &quot;Allow automatic freeing up space&quot; on the same
-items.</p>
-<p>To always keep everything in an account available locally, you can select
-&quot;Always keep downloaded&quot; on the location root in the Finder sidebar.</p>
+<h3>Coinnigh an rud íoslódáilte<a class="headerlink" href="#keep-downloaded" title="Link to this heading"></a></h3>
+<p>Is féidir comhaid agus fillteáin a mharcáil le go bhfanfaidh siad íoslódáilte agus ar fáil as líne go buan. Má roghnaítear é seo i gcás fillteán, beidh feidhm aige freisin maidir lena bhfuil iontu ar fad. Tá sé seo úsáideach go háirithe d’úsáideoirí a bhfuil rochtain theoranta nó gan aon rochtain acu ar líonra, mar cinntíonn sé gur féidir leo rochtain a fháil i gcónaí ar a gcuid comhad tábhachtach gan a bheith buartha faoi nascacht. <strong>Ní</strong> dhéanfaidh macOS spás diosca áitiúil a shaoradh trí mhíreanna atá marcáilte le fanacht íoslódáilte a bhaint, fiú mura bhfuil rochtain faighte orthu le fada an lá.</p>
+<p>Is féidir é seo a chealú trí &quot;Ceadaigh spás a shaoradh go huathoibríoch&quot; a roghnú do na míreanna céanna.</p>
+<p>Chun gach rud i gcuntas a choinneáil ar fáil go háitiúil i gcónaí, is féidir leat &quot;Coinnigh íoslódáilte i gcónaí&quot; a roghnú ag fréamh an láithris i mbarra taoibh an Finder.</p>
 </section>
 <section id="locking">
-<h3>Locking<a class="headerlink" href="#locking" title="Link to this heading"></a></h3>
-<a class="reference internal image-reference" href="../../_images/macosfileprovider-file-locking.jpg"><img alt="macOS Finder showing a Nextcloud file with a lock indicator after locking" class="align-center" src="../../_images/macosfileprovider-file-locking.jpg" style="width: 50%;" />
+<h3>Glasáil<a class="headerlink" href="#locking" title="Link to this heading"></a></h3>
+<a class="reference internal image-reference" href="../../_images/macosfileprovider-file-locking.jpg"><img alt="macOS Finder ag taispeáint comhaid Nextcloud a bhfuil táscaire glais air tar éis é a ghlasáil" class="align-center" src="../../_images/macosfileprovider-file-locking.jpg" style="width: 50%;" />
 </a>
-<p>If the server supports file locking, the client will offer manual locking and
-unlocking of files in Finder.</p>
+<p>Má thacaíonn an freastalaí le glasáil comhad, cuirfidh an cliant ar chumas an úsáideora comhaid a ghlasáil agus a dhíghlasáil de láimh i Finder.</p>
 </section>
 <section id="sharing">
-<h3>Sharing<a class="headerlink" href="#sharing" title="Link to this heading"></a></h3>
-<a class="reference internal image-reference" href="../../_images/macosfileprovider-file-sharing.jpg"><img alt="macOS Finder share management panel for a Nextcloud file showing existing shares" class="align-center" src="../../_images/macosfileprovider-file-sharing.jpg" style="width: 50%;" />
+<h3>Comhroinnt<a class="headerlink" href="#sharing" title="Link to this heading"></a></h3>
+<a class="reference internal image-reference" href="../../_images/macosfileprovider-file-sharing.jpg"><img alt="Painéal bainistíochta comhroinnte i macOS Finder do chomhad Nextcloud, a thaispeánann comhroinnte atá ann cheana" class="align-center" src="../../_images/macosfileprovider-file-sharing.jpg" style="width: 50%;" />
 </a>
-<p>When the server supports sharing and the item is allowed to be shared,
-then you can create new shares or manage existing shares for an item directly
-from the context menu in Finder, as in the Nextcloud web interface.</p>
+<p>Nuair a thacaíonn an freastalaí le comhroinnt agus nuair a cheadaítear mír a chomhroinnt, is féidir leat comhroinnte nua a chruthú nó comhroinnte atá ann cheana a bhainistiú le haghaidh míre, go díreach ón roghchlár comhthéacs i Finder, díreach mar a dhéantar i gcomhéadan gréasáin Nextcloud.</p>
 </section>
 <section id="remove-download">
-<h3>Remove download<a class="headerlink" href="#remove-download" title="Link to this heading"></a></h3>
-<p>macOS takes care of freeing up local disk space automatically by evicting items
-when needed. However, you can also manually remove the local copy of a file or
-folder by selecting &quot;Remove Download&quot; in the context menu, if it is not marked
-to be kept available offline. This will not delete the item on the server, but
-it will free up local disk space. The item will still be visible in Finder, and
-it can be downloaded again at any time, assuming a network connection is
-available.</p>
+<h3>Bain an íoslódáil<a class="headerlink" href="#remove-download" title="Link to this heading"></a></h3>
+<p>Déanann macOS spás diosca áitiúil a shaoradh go huathoibríoch trí mhíreanna a bhaint nuair is gá. Is féidir leat, áfach, an chóip áitiúil de chomhad nó d’fhillteán a bhaint de láimh freisin trí &quot;Bain an Íoslódáil&quot; a roghnú sa roghchlár comhthéacs, ar choinníoll nach bhfuil sé marcáilte le coinneáil ar fáil as líne. Ní scriosfaidh sé seo an mhír ón bhfreastalaí, ach saorfaidh sé spás ar an diosca áitiúil. Beidh an mhír fós le feiceáil i Finder, agus is féidir í a íoslódáil arís am ar bith, fad is atá nasc líonra ar fáil.</p>
 </section>
 <section id="copy-internal-link">
-<h3>Copy internal link<a class="headerlink" href="#copy-internal-link" title="Link to this heading"></a></h3>
-<p>Copy the internal link of the selected item on the Nextcloud server to the
-macOS clipboard.
-Other users on the same Nextcloud server can use this link to access the item
-directly in their Nextcloud web interface, assuming they have the necessary
-permissions.</p>
+<h3>Cóipeáil nasc inmheánach<a class="headerlink" href="#copy-internal-link" title="Link to this heading"></a></h3>
+<p>Cóipeáil an nasc inmheánach don mhír roghnaithe ar fhreastalaí Nextcloud chuig gearrthaisce macOS. Is féidir le húsáideoirí eile ar an bhfreastalaí Nextcloud céanna an nasc seo a úsáid chun rochtain a fháil ar an mír go díreach ina gcomhéadan gréasáin Nextcloud, ar choinníoll go bhfuil na ceadanna riachtanacha acu.</p>
 </section>
 <section id="open-in-browser">
-<h3>Open in browser<a class="headerlink" href="#open-in-browser" title="Link to this heading"></a></h3>
-<p>Reveal the selected item in the Nextcloud web interface in your default
-browser.</p>
+<h3>Oscail sa bhrabhsálaí<a class="headerlink" href="#open-in-browser" title="Link to this heading"></a></h3>
+<p>Taispeáin an mhír roghnaithe i gcomhéadan gréasáin Nextcloud i do bhrabhsálaí réamhshocraithe.</p>
 </section>
 <section id="file-actions">
-<h3>File actions<a class="headerlink" href="#file-actions" title="Link to this heading"></a></h3>
-<p>If the server has apps installed which provide file actions for the selected
-file types, these actions will also be available in the context menu in Finder.
-This allows you to use server-side features of your Nextcloud instance directly
-from the Finder.</p>
+<h3>Gníomhartha comhaid<a class="headerlink" href="#file-actions" title="Link to this heading"></a></h3>
+<p>Má tá aipeanna suiteáilte ar an bhfreastalaí a chuireann gníomhartha comhaid ar fáil do na cineálacha comhad roghnaithe, beidh na gníomhartha sin ar fáil sa roghchlár comhthéacs i Finder chomh maith. Ligeann sé seo duit gnéithe ar thaobh an fhreastalaí de do shuiteáil Nextcloud a úsáid go díreach ó Finder.</p>
 </section>
 </section>
 <section id="known-issues">
-<h2>Known issues<a class="headerlink" href="#known-issues" title="Link to this heading"></a></h2>
+<h2>Fadhbanna aitheanta<a class="headerlink" href="#known-issues" title="Link to this heading"></a></h2>
 <section id="macos-extensions-conflict">
-<h3>macOS Extensions conflict<a class="headerlink" href="#macos-extensions-conflict" title="Link to this heading"></a></h3>
-<p>Due to technical limitations in macOS which are imposed by Apple,
-it is not possible to have the Finder integration for classic sync folders
-running in parallel to an enabled File Provider extension.
-This means that item decorations and context menu options will be
-unavailable for classic sync folders while the File Provider extension is
-enabled.</p>
+<h3>Coinbhleacht idir síntí macOS<a class="headerlink" href="#macos-extensions-conflict" title="Link to this heading"></a></h3>
+<p>Mar gheall ar shrianta teicniúla i macOS a chuir Apple i bhfeidhm, ní féidir comhtháthú Finder do sheanfhillteáin shioncronaithe a bheith ag feidhmiú ag an am céanna le síneadh 'File Provider' atá gníomhachtaithe. Ciallaíonn sé seo nach mbeidh maisiúcháin ar mhíreanna ná roghanna i roghchláir chomhthéacs ar fáil do na seanfhillteáin shioncronaithe fad is atá an síneadh 'File Provider' gníomhachtaithe.</p>
 </section>
 <section id="alias-files">
-<h3>Alias files<a class="headerlink" href="#alias-files" title="Link to this heading"></a></h3>
-<p>When opening a macOS alias file stored on Nextcloud for the first time on a
-device where it has not yet been downloaded, the file may open as a binary
-document in a text editor instead of jumping to its target. This happens
-because macOS decides how to open a file before downloading it, and alias files
-carry no recognisable file extension or type information on the server — the
-only way to identify them is by reading their content. Once the file has been
-opened or downloaded once, Nextcloud Desktop learns that it is an alias and
-stores that information locally, so all subsequent opens will work correctly.
-To avoid the issue entirely, right-click the alias file in Finder and choose
-<strong>Keep Downloaded</strong> before opening it for the first time.</p>
+<h3>Comhaid ailias<a class="headerlink" href="#alias-files" title="Link to this heading"></a></h3>
+<p>Agus comhad ailias macOS atá stóráilte ar Nextcloud á oscailt den chéad uair ar ghléas nár íoslódáileadh é fós air, féadfaidh an comhad oscailt mar dhoiciméad dénártha in eagarthóir téacs seachas léim chuig a sprioc. Tarlaíonn sé seo toisc go gcinneann macOS conas comhad a oscailt sula ndéantar é a íoslódáil, agus nach mbíonn aon síneadh comhaid nó faisnéis chineáil aitheanta ag comhaid ailias ar an bhfreastalaí — is é an t-aon bhealach chun iad a aithint ná a n-ábhar a léamh. Nuair a bheidh an comhad oscailte nó íoslódáilte uair amháin, foghlaimíonn Nextcloud Desktop gur ailias é agus stórálann sé an fhaisnéis sin go háitiúil, mar sin oibreoidh gach oscailt ina dhiaidh sin i gceart. Chun an fhadhb a sheachaint go hiomlán, cliceáil ar dheis ar an gcomhad ailias in Finder agus roghnaigh <strong>Coinnigh Íoslódáilte</strong> sula n-osclaítear é den chéad uair.</p>
 </section>
 <section id="edit-locally">
-<h3>Edit locally<a class="headerlink" href="#edit-locally" title="Link to this heading"></a></h3>
-<p>The <span class="guilabel">Edit locally</span> action offered by the Nextcloud web interface
-cannot open files that are managed by the File Provider extension.
-It can only reveal them in Finder.</p>
-<p>This is a restriction of macOS itself, not a fault in the client. For your
-protection, macOS only lets specific apps open a given file, and it does not
-allow an app to grant itself that permission. The part of the client that is
-allowed to manage these files is not permitted to launch other apps, and the
-part that could launch your editor is not permitted to open the file.</p>
-<p>Granting Full Disk Access does not help, because a different part of the
-macOS security system is responsible for this.</p>
+<h3>Cuir in eagar go háitiúil<a class="headerlink" href="#edit-locally" title="Link to this heading"></a></h3>
+<p>Ní féidir leis an ngníomh <span class="guilabel">Cuir in eagar go háitiúil</span>, atá ar fáil trí chomhéadan gréasáin Nextcloud, comhaid a bhainistíonn an síneadh <em>File Provider</em> a oscailt. Ní féidir leis ach iad a thaispeáint in <em>Finder</em>.</p>
+<p>Is srian é seo a bhaineann le macOS féin, seachas locht sa chliant. Ar mhaithe le do chosaint, ní cheadaíonn macOS ach d’aippanna áirithe comhad ar leith a oscailt, agus ní cheadaítear d’aipp an cead sin a thabhairt di féin. Níl cead ag an gcuid den chliant a bhainistíonn na comhaid seo aipeanna eile a sheoladh, agus níl cead ag an gcuid a d’fhéadfadh d’eagarthóir a sheoladh an comhad a oscailt.</p>
+<p>Ní chabhraíonn sé Rochtain Iomlán ar an Diosca a dheonú, mar is cuid dhifriúil de chóras slándála macOS atá freagrach as seo.</p>
 </section>
 </section>
 <section id="troubleshooting">
-<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h2>
+<h2>Fabhtcheartú<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h2>
 <section id="debug-level-logging">
-<h3>Debug-level Logging<a class="headerlink" href="#debug-level-logging" title="Link to this heading"></a></h3>
-<p>Debug-level log entries for the File Provider extension are disabled by
-default.
-If you want to report an issue with the File Provider, it can be helpful to
-enable them to get more detailed information about what is happening under the
-hood. To enable them, you have to issue the following command in Terminal:</p>
+<h3>Logáil ag leibhéal an dífhabhtaithe<a class="headerlink" href="#debug-level-logging" title="Link to this heading"></a></h3>
+<p>Tá iontrálacha loga ag leibhéal an dífhabhtaithe don síneadh 'File Provider' díchumasaithe de réir réamhshocraithe. Má tá fadhb leis an 'File Provider' ar mhaith leat tuairisc a thabhairt uirthi, d’fhéadfadh sé a bheith úsáideach iad a chumasú chun eolas níos mionsonraithe a fháil faoin méid atá ar siúl sa chúlra. Chun iad a chumasú, ní mór duit an t-ordú seo a leanas a rith sa Teirminéal:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>defaults<span class="w"> </span>write<span class="w"> </span>com.nextcloud.desktopclient.FileProviderExt<span class="w"> </span>debugLoggingEnabled<span class="w"> </span>-bool<span class="w"> </span>YES
 </pre></div>
 </div>
-<p>The change takes effect within a couple of seconds; no restart of the extension
-or the Mac is required. It is recommended to restore the default value by
-deleting the explicit value after you have resolved the problem you were
-investigating:</p>
+<p>Tagann an t-athrú i bhfeidhm laistigh de chúpla soicind; ní gá an síneadh ná an Mac a atosú. Moltar an luach réamhshocraithe a chur ar ais tríd an luach sainráite a scriosadh, tar éis duit an fhadhb a bhí á himscrúdú agat a réiteach:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>defaults<span class="w"> </span>delete<span class="w"> </span>com.nextcloud.desktopclient.FileProviderExt<span class="w"> </span>debugLoggingEnabled
 </pre></div>
 </div>
@@ -350,8 +277,8 @@ investigating:</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="usage.html" class="btn btn-neutral float-left" title="Ag Úsáid an Chliaint" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="client_features.html" class="btn btn-neutral float-right" title="Client features" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="autostart.html" class="btn btn-neutral float-left" title="Starting the client automatically" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="client_features.html" class="btn btn-neutral float-right" title="Gnéithe don chliant" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

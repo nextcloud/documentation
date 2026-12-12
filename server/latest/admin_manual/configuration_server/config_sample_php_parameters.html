@@ -346,6 +346,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#objectstore">objectstore</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#id2">objectstore</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#id3">objectstore</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4">objectstore</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#objectstore-multibucket-preview-distribution">objectstore.multibucket.preview-distribution</a></li>
 </ul>
 </li>
@@ -475,7 +476,7 @@
 <li class="toctree-l2"><a class="reference internal" href="caching_configuration.html">Memory caching</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dashboard_configuration.html">Dashboard app</a></li>
 <li class="toctree-l2"><a class="reference internal" href="domain_change.html">Domain Change</a></li>
-<li class="toctree-l2"><a class="reference internal" href="email_configuration.html">Email</a></li>
+<li class="toctree-l2"><a class="reference internal" href="email_configuration.html">Outbound email</a></li>
 <li class="toctree-l2"><a class="reference internal" href="external_sites.html">Linking external sites</a></li>
 <li class="toctree-l2"><a class="reference internal" href="language_configuration.html">Language &amp; Locale</a></li>
 <li class="toctree-l2"><a class="reference internal" href="logging_configuration.html">Logging</a></li>
@@ -3440,6 +3441,38 @@ to be fetched in addition to any requested file.</p>
 </pre></div>
 </div>
 <p>To use S3 object storage</p>
+</section>
+<section id="id4">
+<h3>objectstore<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'objectstore'</span> <span class="o">=&gt;</span> <span class="p">[</span>
+        <span class="s1">'class'</span> <span class="o">=&gt;</span> <span class="s1">'OC</span><span class="se">\\</span><span class="s1">Files</span><span class="se">\\</span><span class="s1">ObjectStore</span><span class="se">\\</span><span class="s1">Azure'</span><span class="p">,</span>
+        <span class="s1">'arguments'</span> <span class="o">=&gt;</span> <span class="p">[</span>
+            <span class="s1">'container'</span> <span class="o">=&gt;</span> <span class="s1">'nextcloud'</span><span class="p">,</span>
+            <span class="s1">'account_name'</span> <span class="o">=&gt;</span> <span class="s1">'your-storage-account'</span><span class="p">,</span>
+            <span class="s1">'account_key'</span> <span class="o">=&gt;</span> <span class="s1">'your-base64-account-key'</span><span class="p">,</span>
+            <span class="o">//</span> <span class="n">optional</span><span class="p">:</span> <span class="n">blob</span> <span class="n">service</span> <span class="n">endpoint</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">g</span><span class="o">.</span> <span class="k">for</span> <span class="n">sovereign</span> <span class="n">clouds</span><span class="p">,</span> <span class="n">Azure</span> <span class="n">Stack</span> <span class="ow">or</span> <span class="n">Azurite</span><span class="o">.</span>
+            <span class="o">//</span> <span class="n">Default</span><span class="p">:</span> <span class="n">https</span><span class="p">:</span><span class="o">//&lt;</span><span class="n">account_name</span><span class="o">&gt;.</span><span class="n">blob</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">windows</span><span class="o">.</span><span class="n">net</span>
+            <span class="s1">'endpoint'</span> <span class="o">=&gt;</span> <span class="s1">'https://your-storage-account.blob.core.windows.net'</span><span class="p">,</span>
+            <span class="o">//</span> <span class="n">optional</span><span class="p">:</span> <span class="n">create</span> <span class="n">the</span> <span class="n">container</span> <span class="k">if</span> <span class="n">it</span> <span class="n">does</span> <span class="ow">not</span> <span class="n">exist</span><span class="o">.</span> <span class="n">Default</span><span class="p">:</span> <span class="n">false</span>
+            <span class="s1">'autocreate'</span> <span class="o">=&gt;</span> <span class="n">false</span><span class="p">,</span>
+            <span class="o">//</span> <span class="n">optional</span><span class="p">:</span> <span class="n">objects</span> <span class="n">larger</span> <span class="n">than</span> <span class="n">this</span> <span class="n">are</span> <span class="n">uploaded</span> <span class="ow">in</span> <span class="n">blocks</span> <span class="n">of</span> <span class="n">this</span> <span class="n">size</span><span class="p">,</span> <span class="ow">in</span> <span class="nb">bytes</span><span class="o">.</span>
+            <span class="o">//</span> <span class="n">Every</span> <span class="n">block</span> <span class="ow">is</span> <span class="n">buffered</span> <span class="ow">in</span> <span class="n">a</span> <span class="n">temporary</span> <span class="n">file</span> <span class="n">during</span> <span class="n">the</span> <span class="n">upload</span><span class="o">.</span> <span class="n">Default</span><span class="p">:</span> <span class="mi">33554432</span> <span class="p">(</span><span class="mi">32</span> <span class="n">MiB</span><span class="p">)</span>
+            <span class="s1">'upload_block_size'</span> <span class="o">=&gt;</span> <span class="mi">33554432</span><span class="p">,</span>
+            <span class="o">//</span> <span class="n">optional</span><span class="p">:</span> <span class="n">Azure</span> <span class="n">Storage</span> <span class="n">service</span> <span class="n">version</span><span class="p">,</span> <span class="k">for</span> <span class="n">environments</span> <span class="n">that</span> <span class="n">do</span> <span class="ow">not</span> <span class="n">support</span> <span class="n">the</span> <span class="n">default</span> <span class="n">yet</span>
+            <span class="s1">'api_version'</span> <span class="o">=&gt;</span> <span class="s1">'2025-01-05'</span><span class="p">,</span>
+            <span class="o">//</span> <span class="n">optional</span><span class="p">:</span> <span class="n">maximum</span> <span class="n">number</span> <span class="n">of</span> <span class="n">retries</span> <span class="k">for</span> <span class="n">failed</span> <span class="n">requests</span><span class="o">.</span> <span class="n">Default</span><span class="p">:</span> <span class="mi">3</span>
+            <span class="s1">'retries'</span> <span class="o">=&gt;</span> <span class="mi">3</span><span class="p">,</span>
+            <span class="o">//</span> <span class="n">optional</span><span class="p">:</span> <span class="n">connect</span> <span class="n">timeout</span> <span class="ow">and</span> <span class="n">total</span> <span class="n">request</span> <span class="n">timeout</span> <span class="ow">in</span> <span class="n">seconds</span><span class="p">,</span> <span class="mi">0</span> <span class="n">means</span> <span class="n">no</span> <span class="n">limit</span><span class="o">.</span>
+            <span class="o">//</span> <span class="n">Default</span><span class="p">:</span> <span class="mi">5</span> <span class="ow">and</span> <span class="mi">0</span>
+            <span class="s1">'connect_timeout'</span> <span class="o">=&gt;</span> <span class="mi">5</span><span class="p">,</span>
+            <span class="s1">'timeout'</span> <span class="o">=&gt;</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="o">//</span> <span class="n">optional</span><span class="p">:</span> <span class="n">use</span> <span class="n">the</span> <span class="n">CA</span> <span class="n">bundle</span> <span class="n">managed</span> <span class="n">by</span> <span class="n">Nextcloud</span> <span class="n">instead</span> <span class="n">of</span> <span class="n">the</span> <span class="n">system</span> <span class="n">bundle</span><span class="o">.</span> <span class="n">Default</span><span class="p">:</span> <span class="n">false</span>
+            <span class="s1">'use_nextcloud_bundle'</span> <span class="o">=&gt;</span> <span class="n">false</span><span class="p">,</span>
+        <span class="p">],</span>
+    <span class="p">],</span>
+</pre></div>
+</div>
+<p>To use Azure Blob Storage</p>
 </section>
 <section id="objectstore-multibucket-preview-distribution">
 <h3>objectstore.multibucket.preview-distribution<a class="headerlink" href="#objectstore-multibucket-preview-distribution" title="Link to this heading"></a></h3>
