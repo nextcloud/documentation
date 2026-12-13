@@ -2,9 +2,7 @@
 Setting your preferences
 ========================
 
-As a user, you can manage your personal settings.
-
-To access your personal settings:
+To access your personal settings, follow these steps:
 
 1. Click your profile picture to open the menu.
 
