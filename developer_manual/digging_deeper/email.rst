@@ -37,6 +37,32 @@ The mailer is hidden behind the ``\OCP\Mail\IMailer`` interface that can be :ref
         }
     }
 
+Validate recipients and rate-limit sends
+----------------------------------------
+
+Sending mail through the instance can turn Nextcloud into a spam relay if
+recipients or request volume are not controlled. Before calling ``send()``,
+validate every address with ``IMailer::validateMailAddress()``:
+
+.. code-block:: php
+
+    if (!$this->mailer->validateMailAddress($email)) {
+        throw new \InvalidArgumentException('Invalid email address');
+    }
+
+Rate-limit every controller endpoint that sends mail. Prefer the
+``\OCP\AppFramework\Http\Attribute\UserRateLimit`` and
+``\OCP\AppFramework\Http\Attribute\AnonRateLimit`` attributes described in
+:ref:`controller-rate-limiting`. Outside controllers, register requests with
+``\OCP\Security\RateLimiting\ILimiter`` as described in
+:ref:`programmatic-rate-limiting`.
+
+.. warning::
+
+   Do not let anonymous or public users choose arbitrary recipients for email
+   sent by the instance. If such an endpoint is necessary, apply a strict rate
+   limit.
+
 Email templates
 ---------------
 
