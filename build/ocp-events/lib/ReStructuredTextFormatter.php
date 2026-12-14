@@ -35,6 +35,10 @@ class ReStructuredTextFormatter {
 				$output .= PHP_EOL;
 			}
 
+			if (str_starts_with($event->className, 'NCU\\')) {
+				$output .= '.. warning:: Unstable API, see :ref:`php-unstable-api`.' . PHP_EOL . PHP_EOL;
+			}
+
 			if (strlen($event->summary) > 0) {
 				$output .= $event->summary . PHP_EOL;
 			}

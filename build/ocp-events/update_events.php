@@ -11,6 +11,7 @@ require __DIR__ . '/vendor/autoload.php';
 
 $loader = new Nette\Loaders\RobotLoader;
 $loader->addDirectory(__DIR__ . '/vendor/nextcloud/ocp/OCP');
+$loader->addDirectory(__DIR__ . '/vendor/nextcloud/ocp/NCU');
 $loader->setTempDirectory(sys_get_temp_dir());
 $loader->register();
 
