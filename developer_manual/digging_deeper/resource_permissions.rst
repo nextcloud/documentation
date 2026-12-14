@@ -22,8 +22,8 @@ Three kinds of apps take part:
   resources, asks which permissions are left for an actor, and enforces the
   answer.
 * A **restricting app** restricts permissions, for example based on a label
-  attached to a resource or on the role a user has in a team. It never needs
-  code specific to the owning app.
+  attached to a resource (see :ref:`resource_labels`) or on the role a user has
+  in a team. It never needs code specific to the owning app.
 * The **server** holds the declarations, asks the owning app for the access
   of the actor, asks every restricting app and combines the answers.
 
@@ -180,6 +180,39 @@ You do not need to resolve group or team memberships or roles. Return the entry
 as it is stored; the restricting app knows what to do with it. The owner of a
 resource gets an entry as well, with the user as recipient and all permissions
 of the resource.
+
+.. _resource_permissions_server_types:
+
+Resource types of the server
+----------------------------
+
+Files and folders
+^^^^^^^^^^^^^^^^^
+
+The files app registers files and folders as one resource type with the ID
+``files:node``. The ID of a resource is the file ID as a string:
+
+.. code-block:: php
+
+    $resource = new ResourceReference('files:node', (string)$node->getId());
+    $permissions = $this->permissionManager->check($actor, ResourceAccess::entries($resource));
+
+Things to know:
+
+* The permissions of the type are ``core:read``, ``core:update``,
+  ``core:create``, ``core:delete``, ``core:share`` and ``core:download``.
+* Only local users have access. The access is one entry with the user as
+  recipient and the permissions the file or folder has in the files of the
+  user. A file the user cannot reach in their files gives no access.
+* Actors whose principal is not a local user, for example visitors of a public
+  share, federated users or bots, have no access.
+* ``core:download`` is granted together with ``core:read``, unless the file is
+  reached through a share that does not allow downloading.
+* As there is no entry per share, restrictions for one recipient, such as a
+  team, have no effect on files and folders.
+* For labels the type has the kinds ``file`` and ``folder``. Files accept all
+  label types, folders only retention and hold labels, see
+  :ref:`resource_labels`.
 
 For owning apps
 ---------------
@@ -344,6 +377,10 @@ Register both in the ``register`` method of your ``Application`` class:
 Registrations with an invalid ID, an ID that is already taken or an ID that
 does not start with the ID of your app are logged and skipped.
 
+Resources of every registered type can be labelled by the governance app. To
+tell which label types your resources accept, see
+:ref:`resource_labels_owning_apps`.
+
 Checking a resource
 ^^^^^^^^^^^^^^^^^^^
 
@@ -463,8 +500,9 @@ Things to know:
 Deleting resources
 ^^^^^^^^^^^^^^^^^^
 
-Other apps may store data for your resources, for example the labels or the
-restrictions of a restricting app. Dispatch a
+Other apps may store data for your resources, for example the labels of the
+governance app (see :ref:`resource_labels`) or the restrictions of a
+restricting app. Dispatch a
 ``\NCU\Resource\Events\ResourceDeletedEvent`` once a resource is deleted for
 good, so that they can remove it:
 
@@ -510,6 +548,10 @@ ID of the resource and call ``check`` or ``checkAll`` without access entries:
     if (!$permissions->isAllowed(CorePermission::Read)) {
         // The actor has no access to the table or reading is restricted
     }
+
+The server registers resource types for its own resources, for example
+``files:node`` for files and folders, see
+:ref:`resource_permissions_server_types`.
 
 ``IPermissionManager`` tells what is left after all restrictions. To get the
 access the actor was given, before any restriction, ask

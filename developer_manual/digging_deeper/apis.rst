@@ -15,6 +15,7 @@ APIs & Integration
    notifications
    publicpage
    resource_permissions
+   resource_labels
    interaction_api
    talk
    web_host_metadata
