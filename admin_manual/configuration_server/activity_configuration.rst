@@ -89,6 +89,10 @@ The following ``config.php`` options control Activity app behavior.
      - ``[]``
      - An array of user IDs whose activity records are never deleted
        by the expiration job. See :ref:`label-activities-exclude-users`.
+   * - ``activity_log_exclude_users``
+     - ``[]``
+     - Activity types not recorded for actions by the given users.
+       See :ref:`label-activities-exclude-authors`.
 
 
 .. _label-activities-groupfolders:
@@ -136,6 +140,32 @@ data, for example administrators. Set the config value
 
 For these users, their activity records will never be deleted from the
 database.
+
+
+.. _label-activities-exclude-authors:
+
+Excluding users from activity recording
+---------------------------------------
+
+To stop recording selected activity types for actions performed by an
+account, for example a service account or a sync client account, set
+``activity_log_exclude_users`` in your ``config.php``:
+
+.. code-block:: php
+
+  $CONFIG = [
+      // ...
+      'activity_log_exclude_users' => [
+          'sync_service' => ['file_created', 'file_changed'],
+      ],
+  ];
+
+No activity, notification, or email is then created for any user, including
+share recipients. User IDs must match exactly; wildcards are not supported.
+
+.. note::
+
+   This option is available in Nextcloud 33.0.8, 34.0.3, 35, and later.
 
 
 Better scheduling of activity emails
@@ -195,6 +225,8 @@ database growth. To manage this:
 
 * Set ``activity_expire_days`` to a lower value (e.g. ``90`` or
   ``180``) to automatically clean up older records.
+* Exclude accounts that change many files with
+  ``activity_log_exclude_users``. See :ref:`label-activities-exclude-authors`.
 * Ensure the Nextcloud background job is running so that the daily
   expiration job executes.
 * To assess current database usage, check the size of the
