@@ -13,4 +13,5 @@ App development
    dependency_management
    commands
    dav_extension
+   federation_notifications
    translation
