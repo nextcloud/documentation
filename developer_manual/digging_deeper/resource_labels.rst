@@ -24,7 +24,7 @@ its resources can be labelled.
 
 .. mermaid::
 
-    flowchart LR
+    flowchart TD
         app["Your app"] -- "ILabelManager" --> server["Server"]
         server --> governance["Governance app<br>labels and rules"]
         governance -- "IAccessManager" --> types["Resource types<br>getAccess()"]
@@ -37,19 +37,15 @@ Label types
 
 Every label has one of the types of ``\NCU\Governance\LabelType``:
 
-.. list-table::
-   :header-rows: 1
-   :widths: 30 70
+``LabelType::Sensitivity``
+    What may be done with a resource, for example "Confidential". A resource
+    has at most one sensitivity label.
 
-   * - Enum case
-     - Meaning
-   * - ``LabelType::Sensitivity``
-     - What may be done with a resource, for example "Confidential". A
-       resource has at most one sensitivity label.
-   * - ``LabelType::Retention``
-     - How long a resource is kept and what happens afterwards.
-   * - ``LabelType::Hold``
-     - A legal freeze: changes are denied while a hold label is assigned.
+``LabelType::Retention``
+    How long a resource is kept and what happens afterwards.
+
+``LabelType::Hold``
+    A legal freeze: changes are denied while a hold label is assigned.
 
 Labels and permissions
 ^^^^^^^^^^^^^^^^^^^^^^
@@ -253,27 +249,19 @@ Errors
 ``\NCU\Governance\Exception\GovernanceException``. The HTTP status codes are
 suggestions for the API of your app:
 
-.. list-table::
-   :header-rows: 1
-   :widths: 35 50 15
+``ResourceNotFoundException`` (404)
+    The resource does not exist or the actor may not label it for lack of
+    access.
 
-   * - Exception
-     - Meaning
-     - Status
-   * - ``ResourceNotFoundException``
-     - The resource does not exist or the actor may not label it for lack of
-       access
-     - 404
-   * - ``LabelNotFoundException``
-     - The label does not exist or does not apply to the resource
-     - 400
-   * - ``LabelPermissionException``
-     - The actor may not assign or remove the label, or a required reason is
-       missing
-     - 403
-   * - ``GovernanceUnavailableException``
-     - The governance app is not available
-     - 503
+``LabelNotFoundException`` (400)
+    The label does not exist or does not apply to the resource.
+
+``LabelPermissionException`` (403)
+    The actor may not assign or remove the label, or a required reason is
+    missing.
+
+``GovernanceUnavailableException`` (503)
+    The governance app is not available.
 
 Answer a ``ResourceNotFoundException`` like any other missing resource, so that
 the response does not tell whether the resource exists.
