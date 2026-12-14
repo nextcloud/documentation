@@ -4,8 +4,10 @@ Local
 
 Local storages provide access to any directory on the Nextcloud server. Since
 this is a significant security risk, Local storage can only be configured in
-the Nextcloud admin settings. Non-admin users cannot create Local storage
-mounts.
+the Nextcloud admin settings, by administrators and by groups delegated the
+External storage settings (see
+:doc:`../../configuration_server/admin_delegation_configuration`). Other users
+cannot create Local storage mounts.
 
 Use this to mount any directory on your Nextcloud server that is outside
 of your Nextcloud ``data/`` directory. This directory must be readable and
