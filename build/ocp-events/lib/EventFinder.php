@@ -92,6 +92,13 @@ class EventFinder {
 				$sinceTags = $this->sinceFromAttributes($reflection);
 			}
 
+			if ($sinceTags === [] && str_starts_with($className, 'NCU\\')) {
+				$sinceTags = array_map(static fn (\phpDocumentor\Reflection\DocBlock\Tag $tag) => [
+					'version' => (string)$tag->getDescription(),
+					'description' => '',
+				], $docBlock->getTagsByName('experimental'));
+			}
+
 			$result[] = new EventClass(
 				$reflection->getName(),
 				$docBlock->getSummary(),
@@ -101,7 +108,8 @@ class EventFinder {
 		}
 
 		usort($result, static function (EventClass $a, EventClass $b) {
-			return strcasecmp($a->className, $b->className);
+			return [str_starts_with($a->className, 'NCU\\'), strtolower($a->className)]
+				<=> [str_starts_with($b->className, 'NCU\\'), strtolower($b->className)];
 		});
 
 		return $result;

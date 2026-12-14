@@ -1365,3 +1365,20 @@ Emitted when the workflow engine settings page is loaded.
 .. versionadded:: 18
 
 
+``NCU\Sharing\Event\SharesDefaultSetEvent``
+*******************************************
+
+.. versionadded:: 35
+
+.. warning:: Unstable API, see :ref:`php-unstable-api`.
+
+Emitted when a default value for a permission or property has been applied to an existing share
+
+``NCU\WorkflowEngine\Events\RegisterRuntimeOperationsEvent``
+************************************************************
+
+.. versionadded:: 34
+
+.. warning:: Unstable API, see :ref:`php-unstable-api`.
+
+

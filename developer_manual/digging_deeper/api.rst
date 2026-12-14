@@ -33,6 +33,8 @@ Despite not being implementable for all apps, some interfaces can have the ``OCP
 In those cases the general ``OCP\AppFramework\Attribute\Consumable`` rules apply, but the app maintainers or repository of named exceptions have to be informed during the process of a pull request, leaving them enough time to align with the upcoming change.
 
 
+.. _php-unstable-api:
+
 PHP unstable API
 ----------------
 
