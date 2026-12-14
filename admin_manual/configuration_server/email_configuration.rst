@@ -1,410 +1,401 @@
 .. _email-config:
 
-=====
-Email
-=====
+==============
+Outbound email
+==============
 
-Nextcloud is capable of sending password reset emails, notifying users of new
-file shares, changes in files, and activity notifications. Your users configure
-which notifications they want to receive on their Personal pages.
+Nextcloud can send password reset emails, file sharing and activity notifications,
+calendar scheduling emails, and more. Users can configure their notification
+preferences in their personal settings.
 
-Nextcloud does not contain a full email server, but rather connects to your
-existing mail server. You must have a functioning mail server for Nextcloud to be
-able to send emails. You may have a mail server on the same machine as Nextcloud,
-or it may be a remote server.
+Nextcloud does not include a mail server. To send email, configure it to use an
+existing mail transport backend. Supported backends:
 
-To access the setup page below log in with an admin account. Click on your avatar
-and then click **Settings**. On the left side under Administration and
-click Basic settings.
+- a local or remote SMTP server
+- a local ``sendmail``-compatible binary (such as ``msmtp`` or Postfix's ``sendmail`` wrapper)
+
+Before configuring Nextcloud, verify that your SMTP server or Sendmail-compatible
+program can deliver mail to your intended recipients.
+
+Sign in as an administrator and open **Settings**. Under **Administration**,
+select **Basic settings**, then find the **Email server** section.
 
 .. figure:: ../images/smtp-config-wizard.png
 
-With the wizard, connecting Nextcloud to your mail server is fast and easy.
-The wizard fills in the values in ``config/config.php``, so you may use either
-or both as you prefer.
+The form saves settings to ``config/config.php``. If the configuration is
+read-only, update it through your deployment configuration instead.
 
-The Nextcloud Email wizard supports three types of mail server connections:
-SMTP, qmail, and Sendmail. Use the SMTP configurator for a remote server or
-Sendmail when your mail server is on the same machine as Nextcloud.
+Further configuration details, scenarios, and troubleshooting guidance can be found below.
 
-.. note:: The Sendmail option refers to the Sendmail SMTP server and any
-   drop-in Sendmail replacement such as Postfix, Exim, or Courier. All of
-   these include a ``sendmail`` binary, and are freely-interchangeable.
+Choosing a transport
+--------------------
+
+You can deliver outbound mail either over the network via **SMTP** (to a remote mail
+server or a local MTA daemon) or locally via the ``sendmail`` binary (using a CLI
+wrapper provided by Postfix, Exim, or ``msmtp``).
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 25 25 30
+
+   * - Transport method
+     - How it connects
+     - Best for
+     - Key trade-offs
+   * - **SMTP**
+     - TCP connection to a local or remote SMTP server.
+     - Deployments with a reachable SMTP listener, whether on the same host
+       or on a separate server or relay.
+     - Requires network access and appropriate TLS configuration.
+       Authentication may be required.
+   * - **Sendmail**
+     - Starts a discovered ``sendmail``-compatible executable.
+     - Simple single-host setups or lightweight CLI forwarders (``msmtp``) without a listening SMTP port.
+     - The executable must be available to Nextcloud. Its own configuration may require a remote server, TLS, and credentials.
+
+.. note::
+   **Local SMTP vs. Sendmail**
+
+   Choose based on what is available to the Nextcloud process. A local SMTP
+   listener requires network access; a Sendmail-compatible binary requires
+   executable access and support for the selected I/O mode.
+
+   In a container, ``127.0.0.1`` usually refers to the container itself, not
+   the host. Configure an address reachable from the container, or install
+   and configure a compatible binary inside it.
 
 .. _email-smtp-config:
 
-Mail Providers
---------------
+Using an SMTP server
+--------------------
 
-.. versionadded:: 30
+Select **SMTP** as the send mode. Ask your mail server administrator for:
 
-A mail provider is an app that provides outbound mail service to Nextcloud and allows the sending of system emails
-directly through a user's configured personal email account instead of the system email account.
-At present, this functionality is limited to calendar invitations.
-This feature automatically matches a users email address to a configured mail provider account, when a system message is sent.
-The only app that supports this functionality at present is Nextcloud Mail 4.1 or higher, a configured email account is required.
+* The server hostname or IP address and the SMTP port. Enter these in separate
+  fields. Enclose a literal IPv6 address in brackets, for example ``[::1]``.
+* The transport encryption required by the server: **SSL/TLS** for implicit TLS
+  or **None / STARTTLS** for an automatic upgrade when the server advertises
+  STARTTLS and PHP has OpenSSL support.
+* The permitted From address. Enter the part before ``@`` and the domain in
+  separate fields. See :ref:`email-sender-address` for the corresponding
+  configuration-file settings.
+* Whether authentication is required and, if so, the login and password.
 
-Configuring an SMTP server
---------------------------
+When authentication is enabled, the mailer tries supported methods advertised
+by the server in this order: CRAM-MD5, LOGIN, PLAIN, then XOAUTH2.
+Enabling authentication makes credentials available but does not require the
+server to advertise ``AUTH``; if it does not, the mailer will proceed without
+authenticating.
 
-You need the following information from your mail server administrator to
-connect Nextcloud to a remote SMTP server:
+.. warning:: With **None / STARTTLS**, Nextcloud does not require a TLS
+   upgrade. If STARTTLS is not advertised or PHP lacks OpenSSL support, the
+   connection can continue unencrypted, including authentication. Use
+   **SSL/TLS** if you need Nextcloud to require encryption, and keep
+   :ref:`certificate verification <TLSPeerVerification>` enabled.
 
-.. warning:: There were changes to the 3rd party mailer library in Nextcloud 26:
+.. note:: With **None / STARTTLS** and port 465, the mailer automatically
+   selects implicit TLS. For an explicit implicit-TLS configuration, select
+   **SSL/TLS**.
 
-    * STARTTLS cannot be enforced; it is used automatically if the mail server supports it. Set the encryption type to **None/STARTTLS** to allow this automatic upgrade. See :ref:`here<TLSPeerVerification>` for an example on how to configure self-signed certificates.
-    * NTLM authentication for Microsoft Exchange is not supported by the new mailer library. Try using `basic authentication <https://learn.microsoft.com/en-us/exchange/client-developer/exchange-web-services/authentication-and-ews-in-exchange#basic-authentication>`_ instead.
-    * Outlook and Microsoft Exchange have discontinued support for Basic authentication. It is no longer possible to use their services as your default email handler.
+.. note:: NTLM is not supported. The mailer can use XOAUTH2 with an existing
+   access token, but Nextcloud's system SMTP settings do not obtain or refresh
+   OAuth tokens. For Exchange Online, see Microsoft's
+   `SMTP AUTH policy <https://techcommunity.microsoft.com/blog/exchange/updated-exchange-online-smtp-auth-basic-authentication-deprecation-timeline/4489835>`_
+   and check your tenant settings. If your endpoint requires OAuth or NTLM,
+   consider a relay that accepts an authentication method Nextcloud supports.
 
-* Encryption type: None/STARTTLS or SSL
+If ``overwrite.cli.url`` contains a host, Nextcloud uses it for SMTP EHLO.
 
-* The From address you want your outgoing Nextcloud mails to use
+Click **Save settings**, then :ref:`send a test email <email-test>`.
 
-* Whether authentication is required
+.. versionchanged:: 36.0.0
 
-* Authentication: when authentication is required, the underlying mailer will try the following authentication methods in the order they're listed:
+   The **qmail** send mode has been removed from the interface. Existing
+   ``mail_smtpmode => qmail`` configurations continue to use SMTP, as before.
+   To use qmail, select **SMTP** and configure its listener, or select
+   **Sendmail** and configure a compatible executable.
 
-    * CramMd5
-    * Login
-    * Plain
-    * XOAuth2
+.. _sendmail-transport:
 
-* The server's IP address or fully-qualified domain name and the SMTP port
+Using a ``sendmail``-compatible binary
+--------------------------------------
 
-* Login credentials (if required)
+Install and configure a ``sendmail``-compatible executable in the Nextcloud
+environment. Nextcloud looks for ``sendmail`` and falls back to
+``/usr/sbin/sendmail``.
 
-.. note:: The ``overwrite.cli.url`` parameter from ``config.php`` will be used for the SMTP EHLO.
+Select **Sendmail** as the send mode.
 
-Your changes are saved immediately, and you can click the Send Email button to
-test your configuration. This sends a test message to the email address you
-configured on your Personal page. The test message says::
+.. tip::
+   If **Sendmail** is not shown, see :ref:`sendmail-troubleshooting`.
 
-  If you received this email, the settings seem to be correct.
+.. note:: Many locally installable MTAs (Postfix, Exim, qmail, msmtp) provide a
+   ``sendmail``-compatible binary. Check which Sendmail I/O modes it supports.
 
-  --
-  Nextcloud
-  a safe home for all your data
+The SMTP host, port, and credentials do not apply to the local executable.
+Enter the part before ``@`` and the domain in the **From address** fields.
+See :ref:`email-sender-address` for the corresponding configuration-file
+settings.
 
+Choosing a Sendmail I/O mode
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Configuring Sendmail/qmail
---------------------------
+Select the Sendmail mode supported by your executable:
 
-Configuring Sendmail or qmail requires only that you select one of them
-instead of SMTP, and then enter your desired return email address.
+* **smtp (-bs)** is the default. It speaks SMTP over standard input and output
+  and provides immediate status codes and feedback. It is distinct from the
+  SMTP server transport and is recommended when the executable supports ``-bs``.
+* **pipe (-t -i)** passes the complete, pre-formatted message directly via
+  standard input. Use this mode for lightweight forwarder implementations, such
+  as ``msmtp``, which do not support ``-bs``.
 
-In most cases the ``SMTP`` option is best, since you will be able to control all
-of your mail server options in one place, in your mail server configuration then.
+Configure any upstream server, TLS, and credentials in the executable's own
+configuration. Make sure that configuration is available to the user running
+Nextcloud.
 
-Using email templates
----------------------
+.. tip:: Ensure your PHP ``php.ini`` configuration does not block ``proc_open()``,
+   which is required to execute the ``sendmail`` binary.
 
-We designed a mechanism that generates emails which follow the theming
-settings and look the same in all the different email clients out there.
+Click **Save settings**, then :ref:`send a test email <email-test>`.
 
-.. note:: If, for some reason, you need text-only emails, consider simply configuring
-   this on the client side or let the receiving (or even sending) mail server drop the
-   HTML part. Note that there is no security impact from **sending** HTML emails, just
-   from displaying them and thus any security risk can only be mitigated by disabling
-   showing HTML on the client (or removing the HTML part in the mail server).
+Configuring mail in config.php
+------------------------------
 
-Modifying the look of emails beyond the theming app capabilities
-""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+If you prefer, set your mail server parameters in ``config/config.php`` rather than
+using the UI.
 
 You can overwrite templates by writing a class that implements the template interface
 (or extends it to not need to copy over everything). Easiest way is to then put this class into
 an app and load it so you do not need to patch it on every update.
 
-This is the interface of the class that needs to be implemented: https://github.com/nextcloud/server/blob/master/lib/public/Mail/IEMailTemplate.php
+For messages that use a Nextcloud-generated sender address, the domain
+defaults to the instance hostname. Set ``mail_domain`` to override the
+domain and ``mail_from_address`` to override the part before the ``@``::
 
-That is the implementation that could be extended and used to see how it works: https://github.com/nextcloud/server/blob/master/lib/private/Mail/EMailTemplate.php
+    "mail_from_address" => "no-reply",
+    "mail_domain" => "example.com",
 
-An example from `a Nextcloud portal article <https://portal.nextcloud.com/article/customized-email-templates-29.html>`_:
-
-1. Look at the source code of extended class `OC\\Mail\\EMailTemplate::class <https://github.com/nextcloud/server/blob/master/lib/private/Mail/EMailTemplate.php>`_
-
-2. Then override what you need in your own `OC\\Mail\\EMailTemplate::class` extension
-
-**Example:**
-
-Let's assume that we need to override the email header::
-
-   <?php
-
-   namespace \OCA\MyApp;
-
-   use OC\Mail\EMailTemplate;
-
-   class MyClass extends EMailTemplate
-   {
-      protected string $header = <<<EOF
-         <table align="center" class="wrapper">
-               // your theme email header modification
-         </table>
-      EOF;
-   }
-
-3. Then in ``config/config.php`` change ``mail_template_class`` to your class namespace::
-
-   'mail_template_class' => 'OCA\\MyApp\\MyClass',
-
-You will find a detailed step by step guide in our `support portal <https://portal.nextcloud.com/article/customized-email-templates-29.html>`_.
-
-Setting mail server parameters in config.php
---------------------------------------------
-
-If you prefer, you may set your mail server parameters in ``config/config.php``.
-The following examples are for SMTP, Sendmail, and Qmail.
+This sets the generated sender address to ``no-reply@example.com``. If
+``mail_from_address`` is unset, the local part depends on the feature (for
+example, ``lostpassword-noreply`` for password resets).
 
 SMTP
-""""
+~~~~
 
-If you want to send email using a local or remote SMTP server it is necessary
-to enter the name or IP address of the server, optionally followed by a colon
-separated port number, e.g. **:425**. If this value is not given the default
-port 25/tcp will be used unless you change that by modifying the
-**mail_smtpport** parameter.
-
-::
+First, set ``mail_smtpmode`` to ``"smtp"``. Then set ``mail_smtphost`` to a
+single hostname or IP address without a port. Set the port separately in
+``mail_smtpport``; the default is 25. For example, to use opportunistic
+STARTTLS on port 587::
 
     "mail_smtpmode"     => "smtp",
-    "mail_smtphost"     => "smtp.server.dom:425",
+    "mail_smtphost"     => "smtp.example.com",
+    "mail_smtpport"     => 587,
+    "mail_smtpsecure"   => "",
 
-or
-
-::
+For implicit TLS, set ``mail_smtpsecure`` to ``ssl`` and specify the port
+explicitly, typically 465::
 
     "mail_smtpmode"     => "smtp",
-    "mail_smtphost"     => "smtp.server.dom",
-    "mail_smtpport"     => 425,
+    "mail_smtphost"     => "smtp.example.com",
+    "mail_smtpport"     => 465,
+    "mail_smtpsecure"   => "ssl",
 
-If a malware or SPAM scanner is running on the SMTP server it might be
-necessary that you increase the SMTP timeout to e.g. 30s:
-
-::
-
-    "mail_smtptimeout"  => 30,
-
-If the SMTP server accepts insecure connections, the default setting can be
-used:
-
-::
-
-    "mail_smtpsecure"   => '',
-
-The connection will be upgraded automatically via STARTTLS if the SMTP server
-supports it.
-
-If required by the SMTP server, a secure SSL/TLS connection can be enforced
-via the SMTPS protocol which uses the port 465/tcp:
-
-::
-
-    "mail_smtphost"     => "smtp.server.dom:465",
-    "mail_smtpsecure"   => 'ssl',
-
-And finally it is necessary to configure if the SMTP server requires
-authentication, if not, the default values can be taken as is.
-
-::
-
-    "mail_smtpauth"     => false,
-    "mail_smtpname"     => "",
-    "mail_smtppassword" => "",
-
-If SMTP authentication is required you have to set the required username
-and password.
-
-::
+If your server requires authentication, set::
 
     "mail_smtpauth"     => true,
     "mail_smtpname"     => "username",
     "mail_smtppassword" => "password",
 
+Authentication defaults to off. The SMTP timeout defaults to 10 seconds.
+If an otherwise working SMTP server is slow to respond, you can increase
+the timeout, for example::
+
+    "mail_smtptimeout"  => 30,
+
 Sendmail
-""""""""
+~~~~~~~~
 
-If you want to use the well known Sendmail program to send email, it is
-necessary to have an installed and working email system on your \*nix server.
-The sendmail binary (**/usr/sbin/sendmail**) is usually part of that system.
-Nextcloud should be able to send email out of the box.
-
-::
+Set ``mail_smtpmode`` to ``"sendmail"``::
 
     "mail_smtpmode"     => "sendmail",
-    "mail_smtphost"     => "127.0.0.1",
-    "mail_smtpport"     => 25,
-    "mail_smtptimeout"  => 10,
-    "mail_smtpsecure"   => "",
-    "mail_smtpauth"     => false,
-    "mail_smtpauthtype" => "LOGIN",
-    "mail_smtpname"     => "",
-    "mail_smtppassword" => "",
 
-qmail
-"""""
+Set ``mail_sendmailmode`` to ``smtp`` (the default) or ``pipe``, according to
+the executable's capabilities. See :ref:`sendmail-transport` for setup and
+mode selection.
 
-If you want to use the qmail program to send email, it is necessary to have an
-installed and working qmail email system on your server. The qmail binary
-installed on your server will then be used to send email. Nextcloud should
-be able to send email out of the box.
+Disabling the system mailer
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-::
+The string ``'null'`` as the value of ``mail_smtpmode`` disables delivery
+through the system mailer without disabling user mail providers. System
+messages and calendar messages that fall back to the system mailer are
+discarded.
 
-    "mail_smtpmode"     => "qmail",
-    "mail_smtphost"     => "127.0.0.1",
-    "mail_smtpport"     => 25,
-    "mail_smtptimeout"  => 10,
-    "mail_smtpsecure"   => "",
-    "mail_smtpauth"     => false,
-    "mail_smtpauthtype" => "LOGIN",
-    "mail_smtpname"     => "",
-    "mail_smtppassword" => "",
+.. _email-test:
 
 Send a test email
 -----------------
 
-To test your email configuration, save your email address in your personal
-settings and then use the **Send email** button in the *Email Server* section
-of the Admin settings page.
+Set your account email address in personal settings. In the **Email server**
+section, click **Save settings** if you changed the form, then click
+**Send test email**. Check your inbox for the test message; its subject is
+**Email setting test** in English. Successful submission does not guarantee
+inbox delivery. If the message does not arrive, check your mail server logs
+and spam folder.
 
+User mail accounts
+------------------
+
+.. versionadded:: 30
+
+A user-level mail provider lets Nextcloud send emails through a user's mail
+account rather than the system email account.
+
+This is currently used for calendar scheduling emails. Sending invitations
+through the sender's own account makes the sender's address recognizable to
+recipients, including when users have different email domains.
+
+Under **Administration settings → Basic settings → Mail Providers**, choose:
+
+* **User's email account** (default): Use a matching mail provider account.
+* **System email account**: Use the configured system email account.
+
+To send through a user account, install Nextcloud Mail 4.1 or later. The
+signed-in user must configure a Mail account that matches the calendar sender
+address and supports sending mail.
+
+If no suitable user account is available, Nextcloud uses the system email
+account and sets the sender's address as ``Reply-To``. If sending through a
+selected provider fails, Nextcloud does not retry through the system account.
+
+This setting applies only to calendar scheduling emails, not other Nextcloud
+notifications. Configure the system email account even when using user mail
+providers: it is still needed for password resets, other system notifications,
+and as a fallback.
+
+Customizing emails
+------------------
+
+The built-in HTML email template uses the instance's theming settings.
+For changes beyond the theming app's capabilities, see
+:ref:`custom-email-template`.
+
+To omit the HTML body from messages sent through the system mailer, set
+``'mail_send_plaintext_only' => true`` in ``config/config.php``. This does not
+apply to calendar messages sent through a mail provider.
+
+.. note:: This option suppresses HTML; it does not generate a plain-text body
+   for an app that supplies only HTML.
 
 Troubleshooting
 ---------------
 
+.. _sendmail-troubleshooting:
+
+Sendmail executable not found or failing
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Nextcloud searches for ``sendmail`` using the process ``PATH`` and
+``binary_search_paths``. The latter replaces the default additional search
+directories when configured. If no executable is found, the UI does not offer
+Sendmail, although the mailer falls back to ``/usr/sbin/sendmail`` when that
+mode is configured directly.
+
+Check the executable and its configuration from the Nextcloud runtime
+environment and user account, including inside the container or chroot if
+applicable. Verify execution permissions, the selected I/O mode, and the
+forwarder's own logs. For an unlinked qmail wrapper, expose it at a standard
+location or add its directory to ``binary_search_paths``. Discovery can also
+fail if PHP's ``exec`` function is disabled.
+
 Enabling debug mode
-"""""""""""""""""""
+~~~~~~~~~~~~~~~~~~~
 
-If you are unable to send email, it might be useful to activate further debug
-messages by enabling the ``mail_smtpdebug`` parameter and temporarily setting your NC loglevel to DEBUG:
-
-::
+To log the SMTP conversation when a transport error occurs, temporarily set::
 
     "mail_smtpdebug" => true,
     "loglevel" => 0,
 
-Be cautious setting your ``loglevel`` to DEBUG (``0``) since it'll apply to everything occurring on your NC instance, not just email.
-And don't forget to set it back to a more reasonable level when you're done troubleshooting:
+Send another test email and inspect the Nextcloud log.
 
-::
+.. warning:: DEBUG level logging applies to the whole instance. Treat the SMTP
+   transcript as sensitive, and restore the previous settings when done.
 
-    "mail_smtpdebug" => false,
-    "loglevel" => 2,
+Checking SMTP connectivity and TLS
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. note:: Immediately after pressing the **Send email** button, as described
-   before, several **SMTP -> get_lines(): ...** messages appear on the screen.
-   This is expected behavior and can be ignored.
+Run these checks from the Nextcloud host or container using the configured
+SMTP hostname and port. A successful ping does not establish that the SMTP
+port is reachable. To check TCP connectivity, run::
 
-Why is my web domain different from my mail domain?
-"""""""""""""""""""""""""""""""""""""""""""""""""""
+    nc -vz smtp.example.com 587
 
-The default domain name used for the sender address is the hostname
-where your Nextcloud installation is served. If you have a different mail domain
-name you can override this behavior by setting the following configuration
-parameter:
+To check STARTTLS and verify the certificate and hostname, run::
 
-::
+    openssl s_client -starttls smtp -connect smtp.example.com:587 -crlf -quiet \
+        -servername smtp.example.com -verify_hostname smtp.example.com -verify_return_error
 
-    "mail_domain" => "example.com",
+For implicit TLS, omit ``-starttls smtp`` and use the server's implicit TLS
+port, typically 465::
 
-This setting results in every email sent by Nextcloud (for example, the password
-reset email) having the domain part of the sender address appear as follows::
+    openssl s_client -connect smtp.example.com:465 -crlf -quiet \
+        -servername smtp.example.com -verify_hostname smtp.example.com -verify_return_error
 
-  no-reply@example.com
+After the handshake, enter ``EHLO nextcloud.example.com`` to see the
+advertised capabilities, including ``AUTH`` if offered, then enter ``QUIT``.
+Do not enter your SMTP credentials in this diagnostic session.
 
-How can I find out if an SMTP server is reachable?
-""""""""""""""""""""""""""""""""""""""""""""""""""
-
-Use the ping command to check the server availability::
-
-  ping smtp.server.dom
-
-::
-
-  PING smtp.server.dom (ip-address) 56(84) bytes of data.
-  64 bytes from your-server.local.lan (192.168.1.10): icmp_req=1 ttl=64
-  time=3.64ms
-
-
-How can I find out if the SMTP server is listening on a specific TCP port?
-""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-
-The best way to get mail server information is to ask your mail
-server admin. If you are the mail server admin, or need information in a
-hurry, you can use the ``netstat`` command. This example shows all active
-servers on your system, and the ports they are listening on. The SMTP server is
-listening on localhost port 25.
-
-::
-
-# netstat -pant
-
-::
-
- Active Internet connections (servers and established)
- Proto Recv-Q Send-Q Local Address   Foreign Address  State  ID/Program name
- tcp    0      0    0.0.0.0:631     0.0.0.0:*        LISTEN   4418/cupsd
- tcp    0      0    127.0.0.1:25    0.0.0.0:*        LISTEN   2245/exim4
- tcp    0      0    127.0.0.1:3306  0.0.0.0:*        LISTEN   1524/mysqld
-
-*  25/tcp is unencrypted smtp
-
-* 110/tcp/udp is unencrypted pop3
-
-* 143/tcp/udp is unencrypted imap4
-
-* 465/tcp is encrypted submissions
-
-* 587/tcp is opportunistically-encrypted submission
-
-* 993/tcp/udp is encrypted imaps
-
-* 995/tcp/udp is encrypted pop3s
-
-
-How can I determine if the SMTP server supports the SMTPS protocol?
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-
-A good indication that the SMTP server supports the SMTPS protocol
-is that it is listening on the `submissions` port **465**.
-
-How can I determine what authorization and encryption protocols the mail server supports?
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-
-SMTP servers usually announce the availability of STARTTLS
-immediately after a connection has been established. You can easily check this
-using the ``telnet`` command.
-
-.. note:: You must enter the marked lines to obtain the information displayed.
-
-::
-
-  telnet smtp.domain.dom 25
-
-::
-
-  Trying 192.168.1.10...
-  Connected to smtp.domain.dom.
-  Escape character is '^]'.
-  220 smtp.domain.dom ESMTP Exim 4.80.1 Tue, 22 Jan 2013 22:39:55 +0100
-  EHLO your-server.local.lan                   # <<< enter this command
-  250-smtp.domain.dom Hello your-server.local.lan [ip-address]
-  250-SIZE 52428800
-  250-8BITMIME
-  250-PIPELINING
-  250-AUTH PLAIN LOGIN CRAM-MD5                 # <<< Supported auth protocols
-  250-STARTTLS                                  # <<< Encryption is supported
-  250 HELP
-  QUIT                                          # <<< enter this command
-  221 smtp.domain.dom closing connection
-  Connection closed by foreign host.
+If the issuing CA or self-signed server certificate is not in the system
+trust store, add ``-CAfile /path/to/smtp-ca.pem`` to the command.
 
 .. _TLSPeerVerification:
 
-How can I send mail using self-signed certificates or use STARTTLS with self signed certificates?
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+Trusting a private or self-signed SMTP certificate
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-To disable peer verification or to use self signed certificates, add the following
-to your ``config/config.php``::
+If the SMTP server uses a private CA or a self-signed certificate, arrange
+for PHP to trust the appropriate certificate. Add the private CA or the
+specific self-signed server certificate to the trust store used by PHP, or
+configure a PEM trust file in ``config/config.php``. If
+``mail_smtpstreamoptions`` already exists, merge the ``cafile`` entry into
+its existing ``ssl`` array rather than replacing it::
+
+    "mail_smtpstreamoptions" => [
+        "ssl" => [
+            "cafile" => "/path/to/smtp-ca.pem",
+        ],
+    ],
+
+Obtain the certificate through a trusted channel. Use a file readable by
+Nextcloud and a server hostname that matches the certificate. Do not include
+the server's private key. This applies to implicit TLS and STARTTLS.
+
+Keep the **Disable certificate verification (insecure)** toggle off in
+the UI (the default). Also remove any existing ``verify_peer => false`` and
+``verify_peer_name => false`` settings from ``mail_smtpstreamoptions``, and
+remove ``allow_self_signed => true`` or set it to ``false``.
+This applies to both implicit TLS and STARTTLS.
+
+.. note::
+
+   The web interface cannot currently configure a trusted certificate or
+   CA. To keep verification enabled, configure as described above.
+
+Disabling certificate verification
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. warning::
+
+   Disabling certificate verification is insecure. This permits connections
+   without verifying the certificate or hostname; it does not securely trust
+   a particular self-signed certificate or private CA. Use it only temporarily
+   for troubleshooting on a trusted network, then turn it off and configure
+   trust as described above.
+
+To disable peer verification toggle the  **Disable certificate verification
+(insecure)** option on in the UI or add the following to your
+``config/config.php``. If ``mail_smtpstreamoptions`` already exists, merge
+these entries into its existing ``ssl`` array rather than replacing it::
 
     "mail_smtpstreamoptions" => array(
         'ssl' => array(
@@ -414,12 +405,73 @@ to your ``config/config.php``::
         )
     ),
 
+SMTP recipient rejection
+~~~~~~~~~~~~~~~~~~~~~~~~
 
-All emails keep getting rejected even though only one email address is invalid.
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+If the SMTP server rejects a recipient during the SMTP transaction, Nextcloud
+does not send that message to the other recipients. Correct or remove the
+rejected address and retry.
 
-Partial sending, i. e. sending to all but the faulty email address is not possible.
+Advanced customization
+----------------------
 
-.. note:: Immediately after pressing the **Send email** button, as described
-   before, several **SMTP -> get_lines(): ...** messages appear on the screen.
-   This is expected behavior and can be ignored.
+.. _custom-email-template:
+
+Customizing the email template
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. versionchanged:: 36.0.0
+
+   The built-in HTML template was redesigned as a single card, with dark mode
+   and right-to-left support. A custom class overriding HTML fragments from the
+   previous design may no longer fit the surrounding markup. Review and test it
+   against the new ``EMailTemplate`` before upgrading. Calendar emails also no
+   longer pass the ``meeting_*_html`` values to the template; they pass
+   ``meeting_*_previous`` for changed values instead.
+
+You can override the default template by providing a subclass that implements the
+email template interface. Put an autoloadable subclass of
+`OC\\Mail\\EMailTemplate <https://github.com/nextcloud/server/blob/master/lib/private/Mail/EMailTemplate.php>`_
+in an enabled app. Implementing ``OCP\Mail\IEMailTemplate`` alone is not
+enough: Nextcloud falls back to the built-in template if the configured class
+cannot be loaded or does not extend ``EMailTemplate``.
+
+For example, in an enabled app with ID ``myapp`` and no custom namespace
+declared in ``appinfo/info.xml``, put the following class in
+``lib/MyClass.php``. It replaces the header row with a simplified version
+that changes the padding while retaining the instance logo and theme color.
+If your app declares a custom namespace, use it in both the PHP class and
+the ``mail_template_class`` setting.
+
+.. code-block:: php
+
+   <?php
+
+   namespace OCA\Myapp;
+
+   use OC\Mail\EMailTemplate;
+
+   class MyClass extends EMailTemplate
+   {
+       protected string $header = <<<'HTML'
+       <tr>
+           <td class="nc-pad" style="background:%1$s;padding:16px 36px">
+               <img class="logo" src="%2$s" alt="%3$s"%4$s style="display:block;max-height:48px;max-width:200px;width:auto">
+           </td>
+       </tr>
+       HTML;
+   }
+
+Set ``mail_template_class`` to the fully qualified class name in
+``config/config.php``::
+
+   'mail_template_class' => 'OCA\\Myapp\\MyClass',
+
+Send a test email and verify that the custom header appears. If Nextcloud
+cannot load the configured class or it does not extend ``EMailTemplate``, it
+silently uses the built-in template.
+
+.. note::
+
+   Enterprise customers of Nextcloud GmbH may find a detailed step by step guide in
+   the `support portal <https://portal.nextcloud.com/article/customized-email-templates-29.html>`_.
