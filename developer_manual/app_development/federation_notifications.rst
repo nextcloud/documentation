@@ -48,6 +48,25 @@ HTTP 501 in that case.
 Nextcloud returns HTTP 400 for ``ShareNotFound`` or ``BadRequestException``
 and HTTP 403 for ``AuthenticationFailedException``.
 
+Example of a file permission change
+-----------------------------------
+
+Suppose your provider supports ``SHARE_CHANGE_PERMISSION`` only for files
+shared directly with a user. Match the signed notification as described
+above. Even when ``$shareType`` is ``null``, check the stored recipient type
+of every matching share.
+
+If any match is a folder or a group share, throw
+``ActionNotSupportedException``. Do the same if
+``$notification['file']['permissions']`` is an empty list (``[]``) or
+contains ``view``. Nextcloud returns HTTP 501 in these cases.
+
+For a matching file shared with a user, the issuer can omit
+``permissions`` or send a supported list such as ``["read", "update"]``.
+The handler returns without saving the list or making a WebDAV request.
+When checking access, the provider reads the effective permissions from
+the issuer's WebDAV endpoint.
+
 Compatibility with existing providers
 -------------------------------------
 
