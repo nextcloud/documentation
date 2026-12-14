@@ -25,11 +25,10 @@ Table of contents
     configuration_database/index
 
 .. toctree::
-    :caption: Configuration
+    :caption: Server Administration
 
     configuration_server/index
     occ_command
-    reference/index
 
 .. toctree::
     :caption: Files

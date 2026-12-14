@@ -1,6 +1,6 @@
-=====================================
-Installation and server configuration
-=====================================
+===========================
+Installation and deployment
+===========================
 
 .. toctree::
    :maxdepth: 2
@@ -15,6 +15,7 @@ Installation and server configuration
    selinux_configuration
    nginx
    caddy
+   ../configuration_server/reverse_proxy_configuration
    harden_server
    server_tuning
 
