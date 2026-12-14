@@ -280,11 +280,20 @@ if your app relies on them please migrate to the replacement event.
      - ``OCP\Files\Events\FileScannedEvent``
    * - ``\OC\Files\Utils\Scanner::postScanFolder``
      - ``OCP\Files\Events\FolderScannedEvent``
+   * - ``\OCA\Files_Trashbin\Trashbin::post_moveToTrash``
+     - ``OCA\Files_Trashbin\Events\NodeMovedToTrashEvent``
+   * - ``\OCA\Files_Trashbin\Trashbin::post_restore``
+     - ``OCA\Files_Trashbin\Events\NodeRestoredEvent``
 
 The ``\OC\Files`` hooks were registered with ``IRootFolder::listen()``, of which only
 ``postWrite`` is still emitted. ``NodeWrittenEvent`` and ``BeforeNodeWrittenEvent`` are
 dispatched for new files as well, while the removed ``\OC_Filesystem::update`` hooks only
 fired for files that already existed.
+
+Restoring a file from the trash bin no longer goes through ``\OC\Files\View::rename()``, so it does
+not emit the ``\OC_Filesystem::rename`` and ``\OC_Filesystem::post_rename`` hooks anymore. It still
+dispatches ``OCP\Files\Events\Node\BeforeNodeRenamedEvent`` and
+``OCP\Files\Events\Node\NodeRenamedEvent``, with the node in the trash bin as source.
 
 Unified sharing
 ---------------
