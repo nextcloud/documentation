@@ -5,9 +5,8 @@ Administration privileges (Delegation)
 Introduction
 ~~~~~~~~~~~~
 
-Nextcloud has built-in functionality which permits administrators to delegate authority
-to others without granting them full administration privileges (and without making
-them a member of the ``admin`` group).
+Nextcloud has built-in functionality which permits administrators to delegate access to
+selected settings to others without making them a member of the ``admin`` group.
 
 This administration privilege delegation functionality is supported by many shipped and
 ecosystem apps that have their own settings areas under *Administration settings*.
@@ -19,8 +18,14 @@ ecosystem apps that have their own settings areas under *Administration settings
 .. tip:: Delegation of user management is possible, but you can also use
   :doc:`Group Administrators <../configuration_user/user_configuration>`.
 
-.. warning:: Delegation of user management allow the delegated users to add themselves to groups
-  receiving delegation of other settings. This can be used to escalate privileges.
+.. warning:: Delegated users are administrators. Only delegate settings to people you would
+  trust with the ``admin`` group. Several settings give control over the whole server, for
+  example:
+
+  * External storage allows creating :doc:`Local <../configuration_files/external_storage/local>`
+    mounts, which make directories of the server available in Nextcloud.
+  * User management allows the delegated users to add themselves to groups receiving delegation
+    of other settings.
 
 Usage
 ~~~~~
@@ -41,7 +46,6 @@ selected settings. You can revoke access at any time by removing the group from 
 the configured group).
 
 .. tip::
-  Not every settings page or section supports delegation. This is either because delegating
-  access to that particular settings page would enable privilege escalation (i.e. bypassing
-  of the limited administration authority) or delegation has not yet been implemented for
-  that specific settings page or app.
+  Not every settings page or section supports delegation, either because it was excluded on
+  purpose or because delegation has not yet been implemented for that specific settings page
+  or app.
