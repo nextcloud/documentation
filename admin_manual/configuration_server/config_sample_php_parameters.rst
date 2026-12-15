@@ -3396,7 +3396,7 @@ sqlite.journal_mode
 
 ::
 
-    'sqlite.journal_mode' => 'DELETE',
+    'sqlite.journal_mode' => 'WAL',
 
 SQLite3 journal mode can be specified using this configuration parameter -
 can be ``'WAL'`` or ``'DELETE'``. See https://www.sqlite.org/wal.html for more details.
