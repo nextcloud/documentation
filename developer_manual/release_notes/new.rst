@@ -58,5 +58,17 @@ Apps that restrict permissions, for example based on a label or a team role,
 implement ``\NCU\Resource\Permission\IRestrictionProvider``.
 Owning apps dispatch ``\NCU\Resource\Events\ResourceDeletedEvent`` once a resource is deleted for good,
 so that other apps can remove what they stored for it.
+Files and folders are registered as the resource type ``files:node``.
 
 See :ref:`resource_permissions` for details.
+
+Resource labels
+---------------
+
+The new experimental ``\NCU\Governance\ILabelManager`` lets apps read, assign and remove the labels of the
+governance app on their resources, for example sensitivity, retention or hold labels, and offer labels while a
+resource is created. Apps can listen to ``\NCU\Governance\Events\LabelAssignedEvent`` and
+``\NCU\Governance\Events\LabelRemovedEvent``. Resource types implement ``\NCU\Governance\IGovernanceResourceType``
+to tell which label types their resources accept.
+
+See :ref:`resource_labels` for details.
