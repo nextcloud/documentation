@@ -54,7 +54,7 @@ The form must follow these rules:
 * ``type`` is one of ``text``, ``password``, ``email``, ``tel``, ``url``, ``number``, ``checkbox``, ``multi-checkbox``, ``radio``, ``select`` and ``multi-select``.
   ``sensitive`` is allowed only on ``text`` and ``password`` fields.
 * ``select``, ``multi-select``, ``radio`` and ``multi-checkbox`` fields have ``options``, which is a list.
-  The ``options`` of ``radio`` and ``multi-checkbox`` fields contain no ``null``.
+  The ``options`` contain no ``null``.
 * A non-empty string ``default`` of a ``multi-select`` or ``multi-checkbox`` field is JSON, and for a ``multi-checkbox`` field it is not ``null``.
 
 A field id belongs to one form of the ExApp, admin and personal forms together. When two forms use the same field id,
