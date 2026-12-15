@@ -4478,14 +4478,14 @@ files_external_allow_create_new_local
 
 ::
 
-    'files_external_allow_create_new_local' => true,
+    'files_external_allow_create_new_local' => false,
 
 Allow creation of external storages of type "Local" via the web interface and
 APIs. When disabled, local storages can still be created using the occ command::
 
     occ files_external:create /mountpoint local null::null -c datadir=/path/to/data
 
-Defaults to ``true``
+Defaults to ``false``
 
 filesystem_check_changes
 ^^^^^^^^^^^^^^^^^^^^^^^^
