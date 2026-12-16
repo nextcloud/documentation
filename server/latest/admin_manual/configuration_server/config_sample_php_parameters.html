@@ -3468,6 +3468,9 @@ to be fetched in addition to any requested file.</p>
             <span class="s1">'timeout'</span> <span class="o">=&gt;</span> <span class="mi">0</span><span class="p">,</span>
             <span class="o">//</span> <span class="n">optional</span><span class="p">:</span> <span class="n">use</span> <span class="n">the</span> <span class="n">CA</span> <span class="n">bundle</span> <span class="n">managed</span> <span class="n">by</span> <span class="n">Nextcloud</span> <span class="n">instead</span> <span class="n">of</span> <span class="n">the</span> <span class="n">system</span> <span class="n">bundle</span><span class="o">.</span> <span class="n">Default</span><span class="p">:</span> <span class="n">false</span>
             <span class="s1">'use_nextcloud_bundle'</span> <span class="o">=&gt;</span> <span class="n">false</span><span class="p">,</span>
+            <span class="o">//</span> <span class="n">optional</span><span class="p">:</span> <span class="n">let</span> <span class="n">clients</span> <span class="n">download</span> <span class="n">files</span> <span class="n">directly</span> <span class="kn">from</span><span class="w"> </span><span class="nn">Azure</span> <span class="k">with</span> <span class="n">short</span><span class="o">-</span><span class="n">lived</span> <span class="n">read</span><span class="o">-</span><span class="n">only</span>
+            <span class="o">//</span> <span class="n">shared</span> <span class="n">access</span> <span class="n">signatures</span> <span class="n">instead</span> <span class="n">of</span> <span class="n">through</span> <span class="n">Nextcloud</span><span class="o">.</span> <span class="n">Default</span><span class="p">:</span> <span class="n">false</span>
+            <span class="s1">'use_presigned_url'</span> <span class="o">=&gt;</span> <span class="n">false</span><span class="p">,</span>
         <span class="p">],</span>
     <span class="p">],</span>
 </pre></div>
@@ -4067,7 +4070,7 @@ systems like Active Directory.</p>
 </section>
 <section id="files-external-allow-create-new-local">
 <h3>files_external_allow_create_new_local<a class="headerlink" href="#files-external-allow-create-new-local" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'files_external_allow_create_new_local'</span> <span class="o">=&gt;</span> <span class="n">true</span><span class="p">,</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'files_external_allow_create_new_local'</span> <span class="o">=&gt;</span> <span class="n">false</span><span class="p">,</span>
 </pre></div>
 </div>
 <p>Allow creation of external storages of type “Local” via the web interface and
@@ -4075,7 +4078,7 @@ APIs. When disabled, local storages can still be created using the occ command:<
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">occ</span> <span class="n">files_external</span><span class="p">:</span><span class="n">create</span> <span class="o">/</span><span class="n">mountpoint</span> <span class="n">local</span> <span class="n">null</span><span class="p">::</span><span class="n">null</span> <span class="o">-</span><span class="n">c</span> <span class="n">datadir</span><span class="o">=/</span><span class="n">path</span><span class="o">/</span><span class="n">to</span><span class="o">/</span><span class="n">data</span>
 </pre></div>
 </div>
-<p>Defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code></p>
+<p>Defaults to <code class="docutils literal notranslate"><span class="pre">false</span></code></p>
 </section>
 <section id="filesystem-check-changes">
 <h3>filesystem_check_changes<a class="headerlink" href="#filesystem-check-changes" title="Link to this heading"></a></h3>

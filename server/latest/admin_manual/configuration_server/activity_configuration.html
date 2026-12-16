@@ -100,6 +100,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#configuration-reference">Configuration reference</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#activities-in-team-folders-or-external-storages">Activities in Team Folders or External Storages</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#excluding-users-from-activity-expiration">Excluding users from activity expiration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#excluding-users-from-activity-recording">Excluding users from activity recording</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#better-scheduling-of-activity-emails">Better scheduling of activity emails</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#troubleshooting">Troubleshooting</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#users-are-not-receiving-notification-emails">Users are not receiving notification emails</a></li>
@@ -312,6 +313,11 @@ caveats.</p></td>
 <td><p>An array of user IDs whose activity records are never deleted
 by the expiration job. See <a class="reference internal" href="#label-activities-exclude-users"><span class="std std-ref">Excluding users from activity expiration</span></a>.</p></td>
 </tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">activity_log_exclude_users</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+<td><p>Activity types not recorded for actions by the given users.
+See <a class="reference internal" href="#label-activities-exclude-authors"><span class="std std-ref">Excluding users from activity recording</span></a>.</p></td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -352,6 +358,26 @@ data, for example administrators. Set the config value
 </div>
 <p>For these users, their activity records will never be deleted from the
 database.</p>
+</section>
+<section id="excluding-users-from-activity-recording">
+<span id="label-activities-exclude-authors"></span><h2>Excluding users from activity recording<a class="headerlink" href="#excluding-users-from-activity-recording" title="Link to this heading"></a></h2>
+<p>To stop recording selected activity types for actions performed by an
+account, for example a service account or a sync client account, set
+<code class="docutils literal notranslate"><span class="pre">activity_log_exclude_users</span></code> in your <code class="docutils literal notranslate"><span class="pre">config.php</span></code>:</p>
+<div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="x">$CONFIG = [</span>
+<span class="x">    // ...</span>
+<span class="x">    'activity_log_exclude_users' =&gt; [</span>
+<span class="x">        'sync_service' =&gt; ['file_created', 'file_changed'],</span>
+<span class="x">    ],</span>
+<span class="x">];</span>
+</pre></div>
+</div>
+<p>No activity, notification, or email is then created for any user, including
+share recipients. User IDs must match exactly; wildcards are not supported.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This option is available in Nextcloud 33.0.8, 34.0.3, 35, and later.</p>
+</div>
 </section>
 <section id="better-scheduling-of-activity-emails">
 <h2>Better scheduling of activity emails<a class="headerlink" href="#better-scheduling-of-activity-emails" title="Link to this heading"></a></h2>
@@ -405,6 +431,8 @@ database growth. To manage this:</p>
 <ul class="simple">
 <li><p>Set <code class="docutils literal notranslate"><span class="pre">activity_expire_days</span></code> to a lower value (e.g. <code class="docutils literal notranslate"><span class="pre">90</span></code> or
 <code class="docutils literal notranslate"><span class="pre">180</span></code>) to automatically clean up older records.</p></li>
+<li><p>Exclude accounts that change many files with
+<code class="docutils literal notranslate"><span class="pre">activity_log_exclude_users</span></code>. See <a class="reference internal" href="#label-activities-exclude-authors"><span class="std std-ref">Excluding users from activity recording</span></a>.</p></li>
 <li><p>Ensure the Nextcloud background job is running so that the daily
 expiration job executes.</p></li>
 <li><p>To assess current database usage, check the size of the

@@ -79,6 +79,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#new-ocp-files-iuserfolder-api">New <code class="docutils literal notranslate"><span class="pre">\OCP\Files\IUserFolder</span></code> API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#actor-api">Actor API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#resource-permissions-api">Resource permissions API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#resource-labels">Resource labels</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="deprecations.html">Deprecations</a></li>
@@ -165,8 +166,18 @@ and enforce the result.
 Apps that restrict permissions, for example based on a label or a team role,
 implement <code class="docutils literal notranslate"><span class="pre">\NCU\Resource\Permission\IRestrictionProvider</span></code>.
 Owning apps dispatch <code class="docutils literal notranslate"><span class="pre">\NCU\Resource\Events\ResourceDeletedEvent</span></code> once a resource is deleted for good,
-so that other apps can remove what they stored for it.</p>
+so that other apps can remove what they stored for it.
+Files and folders are registered as the resource type <code class="docutils literal notranslate"><span class="pre">files:node</span></code>.</p>
 <p>See <a class="reference internal" href="../digging_deeper/resource_permissions.html#resource-permissions"><span class="std std-ref">Resource permissions</span></a> for details.</p>
+</section>
+<section id="resource-labels">
+<h2>Resource labels<a class="headerlink" href="#resource-labels" title="Link to this heading"></a></h2>
+<p>The new experimental <code class="docutils literal notranslate"><span class="pre">\NCU\Governance\ILabelManager</span></code> lets apps read, assign and remove the labels of the
+governance app on their resources, for example sensitivity, retention or hold labels, and offer labels while a
+resource is created. Apps can listen to <code class="docutils literal notranslate"><span class="pre">\NCU\Governance\Events\LabelAssignedEvent</span></code> and
+<code class="docutils literal notranslate"><span class="pre">\NCU\Governance\Events\LabelRemovedEvent</span></code>. Resource types implement <code class="docutils literal notranslate"><span class="pre">\NCU\Governance\IGovernanceResourceType</span></code>
+to tell which label types their resources accept.</p>
+<p>See <a class="reference internal" href="../digging_deeper/resource_labels.html#resource-labels"><span class="std std-ref">Resource labels</span></a> for details.</p>
 </section>
 </section>
 
@@ -182,7 +193,7 @@ so that other apps can remove what they stored for it.</p>
 
   <div role="contentinfo">
     <p>&#169; Copyright 2016-2026 Nextcloud GmbH and Nextcloud contributors.
-      <span class="lastupdated">Last updated on Dec 12, 2026.
+      <span class="lastupdated">Last updated on Dec 16, 2026.
       </span></p>
   </div>
 
