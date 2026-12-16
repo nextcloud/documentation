@@ -34,8 +34,8 @@ installation directory; replace ``www-data`` with your HTTP server user:
 
 .. code-block:: bash
 
-   sudo -u www-data php occ app:enable profiler
-   sudo -u www-data php occ profiler:enable
+   sudo -E -u www-data php occ app:enable profiler
+   sudo -E -u www-data php occ profiler:enable
 
 The second command enables both profiling and debug mode.
 
@@ -52,19 +52,19 @@ while profiling is still enabled:
 
 .. code-block:: bash
 
-   sudo -u www-data php occ profiler:clear
+   sudo -E -u www-data php occ profiler:clear
 
 Keep requests stopped until profiling is disabled:
 
 .. code-block:: bash
 
-   sudo -u www-data php occ profiler:disable
+   sudo -E -u www-data php occ profiler:disable
 
 If desired, also disable the app:
 
 .. code-block:: bash
 
-   sudo -u www-data php occ app:disable profiler
+   sudo -E -u www-data php occ app:disable profiler
 
 Stopping profiling does not delete saved profiles or restore the previous debug
 setting. Restore that setting separately. For example, if debug mode was previously
@@ -72,7 +72,7 @@ disabled, run:
 
 .. code-block:: bash
  
-   sudo -u www-data php occ config:system:set debug --value false --type bool
+   sudo -E -u www-data php occ config:system:set debug --value false --type bool
 
 Using the app
 -------------
