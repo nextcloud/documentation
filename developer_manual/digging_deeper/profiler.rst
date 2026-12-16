@@ -71,7 +71,7 @@ setting. Restore that setting separately. For example, if debug mode was previou
 disabled, run:
 
 .. code-block:: bash
- 
+
    sudo -E -u www-data php occ config:system:set debug --value false --type bool
 
 Using the app
