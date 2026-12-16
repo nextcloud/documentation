@@ -228,6 +228,12 @@ the Nextcloud admin settings, by administrators and by groups delegated the
 External storage settings (see
 <a class="reference internal" href="../../configuration_server/admin_delegation_configuration.html"><span class="doc">Administration privileges (Delegation)</span></a>). Other users
 cannot create Local storage mounts.</p>
+<p>Since Nextcloud 36, creating Local storages in the admin settings must be
+enabled in <code class="docutils literal notranslate"><span class="pre">config.php</span></code> first:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'files_external_allow_create_new_local'</span> <span class="o">=&gt;</span> <span class="n">true</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>Without it, Local storages can only be created with <code class="docutils literal notranslate"><span class="pre">occ</span> <span class="pre">files_external:create</span></code>.</p>
 <p>Use this to mount any directory on your Nextcloud server that is outside
 of your Nextcloud <code class="docutils literal notranslate"><span class="pre">data/</span></code> directory. This directory must be readable and
 writable by your HTTP server user. These ownership and permission examples
