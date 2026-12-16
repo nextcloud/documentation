@@ -1,57 +1,85 @@
 Profiler
 ========
 
-Nextcloud offers a built-in profiler that can help you identifying performance issues
-with your Nextcloud application. This feature is available starting from Nextcloud 24.
+Nextcloud Server includes profiling support starting with Nextcloud 24. The separate
+``profiler`` app provides an interface for accessing this profiling information and
+investigating performance issues.
 
 Get the app
 -----------
 
-The profiler application is available on `GitHub <https://github.com/nextcloud/profiler>`_
-you need to clone the stableX branch if you are using Nextcloud X or master if you are
-using the latest development version of Nextcloud.
+Clone the `profiler app <https://github.com/nextcloud/profiler>`_ into the Nextcloud
+``apps`` directory. For Nextcloud major version X, use the matching ``stableX``
+branch; for a development server, use the ``master`` branch instead. Replace ``stableX``
+below with the appropriate branch name.
+
+Run these commands from the Nextcloud installation directory:
 
 .. code-block:: bash
 
-   major_version=$(sudo -E -u www-data php occ version 2>&1 | awk -F'[. ]' '{print $2;exit}')
-   cd apps/
-   git clone --branch stable$major_version https://github.com/nextcloud/profiler.git
-   cd profiler
-   cd ../..
+   git clone --branch stableX https://github.com/nextcloud/profiler.git apps/profiler
+   (cd apps/profiler && npm ci && npm run build)
 
-
-Enable the app
---------------
+Enable profiling
+----------------
 
 .. warning::
 
-   Do not run this application on production. This will slow down considerably your server
-   as collection profiling information consume a lot of CPU and memory.
+   Do not use the profiler on a production server. Collecting profiling data can
+   significantly increase CPU and memory usage and itself impact performance.
 
-To enable the app, you can run the following commands:
-
-.. code-block:: bash
-
-   npm ci && npm run build
-   occ app:enable profiler
-   occ profiler:enable # This will also enable the debug mode if not already enabled
-
-Disable the app
----------------
+Before enabling profiling, note the existing ``debug`` system configuration value
+so that you can restore it later. The following commands run from the Nextcloud
+installation directory; replace ``www-data`` with your HTTP server user:
 
 .. code-block:: bash
 
-   occ profiler:disable
-   occ config:system:set debug --value false --type bool # to also disable the debug mode
+   sudo -u www-data php occ app:enable profiler
+   sudo -u www-data php occ profiler:enable
 
+The second command enables both profiling and debug mode.
+
+Stop profiling
+--------------
+
+Saved profiles can contain sensitive data, including request parameters and database
+queries. They are stored under ``__profiler`` in the Nextcloud data directory.
+Protect access to this directory and to exported profiles.
+
+On Nextcloud 25 and later, to delete **all** saved profiles, first stop new
+requests and wait for in-flight requests to finish. Then run the following
+while profiling is still enabled:
+
+.. code-block:: bash
+
+   sudo -u www-data php occ profiler:clear
+
+Keep requests stopped until profiling is disabled:
+
+.. code-block:: bash
+
+   sudo -u www-data php occ profiler:disable
+
+If desired, also disable the app:
+
+.. code-block:: bash
+
+   sudo -u www-data php occ app:disable profiler
+
+Stopping profiling does not delete saved profiles or restore the previous debug
+setting. Restore that setting separately. For example, if debug mode was previously
+disabled, run:
+
+.. code-block:: bash
+ 
+   sudo -u www-data php occ config:system:set debug --value false --type bool
 
 Using the app
 -------------
 
-When enabled, the profiler application will inject a toolbar at the bottom of the screen.
-This toolbar provides you information about the current HTTP request, the time it took to
-run, how many database and LDAP requests it did, how often did the cache hit and also
-the toolbar track the XHR requests created by the JavaScript frontend.
+When profiling is enabled, the app injects a toolbar for logged-in administrators.
+It shows information about the current HTTP request, including timings, database queries,
+LDAP operations, and cache hits. It also tracks frontend ``fetch`` and XHR requests.
 
 .. image:: ../images/profiler-toolbar.png
    :alt: Nextcloud profiler toolbar showing request timing, database queries, LDAP requests, and cache statistics
@@ -59,7 +87,7 @@ the toolbar track the XHR requests created by the JavaScript frontend.
 You can hover on top of the toolbar information to show more detailed information and also
 click on the toolbar to show all the information collected.
 
-There is for the moment 5 views:
+The profiler has five categories:
 
 1. The general request and response view
 2. The database queries view
@@ -67,45 +95,42 @@ There is for the moment 5 views:
 4. The LDAP queries view
 5. The cache view
 
-
 The General Request and Response View
 .....................................
 
 .. image:: ../images/profiler-request.png
    :alt: Profiler general request and response view showing controller, response headers, and request parameters
 
-This view gives you general information about the request. For example,
-which Controller and method was used, what where the response headers, the
-request parameters, ...
+This view gives you general information about the request, such as the controller
+and method used, response headers, and request parameters.
 
 The Database Queries View
 .........................
 
-This view gives you a list of all the database queries done for your request and
-how much time it took for the database to execute. Additionally you can also explain
-the query to see if an index was used and also see the backtrace to better understand
-why the query was executed.
+This view lists recorded database queries and their timings. For eligible queries,
+you can inspect the query plan to see whether an index was used. Where available,
+a backtrace helps explain why the query was executed.
 
 .. image:: ../images/profiler-database.png
    :alt: Profiler database queries view listing executed queries with execution time and explain options
 
 It's important to keep the number of queries executed to a minimum since the database
 is often a limiting factor in a Nextcloud installation. In particular try to avoid the
-`N+1 problem <https://stackoverflow.com/questions/97197/what-is-the-n1-selects-problem-in-orm-object-relational-mapping>`_ as this can be really slow on big Nextcloud instance and make sure that
-your queries are using Database indexes when possible.
+`N+1 problem <https://stackoverflow.com/questions/97197/what-is-the-n1-selects-problem-in-orm-object-relational-mapping>`_
+as this can be slow on large Nextcloud instances. Make sure that your queries use
+database indexes when possible.
 
 The LDAP View
 .............
 
-This view is very similar to the database queries view and display all the database
-queries.
-
+This view lists recorded LDAP operations, their duration, arguments, and available
+backtraces.
 
 The Event View
 ..............
 
-This view display all the logged events and allow you to determine in which part of the
-programe the more time is spent.
+This view shows instrumented events and their durations. It can help identify slow
+parts of a request, but it does not profile every function.
 
 .. image:: ../images/profiler-event.png
    :alt: Profiler event view displaying logged events and time spent in each part of the program
@@ -113,62 +138,39 @@ programe the more time is spent.
 The Cache View
 ..............
 
-This view display all the access to the cache. It allows to detect cache hits and miss
-as well as getting an idea of the time spent on Redis.
+This view lists recorded cache operations and their durations, including cache hits
+and misses. The recorded operations depend on the configured cache and the
+instrumentation available.
 
 .. image:: ../images/profiler-cache.png
    :alt: Profiler cache view showing cache hits, misses, and time spent on Redis operations
 
+Saved profiles and command-line tools
+-------------------------------------
+
+The profiler interface includes an **All profiles** view and an option to import
+profiles. Depending on the app version, ``occ profiler:list`` lists captured
+profiles, ``occ profiler:export`` exports them as JSON, and
+``occ profiler:compare`` compares two exports. Run each command with ``--help``
+for its options.
+
 Contributing
 ------------
 
-Contribution to improve the profiler are always welcome. Some future work could include
-a way to display Redis queries and not only give a statistic of them. And more type of data
-could be collected, e.g. HTTP requests to external APIs, IMAP call for the mail app, usage of
-the mailer service, ...
+Examples of data collectors include those in the
+`profiler app <https://github.com/nextcloud/profiler/tree/master/lib/DataCollector>`_
+and Nextcloud Server's
+`database <https://github.com/nextcloud/server/blob/master/lib/private/DB/DbDataCollector.php>`_,
+`routing <https://github.com/nextcloud/server/blob/master/lib/private/Profiler/RoutingDataCollector.php>`_,
+and `LDAP <https://github.com/nextcloud/server/blob/master/apps/user_ldap/lib/DataCollector/LdapDataCollector.php>`_
+collectors. Contributions to the
+`profiler app <https://github.com/nextcloud/profiler>`_ are welcome.
 
-To extend the profiler app, you will need to provide your own `DataCollector`.
+In the current profiler implementations note the following:
 
-.. code-block:: php
+- Categories are hard-coded in the profiler app, so registering a new custom collector
+  alone does not add a profiler UI category.
 
-   <?php
-
-   declare(strict_types=1);
-
-   namespace OCA\MyApp\DataCollector;
-
-   use OC\AppFramework\Http\Request;
-   use OCP\AppFramework\Http\Response;
-   use OCP\DataCollector\AbstractDataCollector;
-
-   class MyAppDataCollector extends AbstractDataCollector {
-       public function getName(): string {
-           return 'myappcollector'; // default to the class' name
-       }
-
-       public function collect(Request $request, Response $response, \Throwable $exception = null): void {
-            $this->data = [
-                'mydata' => 42
-           ];
-       }
-   }
-
-
-You also need to register the `DataCollector` in your app `boot` method:
-
-.. code-block:: php
-
-   <?php
-
-   declare(strict_types=1);
-
-   class Application extends App implements IBootstrap {
-       public function boot(IBootContext $context): void {
-           $server = $context->getServerContainer();
-
-           /** @var IProfiler $profiler */
-           $profiler = $server->get(IProfiler::class);
-           $profiler->add(new MyAppDataCollector());
-
-
-You can find some examples in the `profiler app git repo <https://github.com/nextcloud/profiler/tree/master/lib/DataCollector>`_.
+- In the current Nextcloud Server implementation, profile storage restricts which
+  collector classes can be restored using a hard-coded allowlist. New collectors
+  must be added to that allowlist for persistent profile storage.
