@@ -166,6 +166,62 @@ and `LDAP <https://github.com/nextcloud/server/blob/master/apps/user_ldap/lib/Da
 collectors. Contributions to the
 `profiler app <https://github.com/nextcloud/profiler>`_ are welcome.
 
+For example, define a collector in ``lib/DataCollector/MyAppDataCollector.php``
+in an app named ``myapp``:
+
+.. code-block:: php
+
+   <?php
+
+   declare(strict_types=1);
+
+   namespace OCA\MyApp\DataCollector;
+
+   use OC\AppFramework\Http\Request;
+   use OCP\AppFramework\Http\Response;
+   use OCP\DataCollector\AbstractDataCollector;
+
+   class MyAppDataCollector extends AbstractDataCollector {
+       public function getName(): string {
+           return 'myapp.example';
+       }
+
+       public function collect(Request $request, Response $response, ?\Throwable $exception = null): void {
+           $this->data = ['mydata' => 42];
+       }
+   }
+
+Register the collector in your app's bootstrap class. For example:
+
+.. code-block:: php
+
+   <?php
+
+   declare(strict_types=1);
+
+   namespace OCA\MyApp\AppInfo;
+
+   use OCA\MyApp\DataCollector\MyAppDataCollector;
+   use OCP\AppFramework\App;
+   use OCP\AppFramework\Bootstrap\IBootContext;
+   use OCP\AppFramework\Bootstrap\IBootstrap;
+   use OCP\AppFramework\Bootstrap\IRegistrationContext;
+   use OCP\Profiler\IProfiler;
+
+   class Application extends App implements IBootstrap {
+       public function __construct() {
+           parent::__construct('myapp');
+       }
+
+       public function register(IRegistrationContext $context): void {
+       }
+
+       public function boot(IBootContext $context): void {
+           $profiler = $context->getServerContainer()->get(IProfiler::class);
+           $profiler->add(new MyAppDataCollector());
+       }
+   }
+
 In the current profiler implementations note the following:
 
 - Categories are hard-coded in the profiler app, so registering a new custom collector
