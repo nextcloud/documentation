@@ -187,6 +187,25 @@ is available wherever capabilities are, public share pages included:
 
 See :ref:`preview-capabilities` for what it contains.
 
+Initial state is rendered as one JSON document
+----------------------------------------------
+
+The server no longer renders one hidden, base64 encoded ``<input id="initial-state-<app>-<key>">``
+per initial state. All initial states are now rendered as one
+``<script type="application/json" id="initial-state">`` element, which makes pages smaller and
+faster to render. Providing initial state with ``\OCP\AppFramework\Services\IInitialState``
+is unchanged.
+
+Read initial state with `@nextcloud/initial-state <https://www.npmjs.com/package/@nextcloud/initial-state>`_
+3.0.0 or later, which gets the values from the server without changes to your app:
+
+.. code-block:: bash
+
+    npm install --save @nextcloud/initial-state@^3.0.0
+
+Older versions of the library, and code that reads the hidden inputs from the page itself,
+no longer find any initial state.
+
 Removed front-end APIs and libraries
 ------------------------------------
 
