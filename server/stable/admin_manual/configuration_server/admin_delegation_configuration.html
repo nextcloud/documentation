@@ -203,9 +203,8 @@
 <h1>Administration privileges (Delegation)<a class="headerlink" href="#administration-privileges-delegation" title="Link to this heading"></a></h1>
 <section id="introduction">
 <h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading"></a></h2>
-<p>Nextcloud has built-in functionality which permits administrators to delegate authority
-to others without granting them full administration privileges (and without making
-them a member of the <code class="docutils literal notranslate"><span class="pre">admin</span></code> group).</p>
+<p>Nextcloud has built-in functionality which permits administrators to delegate access to
+selected settings to others without making them a member of the <code class="docutils literal notranslate"><span class="pre">admin</span></code> group.</p>
 <p>This administration privilege delegation functionality is supported by many shipped and
 ecosystem apps that have their own settings areas under <em>Administration settings</em>.</p>
 <div class="admonition note">
@@ -221,8 +220,15 @@ the Developer Manual for specifics).</p>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Delegation of user management allow the delegated users to add themselves to groups
-receiving delegation of other settings. This can be used to escalate privileges.</p>
+<p>Delegated users are administrators. Only delegate settings to people you would
+trust with the <code class="docutils literal notranslate"><span class="pre">admin</span></code> group. Several settings give control over the whole server, for
+example:</p>
+<ul class="simple">
+<li><p>External storage allows creating <a class="reference internal" href="../configuration_files/external_storage/local.html"><span class="doc">Local</span></a>
+mounts, which make directories of the server available in Nextcloud.</p></li>
+<li><p>User management allows the delegated users to add themselves to groups receiving delegation
+of other settings.</p></li>
+</ul>
 </div>
 </section>
 <section id="usage">
@@ -242,10 +248,9 @@ selected settings. You can revoke access at any time by removing the group from 
 the configured group).</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>Not every settings page or section supports delegation. This is either because delegating
-access to that particular settings page would enable privilege escalation (i.e. bypassing
-of the limited administration authority) or delegation has not yet been implemented for
-that specific settings page or app.</p>
+<p>Not every settings page or section supports delegation, either because it was excluded on
+purpose or because delegation has not yet been implemented for that specific settings page
+or app.</p>
 </div>
 </section>
 </section>

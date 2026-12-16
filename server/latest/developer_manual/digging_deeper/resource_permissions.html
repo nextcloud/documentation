@@ -388,7 +388,7 @@ window.runMermaid = runMermaid;</script>
     <script src="../_static/js/versions.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Interaction API" href="interaction_api.html" />
+    <link rel="next" title="Resource labels" href="resource_labels.html" />
     <link rel="prev" title="Public Pages" href="publicpage.html" />
    
   <meta name="robots" content="noindex, follow" />
@@ -450,12 +450,14 @@ window.runMermaid = runMermaid;</script>
 <li class="toctree-l3"><a class="reference internal" href="publicpage.html">Public Pages</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Resource permissions</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#concepts">Concepts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#resource-types-of-the-server">Resource types of the server</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#for-owning-apps">For owning apps</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#for-other-apps">For other apps</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#for-restricting-apps">For restricting apps</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#how-results-are-combined">How results are combined</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="resource_labels.html">Resource labels</a></li>
 <li class="toctree-l3"><a class="reference internal" href="interaction_api.html">Interaction API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="talk.html">Talk Integration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="web_host_metadata.html">Web Host Metadata</a></li>
@@ -523,8 +525,8 @@ its resource types and permissions, tells which access an actor has to its
 resources, asks which permissions are left for an actor, and enforces the
 answer.</p></li>
 <li><p>A <strong>restricting app</strong> restricts permissions, for example based on a label
-attached to a resource or on the role a user has in a team. It never needs
-code specific to the owning app.</p></li>
+attached to a resource (see <a class="reference internal" href="resource_labels.html#resource-labels"><span class="std std-ref">Resource labels</span></a>) or on the role a user has
+in a team. It never needs code specific to the owning app.</p></li>
 <li><p>The <strong>server</strong> holds the declarations, asks the owning app for the access
 of the actor, asks every restricting app and combines the answers.</p></li>
 </ul>
@@ -682,6 +684,35 @@ resource gets an entry as well, with the user as recipient and all permissions
 of the resource.</p>
 </section>
 </section>
+<section id="resource-types-of-the-server">
+<span id="resource-permissions-server-types"></span><h2>Resource types of the server<a class="headerlink" href="#resource-types-of-the-server" title="Link to this heading"></a></h2>
+<section id="files-and-folders">
+<h3>Files and folders<a class="headerlink" href="#files-and-folders" title="Link to this heading"></a></h3>
+<p>The files app registers files and folders as one resource type with the ID
+<code class="docutils literal notranslate"><span class="pre">files:node</span></code>. The ID of a resource is the file ID as a string:</p>
+<div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="nv">$resource</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">ResourceReference</span><span class="p">(</span><span class="s1">'files:node'</span><span class="p">,</span> <span class="p">(</span><span class="nx">string</span><span class="p">)</span><span class="nv">$node</span><span class="o">-&gt;</span><span class="na">getId</span><span class="p">());</span>
+<span class="nv">$permissions</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">permissionManager</span><span class="o">-&gt;</span><span class="na">check</span><span class="p">(</span><span class="nv">$actor</span><span class="p">,</span> <span class="nx">ResourceAccess</span><span class="o">::</span><span class="na">entries</span><span class="p">(</span><span class="nv">$resource</span><span class="p">));</span>
+</pre></div>
+</div>
+<p>Things to know:</p>
+<ul class="simple">
+<li><p>The permissions of the type are <code class="docutils literal notranslate"><span class="pre">core:read</span></code>, <code class="docutils literal notranslate"><span class="pre">core:update</span></code>,
+<code class="docutils literal notranslate"><span class="pre">core:create</span></code>, <code class="docutils literal notranslate"><span class="pre">core:delete</span></code>, <code class="docutils literal notranslate"><span class="pre">core:share</span></code> and <code class="docutils literal notranslate"><span class="pre">core:download</span></code>.</p></li>
+<li><p>Only local users have access. The access is one entry with the user as
+recipient and the permissions the file or folder has in the files of the
+user. A file the user cannot reach in their files gives no access.</p></li>
+<li><p>Actors whose principal is not a local user, for example visitors of a public
+share, federated users or bots, have no access.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">core:download</span></code> is granted together with <code class="docutils literal notranslate"><span class="pre">core:read</span></code>, unless the file is
+reached through a share that does not allow downloading.</p></li>
+<li><p>As there is no entry per share, restrictions for one recipient, such as a
+team, have no effect on files and folders.</p></li>
+<li><p>For labels the type has the kinds <code class="docutils literal notranslate"><span class="pre">file</span></code> and <code class="docutils literal notranslate"><span class="pre">folder</span></code>. Files accept all
+label types, folders only retention and hold labels, see
+<a class="reference internal" href="resource_labels.html#resource-labels"><span class="std std-ref">Resource labels</span></a>.</p></li>
+</ul>
+</section>
+</section>
 <section id="for-owning-apps">
 <h2>For owning apps<a class="headerlink" href="#for-owning-apps" title="Link to this heading"></a></h2>
 <section id="registering-permissions">
@@ -836,6 +867,9 @@ checks in the same process see the change.</p></li>
 </div>
 <p>Registrations with an invalid ID, an ID that is already taken or an ID that
 does not start with the ID of your app are logged and skipped.</p>
+<p>Resources of every registered type can be labelled by the governance app. To
+tell which label types your resources accept, see
+<a class="reference internal" href="resource_labels.html#resource-labels-owning-apps"><span class="std std-ref">For owning apps</span></a>.</p>
 </section>
 <section id="checking-a-resource">
 <h3>Checking a resource<a class="headerlink" href="#checking-a-resource" title="Link to this heading"></a></h3>
@@ -950,8 +984,9 @@ one recipient applies to the whole resource and a warning is logged.</p></li>
 </section>
 <section id="deleting-resources">
 <h3>Deleting resources<a class="headerlink" href="#deleting-resources" title="Link to this heading"></a></h3>
-<p>Other apps may store data for your resources, for example the labels or the
-restrictions of a restricting app. Dispatch a
+<p>Other apps may store data for your resources, for example the labels of the
+governance app (see <a class="reference internal" href="resource_labels.html#resource-labels"><span class="std std-ref">Resource labels</span></a>) or the restrictions of a
+restricting app. Dispatch a
 <code class="docutils literal notranslate"><span class="pre">\NCU\Resource\Events\ResourceDeletedEvent</span></code> once a resource is deleted for
 good, so that they can remove it:</p>
 <div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="k">use</span> <span class="nx">NCU\Resource\Events\ResourceDeletedEvent</span><span class="p">;</span>
@@ -992,6 +1027,9 @@ ID of the resource and call <code class="docutils literal notranslate"><span cla
 <span class="p">}</span>
 </pre></div>
 </div>
+<p>The server registers resource types for its own resources, for example
+<code class="docutils literal notranslate"><span class="pre">files:node</span></code> for files and folders, see
+<a class="reference internal" href="#resource-permissions-server-types"><span class="std std-ref">Resource types of the server</span></a>.</p>
 <p><code class="docutils literal notranslate"><span class="pre">IPermissionManager</span></code> tells what is left after all restrictions. To get the
 access the actor was given, before any restriction, ask
 <code class="docutils literal notranslate"><span class="pre">\NCU\Resource\Permission\IAccessManager</span></code>:</p>
@@ -1186,14 +1224,14 @@ no permission is allowed on its resources of that check.</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="publicpage.html" class="btn btn-neutral float-left" title="Public Pages" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="interaction_api.html" class="btn btn-neutral float-right" title="Interaction API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="resource_labels.html" class="btn btn-neutral float-right" title="Resource labels" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
 
   <div role="contentinfo">
     <p>&#169; Copyright 2016-2026 Nextcloud GmbH and Nextcloud contributors.
-      <span class="lastupdated">Last updated on Dec 12, 2026.
+      <span class="lastupdated">Last updated on Dec 16, 2026.
       </span></p>
   </div>
 

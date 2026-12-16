@@ -1,0 +1,955 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resource labels &mdash; Nextcloud 36 Developer Manual</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=850d043c" />
+      <link rel="stylesheet" type="text/css" href="../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="canonical" href="https://docs.nextcloud.com/server/stable/developer_manual/digging_deeper/resource_labels.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a49d5d77"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+      <script src="../_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../_static/js/theme.js"></script>
+    <script src="../_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Interaction API" href="interaction_api.html" />
+    <link rel="prev" title="Resource permissions" href="resource_permissions.html" />
+   
+  <meta name="robots" content="noindex, follow" />
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/logo-white.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <label for="rtd-search-input" class="sr-only">Search docs</label>
+    <div class="wy-form-search">
+      <span class="fa fa-search wy-form-search-icon" aria-hidden="true"></span>
+      <input id="rtd-search-input"
+             type="text"
+             name="q"
+             placeholder="Search docs"
+             aria-label="Search docs" />
+    </div>
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../prologue/index.html">Prologue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release_notes/index.html">Release notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/index.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../basics/index.html">Basic concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../app_development/index.html">App development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../exapp_development/index.html">ExApp development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/index.html">Server development</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Digging deeper</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="ai.html">AI &amp; Machine Learning</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="apis.html">APIs &amp; Integration</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="api.html">API reference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="actor.html">Actor API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rest_apis.html">REST APIs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http_client.html">HTTP Client</a></li>
+<li class="toctree-l3"><a class="reference internal" href="javascript-apis.html">JavaScript APIs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dashboard.html">Dashboard</a></li>
+<li class="toctree-l3"><a class="reference internal" href="email.html">Email</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notifications.html">Notifications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="publicpage.html">Public Pages</a></li>
+<li class="toctree-l3"><a class="reference internal" href="resource_permissions.html">Resource permissions</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Resource labels</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#concepts">Concepts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#reading-labels">Reading labels</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#changing-labels">Changing labels</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#listening-to-label-changes">Listening to label changes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#for-owning-apps">For owning apps</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="interaction_api.html">Interaction API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="talk.html">Talk Integration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="web_host_metadata.html">Web Host Metadata</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="auth.html">Users &amp; Authentication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="direct_editing.html">Direct editing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="groupware_workflows.html">Groupware &amp; Workflows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="teams.html">Teams</a></li>
+<li class="toctree-l2"><a class="reference internal" href="discovery.html">Search &amp; Discovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="devtools.html">Development Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="internals.html">Server Internals</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../app_publishing_maintenance/index.html">App publishing and maintenance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design/index.html">Design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../html_css_design/index.html">HTML/CSS guidelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../client_apis/index.html">Clients and Client APIs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../desktop/index.html">Desktop Clients</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Nextcloud 36 Developer Manual</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Digging deeper</a></li>
+          <li class="breadcrumb-item"><a href="apis.html">APIs &amp; Integration</a></li>
+      <li class="breadcrumb-item active">Resource labels</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/nextcloud/documentation/edit/master/developer_manual/digging_deeper/resource_labels.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="resource-labels">
+<span id="id1"></span><h1>Resource labels<a class="headerlink" href="#resource-labels" title="Link to this heading"></a></h1>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 36.</span></p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This API is experimental. It lives in the <code class="docutils literal notranslate"><span class="pre">NCU</span></code> namespace and its PHP
+signatures may still change.</p>
+</div>
+<p>Labels classify resources, for example a file as confidential or a table as
+kept for ten years. They are managed by the governance app, which defines the
+labels and decides who may see and change them. Through
+<code class="docutils literal notranslate"><span class="pre">\NCU\Governance\ILabelManager</span></code> any app can show the labels of its resources
+and let users assign or remove them, without code specific to the governance
+app.</p>
+<p>Labels are assigned to the resources of the resource permission API, see
+<a class="reference internal" href="resource_permissions.html#resource-permissions"><span class="std std-ref">Resource permissions</span></a>. A resource type has to be registered there before
+its resources can be labelled.</p>
+<pre  class="mermaid">
+        flowchart TD
+    app[&quot;Your app&quot;] -- &quot;ILabelManager&quot; --&gt; server[&quot;Server&quot;]
+    server --&gt; governance[&quot;Governance app&lt;br&gt;labels and rules&quot;]
+    governance -- &quot;IAccessManager&quot; --&gt; types[&quot;Resource types&lt;br&gt;getAccess()&quot;]
+    </pre><section id="concepts">
+<h2>Concepts<a class="headerlink" href="#concepts" title="Link to this heading"></a></h2>
+<section id="label-types">
+<h3>Label types<a class="headerlink" href="#label-types" title="Link to this heading"></a></h3>
+<p>Every label has one of the types of <code class="docutils literal notranslate"><span class="pre">\NCU\Governance\LabelType</span></code>:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">LabelType::Sensitivity</span></code></dt><dd><p>What may be done with a resource, for example “Confidential”. A resource
+has at most one sensitivity label.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">LabelType::Retention</span></code></dt><dd><p>How long a resource is kept and what happens afterwards.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">LabelType::Hold</span></code></dt><dd><p>A legal freeze: changes are denied while a hold label is assigned.</p>
+</dd>
+</dl>
+</section>
+<section id="labels-and-permissions">
+<h3>Labels and permissions<a class="headerlink" href="#labels-and-permissions" title="Link to this heading"></a></h3>
+<p>A label does not change what is allowed on a resource by itself. Restrictions
+that come with a label are applied by the governance app through the resource
+permission API. If your app enforces the result of
+<code class="docutils literal notranslate"><span class="pre">IPermissionManager::check()</span></code> as described in <a class="reference internal" href="resource_permissions.html#resource-permissions"><span class="std std-ref">Resource permissions</span></a>,
+these restrictions take effect without further code.</p>
+</section>
+<section id="who-sees-and-changes-labels">
+<h3>Who sees and changes labels<a class="headerlink" href="#who-sees-and-changes-labels" title="Link to this heading"></a></h3>
+<p>The governance app decides which labels an actor sees and which they may
+assign or remove. This is usually based on the access the actor has to the
+resource, as returned by <code class="docutils literal notranslate"><span class="pre">\NCU\Resource\Permission\IAccessManager</span></code>, but not
+always: a legal hold, for example, can be placed by someone the resource is not
+shared with.</p>
+<p>Every call takes the <code class="docutils literal notranslate"><span class="pre">\OCP\Actor\Actor</span></code> the labels are read or changed for,
+see <a class="reference internal" href="actor.html#actor-api"><span class="std std-ref">Actor API</span></a>. There is no exception for system actors. To label a
+resource from a background job, act on behalf of the user who started it:</p>
+<div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="k">use</span> <span class="nx">OCP\Actor\Actor</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">OCP\Actor\Principal</span><span class="p">;</span>
+
+<span class="nv">$actor</span> <span class="o">=</span> <span class="nx">Actor</span><span class="o">::</span><span class="na">of</span><span class="p">(</span><span class="nx">Principal</span><span class="o">::</span><span class="na">system</span><span class="p">(</span><span class="s1">'import'</span><span class="p">,</span> <span class="s1">'tables'</span><span class="p">))</span>
+    <span class="o">-&gt;</span><span class="na">onBehalfOf</span><span class="p">(</span><span class="nx">Principal</span><span class="o">::</span><span class="na">user</span><span class="p">(</span><span class="nv">$userId</span><span class="p">));</span>
+</pre></div>
+</div>
+<p>Only the labels assigned to a resource itself are returned, not those it
+inherits, for example from the parent folders of a file.</p>
+</section>
+<section id="availability">
+<h3>Availability<a class="headerlink" href="#availability" title="Link to this heading"></a></h3>
+<p>Without the governance app labels can neither be read nor changed. Every
+method except <code class="docutils literal notranslate"><span class="pre">isAvailable()</span></code> then throws a
+<code class="docutils literal notranslate"><span class="pre">\NCU\Governance\Exception\GovernanceUnavailableException</span></code>. Check
+<code class="docutils literal notranslate"><span class="pre">isAvailable()</span></code> first, for example to hide the labels in your user interface:</p>
+<div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">labelManager</span><span class="o">-&gt;</span><span class="na">isAvailable</span><span class="p">())</span> <span class="p">{</span>
+    <span class="k">return</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The methods taking a resource or a resource type throw an
+<code class="docutils literal notranslate"><span class="pre">InvalidArgumentException</span></code> if the resource type is not registered.</p>
+</section>
+</section>
+<section id="reading-labels">
+<h2>Reading labels<a class="headerlink" href="#reading-labels" title="Link to this heading"></a></h2>
+<section id="labels-of-a-resource">
+<h3>Labels of a resource<a class="headerlink" href="#labels-of-a-resource" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">getAssignedLabels</span></code> returns the labels assigned to a resource that the actor
+may see, as <code class="docutils literal notranslate"><span class="pre">\NCU\Governance\ResourceLabel</span></code>:</p>
+<div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="k">use</span> <span class="nx">NCU\Governance\ILabelManager</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">NCU\Resource\ResourceReference</span><span class="p">;</span>
+
+<span class="nv">$resource</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">ResourceReference</span><span class="p">(</span><span class="nx">TableResourceType</span><span class="o">::</span><span class="na">ID</span><span class="p">,</span> <span class="p">(</span><span class="nx">string</span><span class="p">)</span><span class="nv">$table</span><span class="o">-&gt;</span><span class="na">getId</span><span class="p">());</span>
+
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">labelManager</span><span class="o">-&gt;</span><span class="na">getAssignedLabels</span><span class="p">(</span><span class="nv">$actor</span><span class="p">,</span> <span class="nv">$resource</span><span class="p">)</span> <span class="k">as</span> <span class="nv">$label</span><span class="p">)</span> <span class="p">{</span>
+    <span class="c1">// $label-&gt;type, $label-&gt;displayName, $label-&gt;color, ...</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>For listings use <code class="docutils literal notranslate"><span class="pre">getAssignedLabelsForResources</span></code>. The resources can be of
+different types. The result is keyed by <code class="docutils literal notranslate"><span class="pre">ResourceReference::key()</span></code> and has an
+entry for every resource, an empty list if it has no labels the actor may see:</p>
+<div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="nv">$resources</span> <span class="o">=</span> <span class="p">[];</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$tables</span> <span class="k">as</span> <span class="nv">$table</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$resources</span><span class="p">[]</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">ResourceReference</span><span class="p">(</span><span class="nx">TableResourceType</span><span class="o">::</span><span class="na">ID</span><span class="p">,</span> <span class="p">(</span><span class="nx">string</span><span class="p">)</span><span class="nv">$table</span><span class="o">-&gt;</span><span class="na">getId</span><span class="p">());</span>
+<span class="p">}</span>
+
+<span class="nv">$labels</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">labelManager</span><span class="o">-&gt;</span><span class="na">getAssignedLabelsForResources</span><span class="p">(</span><span class="nv">$actor</span><span class="p">,</span> <span class="nv">$resources</span><span class="p">);</span>
+<span class="k">foreach</span> <span class="p">(</span><span class="nv">$resources</span> <span class="k">as</span> <span class="nv">$resource</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$tableLabels</span> <span class="o">=</span> <span class="nv">$labels</span><span class="p">[</span><span class="nv">$resource</span><span class="o">-&gt;</span><span class="na">key</span><span class="p">()];</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>There is no endpoint in the server for labels. Include them in the API
+responses of your app where you need them.</p>
+</section>
+<section id="labels-to-choose-from">
+<h3>Labels to choose from<a class="headerlink" href="#labels-to-choose-from" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">getAssignableLabels</span></code> returns the labels that apply to a resource, including
+those already assigned. Pass a label type to only get labels of that type. No
+labels are returned if the actor may not label the resource.</p>
+<div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="k">use</span> <span class="nx">NCU\Governance\LabelType</span><span class="p">;</span>
+
+<span class="nv">$labels</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">labelManager</span><span class="o">-&gt;</span><span class="na">getAssignableLabels</span><span class="p">(</span><span class="nv">$actor</span><span class="p">,</span> <span class="nv">$resource</span><span class="p">,</span> <span class="nx">LabelType</span><span class="o">::</span><span class="na">Sensitivity</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>A <code class="docutils literal notranslate"><span class="pre">ResourceLabel</span></code> describes a label as it applies to one resource and one
+actor:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">id</span></code></p></td>
+<td><p>ID of the label, pass it to <code class="docutils literal notranslate"><span class="pre">assignLabel</span></code> and <code class="docutils literal notranslate"><span class="pre">removeLabel</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">LabelType</span></code> of the label</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">displayName</span></code></p></td>
+<td><p>Name to show to the user</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">description</span></code></p></td>
+<td><p>Optional description to show to the user</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">color</span></code></p></td>
+<td><p>Optional color in hex format, for example <code class="docutils literal notranslate"><span class="pre">#0082c9</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">priority</span></code></p></td>
+<td><p>Order of the label within its type</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">assigned</span></code></p></td>
+<td><p>Whether the label is assigned to the resource</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">canAssign</span></code></p></td>
+<td><p>Whether the actor may assign the label, see below</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">canRemove</span></code></p></td>
+<td><p>Whether the actor may remove the label, see below</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">canAssign</span></code> and <code class="docutils literal notranslate"><span class="pre">canRemove</span></code> are cases of
+<code class="docutils literal notranslate"><span class="pre">\NCU\Governance\LabelModification</span></code>:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Enum case</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LabelModification::No</span></code></p></td>
+<td><p>Not allowed</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LabelModification::Yes</span></code></p></td>
+<td><p>Allowed</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LabelModification::WithReason</span></code></p></td>
+<td><p>Allowed, but the user has to give a reason, which is recorded</p></td>
+</tr>
+</tbody>
+</table>
+<p>New cases may be added. Treat cases you do not know as <code class="docutils literal notranslate"><span class="pre">No</span></code>:</p>
+<div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="k">use</span> <span class="nx">NCU\Governance\LabelModification</span><span class="p">;</span>
+
+<span class="nv">$canAssign</span> <span class="o">=</span> <span class="k">match</span> <span class="p">(</span><span class="nv">$label</span><span class="o">-&gt;</span><span class="na">canAssign</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">LabelModification</span><span class="o">::</span><span class="na">Yes</span><span class="p">,</span> <span class="nx">LabelModification</span><span class="o">::</span><span class="na">WithReason</span> <span class="o">=&gt;</span> <span class="k">true</span><span class="p">,</span>
+    <span class="k">default</span> <span class="o">=&gt;</span> <span class="k">false</span><span class="p">,</span>
+<span class="p">};</span>
+<span class="nv">$needsReason</span> <span class="o">=</span> <span class="nv">$label</span><span class="o">-&gt;</span><span class="na">canAssign</span> <span class="o">===</span> <span class="nx">LabelModification</span><span class="o">::</span><span class="na">WithReason</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="labels-for-a-new-resource">
+<h3>Labels for a new resource<a class="headerlink" href="#labels-for-a-new-resource" title="Link to this heading"></a></h3>
+<p>To offer labels while a resource is created, for example in the dialog that
+creates a table, ask for the labels of the resource type:</p>
+<div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="nv">$labels</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">labelManager</span><span class="o">-&gt;</span><span class="na">getAssignableLabelsForResourceType</span><span class="p">(</span>
+    <span class="nv">$actor</span><span class="p">,</span>
+    <span class="nx">TableResourceType</span><span class="o">::</span><span class="na">ID</span><span class="p">,</span>
+    <span class="nx">type</span><span class="o">:</span> <span class="nx">LabelType</span><span class="o">::</span><span class="na">Sensitivity</span><span class="p">,</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p>The labels are those the actor could assign to a resource of the type they
+may read and change, none of them is assigned. If the resource type has kinds,
+pass the kind to only get the labels that apply to it, see
+<a class="reference internal" href="#resource-labels-owning-apps"><span class="std std-ref">For owning apps</span></a>. Assign the label once the resource exists.
+<code class="docutils literal notranslate"><span class="pre">assignLabel</span></code> decides whether that is allowed and may still refuse.</p>
+</section>
+</section>
+<section id="changing-labels">
+<h2>Changing labels<a class="headerlink" href="#changing-labels" title="Link to this heading"></a></h2>
+<section id="assigning-and-removing">
+<h3>Assigning and removing<a class="headerlink" href="#assigning-and-removing" title="Link to this heading"></a></h3>
+<div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">labelManager</span><span class="o">-&gt;</span><span class="na">assignLabel</span><span class="p">(</span><span class="nv">$actor</span><span class="p">,</span> <span class="nv">$resource</span><span class="p">,</span> <span class="nv">$labelId</span><span class="p">);</span>
+<span class="nv">$this</span><span class="o">-&gt;</span><span class="na">labelManager</span><span class="o">-&gt;</span><span class="na">removeLabel</span><span class="p">(</span><span class="nv">$actor</span><span class="p">,</span> <span class="nv">$resource</span><span class="p">,</span> <span class="nv">$labelId</span><span class="p">,</span> <span class="nv">$reason</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Pass the reason given by the user if the label requires one
+(<code class="docutils literal notranslate"><span class="pre">LabelModification::WithReason</span></code>), otherwise it can be omitted.</p>
+<p>Assigning a sensitivity label replaces the sensitivity label assigned before.
+Labels of the other types are added to those already assigned.</p>
+</section>
+<section id="errors">
+<h3>Errors<a class="headerlink" href="#errors" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">assignLabel</span></code> and <code class="docutils literal notranslate"><span class="pre">removeLabel</span></code> throw subclasses of
+<code class="docutils literal notranslate"><span class="pre">\NCU\Governance\Exception\GovernanceException</span></code>. The HTTP status codes are
+suggestions for the API of your app:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">ResourceNotFoundException</span></code> (404)</dt><dd><p>The resource does not exist or the actor may not label it for lack of
+access.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">LabelNotFoundException</span></code> (400)</dt><dd><p>The label does not exist or does not apply to the resource.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">LabelPermissionException</span></code> (403)</dt><dd><p>The actor may not assign or remove the label, or a required reason is
+missing.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">GovernanceUnavailableException</span></code> (503)</dt><dd><p>The governance app is not available.</p>
+</dd>
+</dl>
+<p>Answer a <code class="docutils literal notranslate"><span class="pre">ResourceNotFoundException</span></code> like any other missing resource, so that
+the response does not tell whether the resource exists.</p>
+</section>
+</section>
+<section id="listening-to-label-changes">
+<h2>Listening to label changes<a class="headerlink" href="#listening-to-label-changes" title="Link to this heading"></a></h2>
+<p>The governance app dispatches <code class="docutils literal notranslate"><span class="pre">\NCU\Governance\Events\LabelAssignedEvent</span></code> after
+a label was assigned to a resource and <code class="docutils literal notranslate"><span class="pre">\NCU\Governance\Events\LabelRemovedEvent</span></code>
+after a label was removed. Both carry the actor, the resource, the ID of the
+label and its type:</p>
+<div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="k">declare</span><span class="p">(</span><span class="nx">strict_types</span><span class="o">=</span><span class="mi">1</span><span class="p">);</span>
+
+<span class="k">namespace</span> <span class="nx">OCA\Tables\Listener</span><span class="p">;</span>
+
+<span class="k">use</span> <span class="nx">NCU\Governance\Events\LabelAssignedEvent</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">OCA\Tables\Resource\TableResourceType</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">OCP\EventDispatcher\Event</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">OCP\EventDispatcher\IEventListener</span><span class="p">;</span>
+
+<span class="sd">/** @template-implements IEventListener&lt;LabelAssignedEvent&gt; */</span>
+<span class="k">class</span> <span class="nc">LabelAssignedListener</span> <span class="k">implements</span> <span class="nx">IEventListener</span> <span class="p">{</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">handle</span><span class="p">(</span><span class="nx">Event</span> <span class="nv">$event</span><span class="p">)</span><span class="o">:</span> <span class="nx">void</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nv">$event</span> <span class="nx">instanceof</span> <span class="nx">LabelAssignedEvent</span>
+            <span class="o">||</span> <span class="nv">$event</span><span class="o">-&gt;</span><span class="na">resource</span><span class="o">-&gt;</span><span class="na">type</span> <span class="o">!==</span> <span class="nx">TableResourceType</span><span class="o">::</span><span class="na">ID</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">return</span><span class="p">;</span>
+        <span class="p">}</span>
+
+        <span class="c1">// For example update the labels stored in your search index</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Register the listener in the <code class="docutils literal notranslate"><span class="pre">register</span></code> method of your <code class="docutils literal notranslate"><span class="pre">Application</span></code> class:</p>
+<div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="nv">$context</span><span class="o">-&gt;</span><span class="na">registerEventListener</span><span class="p">(</span><span class="nx">LabelAssignedEvent</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="nx">LabelAssignedListener</span><span class="o">::</span><span class="na">class</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Things to know:</p>
+<ul class="simple">
+<li><p>When a sensitivity label replaces another one, a <code class="docutils literal notranslate"><span class="pre">LabelRemovedEvent</span></code> is
+dispatched for the old label and a <code class="docutils literal notranslate"><span class="pre">LabelAssignedEvent</span></code> for the new one.</p></li>
+<li><p>No event is dispatched when a label is deleted in the governance app or when
+a resource is deleted.</p></li>
+<li><p>The reason given for the change is not part of the event.</p></li>
+<li><p>The actor can have a delegate, for example when a system component acted on
+behalf of a user, see <a class="reference internal" href="actor.html#actor-api"><span class="std std-ref">Actor API</span></a>.</p></li>
+</ul>
+</section>
+<section id="for-owning-apps">
+<span id="resource-labels-owning-apps"></span><h2>For owning apps<a class="headerlink" href="#for-owning-apps" title="Link to this heading"></a></h2>
+<section id="supported-label-types">
+<h3>Supported label types<a class="headerlink" href="#supported-label-types" title="Link to this heading"></a></h3>
+<p>Every registered resource type can be labelled. Without further code, its
+resources accept sensitivity labels. To support other label types, or none at
+all, implement <code class="docutils literal notranslate"><span class="pre">\NCU\Governance\IGovernanceResourceType</span></code> instead of
+<code class="docutils literal notranslate"><span class="pre">\NCU\Resource\IResourceType</span></code>. It extends the resource type with two methods:</p>
+<div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="k">use</span> <span class="nx">NCU\Governance\IGovernanceResourceType</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">NCU\Governance\LabelType</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">TableResourceType</span> <span class="k">implements</span> <span class="nx">IGovernanceResourceType</span> <span class="p">{</span>
+    <span class="c1">// The methods of IResourceType, see the resource permission API</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">getResourceKinds</span><span class="p">()</span><span class="o">:</span> <span class="k">array</span> <span class="p">{</span>
+        <span class="k">return</span> <span class="p">[];</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">getSupportedLabelTypes</span><span class="p">(</span><span class="o">?</span><span class="nx">string</span> <span class="nv">$kind</span><span class="p">)</span><span class="o">:</span> <span class="k">array</span> <span class="p">{</span>
+        <span class="k">return</span> <span class="p">[</span><span class="nx">LabelType</span><span class="o">::</span><span class="na">Sensitivity</span><span class="p">,</span> <span class="nx">LabelType</span><span class="o">::</span><span class="na">Hold</span><span class="p">];</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The resource type is registered as before with
+<code class="docutils literal notranslate"><span class="pre">IRegistrationContext::registerResourceType()</span></code>.</p>
+<p>Kinds tell resources of one type apart where they accept different label types.
+The files app, for example, registers one resource type for files and folders
+with the kinds <code class="docutils literal notranslate"><span class="pre">file</span></code> and <code class="docutils literal notranslate"><span class="pre">folder</span></code>, because folders cannot carry a
+sensitivity label, see <a class="reference internal" href="resource_permissions.html#resource-permissions-server-types"><span class="std std-ref">Resource types of the server</span></a>.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">getResourceKinds()</span></code> returns the kinds of the resource type, an empty list
+if it has none.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">getSupportedLabelTypes()</span></code> returns the label types a resource of the given
+kind accepts. For <code class="docutils literal notranslate"><span class="pre">null</span></code> return every label type a resource of the type may
+accept.</p></li>
+<li><p>Callers pass a kind to <code class="docutils literal notranslate"><span class="pre">getAssignableLabelsForResourceType</span></code>. An
+<code class="docutils literal notranslate"><span class="pre">InvalidArgumentException</span></code> is thrown for a kind the resource type does not
+return.</p></li>
+</ul>
+</section>
+<section id="keeping-labels-in-sync">
+<h3>Keeping labels in sync<a class="headerlink" href="#keeping-labels-in-sync" title="Link to this heading"></a></h3>
+<p>The governance app stores the labels of your resources. Things to know:</p>
+<ul class="simple">
+<li><p>The governance app decides who may see and change labels based on the access
+your resource type returns, so <code class="docutils literal notranslate"><span class="pre">getAccess</span></code> has to return every way an actor
+has access, see <a class="reference internal" href="resource_permissions.html#resource-permissions"><span class="std std-ref">Resource permissions</span></a>.</p></li>
+<li><p>Dispatch the <code class="docutils literal notranslate"><span class="pre">\NCU\Resource\Events\ResourceDeletedEvent</span></code> once a resource is
+deleted for good, so that the governance app removes its labels.</p></li>
+<li><p>Enforce the result of <code class="docutils literal notranslate"><span class="pre">IPermissionManager::check()</span></code>, so that the
+restrictions of labels apply to your resources.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="resource_permissions.html" class="btn btn-neutral float-left" title="Resource permissions" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="interaction_api.html" class="btn btn-neutral float-right" title="Interaction API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2016-2026 Nextcloud GmbH and Nextcloud contributors.
+      <span class="lastupdated">Last updated on Dec 16, 2026.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    
+    <button type="button"
+            class="rst-current-version"
+            data-toggle="rst-current-version"
+            aria-expanded="false"
+            aria-controls="rst-other-versions-dev">
+      ☁️ 36
+      <span class="fa fa-caret-down" aria-hidden="true"></span>
+    </button>
+    <div id="rst-other-versions-dev" class="rst-other-versions">
+      <dl class="nc-versions-list">
+        <dt>Versions</dt>
+        
+        <dd>
+          <a href="https://docs.nextcloud.com/server/latest/developer_manual"
+             
+          >
+            36 (upcoming)
+          </a>
+        </dd>
+        
+        <dd>
+          <a href="https://docs.nextcloud.com/server/stable/developer_manual"
+             
+          >
+            35 (latest)
+          </a>
+        </dd>
+        
+        <dd>
+          <a href="https://docs.nextcloud.com/server/34/developer_manual"
+             
+          >
+            34 (stable)
+          </a>
+        </dd>
+        
+        <dd>
+          <a href="https://docs.nextcloud.com/server/33/developer_manual"
+             
+          >
+            33 (stable)
+          </a>
+        </dd>
+        
+      </dl>
+    </div>
+  </div>
+  <script>
+    /* Keep aria-expanded in sync with the RTD theme toggle class. */
+    (function () {
+      var btn = document.querySelector('.rst-current-version[aria-expanded]');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var expanded = this.getAttribute('aria-expanded') === 'true';
+        this.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      });
+    }());
+  </script>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -7,7 +7,7 @@
   <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gebruik maken van twee-factor authenticatie &mdash; Nextcloud 36 User Manual</title>
+  <title>Tweestapsverificatie gebruiken &mdash; Nextcloud 36 User Manual</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -31,7 +31,7 @@
     <script src="../_static/js/versions.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Zoeken" href="search.html" />
-    <link rel="next" title="Beheren van gekoppelde browsers en apparaten" href="session_management.html" />
+    <link rel="next" title="Verbonden browsers en apparaten beheren" href="session_management.html" />
     <link rel="prev" title="Universele toegang" href="universal_access.html" />
    
   <meta name="robots" content="noindex, follow" />
@@ -57,14 +57,14 @@
 
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
-    <label for="rtd-search-input" class="sr-only">Zoek in documentatie</label>
+    <label for="rtd-search-input" class="sr-only">Documentatie doorzoeken</label>
     <div class="wy-form-search">
       <span class="fa fa-search wy-form-search-icon" aria-hidden="true"></span>
       <input id="rtd-search-input"
              type="text"
              name="q"
-             placeholder="Zoek in documentatie"
-             aria-label="Zoek in documentatie" />
+             placeholder="Documentatie doorzoeken"
+             aria-label="Documentatie doorzoeken" />
     </div>
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
@@ -72,28 +72,28 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="index.html">Nextcloud 36 gebruikershandleiding introductie</a></li>
-<li class="toctree-l1"><a class="reference internal" href="webinterface.html">The Nextcloud web interface</a></li>
-<li class="toctree-l1"><a class="reference internal" href="activity.html">Using the Activity app</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ai_assistant.html">AI assistant</a></li>
+<li class="toctree-l1"><a class="reference internal" href="index.html">Inleiding op de gebruikershandleiding van Nextcloud 36</a></li>
+<li class="toctree-l1"><a class="reference internal" href="webinterface.html">De Nextcloud-webinterface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="activity.html">De app Activiteit gebruiken</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ai_assistant.html">AI-assistent</a></li>
 <li class="toctree-l1"><a class="reference internal" href="files/index.html">Bestanden &amp; synchronisatie</a></li>
 <li class="toctree-l1"><a class="reference internal" href="groupware/index.html">Groupware</a></li>
 <li class="toctree-l1"><a class="reference internal" href="talk/index.html">Talk</a></li>
 <li class="toctree-l1"><a class="reference internal" href="collectives/index.html">Collectives</a></li>
-<li class="toctree-l1"><a class="reference internal" href="desktop/index.html">Desktop Client</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop/index.html">Desktopclient</a></li>
 <li class="toctree-l1"><a class="reference internal" href="office_desktop_editors.html">Nextcloud Office Desktop</a></li>
-<li class="toctree-l1"><a class="reference internal" href="userpreferences.html">Het instellen van jouw voorkeuren</a></li>
+<li class="toctree-l1"><a class="reference internal" href="userpreferences.html">Je voorkeuren instellen</a></li>
 <li class="toctree-l1"><a class="reference internal" href="universal_access.html">Universele toegang</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Gebruik maken van twee-factor authenticatie</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#configuring-two-factor-authentication">Configureren van twee-factor authenticatie</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#recovery-codes-if-you-lose-your-second-factor">Recovery codes if you lose your second factor</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#logging-in-with-two-factor-authentication">Inloggen met tweefactor authenticatie</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#using-two-factor-authentication-with-hardware-tokens">Het gebruik van twee-factor authenticatie met hardware tokens</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#using-client-applications-with-two-factor-authentication">Gebruik van client toepassingen met twee-factor authenticatie</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Tweestapsverificatie gebruiken</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#configuring-two-factor-authentication">Tweestapsverificatie configureren</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#recovery-codes-if-you-lose-your-second-factor">Herstelcodes als je je tweede factor kwijtraakt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#logging-in-with-two-factor-authentication">Inloggen met tweestapsverificatie</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#using-two-factor-authentication-with-hardware-tokens">Tweestapsverificatie gebruiken met hardwaretokens</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#using-client-applications-with-two-factor-authentication">Clientapps gebruiken met tweestapsverificatie</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#considerations">Overwegingen</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="session_management.html">Beheren van gekoppelde browsers en apparaten</a></li>
+<li class="toctree-l1"><a class="reference internal" href="session_management.html">Verbonden browsers en apparaten beheren</a></li>
 </ul>
 
         </div>
@@ -110,7 +110,7 @@
           <div role="navigation" aria-label="Paginanavigatie">
   <ul class="wy-breadcrumbs">
       <li><a href="contents.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Gebruik maken van twee-factor authenticatie</li>
+      <li class="breadcrumb-item active">Tweestapsverificatie gebruiken</li>
       <li class="wy-breadcrumbs-aside">
               <a href="https://github.com/nextcloud/documentation/edit/master/user_manual/user_2fa.rst" class="fa fa-github"> Bewerk op GitHub</a>
       </li>
@@ -121,45 +121,34 @@
            <div itemprop="articleBody">
              
   <section id="using-two-factor-authentication">
-<h1>Gebruik maken van twee-factor authenticatie<a class="headerlink" href="#using-two-factor-authentication" title="Link to this heading"></a></h1>
-<p>Twee-factor authenticatie (2FA) is een manier om je Nextcloud-account te beschermen tegen ongeautoriseerde toegang. Het werkt door twee verschillende ‘bewijzen’ van je identiteit te eisen. Bijvoorbeeld <em>iets wat je kent</em> (zoals een wachtwoord) en <em>iets dat je hebt</em> zoals een fysieke sleutel. Meestal is de eerste factor een wachtwoord zoals je al een hebt en de tweede kan een sms zijn die je ontvangt of een code die je genereert op je telefoon of een ander apparaat (<em>iets dat je hebt</em>). Nextcloud ondersteunt een aantal verschillende tweede factoren en er kunnen er meer worden toegevoegd.</p>
-<p>Once a two-factor authentication app has been enabled by your administrator,
-you can enable and configure it in <a class="reference internal" href="userpreferences.html"><span class="doc">Het instellen van jouw voorkeuren</span></a>.</p>
+<h1>Tweestapsverificatie gebruiken<a class="headerlink" href="#using-two-factor-authentication" title="Link to this heading"></a></h1>
+<p>Tweestapsverificatie (2FA) is een manier om je Nextcloud-account te beschermen tegen ongeautoriseerde toegang. Daarbij zijn twee verschillende ‘bewijzen’ van je identiteit nodig. Bijvoorbeeld <em>iets wat je weet</em> (zoals een wachtwoord) en <em>iets wat je hebt</em>, zoals een fysieke sleutel. Meestal is de eerste factor een wachtwoord dat je al hebt, en is de tweede een sms die je ontvangt of een code die je op je telefoon of een ander apparaat maakt (<em>iets wat je hebt</em>). Nextcloud ondersteunt verschillende tweede factoren en er kunnen er meer worden toegevoegd.</p>
+<p>Zodra je beheerder een app voor tweestapsverificatie heeft ingeschakeld, kun je die inschakelen en instellen in <a class="reference internal" href="userpreferences.html"><span class="doc">Je voorkeuren instellen</span></a>.</p>
 <section id="configuring-two-factor-authentication">
-<h2>Configureren van twee-factor authenticatie<a class="headerlink" href="#configuring-two-factor-authentication" title="Link to this heading"></a></h2>
-<p>In your personal settings, look up the <strong>Second-factor Auth</strong> setting. In this
-example this is TOTP, a Google Authenticator compatible time-based code:</p>
+<h2>Tweestapsverificatie configureren<a class="headerlink" href="#configuring-two-factor-authentication" title="Link to this heading"></a></h2>
+<p>Zoek in je persoonlijke instellingen de instelling <strong>Tweestapsverificatie</strong>. In dit voorbeeld is dat TOTP, een tijdgebonden code die werkt met Google Authenticator:</p>
 <figure class="align-default">
 <img alt="TOTP-configuratie." src="../_images/totp_enable.png" />
 </figure>
-<p>Je ziet je geheime code en een QR-code die kan worden gescand door de TOTP-app op je telefoon (of een ander toestel). Typ, afhankelijk van de app of tool, de code in of scan de QR-code en je apparaat toont een inlogcode die elke 30 seconden verandert.</p>
+<p>Je ziet je geheime code en een QR-code die je kunt scannen met de TOTP-app op je telefoon (of een ander apparaat). Typ, afhankelijk van de app of tool, de code in of scan de QR-code. Je apparaat toont dan een inlogcode die elke 30 seconden verandert.</p>
 </section>
 <section id="recovery-codes-if-you-lose-your-second-factor">
-<h2>Recovery codes if you lose your second factor<a class="headerlink" href="#recovery-codes-if-you-lose-your-second-factor" title="Link to this heading"></a></h2>
-<p>You should always generate backup codes for 2FA. If your second factor device
-gets stolen or stops working, you can use one of these codes to unlock your
-account. It effectively functions as a backup second factor. To get the backup
-codes, go to your personal settings and look under <strong>Second-factor Auth</strong>
-settings. Choose <em>Generate backup codes</em>:</p>
+<h2>Herstelcodes als je je tweede factor kwijtraakt<a class="headerlink" href="#recovery-codes-if-you-lose-your-second-factor" title="Link to this heading"></a></h2>
+<p>Genereer altijd back-upcodes voor 2FA. Als het apparaat met je tweede factor wordt gestolen of niet meer werkt, kun je met een van deze codes je account ontgrendelen. Ze werken dus als reservefactor. Je vindt de back-upcodes in je persoonlijke instellingen onder <strong>Tweestapsverificatie</strong>. Kies <em>Back-upcodes genereren</em>:</p>
 <figure class="align-default">
 <img alt="2FA back-upcodegenerator" src="../_images/2fa_backupcode_1.png" />
 </figure>
-<p>You will then see a list of one-time-use backup codes:</p>
+<p>Je ziet dan een lijst met back-upcodes die je elk één keer kunt gebruiken:</p>
 <figure class="align-default">
 <img alt="2FA back-upcodes" src="../_images/2fa_backupcode_2.png" />
 </figure>
-<p>Store these codes somewhere safe where you can find them. Do not keep them
-with your second factor (such as your mobile phone), but store them separately
-so that losing one does not mean losing the other.</p>
+<p>Bewaar deze codes op een veilige plek waar je ze terugvindt. Bewaar ze niet bij je tweede factor (zoals je mobiele telefoon), maar apart, zodat je niet allebei tegelijk kwijtraakt.</p>
 </section>
 <section id="logging-in-with-two-factor-authentication">
-<h2>Inloggen met tweefactor authenticatie<a class="headerlink" href="#logging-in-with-two-factor-authentication" title="Link to this heading"></a></h2>
-<p>After you log out and log in again, you will see a prompt to enter the
-TOTP code in your browser. If you have enabled more than one second factor,
-you will see a selection screen where you can choose which method to use for
-this login. Select TOTP:</p>
+<h2>Inloggen met tweestapsverificatie<a class="headerlink" href="#logging-in-with-two-factor-authentication" title="Link to this heading"></a></h2>
+<p>Als je uitlogt en weer inlogt, vraagt je browser om de TOTP-code. Als je meer dan één tweede factor hebt ingeschakeld, zie je een keuzescherm waarin je kiest welke methode je deze keer gebruikt. Kies TOTP:</p>
 <figure class="align-default">
-<img alt="Een methode voor tweefactorauthenticatie kiezen." src="../_images/totp_login_1.png" />
+<img alt="Een methode voor tweestapsverificatie kiezen." src="../_images/totp_login_1.png" />
 </figure>
 <p>Voer nu je code in:</p>
 <figure class="align-default">
@@ -168,16 +157,14 @@ this login. Select TOTP:</p>
 <p>Als de code klopt, word je doorgestuurd naar je Nextcloud-account.</p>
 <div class="admonition note">
 <p class="admonition-title">Notitie</p>
-<p>Since the code is time-based, it is important that your server’s and
-your smartphone’s clock are almost in sync. A time drift of a few seconds
-won’t be a problem.</p>
+<p>Omdat de code tijdgebonden is, moeten de klokken van je server en je smartphone vrijwel gelijk lopen. Een verschil van een paar seconden is geen probleem.</p>
 </div>
 </section>
 <section id="using-two-factor-authentication-with-hardware-tokens">
-<h2>Het gebruik van twee-factor authenticatie met hardware tokens<a class="headerlink" href="#using-two-factor-authentication-with-hardware-tokens" title="Link to this heading"></a></h2>
-<p>Je kan gebruik maken van twee-factor authenticatie op basis van hardware tokens. Van de volgende apparaten is bekend dat ze werken:</p>
+<h2>Tweestapsverificatie gebruiken met hardwaretokens<a class="headerlink" href="#using-two-factor-authentication-with-hardware-tokens" title="Link to this heading"></a></h2>
+<p>Je kunt tweestapsverificatie gebruiken op basis van hardwaretokens. Van de volgende apparaten is bekend dat ze werken:</p>
 <ul class="simple">
-<li><p>TOTP gebaseerd:</p>
+<li><p>Op basis van TOTP:</p>
 <ul>
 <li><p><a class="reference external" href="https://shop.nitrokey.com/shop/product/nitrokey-pro-2-3">Nitrokey Pro</a></p></li>
 <li><p><a class="reference external" href="https://shop.nitrokey.com/shop">Nitrokey Storage</a></p></li>
@@ -192,16 +179,12 @@ won’t be a problem.</p>
 </ul>
 </section>
 <section id="using-client-applications-with-two-factor-authentication">
-<h2>Gebruik van client toepassingen met twee-factor authenticatie<a class="headerlink" href="#using-client-applications-with-two-factor-authentication" title="Link to this heading"></a></h2>
-<p>Once you have enabled 2FA, your clients will no longer be able to connect with
-just your password unless they also have support for two-factor authentication.
-To solve this, you should generate device-specific passwords for them. See
-<a class="reference internal" href="session_management.html"><span class="doc">Beheren van gekoppelde browsers en apparaten</span></a> for more information on how to do this.</p>
+<h2>Clientapps gebruiken met tweestapsverificatie<a class="headerlink" href="#using-client-applications-with-two-factor-authentication" title="Link to this heading"></a></h2>
+<p>Als je 2FA hebt ingeschakeld, kunnen je clients niet meer alleen met je wachtwoord verbinding maken, tenzij ze ook tweestapsverificatie ondersteunen. Maak daarom voor elk apparaat een eigen wachtwoord. Zie <a class="reference internal" href="session_management.html"><span class="doc">Verbonden browsers en apparaten beheren</span></a> voor hoe je dat doet.</p>
 </section>
 <section id="considerations">
 <h2>Overwegingen<a class="headerlink" href="#considerations" title="Link to this heading"></a></h2>
-<p>If you use WebAuthn to log in to your Nextcloud, be sure to not use the same token for 2FA, as this
-would mean you are again only using a single factor.</p>
+<p>Als je WebAuthn gebruikt om in te loggen op je Nextcloud, gebruik dan niet hetzelfde token voor 2FA; dan gebruik je namelijk weer maar één factor.</p>
 </section>
 </section>
 
@@ -210,7 +193,7 @@ would mean you are again only using a single factor.</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Voettekst">
         <a href="universal_access.html" class="btn btn-neutral float-left" title="Universele toegang" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
-        <a href="session_management.html" class="btn btn-neutral float-right" title="Beheren van gekoppelde browsers en apparaten" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="session_management.html" class="btn btn-neutral float-right" title="Verbonden browsers en apparaten beheren" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
