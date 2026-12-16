@@ -11,3 +11,4 @@ to structure shared knowledge.
    getting_started
    onboard_your_team
    markdown_files
+   android_app
