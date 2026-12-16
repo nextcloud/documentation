@@ -83,6 +83,7 @@
 <li class="toctree-l2 current"><a class="reference internal" href="index.html#critical-changes">Critical changes</a><ul class="current">
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Upgrade to Nextcloud 36</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#system-requirements">System requirements</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#external-storage">External storage</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="upgrade_to_35.html">Upgrade to Nextcloud 35</a></li>
@@ -213,6 +214,15 @@ The minimum supported version of PostgreSQL is now 15 which will be removed in N
 <li><p>PostgreSQL 19 is released as a new LTS version and is now supported by Nextcloud.</p></li>
 </ul>
 </li>
+</ul>
+</section>
+<section id="external-storage">
+<h2>External storage<a class="headerlink" href="#external-storage" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Creating and editing Local storages through the web interface and the API is now disabled by
+default. Existing Local storages keep working, and <code class="docutils literal notranslate"><span class="pre">occ</span> <span class="pre">files_external:create</span></code> can still
+create new ones. To allow it in the web interface again, set
+<code class="docutils literal notranslate"><span class="pre">'files_external_allow_create_new_local'</span> <span class="pre">=&gt;</span> <span class="pre">true</span></code> in <code class="docutils literal notranslate"><span class="pre">config.php</span></code>.</p></li>
 </ul>
 </section>
 </section>
