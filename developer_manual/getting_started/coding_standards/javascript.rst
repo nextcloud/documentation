@@ -19,7 +19,28 @@ ESLint config
 
 There is a shared configuration for `eslint <https://eslint.org/>`_ that you can use to automatically format your Nextcloud apps's JavaScript and Typescript code.
 It consists of two parts: a `config package <https://github.com/nextcloud-libraries/eslint-config>`_ that contains the formatting preferences
-and a `plugin <https://github.com/nextcloud-libraries/eslint-plugin>`_ to detect deprecated and removed APIs in your code. See their readmes for instructions.
+and a `plugin <https://github.com/nextcloud-libraries/eslint-plugin>`_ to detect deprecated and removed APIs in your code.
+
+Install the shared configuration:
+
+.. code-block:: bash
+
+  npm install --save-dev @nextcloud/eslint-config
+
+Since ``@nextcloud/eslint-config`` version 9, the package requires ESLint 10
+and the flat config format. Add an ``eslint.config.js`` in your app root:
+
+.. code-block:: javascript
+
+  import { recommended } from '@nextcloud/eslint-config'
+
+  export default [
+      ...recommended,
+  ]
+
+``recommended`` covers TypeScript and Vue 3. Alternatives and customization examples are documented in the
+`config package README <https://github.com/nextcloud-libraries/eslint-config>`_.
+See also :ref:`app-npm` for the ``lint`` / ``lint:fix`` npm scripts.
 
 Filesystem structure
 ^^^^^^^^^^^^^^^^^^^^
