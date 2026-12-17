@@ -77,6 +77,7 @@
 <li class="toctree-l2"><a class="reference internal" href="new.html">New in this release</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Deprecations</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#new-deprecations">New deprecations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#icon-filter-css-variables">Icon filter CSS variables</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#legacy-app-layout-css">Legacy app layout CSS</a></li>
 </ul>
 </li>
@@ -132,6 +133,13 @@ three years before removal, unless the breakage can not be avoided.</p>
 rules, which can fix some API changes automatically.</p>
 <section id="new-deprecations">
 <h2>New deprecations<a class="headerlink" href="#new-deprecations" title="Link to this heading"></a></h2>
+<section id="icon-filter-css-variables">
+<h3>Icon filter CSS variables<a class="headerlink" href="#icon-filter-css-variables" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">--background-invert-if-dark</span></code>, <code class="docutils literal notranslate"><span class="pre">--background-invert-if-bright</span></code>, <code class="docutils literal notranslate"><span class="pre">--primary-invert-if-dark</span></code>,
+<code class="docutils literal notranslate"><span class="pre">--primary-invert-if-bright</span></code> and <code class="docutils literal notranslate"><span class="pre">--background-image-invert-if-bright</span></code> variables are deprecated.
+They only existed to recolor legacy image icons with a filter. Use inline SVG icons filled with <code class="docutils literal notranslate"><span class="pre">currentColor</span></code>
+instead, and do not use these variables to detect the dark theme, see <a class="reference internal" href="../html_css_design/css.html#csscolorscheme"><span class="std std-ref">Light and dark themes</span></a>.</p>
+</section>
 <section id="legacy-app-layout-css">
 <h3>Legacy app layout CSS<a class="headerlink" href="#legacy-app-layout-css" title="Link to this heading"></a></h3>
 <p>The pre-Vue app layout styles in <code class="docutils literal notranslate"><span class="pre">core/css/apps.scss</span></code> are deprecated and no longer loaded automatically from Nextcloud 40: <code class="docutils literal notranslate"><span class="pre">#app-navigation</span></code> entries and
@@ -184,7 +192,7 @@ MD5 is not considered secure anymore, thus most databases have or will drop supp
 
   <div role="contentinfo">
     <p>&#169; Copyright 2016-2026 Nextcloud GmbH and Nextcloud contributors.
-      <span class="lastupdated">Last updated on Dec 03, 2026.
+      <span class="lastupdated">Last updated on Dec 17, 2026.
       </span></p>
   </div>
 

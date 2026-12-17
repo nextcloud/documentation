@@ -31,7 +31,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Activity app" href="activity_configuration.html" />
-    <link rel="prev" title="Warnings on admin page" href="security_setup_warnings.html" />
+    <link rel="prev" title="Security &amp; setup checks" href="security_setup_warnings.html" />
    
   <meta name="robots" content="noindex, follow" />
 
@@ -89,7 +89,7 @@
 <p class="caption" role="heading"><span class="caption-text">Configuration</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Nextcloud configuration</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="security_setup_warnings.html">Warnings on admin page</a></li>
+<li class="toctree-l2"><a class="reference internal" href="security_setup_warnings.html">Security &amp; setup checks</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Configuration Parameters</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#introduction">Introduction</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#loading">Loading</a></li>
@@ -157,6 +157,9 @@
 <li class="toctree-l4"><a class="reference internal" href="#twofactor-enforced-groups">twofactor_enforced_groups</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#twofactor-enforced-excluded-groups">twofactor_enforced_excluded_groups</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#token-auth-activity-update">token_auth_activity_update</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#token-auth-token-retention">token_auth_token_retention</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#token-auth-max-lifetime">token_auth_max_lifetime</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#token-auth-expired-token-retention">token_auth_expired_token_retention</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#auth-bruteforce-protection-enabled">auth.bruteforce.protection.enabled</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#auth-bruteforce-protection-force-database">auth.bruteforce.protection.force.database</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#auth-bruteforce-protection-testing">auth.bruteforce.protection.testing</a></li>
@@ -1414,6 +1417,51 @@ more outdated.</p>
 max value: 300</p>
 <p>Defaults to <code class="docutils literal notranslate"><span class="pre">60</span></code></p>
 </section>
+<section id="token-auth-token-retention">
+<h3>token_auth_token_retention<a class="headerlink" href="#token-auth-token-retention" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'token_auth_token_retention'</span> <span class="o">=&gt;</span> <span class="mi">60</span> <span class="o">*</span> <span class="mi">60</span> <span class="o">*</span> <span class="mi">24</span> <span class="o">*</span> <span class="mi">365</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>Delete app passwords and other permanent tokens that have not been used for
+this many seconds. Each use moves the date forward, so a client that keeps
+syncing keeps its token. To cap the lifetime from the creation date
+instead, use <code class="docutils literal notranslate"><span class="pre">token_auth_max_lifetime</span></code>.</p>
+<p>Defaults to <code class="docutils literal notranslate"><span class="pre">31536000</span></code> (365 days)</p>
+</section>
+<section id="token-auth-max-lifetime">
+<h3>token_auth_max_lifetime<a class="headerlink" href="#token-auth-max-lifetime" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'token_auth_max_lifetime'</span> <span class="o">=&gt;</span> <span class="mi">0</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>Maximum lifetime in seconds of app passwords and other permanent tokens,
+like the ones clients get through Login Flow v2 or OAuth2, counted from
+their creation. Once expired, the token is rejected and the client has to
+log in again, however often it is used. <code class="docutils literal notranslate"><span class="pre">0</span></code> means no limit.</p>
+<p>Unlike <code class="docutils literal notranslate"><span class="pre">token_auth_token_retention</span></code>, activity does not extend it, and
+OAuth2 refresh tokens can’t renew it either. Users get a notification
+7 days and 24 hours before the expiration, and once it has expired. A
+warning is skipped when the lifetime is not longer than its period.</p>
+<p>Only tokens created after setting this value are affected, existing tokens
+keep their current expiration date.</p>
+<p>Expired tokens stay listed for <code class="docutils literal notranslate"><span class="pre">token_auth_expired_token_retention</span></code>, so
+users can still regenerate them in their security settings.</p>
+<p>Defaults to <code class="docutils literal notranslate"><span class="pre">0</span></code></p>
+</section>
+<section id="token-auth-expired-token-retention">
+<h3>token_auth_expired_token_retention<a class="headerlink" href="#token-auth-expired-token-retention" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'token_auth_expired_token_retention'</span> <span class="o">=&gt;</span> <span class="mi">60</span> <span class="o">*</span> <span class="mi">60</span> <span class="o">*</span> <span class="mi">24</span> <span class="o">*</span> <span class="mi">7</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>Keep tokens past their expiration date for this many seconds before
+deleting them. This covers tokens capped by <code class="docutils literal notranslate"><span class="pre">token_auth_max_lifetime</span></code>
+as well as OAuth2 and other tokens with an expiration date.</p>
+<p>During that time a client still sending the token is rejected without
+counting as a failed login, users still see the token and can regenerate
+it. Once deleted, the token is treated like a wrong password and counts
+towards brute force protection, so keep this at least as long as devices
+usually stay offline.</p>
+<p>Defaults to <code class="docutils literal notranslate"><span class="pre">604800</span></code> (7 days)</p>
+</section>
 <section id="auth-bruteforce-protection-enabled">
 <h3>auth.bruteforce.protection.enabled<a class="headerlink" href="#auth-bruteforce-protection-enabled" title="Link to this heading"></a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'auth.bruteforce.protection.enabled'</span> <span class="o">=&gt;</span> <span class="n">true</span><span class="p">,</span>
@@ -1517,20 +1565,39 @@ It defaults to /56, but you can set it between /32 and /64</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'auth.storeCryptedPassword'</span> <span class="o">=&gt;</span> <span class="n">true</span><span class="p">,</span>
 </pre></div>
 </div>
-<p>Whether encrypted passwords should be stored in the database</p>
-<p>The passwords are only decrypted using the login token stored uniquely in the
-clients and allow connecting to external storages, autoconfiguring mail accounts in
-the mail app, and periodically checking if the password is still valid.</p>
-<p>This might be desirable to disable this functionality when using one-time
-passwords or when having a password policy enforcing long passwords (&gt; 300
-characters).</p>
-<p>By default, the passwords are stored encrypted in the database.</p>
+<p>Whether recoverable login passwords should be stored in authentication-token
+records.</p>
+<p>When enabled and the login password is available to Nextcloud, a separate,
+reversibly encrypted copy of the password is stored in the server-side records
+associated with the user’s authentication tokens. This is separate from the
+one-way password hash used for account authentication.</p>
+<p>The recoverable password copy is used for features that require the original
+login credentials, such as connecting to external storage, autoconfiguring
+accounts in the Mail app, and periodically checking whether a password remains
+valid.</p>
+<p>A recoverable password is encrypted using an RSA key pair associated with its
+authentication-token record. Passwords longer than 214 bytes require a larger
+RSA key, which increases token-generation overhead.</p>
+<p>Administrators may wish to disable this option when users routinely use very
+long passwords (215 to 469 bytes), when one-time login credentials should not
+be stored, or when deployed authentication flows do not require password
+recovery. Disabling it prevents the recoverable password copy from being stored
+and avoids password-length-related RSA key-size increases. However, operations
+that require Nextcloud to have access to the original login password will no
+longer work.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Nextcloud enforces a maximum account password length of 469 bytes whether
+this option is enabled or disabled.</p>
+</div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>If disabled, password changes on the user backend (e.g., on LDAP) no
-longer log connected clients out automatically. Users can still disconnect
-the clients by deleting the app token from the security settings.</p>
+<p>If disabled, password changes made directly in an external user
+backend, such as LDAP, no longer automatically invalidate connected clients.
+Users can still disconnect clients by deleting their app tokens from the
+security settings.</p>
 </div>
+<p>Defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p>
 </section>
 <section id="hide-login-form">
 <h3>hide_login_form<a class="headerlink" href="#hide-login-form" title="Link to this heading"></a></h3>
@@ -4733,7 +4800,7 @@ the user config API are ignored.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="security_setup_warnings.html" class="btn btn-neutral float-left" title="Warnings on admin page" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="security_setup_warnings.html" class="btn btn-neutral float-left" title="Security &amp; setup checks" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="activity_configuration.html" class="btn btn-neutral float-right" title="Activity app" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
