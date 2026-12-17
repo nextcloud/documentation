@@ -1,163 +1,195 @@
-======================
-Warnings on admin page
-======================
+=======================
+Security & setup checks
+=======================
 
-Your Nextcloud server has a built-in configuration checker, and it reports its
-findings at the top of your Admin page. These are some of the warnings you
-might see, and what to do about them.
+Nextcloud automatically checks for common setup issues that can affect
+security, performance, or features such as file sync. Enabled apps may
+provide additional checks.
+
+Go to **Administration settings → Overview** to see the results. Address
+errors first, then warnings. Review informational notices for suggestions
+or for checks that were skipped or could not be completed.
+
+.. TODO: Replace with up-to-date screenshot for v36+
 
 .. figure:: ../images/security-setup-warning-1.png
 
-You can use the  `Nextcloud Security Scan <https://scan.nextcloud.com>`_ to see
-if your system is up to date and well secured. We have ran this scan over public
-IP addresses in the past to try and reach out to `extremely outdated systems <https://nextcloud.com/blog/nextcloud-releases-security-scanner-to-help-protect-private-clouds/>`_
-and might again in the future. Please, protect your privacy and keep your server
-up to date! Privacy means little without security.
+You can also run the checks from the command line with ``occ setupchecks``
+as your HTTP user (see :ref:`occ`).
 
-Cache warnings
---------------
+.. note::
+   Use the Overview page to verify changes that depend on the current web
+   request, such as HTTPS detection, or on PHP settings used by the web
+   server. The command uses PHP's CLI configuration and has no browser
+   request to inspect.
 
-"No memory cache has been configured. To enhance your performance please
-configure a memcache if available." Nextcloud supports multiple php caching
-extensions:
+This chapter groups selected checks by topic. Look up the check by name
+and follow any relevant links shown in the result.
 
-* APCu (minimum required PHP extension version 4.0.6)
-* Memcached
-* Redis (minimum required PHP extension version: 2.2.6)
+For app-specific checks, consult the app's documentation. If you still
+need help, search or ask in the
+`Nextcloud community help forum <https://help.nextcloud.com>`_.
 
-You will see this warning if you have no caches installed and enabled, or if
-your cache does not have the required minimum version installed; older versions
-are disabled because of performance problems.
+.. sidebar:: Nextcloud Security Scanner
 
-If you see "*{Cache}* below version *{Version}* is installed. for stability and
-performance reasons we recommend to update to a newer *{Cache}* version" then
-you need to upgrade, or, if you're not using it, remove it.
+   The `Nextcloud Security Scan <https://scan.nextcloud.com>`_ is a separate
+   external service recommended for publicly reachable instances. It supplements
+   the built-in checks. See
+   `Nextcloud releases security scanner to help protect private clouds <https://nextcloud.com/blog/nextcloud-releases-security-scanner-to-help-protect-private-clouds/>`_
+   for additional details.
 
-You are not required to use any caches, but caches improve server performance.
-See :doc:`caching_configuration`.
+Security
+--------
 
-Transactional file locking is disabled
---------------------------------------
+HTTPS access and URLs
+^^^^^^^^^^^^^^^^^^^^^
 
-"Transactional file locking is disabled, this might lead to issues with race
-conditions."
+Nextcloud checks both whether it detects the current web request as HTTPS and
+whether it generates HTTPS URLs. Enable HTTPS and redirect HTTP traffic at
+the web server or reverse proxy. See :ref:`use_https_label`,
+:ref:`enabling_ssl_label` for Apache, or :doc:`../installation/nginx`.
 
-Please see :doc:`../configuration_files/files_locking_transactional` on how
-to correctly configure your environment for transactional file locking.
+If the browser already uses HTTPS but Nextcloud reports HTTP access or
+generates HTTP URLs, verify that your reverse proxy is listed in
+``trusted_proxies`` and sets ``X-Forwarded-Proto`` to the original request
+scheme. If automatic detection still fails, see the ``overwriteprotocol``
+and related settings in :doc:`reverse_proxy_configuration`. These settings
+affect URL generation and protocol detection; they do not enable TLS.
 
-You are accessing this site via HTTP
-------------------------------------
+Forwarded for headers
+^^^^^^^^^^^^^^^^^^^^^
 
-"You are accessing this site via HTTP. We strongly suggest you configure your
-server to require using HTTPS instead." Please take this warning seriously;
-using HTTPS is a fundamental security measure. You must configure your Web
-server to support it, and then there are some settings in the **Security**
-section of your Nextcloud Admin page to enable. The following pages
-describe how to enable HTTPS on the Apache and Nginx Web servers.
+If Nextcloud reports incorrect reverse proxy headers, verify that
+``trusted_proxies`` lists only your proxy addresses or ranges and that the
+proxy sets the expected client IP header. Incorrect settings can let clients
+spoof the IP address Nextcloud sees. See :doc:`reverse_proxy_configuration`.
 
-:ref:`enabling_ssl_label` (on Apache)
+HTTP headers
+^^^^^^^^^^^^
 
-:ref:`use_https_label`
+The HTTP headers check lists headers that are missing or set incorrectly,
+along with the expected values. In particular, it can report a missing or malformed
+``Strict-Transport-Security`` header, or a ``max-age`` shorter than
+``15552000`` seconds (180 days). Once HTTPS is working, configure HSTS at
+the web server or proxy that serves HTTPS to clients. See
+:ref:`enable-hsts-label`.
 
-:doc:`../installation/nginx`
+The built-in check sends a ``GET`` request to the heartbeat endpoint.
+To inspect the same endpoint from outside your network, use
+``curl -sS -D - -o /dev/null https://cloud.example.com/index.php/heartbeat``.
+Adjust the URL for your installation, including any subdirectory. If the
+check could not reach the server, see `Checks that cannot reach your server`_.
 
-The test with getenv(\"PATH\") only returns an empty response
--------------------------------------------------------------
+Random generator
+^^^^^^^^^^^^^^^^
 
-Some environments are not passing a valid PATH variable to Nextcloud. The
-:ref:`php_fpm_tips_label` provides the information about how to configure your
-environment.
+This error means PHP could not generate cryptographically secure random
+data. Check the PHP error log and make sure the operating system's source
+of randomness is available to the PHP process, including inside any
+container or restricted environment.
 
-The "Strict-Transport-Security" HTTP header is not configured
--------------------------------------------------------------
+Code integrity
+^^^^^^^^^^^^^^
 
-"The "Strict-Transport-Security" HTTP header is not configured to least "15552000" seconds.
-For enhanced security we recommend enabling HSTS as described in our security tips."
+If files did not pass the integrity check, open **List of invalid files**
+in the check result and follow :ref:`code_signing_fix_warning_label`.
+After correcting the listed problems, use **Rescan**.
 
-The HSTS header needs to be configured within your Web server by following the
-:ref:`enable-hsts-label` documentation
+Network
+-------
 
-You can see if the header is appearing in requests by using your browser inspector
-or using a tool such as cURL: ``curl --head https://cloud.domain.tld``.
+WebDAV endpoint
+^^^^^^^^^^^^^^^
 
-/dev/urandom is not readable by PHP
------------------------------------
+Nextcloud sends a ``PROPFIND`` request to ``/remote.php/webdav`` relative
+to the installation URL. It accepts HTTP 207 (Multi-Status) or HTTP 401
+(authentication required). A ``401`` passes this check but does not verify
+authenticated file sync. If the check reports an unexpected response, verify
+that the web server and reverse proxy route the request to Nextcloud and
+allow ``PROPFIND``. Include the installation subdirectory, if any, when
+testing the URL manually.
 
-"/dev/urandom is not readable by PHP which is highly discouraged for security reasons.
-Further information can be found in our documentation."
+Service discovery (``.well-known`` URLs)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-This message is another one which needs to be taken seriously. Please have a look
-at the :ref:`dev-urandom-label` documentation.
+Nextcloud tests ``/.well-known/caldav``, ``/.well-known/carddav``,
+``/.well-known/webfinger``, and ``/.well-known/nodeinfo`` at the root of the
+host, even when Nextcloud is installed in a subdirectory. Use the path
+reported by the check to find the relevant web server or proxy rule.
+CalDAV and CardDAV should redirect to Nextcloud's ``remote.php/dav``
+endpoint. WebFinger and NodeInfo must reach Nextcloud's handler; the check
+looks for the ``X-NEXTCLOUD-WELL-KNOWN`` response header. See
+:ref:`service-discovery-label`.
 
-Your Web server is not yet set up properly to allow file synchronization
-------------------------------------------------------------------------
+Checks that cannot reach your server
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-"Your web server is not yet set up properly to allow file synchronization because
-the WebDAV interface seems to be broken."
+The WebDAV, service discovery, and HTTP headers checks make requests from
+the Nextcloud server to itself. A message saying that a check could not run
+does not mean the public endpoint is broken. Verify that Nextcloud can
+resolve and reach its own URL from the environment running PHP. Check
+server-side DNS, firewall rules, and routing. Verify that the URL in
+``overwrite.cli.url``, if set, points to this installation, and that
+``trusted_domains`` includes the expected host. Test the public endpoint
+separately.
 
-At the ownCloud community forums a larger `FAQ <https://forum.owncloud.org/viewtopic.php?f=17&t=7536>`_
-is maintained containing various information and debugging hints.
+If you configured an outbound ``proxy`` in ``config/config.php`` and it
+cannot reach your Nextcloud instance, add the hostname of a directly
+reachable instance URL to ``proxyexclude``. Keep the proxy configured for
+other destinations, and add the hostname to any existing exclusions:
 
-Outdated NSS / OpenSSL version
-------------------------------
+.. code-block:: php
 
-"cURL is using an outdated OpenSSL version (OpenSSL/$version). Please update your
-operating system or features such as installing and updating apps via the app store
-or Federated Cloud Sharing will not work reliably."
+   'proxyexclude' => ['cloud.example.com'],
 
-"cURL is using an outdated NSS version (NSS/$version). Please update your operating
-system or features such as installing and updating apps via the app store or Federated
-Cloud Sharing will not work reliably."
+See :doc:`config_sample_php_parameters` for details.
 
-There are known bugs in older OpenSSL and NSS versions leading to misbehavior in
-combination with remote hosts using SNI. A technology used by most of the HTTPS
-websites. To ensure that Nextcloud will work properly you need to update OpenSSL
-to at least 1.0.2b or 1.0.1d. For NSS the patch version depends on your distribution
-and an heuristic is running the test which actually reproduces the bug.
+System
+------
 
-Your Web server is not set up properly to resolve /.well-known/caldav/ or /.well-known/carddav/
------------------------------------------------------------------------------------------------
+Memcache
+^^^^^^^^
 
-Both URLs need to be correctly redirected to the DAV endpoint of Nextcloud. Please
-refer to :ref:`service-discovery-label` for more info.
+The "No memory cache has been configured" notice means ``memcache.local``
+is not set. Installing a cache, or configuring only a distributed cache
+or a cache for locking, does not clear this notice. For backend requirements
+and configuration examples, see :doc:`caching_configuration`.
 
-Some files have not passed the integrity check
-----------------------------------------------
+Transactional file locking
+^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Please refer to the :ref:`code_signing_fix_warning_label` documentation how to debug this issue.
+Disabling transactional file locking is unsupported and can cause file
+corruption. If you set ``'filelocking.enabled' => false`` in
+``config/config.php``, remove that entry to restore the default. A notice
+that the database is used for locking means locking is active; configuring
+a locking memory cache can improve performance. See
+:doc:`../configuration_files/files_locking_transactional`.
 
-Your database does not run with "READ COMMITTED" transaction isolation level
-----------------------------------------------------------------------------
+PHP
+---
 
-"Your database does not run with "READ COMMITTED" transaction isolation level.
-This can cause problems when multiple actions are executed in parallel."
+PHP getenv
+^^^^^^^^^^
 
-Please refer to :ref:`db-transaction-label` how to configure your database for this requirement.
+This check reports that ``getenv('PATH')`` returns an empty value in the
+PHP environment running Nextcloud. If you use PHP-FPM, see
+:ref:`php_fpm_tips_label` to pass ``PATH`` to the PHP-FPM pool.
 
-The "__Host-" prefix is not used for the cookie name
------------------------------------------------------
+Database
+--------
 
-"The ``__Host-`` prefix is not used for the cookie name. It is recommended to
-enable this in your configuration."
+Database transaction isolation level
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Nextcloud applies the ``__Host-`` prefix to its same-site CSRF cookies
-(``__Host-nc_sameSiteCookiestrict`` and ``__Host-nc_sameSiteCookielax``) when
-it detects that the connection is served over HTTPS. The prefix instructs
-browsers to only accept those cookies over a secure connection and from the
-exact host that set them, which strengthens CSRF protection.
+On databases other than SQLite, Nextcloud checks that its database
+connection uses ``READ COMMITTED``. Other isolation levels can cause
+problems when actions run in parallel. See :ref:`db-transaction-label`.
 
-This warning appears when Nextcloud cannot confirm it is running over HTTPS.
-The most common cause is a **reverse proxy** that terminates TLS and forwards
-requests to Nextcloud over plain HTTP. In that case Nextcloud sees HTTP
-internally and omits the prefix.
+Database missing indices
+^^^^^^^^^^^^^^^^^^^^^^^^
 
-To fix this, tell Nextcloud to treat the connection as HTTPS by adding
-``overwriteprotocol`` to ``config/config.php``::
-
-  'overwriteprotocol' => 'https',
-
-If you are not behind a reverse proxy, ensure your web server is configured to
-serve Nextcloud exclusively over HTTPS. See the
-:ref:`use_https_label` documentation.
-
-For background on the cookies themselves, see :ref:`cookies`.
+Nextcloud or an installed app can introduce optional indices to improve
+performance. If the check reports missing indices, run
+``occ db:add-missing-indices`` as your HTTP user. Adding indices can
+temporarily reduce performance, so schedule the command for a quiet period
+on busy installations. See :doc:`../occ_database`.
