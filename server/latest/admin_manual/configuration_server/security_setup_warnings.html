@@ -7,7 +7,7 @@
   <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Warnings on admin page &mdash; Nextcloud 36 Administration Manual</title>
+  <title>Security &amp; setup checks &mdash; Nextcloud 36 Administration Manual</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -89,19 +89,35 @@
 <p class="caption" role="heading"><span class="caption-text">Configuration</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Nextcloud configuration</a><ul class="current">
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Warnings on admin page</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#cache-warnings">Cache warnings</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#transactional-file-locking-is-disabled">Transactional file locking is disabled</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#you-are-accessing-this-site-via-http">You are accessing this site via HTTP</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#the-test-with-getenv-path-only-returns-an-empty-response">The test with getenv(&quot;PATH&quot;) only returns an empty response</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#the-strict-transport-security-http-header-is-not-configured">The “Strict-Transport-Security” HTTP header is not configured</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#dev-urandom-is-not-readable-by-php">/dev/urandom is not readable by PHP</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#your-web-server-is-not-yet-set-up-properly-to-allow-file-synchronization">Your Web server is not yet set up properly to allow file synchronization</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#outdated-nss-openssl-version">Outdated NSS / OpenSSL version</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#your-web-server-is-not-set-up-properly-to-resolve-well-known-caldav-or-well-known-carddav">Your Web server is not set up properly to resolve /.well-known/caldav/ or /.well-known/carddav/</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#some-files-have-not-passed-the-integrity-check">Some files have not passed the integrity check</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#your-database-does-not-run-with-read-committed-transaction-isolation-level">Your database does not run with “READ COMMITTED” transaction isolation level</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#the-host-prefix-is-not-used-for-the-cookie-name">The “__Host-” prefix is not used for the cookie name</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Security &amp; setup checks</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#security">Security</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#https-access-and-urls">HTTPS access and URLs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#forwarded-for-headers">Forwarded for headers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#http-headers">HTTP headers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#random-generator">Random generator</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#code-integrity">Code integrity</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#network">Network</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#webdav-endpoint">WebDAV endpoint</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#service-discovery-well-known-urls">Service discovery (<code class="docutils literal notranslate"><span class="pre">.well-known</span></code> URLs)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#checks-that-cannot-reach-your-server">Checks that cannot reach your server</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#system">System</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#memcache">Memcache</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#transactional-file-locking">Transactional file locking</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#php">PHP</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#php-getenv">PHP getenv</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#database">Database</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#database-transaction-isolation-level">Database transaction isolation level</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#database-missing-indices">Database missing indices</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="config_sample_php_parameters.html">Configuration Parameters</a></li>
@@ -202,7 +218,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../contents.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="index.html">Nextcloud configuration</a></li>
-      <li class="breadcrumb-item active">Warnings on admin page</li>
+      <li class="breadcrumb-item active">Security &amp; setup checks</li>
       <li class="wy-breadcrumbs-aside">
               <a href="https://github.com/nextcloud/documentation/edit/master/admin_manual/configuration_server/security_setup_warnings.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
@@ -212,137 +228,176 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="warnings-on-admin-page">
-<h1>Warnings on admin page<a class="headerlink" href="#warnings-on-admin-page" title="Link to this heading"></a></h1>
-<p>Your Nextcloud server has a built-in configuration checker, and it reports its
-findings at the top of your Admin page. These are some of the warnings you
-might see, and what to do about them.</p>
+  <section id="security-setup-checks">
+<h1>Security &amp; setup checks<a class="headerlink" href="#security-setup-checks" title="Link to this heading"></a></h1>
+<p>Nextcloud automatically checks for common setup issues that can affect
+security, performance, or features such as file sync. Enabled apps may
+provide additional checks.</p>
+<p>Go to <strong>Administration settings → Overview</strong> to see the results. Address
+errors first, then warnings. Review informational notices for suggestions
+or for checks that were skipped or could not be completed.</p>
 <figure class="align-default">
 <img alt="../_images/security-setup-warning-1.png" src="../_images/security-setup-warning-1.png" />
 </figure>
-<p>You can use the  <a class="reference external" href="https://scan.nextcloud.com">Nextcloud Security Scan</a> to see
-if your system is up to date and well secured. We have ran this scan over public
-IP addresses in the past to try and reach out to <a class="reference external" href="https://nextcloud.com/blog/nextcloud-releases-security-scanner-to-help-protect-private-clouds/">extremely outdated systems</a>
-and might again in the future. Please, protect your privacy and keep your server
-up to date! Privacy means little without security.</p>
-<section id="cache-warnings">
-<h2>Cache warnings<a class="headerlink" href="#cache-warnings" title="Link to this heading"></a></h2>
-<p>“No memory cache has been configured. To enhance your performance please
-configure a memcache if available.” Nextcloud supports multiple php caching
-extensions:</p>
-<ul class="simple">
-<li><p>APCu (minimum required PHP extension version 4.0.6)</p></li>
-<li><p>Memcached</p></li>
-<li><p>Redis (minimum required PHP extension version: 2.2.6)</p></li>
-</ul>
-<p>You will see this warning if you have no caches installed and enabled, or if
-your cache does not have the required minimum version installed; older versions
-are disabled because of performance problems.</p>
-<p>If you see “<em>{Cache}</em> below version <em>{Version}</em> is installed. for stability and
-performance reasons we recommend to update to a newer <em>{Cache}</em> version” then
-you need to upgrade, or, if you’re not using it, remove it.</p>
-<p>You are not required to use any caches, but caches improve server performance.
-See <a class="reference internal" href="caching_configuration.html"><span class="doc">Memory caching</span></a>.</p>
+<p>You can also run the checks from the command line with <code class="docutils literal notranslate"><span class="pre">occ</span> <span class="pre">setupchecks</span></code>
+as your HTTP user (see <a class="reference internal" href="../occ_command.html#occ"><span class="std std-ref">Using the occ command</span></a>).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Use the Overview page to verify changes that depend on the current web
+request, such as HTTPS detection, or on PHP settings used by the web
+server. The command uses PHP’s CLI configuration and has no browser
+request to inspect.</p>
+</div>
+<p>This chapter groups selected checks by topic. Look up the check by name
+and follow any relevant links shown in the result.</p>
+<p>For app-specific checks, consult the app’s documentation. If you still
+need help, search or ask in the
+<a class="reference external" href="https://help.nextcloud.com">Nextcloud community help forum</a>.</p>
+<aside class="sidebar">
+<p class="sidebar-title">Nextcloud Security Scanner</p>
+<p>The <a class="reference external" href="https://scan.nextcloud.com">Nextcloud Security Scan</a> is a separate
+external service recommended for publicly reachable instances. It supplements
+the built-in checks. See
+<a class="reference external" href="https://nextcloud.com/blog/nextcloud-releases-security-scanner-to-help-protect-private-clouds/">Nextcloud releases security scanner to help protect private clouds</a>
+for additional details.</p>
+</aside>
+<section id="security">
+<h2>Security<a class="headerlink" href="#security" title="Link to this heading"></a></h2>
+<section id="https-access-and-urls">
+<h3>HTTPS access and URLs<a class="headerlink" href="#https-access-and-urls" title="Link to this heading"></a></h3>
+<p>Nextcloud checks both whether it detects the current web request as HTTPS and
+whether it generates HTTPS URLs. Enable HTTPS and redirect HTTP traffic at
+the web server or reverse proxy. See <a class="reference internal" href="../installation/harden_server.html#use-https-label"><span class="std std-ref">Use HTTPS</span></a>,
+<a class="reference internal" href="../installation/source_installation.html#enabling-ssl-label"><span class="std std-ref">Enabling SSL</span></a> for Apache, or <a class="reference internal" href="../installation/nginx.html"><span class="doc">NGINX configuration</span></a>.</p>
+<p>If the browser already uses HTTPS but Nextcloud reports HTTP access or
+generates HTTP URLs, verify that your reverse proxy is listed in
+<code class="docutils literal notranslate"><span class="pre">trusted_proxies</span></code> and sets <code class="docutils literal notranslate"><span class="pre">X-Forwarded-Proto</span></code> to the original request
+scheme. If automatic detection still fails, see the <code class="docutils literal notranslate"><span class="pre">overwriteprotocol</span></code>
+and related settings in <a class="reference internal" href="reverse_proxy_configuration.html"><span class="doc">Reverse proxy</span></a>. These settings
+affect URL generation and protocol detection; they do not enable TLS.</p>
 </section>
-<section id="transactional-file-locking-is-disabled">
-<h2>Transactional file locking is disabled<a class="headerlink" href="#transactional-file-locking-is-disabled" title="Link to this heading"></a></h2>
-<p>“Transactional file locking is disabled, this might lead to issues with race
-conditions.”</p>
-<p>Please see <a class="reference internal" href="../configuration_files/files_locking_transactional.html"><span class="doc">Transactional file locking</span></a> on how
-to correctly configure your environment for transactional file locking.</p>
+<section id="forwarded-for-headers">
+<h3>Forwarded for headers<a class="headerlink" href="#forwarded-for-headers" title="Link to this heading"></a></h3>
+<p>If Nextcloud reports incorrect reverse proxy headers, verify that
+<code class="docutils literal notranslate"><span class="pre">trusted_proxies</span></code> lists only your proxy addresses or ranges and that the
+proxy sets the expected client IP header. Incorrect settings can let clients
+spoof the IP address Nextcloud sees. See <a class="reference internal" href="reverse_proxy_configuration.html"><span class="doc">Reverse proxy</span></a>.</p>
 </section>
-<section id="you-are-accessing-this-site-via-http">
-<h2>You are accessing this site via HTTP<a class="headerlink" href="#you-are-accessing-this-site-via-http" title="Link to this heading"></a></h2>
-<p>“You are accessing this site via HTTP. We strongly suggest you configure your
-server to require using HTTPS instead.” Please take this warning seriously;
-using HTTPS is a fundamental security measure. You must configure your Web
-server to support it, and then there are some settings in the <strong>Security</strong>
-section of your Nextcloud Admin page to enable. The following pages
-describe how to enable HTTPS on the Apache and Nginx Web servers.</p>
-<p><a class="reference internal" href="../installation/source_installation.html#enabling-ssl-label"><span class="std std-ref">Enabling SSL</span></a> (on Apache)</p>
-<p><a class="reference internal" href="../installation/harden_server.html#use-https-label"><span class="std std-ref">Use HTTPS</span></a></p>
-<p><a class="reference internal" href="../installation/nginx.html"><span class="doc">NGINX configuration</span></a></p>
+<section id="http-headers">
+<h3>HTTP headers<a class="headerlink" href="#http-headers" title="Link to this heading"></a></h3>
+<p>The HTTP headers check lists headers that are missing or set incorrectly,
+along with the expected values. In particular, it can report a missing or malformed
+<code class="docutils literal notranslate"><span class="pre">Strict-Transport-Security</span></code> header, or a <code class="docutils literal notranslate"><span class="pre">max-age</span></code> shorter than
+<code class="docutils literal notranslate"><span class="pre">15552000</span></code> seconds (180 days). Once HTTPS is working, configure HSTS at
+the web server or proxy that serves HTTPS to clients. See
+<a class="reference internal" href="../installation/harden_server.html#enable-hsts-label"><span class="std std-ref">Enable HTTP Strict Transport Security</span></a>.</p>
+<p>The built-in check sends a <code class="docutils literal notranslate"><span class="pre">GET</span></code> request to the heartbeat endpoint.
+To inspect the same endpoint from outside your network, use
+<code class="docutils literal notranslate"><span class="pre">curl</span> <span class="pre">-sS</span> <span class="pre">-D</span> <span class="pre">-</span> <span class="pre">-o</span> <span class="pre">/dev/null</span> <span class="pre">https://cloud.example.com/index.php/heartbeat</span></code>.
+Adjust the URL for your installation, including any subdirectory. If the
+check could not reach the server, see <a class="reference internal" href="#checks-that-cannot-reach-your-server">Checks that cannot reach your server</a>.</p>
 </section>
-<section id="the-test-with-getenv-path-only-returns-an-empty-response">
-<h2>The test with getenv(&quot;PATH&quot;) only returns an empty response<a class="headerlink" href="#the-test-with-getenv-path-only-returns-an-empty-response" title="Link to this heading"></a></h2>
-<p>Some environments are not passing a valid PATH variable to Nextcloud. The
-<a class="reference internal" href="../installation/source_installation.html#php-fpm-tips-label"><span class="std std-ref">PHP-FPM configuration</span></a> provides the information about how to configure your
-environment.</p>
+<section id="random-generator">
+<h3>Random generator<a class="headerlink" href="#random-generator" title="Link to this heading"></a></h3>
+<p>This error means PHP could not generate cryptographically secure random
+data. Check the PHP error log and make sure the operating system’s source
+of randomness is available to the PHP process, including inside any
+container or restricted environment.</p>
 </section>
-<section id="the-strict-transport-security-http-header-is-not-configured">
-<h2>The “Strict-Transport-Security” HTTP header is not configured<a class="headerlink" href="#the-strict-transport-security-http-header-is-not-configured" title="Link to this heading"></a></h2>
-<p>“The “Strict-Transport-Security” HTTP header is not configured to least “15552000” seconds.
-For enhanced security we recommend enabling HSTS as described in our security tips.”</p>
-<p>The HSTS header needs to be configured within your Web server by following the
-<a class="reference internal" href="../installation/harden_server.html#enable-hsts-label"><span class="std std-ref">Enable HTTP Strict Transport Security</span></a> documentation</p>
-<p>You can see if the header is appearing in requests by using your browser inspector
-or using a tool such as cURL: <code class="docutils literal notranslate"><span class="pre">curl</span> <span class="pre">--head</span> <span class="pre">https://cloud.domain.tld</span></code>.</p>
+<section id="code-integrity">
+<h3>Code integrity<a class="headerlink" href="#code-integrity" title="Link to this heading"></a></h3>
+<p>If files did not pass the integrity check, open <strong>List of invalid files</strong>
+in the check result and follow <a class="reference internal" href="../issues/code_signing.html#code-signing-fix-warning-label"><span class="std std-ref">Fixing invalid code integrity messages</span></a>.
+After correcting the listed problems, use <strong>Rescan</strong>.</p>
 </section>
-<section id="dev-urandom-is-not-readable-by-php">
-<h2>/dev/urandom is not readable by PHP<a class="headerlink" href="#dev-urandom-is-not-readable-by-php" title="Link to this heading"></a></h2>
-<p>“/dev/urandom is not readable by PHP which is highly discouraged for security reasons.
-Further information can be found in our documentation.”</p>
-<p>This message is another one which needs to be taken seriously. Please have a look
-at the <a class="reference internal" href="../installation/harden_server.html#dev-urandom-label"><span class="std std-ref">Give PHP read access to /dev/urandom</span></a> documentation.</p>
 </section>
-<section id="your-web-server-is-not-yet-set-up-properly-to-allow-file-synchronization">
-<h2>Your Web server is not yet set up properly to allow file synchronization<a class="headerlink" href="#your-web-server-is-not-yet-set-up-properly-to-allow-file-synchronization" title="Link to this heading"></a></h2>
-<p>“Your web server is not yet set up properly to allow file synchronization because
-the WebDAV interface seems to be broken.”</p>
-<p>At the ownCloud community forums a larger <a class="reference external" href="https://forum.owncloud.org/viewtopic.php?f=17&amp;t=7536">FAQ</a>
-is maintained containing various information and debugging hints.</p>
+<section id="network">
+<h2>Network<a class="headerlink" href="#network" title="Link to this heading"></a></h2>
+<section id="webdav-endpoint">
+<h3>WebDAV endpoint<a class="headerlink" href="#webdav-endpoint" title="Link to this heading"></a></h3>
+<p>Nextcloud sends a <code class="docutils literal notranslate"><span class="pre">PROPFIND</span></code> request to <code class="docutils literal notranslate"><span class="pre">/remote.php/webdav</span></code> relative
+to the installation URL. It accepts HTTP 207 (Multi-Status) or HTTP 401
+(authentication required). A <code class="docutils literal notranslate"><span class="pre">401</span></code> passes this check but does not verify
+authenticated file sync. If the check reports an unexpected response, verify
+that the web server and reverse proxy route the request to Nextcloud and
+allow <code class="docutils literal notranslate"><span class="pre">PROPFIND</span></code>. Include the installation subdirectory, if any, when
+testing the URL manually.</p>
 </section>
-<section id="outdated-nss-openssl-version">
-<h2>Outdated NSS / OpenSSL version<a class="headerlink" href="#outdated-nss-openssl-version" title="Link to this heading"></a></h2>
-<p>“cURL is using an outdated OpenSSL version (OpenSSL/$version). Please update your
-operating system or features such as installing and updating apps via the app store
-or Federated Cloud Sharing will not work reliably.”</p>
-<p>“cURL is using an outdated NSS version (NSS/$version). Please update your operating
-system or features such as installing and updating apps via the app store or Federated
-Cloud Sharing will not work reliably.”</p>
-<p>There are known bugs in older OpenSSL and NSS versions leading to misbehavior in
-combination with remote hosts using SNI. A technology used by most of the HTTPS
-websites. To ensure that Nextcloud will work properly you need to update OpenSSL
-to at least 1.0.2b or 1.0.1d. For NSS the patch version depends on your distribution
-and an heuristic is running the test which actually reproduces the bug.</p>
+<section id="service-discovery-well-known-urls">
+<h3>Service discovery (<code class="docutils literal notranslate"><span class="pre">.well-known</span></code> URLs)<a class="headerlink" href="#service-discovery-well-known-urls" title="Link to this heading"></a></h3>
+<p>Nextcloud tests <code class="docutils literal notranslate"><span class="pre">/.well-known/caldav</span></code>, <code class="docutils literal notranslate"><span class="pre">/.well-known/carddav</span></code>,
+<code class="docutils literal notranslate"><span class="pre">/.well-known/webfinger</span></code>, and <code class="docutils literal notranslate"><span class="pre">/.well-known/nodeinfo</span></code> at the root of the
+host, even when Nextcloud is installed in a subdirectory. Use the path
+reported by the check to find the relevant web server or proxy rule.
+CalDAV and CardDAV should redirect to Nextcloud’s <code class="docutils literal notranslate"><span class="pre">remote.php/dav</span></code>
+endpoint. WebFinger and NodeInfo must reach Nextcloud’s handler; the check
+looks for the <code class="docutils literal notranslate"><span class="pre">X-NEXTCLOUD-WELL-KNOWN</span></code> response header. See
+<a class="reference internal" href="../issues/general_troubleshooting.html#service-discovery-label"><span class="std std-ref">Service discovery</span></a>.</p>
 </section>
-<section id="your-web-server-is-not-set-up-properly-to-resolve-well-known-caldav-or-well-known-carddav">
-<h2>Your Web server is not set up properly to resolve /.well-known/caldav/ or /.well-known/carddav/<a class="headerlink" href="#your-web-server-is-not-set-up-properly-to-resolve-well-known-caldav-or-well-known-carddav" title="Link to this heading"></a></h2>
-<p>Both URLs need to be correctly redirected to the DAV endpoint of Nextcloud. Please
-refer to <a class="reference internal" href="../issues/general_troubleshooting.html#service-discovery-label"><span class="std std-ref">Service discovery</span></a> for more info.</p>
-</section>
-<section id="some-files-have-not-passed-the-integrity-check">
-<h2>Some files have not passed the integrity check<a class="headerlink" href="#some-files-have-not-passed-the-integrity-check" title="Link to this heading"></a></h2>
-<p>Please refer to the <a class="reference internal" href="../issues/code_signing.html#code-signing-fix-warning-label"><span class="std std-ref">Fixing invalid code integrity messages</span></a> documentation how to debug this issue.</p>
-</section>
-<section id="your-database-does-not-run-with-read-committed-transaction-isolation-level">
-<h2>Your database does not run with “READ COMMITTED” transaction isolation level<a class="headerlink" href="#your-database-does-not-run-with-read-committed-transaction-isolation-level" title="Link to this heading"></a></h2>
-<p>“Your database does not run with “READ COMMITTED” transaction isolation level.
-This can cause problems when multiple actions are executed in parallel.”</p>
-<p>Please refer to <a class="reference internal" href="../configuration_database/linux_database_configuration.html#db-transaction-label"><span class="std std-ref">Database “READ COMMITTED” transaction isolation level</span></a> how to configure your database for this requirement.</p>
-</section>
-<section id="the-host-prefix-is-not-used-for-the-cookie-name">
-<h2>The “__Host-” prefix is not used for the cookie name<a class="headerlink" href="#the-host-prefix-is-not-used-for-the-cookie-name" title="Link to this heading"></a></h2>
-<p>“The <code class="docutils literal notranslate"><span class="pre">__Host-</span></code> prefix is not used for the cookie name. It is recommended to
-enable this in your configuration.”</p>
-<p>Nextcloud applies the <code class="docutils literal notranslate"><span class="pre">__Host-</span></code> prefix to its same-site CSRF cookies
-(<code class="docutils literal notranslate"><span class="pre">__Host-nc_sameSiteCookiestrict</span></code> and <code class="docutils literal notranslate"><span class="pre">__Host-nc_sameSiteCookielax</span></code>) when
-it detects that the connection is served over HTTPS. The prefix instructs
-browsers to only accept those cookies over a secure connection and from the
-exact host that set them, which strengthens CSRF protection.</p>
-<p>This warning appears when Nextcloud cannot confirm it is running over HTTPS.
-The most common cause is a <strong>reverse proxy</strong> that terminates TLS and forwards
-requests to Nextcloud over plain HTTP. In that case Nextcloud sees HTTP
-internally and omits the prefix.</p>
-<p>To fix this, tell Nextcloud to treat the connection as HTTPS by adding
-<code class="docutils literal notranslate"><span class="pre">overwriteprotocol</span></code> to <code class="docutils literal notranslate"><span class="pre">config/config.php</span></code>:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'overwriteprotocol'</span> <span class="o">=&gt;</span> <span class="s1">'https'</span><span class="p">,</span>
+<section id="checks-that-cannot-reach-your-server">
+<h3>Checks that cannot reach your server<a class="headerlink" href="#checks-that-cannot-reach-your-server" title="Link to this heading"></a></h3>
+<p>The WebDAV, service discovery, and HTTP headers checks make requests from
+the Nextcloud server to itself. A message saying that a check could not run
+does not mean the public endpoint is broken. Verify that Nextcloud can
+resolve and reach its own URL from the environment running PHP. Check
+server-side DNS, firewall rules, and routing. Verify that the URL in
+<code class="docutils literal notranslate"><span class="pre">overwrite.cli.url</span></code>, if set, points to this installation, and that
+<code class="docutils literal notranslate"><span class="pre">trusted_domains</span></code> includes the expected host. Test the public endpoint
+separately.</p>
+<p>If you configured an outbound <code class="docutils literal notranslate"><span class="pre">proxy</span></code> in <code class="docutils literal notranslate"><span class="pre">config/config.php</span></code> and it
+cannot reach your Nextcloud instance, add the hostname of a directly
+reachable instance URL to <code class="docutils literal notranslate"><span class="pre">proxyexclude</span></code>. Keep the proxy configured for
+other destinations, and add the hostname to any existing exclusions:</p>
+<div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="x">'proxyexclude' =&gt; ['cloud.example.com'],</span>
 </pre></div>
 </div>
-<p>If you are not behind a reverse proxy, ensure your web server is configured to
-serve Nextcloud exclusively over HTTPS. See the
-<a class="reference internal" href="../installation/harden_server.html#use-https-label"><span class="std std-ref">Use HTTPS</span></a> documentation.</p>
-<p>For background on the cookies themselves, see <a class="reference internal" href="../gdpr/cookies.html#cookies"><span class="std std-ref">Cookies</span></a>.</p>
+<p>See <a class="reference internal" href="config_sample_php_parameters.html"><span class="doc">Configuration Parameters</span></a> for details.</p>
+</section>
+</section>
+<section id="system">
+<h2>System<a class="headerlink" href="#system" title="Link to this heading"></a></h2>
+<section id="memcache">
+<h3>Memcache<a class="headerlink" href="#memcache" title="Link to this heading"></a></h3>
+<p>The “No memory cache has been configured” notice means <code class="docutils literal notranslate"><span class="pre">memcache.local</span></code>
+is not set. Installing a cache, or configuring only a distributed cache
+or a cache for locking, does not clear this notice. For backend requirements
+and configuration examples, see <a class="reference internal" href="caching_configuration.html"><span class="doc">Memory caching</span></a>.</p>
+</section>
+<section id="transactional-file-locking">
+<h3>Transactional file locking<a class="headerlink" href="#transactional-file-locking" title="Link to this heading"></a></h3>
+<p>Disabling transactional file locking is unsupported and can cause file
+corruption. If you set <code class="docutils literal notranslate"><span class="pre">'filelocking.enabled'</span> <span class="pre">=&gt;</span> <span class="pre">false</span></code> in
+<code class="docutils literal notranslate"><span class="pre">config/config.php</span></code>, remove that entry to restore the default. A notice
+that the database is used for locking means locking is active; configuring
+a locking memory cache can improve performance. See
+<a class="reference internal" href="../configuration_files/files_locking_transactional.html"><span class="doc">Transactional file locking</span></a>.</p>
+</section>
+</section>
+<section id="php">
+<h2>PHP<a class="headerlink" href="#php" title="Link to this heading"></a></h2>
+<section id="php-getenv">
+<h3>PHP getenv<a class="headerlink" href="#php-getenv" title="Link to this heading"></a></h3>
+<p>This check reports that <code class="docutils literal notranslate"><span class="pre">getenv('PATH')</span></code> returns an empty value in the
+PHP environment running Nextcloud. If you use PHP-FPM, see
+<a class="reference internal" href="../installation/source_installation.html#php-fpm-tips-label"><span class="std std-ref">PHP-FPM configuration</span></a> to pass <code class="docutils literal notranslate"><span class="pre">PATH</span></code> to the PHP-FPM pool.</p>
+</section>
+</section>
+<section id="database">
+<h2>Database<a class="headerlink" href="#database" title="Link to this heading"></a></h2>
+<section id="database-transaction-isolation-level">
+<h3>Database transaction isolation level<a class="headerlink" href="#database-transaction-isolation-level" title="Link to this heading"></a></h3>
+<p>On databases other than SQLite, Nextcloud checks that its database
+connection uses <code class="docutils literal notranslate"><span class="pre">READ</span> <span class="pre">COMMITTED</span></code>. Other isolation levels can cause
+problems when actions run in parallel. See <a class="reference internal" href="../configuration_database/linux_database_configuration.html#db-transaction-label"><span class="std std-ref">Database “READ COMMITTED” transaction isolation level</span></a>.</p>
+</section>
+<section id="database-missing-indices">
+<h3>Database missing indices<a class="headerlink" href="#database-missing-indices" title="Link to this heading"></a></h3>
+<p>Nextcloud or an installed app can introduce optional indices to improve
+performance. If the check reports missing indices, run
+<code class="docutils literal notranslate"><span class="pre">occ</span> <span class="pre">db:add-missing-indices</span></code> as your HTTP user. Adding indices can
+temporarily reduce performance, so schedule the command for a quiet period
+on busy installations. See <a class="reference internal" href="../occ_database.html"><span class="doc">DAV &amp; database commands</span></a>.</p>
+</section>
 </section>
 </section>
 

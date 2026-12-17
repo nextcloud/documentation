@@ -99,6 +99,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#element-structure-variables">Element structure variables</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="#light-and-dark-themes">Light and dark themes</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#css-classes">CSS classes</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#rtl-guidelines">RTL guidelines</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#dos-and-don-ts">Dos and Don’ts</a></li>
@@ -210,14 +211,6 @@ Doing so also allows users to enforce dark or light theme, high contrast or othe
 <td><p><code class="docutils literal notranslate"><span class="pre">#dbe4ea</span></code></p></td>
 <td><p>Variant of <code class="docutils literal notranslate"><span class="pre">--color-primary-element-light</span></code> for hover effects</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--primary-invert-if-bright</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">invert(100%)</span></code></p></td>
-<td><p>Filter to invert icons placed on primary color backgrounds if the primary color is bright</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--primary-invert-if-dark</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">invert(100%)</span></code></p></td>
-<td><p>Filter to invert icons placed on primary color backgrounds if the primary color is dark</p></td>
-</tr>
 </tbody>
 </table>
 </section>
@@ -242,10 +235,6 @@ Doing so also allows users to enforce dark or light theme, high contrast or othe
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--image-background</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">url('clouds.jpg')</span></code></p></td>
 <td><p>Background image used on the <code class="docutils literal notranslate"><span class="pre">body</span></code> element (optional)</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--background-image-invert-if-bright</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">invert(100%)</span></code></p></td>
-<td><p>Filter to invert (bright) icons placed directly on the body background (app menu)</p></td>
 </tr>
 </tbody>
 </table>
@@ -335,14 +324,6 @@ Doing so also allows users to enforce dark or light theme, high contrast or othe
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--color-box-shadow</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">rgba(var(--color-box-shadow-rgb),</span> <span class="pre">0.5)</span></code></p></td>
 <td><p>Color for box shadow effects</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--background-invert-if-dark</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">invert(100%)</span></code></p></td>
-<td><p>Filter to invert (dark) icons (e.g. set if the color theme is dark)</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--background-invert-if-bright</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">invert(100%)</span></code></p></td>
-<td><p>Filter to invert (bright) icons (e.g. set if the color theme is bright)</p></td>
 </tr>
 </tbody>
 </table>
@@ -566,6 +547,25 @@ Doing so also allows users to enforce dark or light theme, high contrast or othe
 </table>
 </section>
 </section>
+<section id="light-and-dark-themes">
+<span id="csscolorscheme"></span><h2>Light and dark themes<a class="headerlink" href="#light-and-dark-themes" title="Link to this heading"></a></h2>
+<p>From Nextcloud 36, each color theme sets the native
+<a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/CSS/color-scheme">color-scheme</a>
+property to <code class="docutils literal notranslate"><span class="pre">light</span></code> or <code class="docutils literal notranslate"><span class="pre">dark</span></code>. Native form controls and scrollbars follow the theme the user picked,
+not the one of their operating system.</p>
+<p>The color variables above already change with the theme. If you need a color of your own for each theme,
+use <code class="docutils literal notranslate"><span class="pre">light-dark()</span></code>:</p>
+<div class="highlight-css notranslate"><div class="highlight"><pre><span></span><span class="p">.</span><span class="nc">my-element</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">border-color</span><span class="p">:</span><span class="w"> </span><span class="nf">light-dark</span><span class="p">(</span><span class="mh">#d0d0d0</span><span class="p">,</span><span class="w"> </span><span class="mh">#3b3b3b</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>To check the theme in JavaScript, use <code class="docutils literal notranslate"><span class="pre">isDarkTheme</span></code> (<code class="docutils literal notranslate"><span class="pre">&#64;nextcloud/vue/functions/isDarkTheme</span></code>) or the reactive
+<code class="docutils literal notranslate"><span class="pre">useIsDarkTheme</span></code> (<code class="docutils literal notranslate"><span class="pre">&#64;nextcloud/vue/composables/useIsDarkTheme</span></code>). Do not check <code class="docutils literal notranslate"><span class="pre">prefers-color-scheme</span></code>
+or the <code class="docutils literal notranslate"><span class="pre">data-theme-*</span></code> attributes: the first ignores the theme the user picked, the second ignores the system theme.</p>
+<p>Icons should be inline SVGs filled with <code class="docutils literal notranslate"><span class="pre">currentColor</span></code>, for example Material design icons with <code class="docutils literal notranslate"><span class="pre">NcIconSvgWrapper</span></code>.
+They follow the text color in every theme without any filter.</p>
+</section>
 <section id="css-classes">
 <span id="cssclasses"></span><h2>CSS classes<a class="headerlink" href="#css-classes" title="Link to this heading"></a></h2>
 <p>There are some predefined classes for public use to ease developing an application for Nextcloud.</p>
@@ -663,7 +663,7 @@ Doing so also allows users to enforce dark or light theme, high contrast or othe
 
   <div role="contentinfo">
     <p>&#169; Copyright 2016-2026 Nextcloud GmbH and Nextcloud contributors.
-      <span class="lastupdated">Last updated on Nov 09, 2026.
+      <span class="lastupdated">Last updated on Dec 17, 2026.
       </span></p>
   </div>
 
