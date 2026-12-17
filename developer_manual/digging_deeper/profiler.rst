@@ -158,13 +158,13 @@ Contributing
 ------------
 
 Examples of data collectors include those in the
-`profiler app <https://github.com/nextcloud/profiler/tree/master/lib/DataCollector>`_
+`profiler data collector directory <https://github.com/nextcloud/profiler/tree/master/lib/DataCollector>`_
 and Nextcloud Server's
 `database <https://github.com/nextcloud/server/blob/master/lib/private/DB/DbDataCollector.php>`_,
 `routing <https://github.com/nextcloud/server/blob/master/lib/private/Profiler/RoutingDataCollector.php>`_,
 and `LDAP <https://github.com/nextcloud/server/blob/master/apps/user_ldap/lib/DataCollector/LdapDataCollector.php>`_
 collectors. Contributions to the
-`profiler app <https://github.com/nextcloud/profiler>`_ are welcome.
+`profiler project <https://github.com/nextcloud/profiler>`_ are welcome.
 
 For example, define a collector in ``lib/DataCollector/MyAppDataCollector.php``
 in an app named ``myapp``:
