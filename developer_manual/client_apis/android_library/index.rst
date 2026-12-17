@@ -56,17 +56,17 @@ Nextcloud Android SingleSignOn library
 --------------------------------------
 
 The `Android SingleSignOn library <https://github.com/nextcloud/Android-SingleSignOn/#how-to-use-this-library>`_
-is the easiest way to authenticate your app with Nextcloud servers, 
+is the easiest way to authenticate your app with Nextcloud servers,
 delegating all the complexity to the Nextcloud Files app, that needs
 to be installed in the device.
 
-It allows you to use accounts as well as the network stack provided 
-by the Nextcloud Files app, that takes care of the whole login process, 
-including asking the user for credentials, self-signed SSL certificates, 
+It allows you to use accounts as well as the network stack provided
+by the Nextcloud Files app, that takes care of the whole login process,
+including asking the user for credentials, self-signed SSL certificates,
 two factor authentication, save credential storage etc.
 
-This is indicated when your app needs to make authenticated requests 
-to any Nextcloud app's API without necessarily support all the 
+This is indicated when your app needs to make authenticated requests
+to any Nextcloud app's API without necessarily support all the
 files-related functionalities the Nextcloud Android Library provides.
 
 It includes a simple client example to show how to perform authentication.
