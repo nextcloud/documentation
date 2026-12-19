@@ -20,8 +20,11 @@ Apps
 During the Nextcloud server installation, some apps are enabled by default.
 To see which apps are enabled go to your Apps page.
 
-Those apps are supported and developed by Nextcloud GmbH directly and
-have a **Featured** tag.
+Apps with a **Featured** tag are developed by and within the community.
+They offer central functionality and are ready for production use. The
+**Featured** tag does not mean that an app is developed or supported by
+Nextcloud GmbH. Apps that are supported via your Nextcloud subscription
+have a **Supported** tag instead.
 
 .. note::
    Your Nextcloud server needs to be able to communicate with ``https://apps.nextcloud.com``,
