@@ -4,7 +4,7 @@ OAuth 2.0
 
 Administrators can register OAuth 2.0 clients so users can authorize external
 applications to access their Nextcloud accounts. Nextcloud supports confidential
-clients using the authorization code flow. PKCE is not supported. See
+clients using the authorization code flow, optionally with PKCE. See
 `RFC 6749 <https://www.rfc-editor.org/rfc/rfc6749>`_ for the OAuth 2.0
 specification.
 
@@ -30,6 +30,29 @@ installation subdirectory. If pretty URLs are not configured, include
 
 * ``https://cloud.example.org/index.php/apps/oauth2/authorize``
 * ``https://cloud.example.org/index.php/apps/oauth2/api/v1/token``
+
+PKCE
+----
+
+.. versionadded:: 36
+
+Clients can protect the authorization code with PKCE (Proof Key for Code
+Exchange, `RFC 7636 <https://www.rfc-editor.org/rfc/rfc7636>`_). PKCE is
+optional, and Nextcloud supports only the ``S256`` method:
+
+* The authorization request sends ``code_challenge`` together with
+  ``code_challenge_method=S256``. Nextcloud rejects requests that use the
+  ``plain`` method or that send ``code_challenge`` without a method.
+* The token request for that code must send the matching ``code_verifier``.
+  A missing verifier returns ``invalid_request``, and a wrong one returns
+  ``invalid_grant``.
+* If a client requests a code without a challenge but sends a
+  ``code_verifier`` in the token request, Nextcloud rejects the token request
+  with ``invalid_grant``.
+
+Clients that do not send a challenge work as before. PKCE does not replace the
+client secret: the token request still requires the client ID and secret, so
+public clients remain unsupported.
 
 Access tokens
 -------------
