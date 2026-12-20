@@ -747,6 +747,11 @@ External Apps
 
 These entries never contain secrets of ExApps or deploy daemons.
 
+ExApps can also write their own entries. Their event names start with the ID of the ExApp, for example
+``my_app.item.created``, their messages with ``ExApp my_app:``, and they carry the ID of the ExApp in the ``appId``
+parameter. ExApps built with nc_py_api record requests that fail the AppAPI authentication as
+``<appId>.app_api_auth.failed``.
+
 .. list-table::
    :header-rows: 1
    :widths: 25 35 40

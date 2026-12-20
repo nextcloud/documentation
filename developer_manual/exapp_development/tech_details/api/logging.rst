@@ -33,3 +33,52 @@ Response data
 If no error occurs, an empty response with status code 200 is returned.
 If the ExApp is not found or disabled, or the `loglevel` is invalid, an OCS Bad Request is returned.
 
+
+Write to the admin audit log (OCS)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. versionadded:: 36
+
+ExApps can record admin and security relevant actions, such as changes of settings, access or credentials and failed
+authentication, in the `admin audit log <https://docs.nextcloud.com/server/latest/admin_manual/configuration_monitoring/audit_log_actions.html>`_.
+Nothing is written while the **admin_audit** app is disabled.
+
+OCS endpoint: ``POST /apps/app_api/api/v1/audit_log``
+
+Request data
+************
+
+.. code-block:: json
+
+    {
+        "operation": "my_app.item.created",
+        "message": "User {user} created item {item}",
+        "parameters": {
+            "user": "alice",
+            "item": "report.pdf"
+        }
+    }
+
+- ``operation``: stable identifier of the action in the form ``<appId>.entity.action``, starting with the ID of the
+  ExApp, at most 128 characters. It is written to the ``data.operation`` field of the entry.
+- ``message``: at most 4096 characters, also after its placeholders are filled. ``{name}`` is replaced by the value of
+  the parameter ``name``, which may consist of letters, digits, ``_``, ``.`` and ``-``, and ``{appId}`` by the ID of the
+  ExApp. Other braces are written as parentheses.
+- ``parameters``: optional, at most 32 strings of at most 4096 characters, numbers, booleans or ``null``, with names of
+  at most 128 characters. They are written to ``data.params``, together with the ID of the ExApp as ``appId``, which is
+  reserved.
+
+The message of the entry starts with the ID of the ExApp, the example is written as
+``ExApp my_app: User alice created item report.pdf``. The user of the entry is the user the request is made for, ``--``
+without one. Never pass secrets in the message or the parameters.
+
+Response data
+*************
+
+If no error occurs, an empty response with status code 200 is returned.
+If the operation does not start with the ID of the ExApp, or the operation, message or parameters break the rules above,
+an OCS Bad Request with the reason is returned.
+
+nc_py_api provides ``NextcloudApp.audit_log()`` and ``AsyncNextcloudApp.audit_log()`` for this endpoint, and its
+``AppAPIAuthMiddleware`` records requests to the ExApp that fail the AppAPI authentication as
+``<appId>.app_api_auth.failed``.
