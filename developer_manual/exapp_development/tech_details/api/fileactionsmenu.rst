@@ -26,11 +26,12 @@ Complete list of params (including optional):
     {
         "name": "unique_name_of_file_actions_menu",
         "displayName": "Display name (for UI listing)",
-        "actionHandler": "/action_handler_route"
+        "actionHandler": "/action_handler_route",
         "mime": "mime of files where to display action menu",
         "icon": "img/icon.svg",
         "permissions": "permissions",
         "order": "order_in_file_actions_menu",
+        "defaultAction": "default_action_type"
     }
 
 .. note:: Urls ``icon`` and ``actionHandler`` are relative to the ExApp root, starting slash is not required.
@@ -46,8 +47,12 @@ Optional params
     * `mime` - One mime or mimes separated by commas. A file matches when its mime type contains one of them,
       e.g. ``image`` matches ``image/png``. ``file`` matches every file, but not folders
       (use ``httpd/unix-directory`` for folders). Default: **file**
+    * `defaultAction` - ``default`` makes it the action that runs when the user clicks the name of a matching file,
+      ``hidden`` does the same and keeps it out of the menu; if several actions are default for a file, the first one runs.
+      Default: empty (a menu entry only)
 
-.. note:: File actions are not shown in Deleted files, or on pending and deleted shares.
+.. note:: File actions are not shown in Deleted files, or on items that Files lists without any permissions,
+    such as pending and deleted shares and the entries of the Group folders view.
 
 Unregister
 ^^^^^^^^^^
