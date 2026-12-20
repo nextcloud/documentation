@@ -60,13 +60,14 @@ Request data
     }
 
 - ``operation``: stable identifier of the action in the form ``<appId>.entity.action``, starting with the ID of the
-  ExApp, at most 128 characters. It is written to the ``data.operation`` field of the entry.
-- ``message``: at most 4096 characters, also after its placeholders are filled. ``{name}`` is replaced by the value of
-  the parameter ``name``, which may consist of letters, digits, ``_``, ``.`` and ``-``, and ``{appId}`` by the ID of the
-  ExApp. Other braces are written as parentheses.
+  ExApp, with an entity and an action of lowercase letters, digits and ``_``, at most 128 characters. It is written to
+  the ``data.operation`` field of the entry.
+- ``message``: at most 4096 characters, also after its placeholders are filled. A ``{name}`` of letters, digits, ``_``,
+  ``.`` and ``-`` is replaced by the value of the parameter ``name``, or by the ID of the ExApp for ``{appId}``, and is
+  an error without such a parameter. Other braces are written as parentheses.
 - ``parameters``: optional, at most 32 strings of at most 4096 characters, numbers, booleans or ``null``, with names of
-  at most 128 characters. They are written to ``data.params``, together with the ID of the ExApp as ``appId``, which is
-  reserved.
+  at most 128 characters. Values other than strings are written to the message as JSON. They are written to
+  ``data.params``, together with the ID of the ExApp as ``appId``, which is reserved.
 
 The message of the entry starts with the ID of the ExApp, the example is written as
 ``ExApp my_app: User alice created item report.pdf``. The user of the entry is the user the request is made for, ``--``
