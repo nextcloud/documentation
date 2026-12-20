@@ -26,11 +26,12 @@ Complete list of params (including optional):
     {
         "name": "unique_name_of_file_actions_menu",
         "displayName": "Display name (for UI listing)",
-        "actionHandler": "/action_handler_route"
+        "actionHandler": "/action_handler_route",
         "mime": "mime of files where to display action menu",
         "icon": "img/icon.svg",
         "permissions": "permissions",
         "order": "order_in_file_actions_menu",
+        "defaultAction": "default_action_type"
     }
 
 .. note:: Urls ``icon`` and ``actionHandler`` are relative to the ExApp root, starting slash is not required.
@@ -38,10 +39,20 @@ Complete list of params (including optional):
 Optional params
 ***************
 
-    * `permissions` - File permissions required to display action menu, default: **31** (all permissions)
+    * `permissions` - File permissions, as the server's bits (``\OCP\Constants::PERMISSION_*``: 1 read, 2 edit, 4 create, 8 delete, 16 share).
+      The action is shown when the user has **any** of them on the file; ``0`` shows it on every file the user can access.
+      Other bits are ignored. Default: **31**
     * `order` - Order in file actions menu, default: **0**
     * `icon` - Url to icon, default: **null**
-    * `mime` - One mime or mimes separated by commas, default: **file**
+    * `mime` - One mime or mimes separated by commas. A file matches when its mime type contains one of them,
+      e.g. ``image`` matches ``image/png``. ``file`` matches every file, but not folders
+      (use ``httpd/unix-directory`` for folders). Default: **file**
+    * `defaultAction` - ``default`` makes it the action that runs when the user clicks the name of a matching file,
+      ``hidden`` does the same and keeps it out of the menu; if several actions are default for a file, the first one runs.
+      Default: empty (a menu entry only)
+
+.. note:: File actions are not shown in Deleted files, or on items that Files lists without any permissions,
+    such as pending and deleted shares and the entries of the Group folders view.
 
 Unregister
 ^^^^^^^^^^
