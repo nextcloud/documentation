@@ -19,7 +19,16 @@ Enter a name and the redirect URL provided by the external application. Copy the
 client ID and client secret into the application's OAuth 2.0 configuration. Store
 the secret securely: it cannot be retrieved after leaving the settings page.
 
-The application should use the following endpoints:
+.. versionadded:: 36
+   Applications that support OAuth 2.0 Authorization Server Metadata
+   (`RFC 8414 <https://www.rfc-editor.org/rfc/rfc8414>`_) can find the endpoints
+   by themselves. Nextcloud publishes them, together with the supported grant
+   types, client authentication methods and PKCE methods, at
+   ``https://cloud.example.org/.well-known/oauth-authorization-server``. Clients
+   do not look for this document under an installation subdirectory, so
+   discovery does not work when Nextcloud is installed in a subdirectory.
+
+Other applications should use the following endpoints:
 
 * Authorization: ``https://cloud.example.org/apps/oauth2/authorize``
 * Token: ``https://cloud.example.org/apps/oauth2/api/v1/token``
