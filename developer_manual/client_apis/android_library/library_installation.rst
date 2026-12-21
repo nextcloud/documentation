@@ -28,15 +28,9 @@ There are different methods to add an external library to a project, we will des
 Add the library as a Gradle dependency
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Simply open your::
-
-  build.gradle
-
-and add the dependency::
-
-  compile 'com.github.nextcloud:android-library:<version>'
-
-<version> refers to the exact version you would like to include in your application. This could be -SNAPSHOT for always using the latest code revision of the master branch. Alternatively you can also specify a version number which refers to a fixed release, e.g. 1.0.0. (compile 'com.github.nextcloud:android-library:1.0.0').
+For current JitPack repository configuration and dependency examples, see the
+`Android library installation instructions
+<https://github.com/nextcloud/android-library#gradle--maven-dependency>`_.
 
 
 Add the library project to your project as a Git submodule
