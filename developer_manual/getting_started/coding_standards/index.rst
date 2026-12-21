@@ -1,5 +1,5 @@
 .. _coding-style-general-guidelines:
- 
+
 ================
 Coding standards
 ================
