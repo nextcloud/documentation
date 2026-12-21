@@ -40,7 +40,8 @@ State labels
 Triage labels
 ^^^^^^^^^^^^^
 
-* ``needs info``: The reporter needs to provide more information. This often accompanies ``0. to triage``.
+* ``needs info``: The reporter needs to provide more information. When paired with ``0. to triage``,
+  it indicates that the bug report is still unconfirmed or the feature request has not yet been approved.
 * ``needs review``: The Nextcloud team needs to investigate further.
 
 See :doc:`triaging` for the issue triage workflow.
@@ -53,7 +54,7 @@ Type and classification labels
 * ``technical debt``: Work that addresses `technical debt <https://en.wikipedia.org/wiki/Technical_debt>`_.
 * ``overview``: A summary of a broader effort, usually linking to other issues.
 * ``high``, ``medium``, and ``low``: The importance of a bug.
-* ``regression``: Something that used to work but no longer does.
+* ``regression``: Something that worked in a previous release but no longer does.
 * ``feature: *`` (for example, ``feature: dav``): A feature or subsystem.
 * ``design``: A design-related issue or pull request, or one that needs help from the design team.
 * ``good first issue``: A task suitable for new contributors.
