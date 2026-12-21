@@ -8,12 +8,17 @@ Nextcloud developer documentation
 .. _Translation: https://explore.transifex.com/nextcloud/
 .. _Documentation: https://github.com/nextcloud/documentation#nextcloud-documentation
 
+New to Nextcloud development? Start with :doc:`getting_started/index`.
+If you're reporting an issue or submitting a change to a Nextcloud project,
+see :doc:`prologue/index`.
+
 Table of contents
 -----------------
 
 .. toctree::
     :maxdepth: 2
 
+    getting_started/index
     prologue/index
     getting_started/index
     basics/index
