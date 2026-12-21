@@ -25,3 +25,16 @@ System requirements
       You need to make sure that after upgrading to MySQL 9+ you load the MySQL component for MD5 support, to do so run this on your MySQL 9+ server:
 
       ``INSTALL COMPONENT 'file://component_classic_hashing';``
+
+Folder downloads with missing files
+-----------------------------------
+
+Starting with Nextcloud 35.0.5, users can download a folder even if Nextcloud cannot add some of its files to the
+archive. For example, the person who shared a file did not allow downloads, or Nextcloud cannot read the file. The
+archive then lists these files in a ``missing_files.json`` file. To turn this on, set
+``'archive_report_missing_files' => true`` in ``config.php``. It is disabled by default.
+
+Also starting with Nextcloud 35.0.5, the archive stays valid when reading a file fails, even if the parameter is
+disabled. The affected file is incomplete in the archive.
+
+See :ref:`partial-archive-downloads` for details.

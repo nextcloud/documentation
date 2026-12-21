@@ -202,3 +202,69 @@ File Drop Share links will only work when ``Allow public uploads`` is checked in
 
 .. note:: File Drop Shares currently have a limitation in that any files uploaded through an unauthenticated session will not be chunked.
     Therefore the maximum file size that can be uploaded through File Drop Shares depends entirely on settings set within your environment.
+
+.. _partial-archive-downloads:
+
+Folder downloads with missing files
+-----------------------------------
+
+When users download a folder or several items at once, Nextcloud puts them into one archive file. Sometimes Nextcloud
+cannot add every file to this archive:
+
+* The file was shared with the user, and the person who shared it turned off **Allow download and sync**.
+* Nextcloud cannot read the file. For example, the file is missing or damaged, or the storage is not available at the
+  moment.
+
+The ``archive_report_missing_files`` parameter in ``config.php`` decides what happens in these cases.
+
+.. note::
+   The parameter is available in Nextcloud 33.0.13, 34.0.8, 35.0.5, and 36 and later. It is enabled by default in
+   Nextcloud 36 and later, and disabled by default in earlier versions.
+
+When the parameter is enabled
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Users get an archive with all the files that Nextcloud can add. The archive also contains a file named
+``missing_files.json``. This file lists each missing or incomplete file and the reason, so users know that the
+archive is not complete. Nextcloud also writes read errors to the server log.
+
+If the user is not allowed to download the folder itself, Nextcloud refuses the whole download.
+
+When the parameter is disabled
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* If the download contains a file or folder that the user is not allowed to download, Nextcloud refuses the whole
+  download.
+* If Nextcloud cannot read a file, the file is left out or incomplete. Nextcloud writes the error only to the server
+  log, so users do not know that the archive is not complete.
+* Some errors stop the download. Users then get an archive that is cut off and that may not open.
+
+To enable the parameter, set it to ``true``. To disable it, set it to ``false``:
+
+.. code-block:: php
+
+   $CONFIG = [
+       // ...
+       'archive_report_missing_files' => true,
+   ];
+
+See :doc:`../configuration_server/config_sample_php_parameters` for all available options.
+
+About the missing files list
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Nextcloud adds ``missing_files.json`` at the top level of the archive, and only when files are missing or
+incomplete. The file maps the path of each file inside the archive to the reason:
+
+.. code-block:: json
+
+   {
+       "Projects/budget.xlsx": "Download is disabled for this resource"
+   }
+
+Some details:
+
+* A file that stops in the middle of reading stays in the archive, but it is incomplete. In TAR archives, Nextcloud
+  fills the missing part with empty bytes.
+* If a user selects an item that already has the name ``missing_files.json``, Nextcloud names the list
+  ``missing_files (1).json`` instead.

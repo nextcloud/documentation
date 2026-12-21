@@ -24,3 +24,15 @@ External storage
   default. Existing Local storages keep working, and ``occ files_external:create`` can still
   create new ones. To allow it in the web interface again, set
   ``'files_external_allow_create_new_local' => true`` in ``config.php``.
+
+Folder downloads with missing files
+-----------------------------------
+
+The ``archive_report_missing_files`` parameter is now enabled by default. Users can download a folder even if Nextcloud
+cannot add some of its files to the archive. For example, the person who shared a file did not allow downloads, or
+Nextcloud cannot read the file. The archive then lists these files in a ``missing_files.json`` file.
+
+Before, Nextcloud refused the whole download if it contained a file that the user was not allowed to download. To keep
+this behaviour, set ``'archive_report_missing_files' => false`` in ``config.php``.
+
+See :ref:`partial-archive-downloads` for details.
