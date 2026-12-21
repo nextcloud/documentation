@@ -4,10 +4,18 @@ Development process
 
 This page gives an overview of how Nextcloud code is developed.
 
+Planning a change
+-----------------
+
+Start with an existing issue, or open one to describe your proposed change and ask for feedback. You can also discuss
+your plans on the `Nextcloud forums <https://help.nextcloud.com>`_ to find others who want to work with you.
+
 Source Code Version Control
 ---------------------------
 
 Nextcloud uses `git <https://git-scm.com/>`_ to manage revisions of the code. Software components have their own repositories.
+Create a `GitHub account <https://github.com>`_ and clone the repository you want to work on from
+the `Nextcloud organization <https://github.com/nextcloud>`_.
 
 Branch Names
 ^^^^^^^^^^^^
@@ -18,12 +26,15 @@ Target Branches for Contributions
 ---------------------------------
 
 Any changes made to the source code go into the default branch of a repository through a `pull request <https://docs.github.com/en/pull-requests>`_.
+Develop changes on a separate branch. Keep pull requests small and focused. If a larger feature depends on a small API
+addition, submit the addition separately first. Test fixes thoroughly and merge new features only once they are complete.
+When pulling changes, use ``git pull --rebase`` to avoid unnecessary merge commits.
 
 .. code-block:: bash
 
   # Switch to the default branch and update it
   git checkout main
-  git pull origin main
+  git pull --rebase origin main
 
   # Create the new feature branch
   git checkout -b feature/foo-bar
@@ -34,6 +45,11 @@ Any changes made to the source code go into the default branch of a repository t
 
   # Push the new commit to the remote repository and open a pull request
   git push origin feature/foo-bar
+
+See :doc:`../prologue/bugtracker/codereviews` for how to mark your pull request as ready for review.
+Decisions are made by consensus: an initial comment does not settle the outcome. We strive for making
+the best technical decisions and as nobody can know everything, we collaborate. Work with the relevant
+maintainers and consult experienced contributors if you disagree.
 
 Bugfixes
 ^^^^^^^^
