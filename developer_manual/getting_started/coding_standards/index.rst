@@ -1,21 +1,8 @@
-=================================
-Coding style & general guidelines
-=================================
-
-User interface
---------------
-
-* Software should get out of the way. Do things automatically instead of offering configuration options.
-* Software should be easy to use. Show only the most important elements. Secondary elements only on hover or via Advanced function.
-* User data is sacred. Provide undo instead of asking for confirmation - `which might be dismissed <http://www.alistapart.com/articles/neveruseawarning/>`_
-* The state of the application should be clear. If something loads, provide feedback.
-* Do not adapt broken concepts (for example design of desktop apps) just for the sake of consistency. We aim to provide a better interface, so let's find out how to do that!
-* Regularly reset your installation to see how the first-run experience is like. And improve it.
-* Ideally do `usability testing <http://jancborchardt.net/usability-in-free-software>`_ to know how people use the software.
-* For further UX principles, read `Alex Faaborg from Mozilla <http://uxmag.com/articles/quantifying-usability>`_.
-
+.. _coding-style-general-guidelines:
+ 
+================
 Coding standards
-----------------
+================
 
 * Maximum line-length of 80 characters
 * Use tabs to indent
@@ -86,3 +73,7 @@ See :doc:`../development_process` for planning and submitting a change.
 .. _labels:
 
 See :ref:`issue and pull request labels <issue-and-pr-labels>` for tracking the status of a change.
+
+.. _user-interface:
+
+See :doc:`../../design/introduction` for user interface principles.
