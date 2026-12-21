@@ -49,7 +49,7 @@ When pulling changes, use ``git pull --rebase`` to avoid unnecessary merge commi
 See :doc:`../prologue/bugtracker/codereviews` for how to mark your pull request as ready for review.
 We strive for making the best technical decisions and as nobody can know everything, we collaborate.
 Decisions are made by consensus: an initial comment does not settle the outcome. Maintainers have a
-strong say in decisions about their components. Work with the relevant maintainers and consult 
+strong say in decisions about their components. Work with the relevant maintainers and consult
 experienced contributors if you disagree.
 
 Bugfixes
