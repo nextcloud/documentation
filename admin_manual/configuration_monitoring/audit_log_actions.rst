@@ -67,7 +67,11 @@ Authentication
      - An app password was deleted.
    * - Change app password access
      - ``auth.app_password.scope_changed``
-     - The filesystem access of an app password was allowed or denied.
+     - The access of an app password was changed, with **Edit access** or the **Allow filesystem access** checkbox of an
+       older app password.
+   * - Regenerate app password
+     - ``auth.app_password.regenerated``
+     - An app password was replaced by a new one. The entry has the old and the new ID and the new expiry date.
    * - Request remote wipe
      - ``auth.remote_wipe.requested``
      - A remote wipe was requested for one app password or for all devices of a user.

@@ -36,3 +36,11 @@ Before, Nextcloud refused the whole download if it contained a file that the use
 this behaviour, set ``'archive_report_missing_files' => false`` in ``config.php``.
 
 See :ref:`partial-archive-downloads` for details.
+
+App passwords
+-------------
+
+- Users can limit what an app password reaches and pick when it expires. App passwords that exist before the upgrade
+  keep their access and don't expire. See :ref:`authentication-app-password-access`.
+- Administrators can cap the lifetime of new app passwords and other permanent tokens with
+  ``token_auth_max_lifetime``. See :ref:`authentication-app-password-expiry`.
