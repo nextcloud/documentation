@@ -335,3 +335,41 @@ The Mail app can migrate the following data:
 
 See the `User Migration App <https://apps.nextcloud.com/apps/user_migration>`_ on the Nextcloud App Store for more
 information.
+
+.. _mail_audit_log:
+
+Audit log
+---------
+
+.. versionadded:: 6.1
+
+When the **admin_audit** app is enabled, the Mail app writes entries to the audit log. To enable it, see
+:ref:`Admin audit log configuration<config-admin-audit>`.
+
+Always recorded:
+
+- Mail accounts created, changed in the *Mail server* section of the account settings, and deleted, also with
+  ``occ``. Accounts created by provisioning and by the user migration import are recorded too.
+- Native account delegations granted and revoked
+- Sieve server settings, filters (with the addresses they redirect mail to) and scripts saved in the Sieve script
+  editor (without redirect addresses)
+- S/MIME certificates uploaded and deleted
+- Text blocks shared and unshared
+- Folders deleted or emptied
+- Administration settings: provisioning configurations and applying them, Google and Microsoft OAuth, OpenID Connect
+  providers, anti-spam addresses, LLM processing, and whether users may add their own accounts
+
+Recorded only when a delegate acts on behalf of the account owner: changes to other account settings, signatures,
+aliases and folders, and actions on messages, threads, drafts and the outbox, including sending.
+
+Not recorded: out-of-office changes and delegations removed together with a deleted user. Provisioned accounts
+removed in bulk get no entry of their own; deleting a provisioning configuration writes one entry for its accounts.
+
+In entries of delegate actions, ``user`` is the delegate and ``message`` names the account owner. Entries refer to
+accounts, folders and messages by their ID and contain no passwords, OAuth client secrets, private keys or message
+content.
+
+From Nextcloud 36, entries also have ``data.operation`` and ``data.params``, see
+:doc:`../configuration_monitoring/audit_log`. ``data.operation`` has the form ``mail.<entity>.<action>``, for
+example ``mail.account.created``, or ``mail.mailbox.deleted`` for a deleted folder. For actions recorded only for
+delegates, it starts with ``mail.delegated_``.
