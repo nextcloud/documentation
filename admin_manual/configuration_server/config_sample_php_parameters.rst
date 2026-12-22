@@ -2824,6 +2824,9 @@ preview_max_x
 The maximum width, in pixels, of a preview. A value of ``null`` means there
 is no limit.
 
+Previews of files that are not images (e.g. PDFs, office documents and videos) are
+additionally limited to 1024 pixels.
+
 Defaults to ``4096``
 
 preview_max_y
@@ -2836,6 +2839,9 @@ preview_max_y
 
 The maximum height, in pixels, of a preview. A value of ``null`` means there
 is no limit.
+
+Previews of files that are not images (e.g. PDFs, office documents and videos) are
+additionally limited to 1024 pixels.
 
 Defaults to ``4096``
 
