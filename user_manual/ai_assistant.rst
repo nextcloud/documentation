@@ -97,9 +97,9 @@ Click **New conversation** to start a separate conversation thread.
 
    *Figure 6: Chat with AI interface.*
 
-Each conversation has its own context. Toggle **Remember this** on a conversation to add it to
-the AI's long-term memory so that its context is available in any future conversation. Toggle it
-off again to remove the conversation from memory.
+Each conversation has its own context. To add a conversation to the AI's long-term memory, open the
+conversation's **…** menu and choose **Remember in other conversations**. Its context is then available in
+any future conversation. Choose the menu entry again to remove the conversation from memory.
 
 In the **AI assistant** section of your Personal settings, you can review all your remembered
 conversations.
