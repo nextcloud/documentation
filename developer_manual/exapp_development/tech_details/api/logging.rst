@@ -62,12 +62,12 @@ Request data
 - ``operation``: stable identifier of the action in the form ``<appId>.entity.action``, starting with the ID of the
   ExApp, with an entity and an action of lowercase letters, digits and ``_`` that start with a letter, at most 128
   characters. It is written to the ``data.operation`` field of the entry.
-- ``message``: at most 4096 characters, also after its placeholders are filled. A ``{name}`` of ASCII letters, digits,
-  ``_``, ``.`` and ``-`` is replaced by the value of the parameter ``name``, or by the ID of the ExApp for ``{appId}``,
-  and is an error without such a parameter. Other braces are written as parentheses.
+- ``message``: not empty, at most 4096 characters, also after its placeholders are filled. A ``{name}`` of ASCII
+  letters, digits, ``_``, ``.`` and ``-`` is replaced by the value of the parameter ``name``, or by the ID of the ExApp
+  for ``{appId}``, and is an error without such a parameter. Other braces are written as parentheses.
 - ``parameters``: optional, at most 32 strings of at most 4096 characters, numbers, booleans or ``null``, with names of
   at most 128 characters. Values other than strings are written to the message as JSON. They are written to
-  ``data.params``, together with the ID of the ExApp as ``appId``, which is reserved.
+  ``data.params``, decimal numbers as strings, together with the ID of the ExApp as ``appId``, which is reserved.
 
 The message of the entry starts with the ID of the ExApp, the example is written as
 ``ExApp my_app: User alice created item report.pdf``. The user of the entry is the user the request is made for, ``--``
@@ -78,7 +78,8 @@ Response data
 
 If no error occurs, an empty response with status code 200 is returned.
 If the operation does not start with the ID of the ExApp, or the operation, message or parameters break the rules above,
-an OCS Bad Request with the reason is returned.
+an OCS Bad Request with the reason is returned. If a field is missing or has the wrong type, the Bad Request has no
+reason. If the ExApp is disabled, the response has status code 401.
 
 nc_py_api provides ``NextcloudApp.audit_log()`` and ``AsyncNextcloudApp.audit_log()`` for this endpoint, and its
 ``AppAPIAuthMiddleware`` records requests to the ExApp that fail the AppAPI authentication as
