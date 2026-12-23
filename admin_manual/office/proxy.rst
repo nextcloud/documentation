@@ -12,6 +12,7 @@ The following rules should be in place to forward requests to the coolwsd daemon
 - /cool/adminws
 - /cool
 - Web socket connections through /cool/(.*)/ws
+- Web socket connections through /cool/ws (used since Collabora Online 26.04)
 
 .. seealso::
   Full configuration examples can be found in the Collabora Online documentation:
