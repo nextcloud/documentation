@@ -224,3 +224,103 @@ and registering the provider using ``OCP\Files\Config\IMountProviderCollection::
 
 Once registered, your provider will be called every time the filesystem is being setup for a user and your mount provider
 can return a list of mounts to add for that user.
+
+.. _zip_download_restrictions:
+
+Restricting folder downloads
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+When a user downloads a folder or several files at once, Nextcloud puts them into one archive. Before it creates the
+archive, Nextcloud dispatches ``OCP\Files\Events\BeforeZipCreatedEvent``. Listen to this event if your app must stop
+some files from being downloaded, for example files with a certain label.
+
+You have two options:
+
+* Deny the whole download.
+* Leave out single files and folders, and tell the user why. This is possible in Nextcloud 33.0.13, 34.0.8, 35.0.5,
+  and 36 and later.
+
+The event gives you this information:
+
+* ``getFolder()`` returns the folder that the download starts from.
+* ``getFiles()`` returns the names of the selected items in this folder. The list is empty when the user downloads the
+  whole folder.
+* ``allowsPartialArchive()`` returns ``true`` when you may leave out single files. This is the case when the
+  administrator enabled ``archive_report_missing_files`` in ``config.php``. It is enabled by default in Nextcloud 36
+  and later, and disabled by default in earlier versions.
+
+Denying the whole download
+--------------------------
+
+Call ``setSuccessful(false)`` and ``setErrorMessage()``. Nextcloud then answers with ``403 Forbidden`` and your
+message.
+
+Always set a message. Without a message, Nextcloud does not create the archive and falls back to the default WebDAV
+response. A message alone also denies the download, even if you do not call ``setSuccessful(false)``.
+
+Leaving out single files and folders
+------------------------------------
+
+.. note::
+   Available in Nextcloud 33.0.13, 34.0.8, 35.0.5, and 36 and later.
+
+Only do this when ``allowsPartialArchive()`` returns ``true``. Call ``addNodeFilter()`` with a callback. The callback
+receives an ``OCP\Files\Node`` and returns ``null`` to keep the node, or a reason to leave it out.
+
+How Nextcloud uses your filter:
+
+* Nextcloud calls the filter for each selected item and for everything inside it. It does not call the filter for the
+  folder that the download starts from. Check this folder in your listener and deny the whole download if needed.
+* When the filter leaves out a folder, Nextcloud also leaves out everything inside it. It does not call the filter for
+  this content.
+* When there are several filters, the first reason wins. ``getExclusionReason()`` returns this reason, or ``null``.
+* Nextcloud writes the reasons to a ``missing_files.json`` file in the archive, so users can read them. Translate the
+  reason, and do not reveal information that the user is not allowed to see.
+
+When ``allowsPartialArchive()`` returns ``false``, do not add filters. Nextcloud would leave out the files without
+telling the user. Instead, deny the whole download if one of the selected items or anything inside them is restricted.
+
+This listener denies the download of a restricted folder and leaves out restricted files:
+
+.. code-block:: php
+
+    use OCP\EventDispatcher\Event;
+    use OCP\EventDispatcher\IEventListener;
+    use OCP\Files\Events\BeforeZipCreatedEvent;
+    use OCP\Files\Node;
+    use OCP\IL10N;
+
+    class DownloadRestrictionExample implements IEventListener {
+
+        public function __construct(
+            private IL10N $l10n,
+        ) {
+        }
+
+        public function handle(Event $event): void {
+            if (!$event instanceof BeforeZipCreatedEvent || $event->getFolder() === null) {
+                return;
+            }
+
+            if ($this->isRestricted($event->getFolder())) {
+                $event->setSuccessful(false);
+                $event->setErrorMessage($this->l10n->t('Downloading this folder is not allowed.'));
+            } elseif ($event->allowsPartialArchive()) {
+                $event->addNodeFilter(fn (Node $node): ?string => $this->isRestricted($node)
+                    ? $this->l10n->t('Downloading this file is not allowed.')
+                    : null);
+            } else {
+                // check the selected items and their content, and deny the whole download if needed
+            }
+        }
+
+        private function isRestricted(Node $node): bool {
+            // app-specific check
+        }
+    }
+
+Register the listener in the ``register()`` method of your app:
+
+.. code-block:: php
+
+    $context->registerEventListener(BeforeZipCreatedEvent::class, DownloadRestrictionExample::class);

@@ -147,6 +147,27 @@ produces a ZIP archive.
 .. note:: If the **Download** button is not visible, your administrator has
    disabled this feature.
 
+Downloads with missing files
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Sometimes a downloaded archive does not contain all the files you selected, or some files in it are incomplete. This
+happens in two cases:
+
+* The person who shared a file with you did not allow downloads.
+* Nextcloud cannot read the file, for example because of a problem with the storage.
+
+The archive then contains an extra file named ``missing_files.json``. You can open it with any text editor. It lists
+each missing or incomplete file and the reason. If you selected a file that already has this name, the list is named
+``missing_files (1).json``.
+
+If you are not allowed to download the folder itself, Nextcloud refuses the whole download.
+
+.. note:: The list of missing files is available in Nextcloud 33.0.13, 34.0.8, 35.0.5, and 36 and later. It is turned
+   on by default in Nextcloud 36 and later. In earlier versions, your administrator has to turn it on.
+
+   Without the list, a download fails completely if it contains a file that you are not allowed to download. The
+   archive also does not tell you about files that Nextcloud could not read.
+
 Sharing status icons
 --------------------
 

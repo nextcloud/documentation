@@ -449,7 +449,7 @@ Downloading folders
 -------------------
 
 .. note:: The :code:`GET` method is not defined by the WebDAV standard, this is a Nextcloud specific WebDAV extension.
-.. note:: For shared folders this only works if the download permission was not denied by the sharer.
+.. note:: For shared folders the sharer can deny the download permission. See :ref:`webdav-download-missing-files`.
 
 A folder can be downloaded as an archive by sending a :code:`GET` request to the WebDAV URL of the folder.
 The :code:`Accept` header must be set and contain the MIME type for ZIP archives (:code:`application/zip`) or tarballs (:code:`application/x-tar`).
@@ -478,6 +478,32 @@ The optional files list can be provided as a JSON encoded array through the :cod
     GET remote.php/dav/files/user/path/to/folder?accept=zip&files=["image.png","document.txt"]
 
 When using query parameters, ensure values are URL-encoded. In particular, :code:`files` must be a URL-encoded JSON array.
+
+.. _webdav-download-missing-files:
+
+Missing files
+^^^^^^^^^^^^^
+
+.. note::
+   Available in Nextcloud 33.0.13, 34.0.8, 35.0.5, and 36 and later.
+
+The server cannot always add every file to the archive. For example, the sharer did not allow downloads, or the server
+cannot read the file. What happens then depends on the :code:`archive_report_missing_files` parameter in
+:code:`config.php`. It is enabled by default in Nextcloud 36 and later, and disabled by default in earlier versions.
+
+When the parameter is enabled:
+
+* The server leaves out the files it cannot add and creates the archive with the rest.
+* The archive contains a :code:`missing_files.json` file at the top level. It is a JSON object that maps the path of
+  each missing or incomplete file in the archive to the reason.
+* If a selected file already has the name :code:`missing_files.json`, the list is named :code:`missing_files (1).json`.
+* If the user is not allowed to download the requested folder itself, the server answers with :code:`403 Forbidden`.
+
+When the parameter is disabled, the server answers with :code:`403 Forbidden` if the sharer did not allow downloads for
+the folder or for any file in the download. The archive does not list files that the server could not read.
+
+A file that stops in the middle of reading stays in the archive, but it is incomplete. In TAR archives, the server
+fills the missing part with empty bytes, and cuts files that are larger than their recorded size.
 
 Uploading files
 ---------------

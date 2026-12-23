@@ -45,3 +45,16 @@ TaskProcessing worker command
 Previously we instructed admins to run `occ background-job:worker <JobClass>` to speed up AI task processing. This recommendation has changed to running `occ taskprocessing:worker`, which handles parallel execution better. Make sure to update your setup.
 
 See :doc:`../ai/overview` for more information about this.
+
+Folder downloads with missing files
+-----------------------------------
+
+Starting with Nextcloud 33.0.13, users can download a folder even if Nextcloud cannot add some of its files to the
+archive. For example, the person who shared a file did not allow downloads, or Nextcloud cannot read the file. The
+archive then lists these files in a ``missing_files.json`` file. To turn this on, set
+``'archive_report_missing_files' => true`` in ``config.php``. It is disabled by default.
+
+Also starting with Nextcloud 33.0.13, the archive stays valid when reading a file fails, even if the parameter is
+disabled. The affected file is incomplete in the archive.
+
+See :ref:`partial-archive-downloads` for details.

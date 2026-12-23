@@ -79,3 +79,20 @@ resource is created. Apps can listen to ``\NCU\Governance\Events\LabelAssignedEv
 to tell which label types their resources accept.
 
 See :ref:`resource_labels` for details.
+
+Partial archive downloads
+-------------------------
+
+When users download a folder, apps no longer have to deny the whole download because of a few restricted files.
+They can leave out single files and folders instead. The archive then lists them with the reason in a
+``missing_files.json`` file. ``\OCP\Files\Events\BeforeZipCreatedEvent`` has new methods for this:
+
+- ``allowsPartialArchive()`` tells you if you may leave out single files. It returns ``true`` when the administrator
+  enabled ``archive_report_missing_files`` in ``config.php``, which is the default.
+- ``addNodeFilter()`` adds a callback that returns the reason for leaving out a file or folder, or ``null`` to keep it.
+- ``getExclusionReason()`` returns the reason why a file or folder is left out, or ``null``.
+
+Listeners that call ``setSuccessful(false)`` keep working, but they deny the whole download. When
+``allowsPartialArchive()`` returns ``true``, use ``addNodeFilter()`` to leave out only the restricted files.
+
+See :ref:`zip_download_restrictions` for details.
