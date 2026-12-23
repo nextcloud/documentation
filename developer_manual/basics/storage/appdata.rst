@@ -40,9 +40,8 @@ The simple filesystem
 The `IAppData` uses the simple filesystem. This is a very simplified filesystem that will allow for easy
 mapping to for example memcaches. The filesystem has three elements: `root`, `folder`, `file`.
 
-The `root` can only contain folders. And each folder can only contain files. This is limited to keep
-things simple and to allow easy mapping to other backends. For example a sysadmin might chose to map the
-avatars to fast storage since they are used often.
+The `root` can only contain folders. Folders can contain files and other folders, so apps can build a
+nested hierarchy below the root.
 
 Root
 ^^^^
@@ -63,6 +62,8 @@ A folder has a bit more options.
 * `fileExists`: check if a file exists
 * `getFile`: get a file
 * `newFile`: create a new file
+* `getFolder`: get a subfolder
+* `newFolder`: create a subfolder
 * `delete`: delete a folder and its content
 * `getName`: get the name of the folder
 
