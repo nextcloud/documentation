@@ -30,14 +30,19 @@ the dependency injection container can be used to create the class and resolve
 its dependencies. This also allows the test to use the same dependency
 configuration as the application.
 
-To access the dependency injection container in a test, create an instance of
-your application's ``Application`` class and call ``getContainer()``::
+To retrieve a service from the dependency injection container in a test, use
+``\OCP\Server::get()`` instead of instantiating ``Application``
+(``new Application()`` logs a warning in debug mode)::
 
-    $app = new \OCA\MyApp\AppInfo\Application();
-    $container = $app->getContainer();
+    $service = \OCP\Server::get(\OCA\MyApp\Service\MyService::class);
 
-Services that need to be mocked can then be replaced directly in the
-container before retrieving the class under test.
+In tests extending ``\Test\TestCase``, replace a service with a mock or stub
+using ``overwriteService()``, and restore the original service with
+``restoreService()``::
+
+    $this->overwriteService(\OCA\MyApp\Service\MyService::class, $mockService);
+    // ... run test ...
+    $this->restoreService(\OCA\MyApp\Service\MyService::class);
 
 A test for the **AuthorStorage** class in :doc:`storage/filesystem`:
 
