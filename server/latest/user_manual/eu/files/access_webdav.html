@@ -1,0 +1,1152 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="eu" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nextcloud fitxategietara WebDAV bidez sartzea &mdash; Nextcloud 36 User Manual</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=850d043c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="canonical" href="https://docs.nextcloud.com/server/stable/user_manual/files/access_webdav.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3d24c773"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/translations.js?v=c89e6b0a"></script>
+      <script src="../../_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="../../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <script src="../../_static/js/versions.js"></script>
+    <link rel="index" title="Indizea" href="../genindex.html" />
+    <link rel="search" title="Bilatu" href="../search.html" />
+    <link rel="next" title="Mahaigaineko eta mugikorreko sinkronizazioa" href="desktop_mobile_sync.html" />
+    <link rel="prev" title="Zure fitxategietara Nextcloud-en web-interfazearen bidez sartzea" href="access_webgui.html" />
+   
+  <meta name="robots" content="noindex, follow" />
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../contents.html">
+            
+              <img src="../../_static/logo-white.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <label for="rtd-search-input" class="sr-only">Search docs</label>
+    <div class="wy-form-search">
+      <span class="fa fa-search wy-form-search-icon" aria-hidden="true"></span>
+      <input id="rtd-search-input"
+             type="text"
+             name="q"
+             placeholder="Search docs"
+             aria-label="Search docs" />
+    </div>
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Nextcloud 36 erabiltzaile gida sarrera</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../webinterface.html">The Nextcloud web interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../activity.html">Using the Activity app</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ai_assistant.html">AI assistant</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Fitxategiak eta sinkronizazioa</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="accessing.html">Accessing your files</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="access_webgui.html">Zure fitxategietara Nextcloud-en web-interfazearen bidez sartzea</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Nextcloud fitxategietara WebDAV bidez sartzea</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#official-nextcloud-desktop-and-mobile-clients">Nextcloud-en mahaigaineko eta mugikorreko bezero ofizialak</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#third-party-webdav-clients">Hirugarrenen WebDAV bezeroak</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#accessing-files-using-linux">Fitxategietara Linux erabiliz sartzea</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#creating-webdav-mounts-on-the-linux-command-line">WebDAV muntaketak Linuxeko komando-lerroan sortzea</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#known-issues">Arazo ezagunak</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#accessing-files-using-macos">Fitxategietara macOS erabiliz sartzea</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#accessing-files-using-microsoft-windows">Fitxategietara Microsoft Windows erabiliz sartzea</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#accessing-files-using-cyberduck">Fitxategietara Cyberduck erabiliz sartzea</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#accessing-public-shares-over-webdav">Partekatze publikoetara WebDAV bidez sartzea</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#known-problems">Arazo ezagunak</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#accessing-files-using-curl">Fitxategietara cURL erabiliz sartzea</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#accessing-files-using-winscp">Fitxategietara WinSCP erabiliz sartzea</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="desktop_mobile_sync.html">Mahaigaineko eta mugikorreko sinkronizazioa</a></li>
+<li class="toctree-l3"><a class="reference internal" href="large_file_upload.html">Fitxategi handien igoerak</a></li>
+<li class="toctree-l3"><a class="reference internal" href="external_storage.html">Using external storage</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="managing.html">Managing your files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="collaboration.html">Sharing &amp; collaboration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="security.html">Security &amp; encryption</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../groupware/index.html">Groupware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../talk/index.html">Talk</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../collectives/index.html">Kolektiboak</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../desktop/index.html">Desktop Client</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../office_desktop_editors.html">Nextcloud Office Desktop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../userpreferences.html">Setting your preferences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../universal_access.html">Universal access</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user_2fa.html">Bi faktoreko autentifikazioa erabiltzea</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../session_management.html">Kudeatu konektatutako nabigatzaileak eta gailuak</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../contents.html">Nextcloud 36 User Manual</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../contents.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Fitxategiak eta sinkronizazioa</a></li>
+          <li class="breadcrumb-item"><a href="accessing.html">Accessing your files</a></li>
+      <li class="breadcrumb-item active">Nextcloud fitxategietara WebDAV bidez sartzea</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/nextcloud/documentation/edit/master/user_manual/files/access_webdav.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="accessing-nextcloud-files-using-webdav">
+<h1>Nextcloud fitxategietara WebDAV bidez sartzea<a class="headerlink" href="#accessing-nextcloud-files-using-webdav" title="Link to this heading"></a></h1>
+<p>Nextcloud-ek WebDAV protokoloa osorik onartzen du, eta Nextcloud Fitxategiak aplikaziora konekta zaitezke eta harekin sinkroniza dezakezu WebDAV bidez. Kapitulu honetan, Linux, macOS, Windows eta gailu mugikorrak zure Nextcloud zerbitzarira nola konektatu azaltzen da.</p>
+<p>WebDAV Distributed Authoring and Versioning esan nahi du. HTTPren hedapen bat da, urruneko web-zerbitzarietan ostatatutako fitxategiak sortzea, irakurtzea eta editatzea errazten duena. WebDAV bezero batekin, zure Nextcloud fitxategietara (partekatzeak barne) sar zaitezke Linux, macOS eta Windows-en, urruneko beste edozein sare-partekatzetara bezala, eta sinkronizatuta egon.</p>
+<p>WebDAV konfiguratu aurretik, berrikusi bezero-gailuak Nextcloud-era konektatzeko gomendatutako modua.</p>
+<section id="official-nextcloud-desktop-and-mobile-clients">
+<h2>Nextcloud-en mahaigaineko eta mugikorreko bezero ofizialak<a class="headerlink" href="#official-nextcloud-desktop-and-mobile-clients" title="Link to this heading"></a></h2>
+<p>Ordenagailu bat Nextcloud zerbitzari batekin sinkronizatzeko gomendatutako modua <a class="reference external" href="https://nextcloud.com/install/#install-clients">Nextcloud-en sinkronizazio-bezero ofizialak</a> erabiltzea da. Bezeroa konfigura dezakezu fitxategiak edozein direktorio lokaletan gordetzeko, eta Nextcloud zerbitzariko zein direktoriorekin sinkronizatu aukera dezakezu. Bezeroak uneko konexio-egoera erakusten du eta jarduera guztia erregistratzen du; beraz, beti jakingo duzu zein urruneko fitxategi deskargatu diren zure ordenagailura, eta egiaztatu dezakezu zure ordenagailu lokalean sortutako eta eguneratutako fitxategiak zerbitzariarekin behar bezala sinkronizatzen direla.</p>
+<p>Android eta Apple iOS gailuak sinkronizatzeko gomendatutako modua <a class="reference external" href="https://nextcloud.com/install/">Nextcloud-en aplikazio mugikor ofizialak</a> erabiltzea da.</p>
+<p>Nextcloud-en aplikazio ofizialak Nextcloud zerbitzari batera konektatzeko, erabili web-nabigatzailetik Nextcloud-era sartzeko erabiltzen duzun URL bera, adib.:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">cloud</span><span class="o">.</span><span class="n">example</span><span class="o">.</span><span class="n">com</span>
+</pre></div>
+</div>
+<p>Nextcloud «nextcloud» izeneko azpidirektorio batean instalatuta badago:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">example</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">nextcloud</span>
+</pre></div>
+</div>
+</section>
+<section id="third-party-webdav-clients">
+<h2>Hirugarrenen WebDAV bezeroak<a class="headerlink" href="#third-party-webdav-clients" title="Link to this heading"></a></h2>
+<p>Nahiago baduzu, zure ordenagailua Nextcloud zerbitzarira konekta dezakezu WebDAV protokoloa onartzen duen hirugarrenen edozein bezero erabiliz ere (zure sistema eragilean integratuta egon daitekeena barne).</p>
+<p>WebDAV onartzen duten hirugarrenen aplikazioak ere erabil ditzakezu zure gailu mugikorra Nextcloud-era konektatzeko.</p>
+<p>Hirugarrenen bezeroak erabiltzean, kontuan izan baliteke Nextcloud-ekin erabiltzeko optimizatuta ez egotea edo zure erabilerarako garrantzitsutzat jotzen dituzun gaitasunak ez inplementatzea.</p>
+<p>Nextcloud komunitateko kideek erabiltzen dituztela jakinarazi dituzten bezero mugikorren artean daude:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://foldersync.io/">FolderSync (Android)</a></p></li>
+<li><p><a class="reference external" href="https://apps.apple.com/us/app/webdav-navigator/id382551345">WebDAV Navigator (iPhone)</a></p></li>
+</ul>
+<p>Hirugarrenen aplikazioak Nextcloud-era konektatzeko konfiguratzean erabili beharreko URLa bezero ofizialena baino zertxobait luzeagoa da:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">cloud</span><span class="o">.</span><span class="n">example</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">remote</span><span class="o">.</span><span class="n">php</span><span class="o">/</span><span class="n">dav</span><span class="o">/</span><span class="n">files</span><span class="o">/</span><span class="n">USERNAME</span><span class="o">/</span>
+</pre></div>
+</div>
+<p>Nextcloud «nextcloud» izeneko azpidirektorio batean instalatuta badago:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">example</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">nextcloud</span><span class="o">/</span><span class="n">remote</span><span class="o">.</span><span class="n">php</span><span class="o">/</span><span class="n">dav</span><span class="o">/</span><span class="n">files</span><span class="o">/</span><span class="n">USERNAME</span><span class="o">/</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Oharra</p>
+<p>Hirugarrenen WebDAV bezero bat erabiltzean (zure sistema eragilean integratutako bezeroa barne), saioa hasteko aplikazio-pasahitza bat erabili beharko zenuke, zure ohiko pasahitzaren ordez. Segurtasuna hobetzeaz gain, horrek <a class="reference external" href="https://github.com/nextcloud/server/issues/32729#issuecomment-1556667151">errendimendua nabarmen handitzen du</a>. Aplikazio-pasahitz bat konfiguratzeko, hasi saioa Nextcloud-en web-interfazean, egin klik zure abatarrean eta aukeratu <em>Ezarpen pertsonalak</em>. Ondoren, aukeratu <em>Segurtasuna</em> ezkerreko alboko barran eta korritu behealdera arte. Han aplikazio-pasahitza bat sor dezakezu (etorkizunean ezezta daiteke zure erabiltzaile-pasahitz nagusia aldatu gabe).</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Oharra</p>
+<p>Hurrengo adibideetan, ordeztu <strong>example.com/nextcloud</strong> zure Nextcloud zerbitzariaren URLarekin (kendu direktorio-zatia instalazioa zure domeinuaren erroan badago), eta <strong>USERNAME</strong> konektatzen den erabiltzailearen erabiltzaile-izenarekin.</p>
+<p>WebDAV URLa zure Nextcloud kontuko <strong>Fitxategien ezarpenak</strong> ataleko <strong>WebDAV</strong> azpian aurki dezakezu.</p>
+<img alt="Nextcloud Fitxategien ezarpenen panela, WebDAV URL pertsonala erakusten" src="../../_images/webdav_link.png" />
+</div>
+</section>
+<section id="accessing-files-using-linux">
+<h2>Fitxategietara Linux erabiliz sartzea<a class="headerlink" href="#accessing-files-using-linux" title="Link to this heading"></a></h2>
+<p>Linux sistema eragileetan fitxategietara metodo hauen bidez sar zaitezke.</p>
+<section id="nautilus-file-manager">
+<h3>Nautilus fitxategi-kudeatzailea<a class="headerlink" href="#nautilus-file-manager" title="Link to this heading"></a></h3>
+<p><strong>Zure Nextcloud kontua</strong> <a class="reference internal" href="../groupware/sync_gnome.html"><span class="doc">GNOME Control Center</span></a> <strong>aplikazioan konfiguratzen duzunean, Nautilusek zure fitxategiak automatikoki muntatuko ditu WebDAV partekatze gisa, fitxategietarako sarbidea desautatzen ez baduzu</strong>.</p>
+<p>Zure Nextcloud fitxategiak eskuz ere munta ditzakezu. Erabili <code class="docutils literal notranslate"><span class="pre">davs://</span></code> protokoloa Nautilus fitxategi-kudeatzailea zure Nextcloud partekatzera konektatzeko:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">davs</span><span class="p">:</span><span class="o">//</span><span class="n">example</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">nextcloud</span><span class="o">/</span><span class="n">remote</span><span class="o">.</span><span class="n">php</span><span class="o">/</span><span class="n">dav</span><span class="o">/</span><span class="n">files</span><span class="o">/</span><span class="n">USERNAME</span><span class="o">/</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Oharra</p>
+<p>Zure zerbitzari-konexioa HTTPS bidez babestuta ez badago, erabili <code class="docutils literal notranslate"><span class="pre">dav://</span></code> <code class="docutils literal notranslate"><span class="pre">davs://</span></code> ordez:</p>
+</div>
+<img alt="GNOME Nautilus fitxategi-kudeatzailearen Connect to Server elkarrizketa-koadroa, Nextcloud WebDAV helbide bat sartuta" src="../../_images/webdav_gnome3_nautilus.png" />
+<div class="admonition note">
+<p class="admonition-title">Oharra</p>
+<p>Metodo berak balio du GVFS erabiltzen duten beste fitxategi-kudeatzaile batzuetarako, hala nola MATEren Caja eta Cinnamonen Nemo.</p>
+</div>
+</section>
+<section id="accessing-files-with-kde-and-dolphin">
+<h3>Fitxategietara KDE eta Dolphin erabiliz sartzea<a class="headerlink" href="#accessing-files-with-kde-and-dolphin" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Joan System Settings -&gt; Networking -&gt; Online Accounts atalera</p></li>
+<li><p>Egin klik «Add Account…» aukeran</p></li>
+<li><p>Egin klik Nextcloud aukeran</p></li>
+<li><p>Sartu zure zerbitzariaren helbidea</p></li>
+<li><p>Jarraitu pantailako argibideei saioa hasteko</p></li>
+<li><p>Saioa hasi ondoren, ziurtatu «Storage» gaitzen duzula «Use This Account For» atalean</p></li>
+<li><p>Orain zure fitxategietara sar zaitezke Dolphin-en, alboko barrako «Network» atalean</p></li>
+<li><p>(Aukerakoa) Kokaleku hau alboko barran lasterbide gisa gehitzeko, egin klik eskuineko botoiarekin «Nextcloud Storage» aukeran eta, ondoren, egin klik «Add to Places» aukeran</p></li>
+<li><p>(Aukerakoa) Lasterbidea pertsonalizatzeko, egin klik eskuineko botoiarekin alboko barran eta, ondoren, egin klik «Edit…» aukeran eta pertsonalizatu ikonoa eta etiketa</p></li>
+</ol>
+</section>
+</section>
+<section id="creating-webdav-mounts-on-the-linux-command-line">
+<h2>WebDAV muntaketak Linuxeko komando-lerroan sortzea<a class="headerlink" href="#creating-webdav-mounts-on-the-linux-command-line" title="Link to this heading"></a></h2>
+<p>WebDAV muntaketak sor ditzakezu Linuxeko komando-lerrotik. Hori erabilgarria da Nextcloud-era urruneko beste edozein fitxategi-sistema muntaketatara bezala sartu nahi baduzu. Hurrengo adibideak muntaketa pertsonal bat nola sortu erakusten du, zure Linux ordenagailuan saioa hasten duzun bakoitzean automatikoki munta dadin.</p>
+<ol class="arabic">
+<li><p>Instalatu <code class="docutils literal notranslate"><span class="pre">davfs2</span></code> WebDAV fitxategi-sistemaren kontrolatzailea; horri esker, WebDAV partekatzeak urruneko beste edozein fitxategi-sistema bezala munta ditzakezu. Erabili komando hau Debian/Ubuntu-n instalatzeko:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">apt</span><span class="o">-</span><span class="n">get</span> <span class="n">install</span> <span class="n">davfs2</span>
+</pre></div>
+</div>
+</li>
+<li><p>Erabili komando hau CentOS, Fedora eta openSUSE-n instalatzeko:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">yum</span> <span class="n">install</span> <span class="n">davfs2</span>
+</pre></div>
+</div>
+</li>
+<li><p>Gehitu zure burua <code class="docutils literal notranslate"><span class="pre">davfs2</span></code> taldera:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">usermod</span> <span class="o">-</span><span class="n">aG</span> <span class="n">davfs2</span> <span class="o">&lt;</span><span class="n">username</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Oharra</p>
+<p>Paketea instalatu ondoren davfs2 taldea existitzen ez bada, baliteke zuk zeuk sortu behar izatea eta, agian, davfs konfigurazio-fitxategia doitu behar izatea taldea sortu ondoren hura erabil dezan.</p>
+</div>
+<ol class="arabic">
+<li><p>Ondoren, sortu <code class="docutils literal notranslate"><span class="pre">nextcloud</span></code> direktorio bat zure etxeko direktorioan muntatze-punturako, eta <code class="docutils literal notranslate"><span class="pre">.davfs2/</span></code> zure konfigurazio-fitxategi pertsonalerako:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mkdir</span> <span class="o">~/</span><span class="n">nextcloud</span>
+<span class="n">mkdir</span> <span class="o">~/.</span><span class="n">davfs2</span>
+</pre></div>
+</div>
+</li>
+<li><p>Kopiatu <code class="docutils literal notranslate"><span class="pre">/etc/davfs2/secrets</span></code> <code class="docutils literal notranslate"><span class="pre">~/.davfs2</span></code> direktoriora:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cp</span>  <span class="o">/</span><span class="n">etc</span><span class="o">/</span><span class="n">davfs2</span><span class="o">/</span><span class="n">secrets</span> <span class="o">~/.</span><span class="n">davfs2</span><span class="o">/</span><span class="n">secrets</span>
+</pre></div>
+</div>
+</li>
+<li><p>Ezarri zure burua jabe gisa eta jarri baimenak jabearentzat soilik irakurtzeko eta idazteko:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">chown</span> <span class="o">&lt;</span><span class="n">linux_username</span><span class="o">&gt;</span><span class="p">:</span><span class="o">&lt;</span><span class="n">linux_username</span><span class="o">&gt;</span> <span class="o">~/.</span><span class="n">davfs2</span><span class="o">/</span><span class="n">secrets</span>
+<span class="n">chmod</span> <span class="mi">600</span> <span class="o">~/.</span><span class="n">davfs2</span><span class="o">/</span><span class="n">secrets</span>
+</pre></div>
+</div>
+</li>
+<li><p>Gehitu zure Nextcloud saio-hasierako kredentzialak <code class="docutils literal notranslate"><span class="pre">secrets</span></code> fitxategiaren amaieran, zure Nextcloud zerbitzariaren URLa eta zure Nextcloud erabiltzaile-izena eta pasahitza erabiliz:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>https://example.com/nextcloud/remote.php/dav/files/USERNAME/ &lt;username&gt; &lt;password&gt;
+or
+$PathToMountPoint $USERNAME $PASSWORD
+for example
+/home/user/nextcloud john 1234
+</pre></div>
+</div>
+</li>
+<li><p>Gehitu muntaketaren informazioa <code class="docutils literal notranslate"><span class="pre">/etc/fstab</span></code> fitxategira:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">example</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">nextcloud</span><span class="o">/</span><span class="n">remote</span><span class="o">.</span><span class="n">php</span><span class="o">/</span><span class="n">dav</span><span class="o">/</span><span class="n">files</span><span class="o">/</span><span class="n">USERNAME</span><span class="o">/</span> <span class="o">/</span><span class="n">home</span><span class="o">/&lt;</span><span class="n">linux_username</span><span class="o">&gt;/</span><span class="n">nextcloud</span> <span class="n">davfs</span> <span class="n">user</span><span class="p">,</span><span class="n">rw</span><span class="p">,</span><span class="n">auto</span> <span class="mi">0</span> <span class="mi">0</span>
+</pre></div>
+</div>
+</li>
+<li><p>Ondoren, probatu muntatzen dela eta autentifikatzen dela komando hau exekutatuz. Behar bezala konfiguratu baduzu, ez duzu root baimenik beharko:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mount</span> <span class="o">~/</span><span class="n">nextcloud</span>
+</pre></div>
+</div>
+</li>
+<li><p>Desmuntatu ere egin beharko zenuke:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">umount</span> <span class="o">~/</span><span class="n">nextcloud</span>
+</pre></div>
+</div>
+</li>
+</ol>
+<p>Orain, zure Linux sisteman saioa hasten duzun bakoitzean, zure Nextcloud partekatzea automatikoki muntatu beharko litzateke WebDAV bidez zure <code class="docutils literal notranslate"><span class="pre">~/nextcloud</span></code> direktorioan. Eskuz muntatu nahi baduzu, aldatu <code class="docutils literal notranslate"><span class="pre">auto</span></code> <code class="docutils literal notranslate"><span class="pre">noauto</span></code> balioarekin <code class="docutils literal notranslate"><span class="pre">/etc/fstab</span></code> fitxategian.</p>
+</section>
+<section id="known-issues">
+<h2>Arazo ezagunak<a class="headerlink" href="#known-issues" title="Link to this heading"></a></h2>
+<section id="problem">
+<h3>Arazoa<a class="headerlink" href="#problem" title="Link to this heading"></a></h3>
+<p>Baliabidea aldi baterako ez dago erabilgarri</p>
+</section>
+<section id="solution">
+<h3>Konponbidea<a class="headerlink" href="#solution" title="Link to this heading"></a></h3>
+<p>Direktorioan fitxategi bat sortzean arazoak badituzu, editatu <code class="docutils literal notranslate"><span class="pre">/etc/davfs2/davfs2.conf</span></code> eta gehitu:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">use_locks</span> <span class="mi">0</span>
+</pre></div>
+</div>
+</section>
+<section id="id1">
+<h3>Arazoa<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p>Ziurtagiri-abisuak</p>
+</section>
+<section id="id2">
+<h3>Konponbidea<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>Norberak sinatutako ziurtagiri bat erabiltzen baduzu, abisu bat jasoko duzu. Hori aldatzeko, <code class="docutils literal notranslate"><span class="pre">davfs2</span></code> konfiguratu behar duzu zure ziurtagiria ezagut dezan. Kopiatu <code class="docutils literal notranslate"><span class="pre">mycertificate.pem</span></code> <code class="docutils literal notranslate"><span class="pre">/etc/davfs2/certs/</span></code> direktoriora. Ondoren, editatu <code class="docutils literal notranslate"><span class="pre">/etc/davfs2/davfs2.conf</span></code> eta kendu iruzkina <code class="docutils literal notranslate"><span class="pre">servercert</span></code> lerroari. Orain gehitu zure ziurtagiriaren bidea adibide honetan bezala:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">servercert</span> <span class="o">/</span><span class="n">etc</span><span class="o">/</span><span class="n">davfs2</span><span class="o">/</span><span class="n">certs</span><span class="o">/</span><span class="n">mycertificate</span><span class="o">.</span><span class="n">pem</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="accessing-files-using-macos">
+<h2>Fitxategietara macOS erabiliz sartzea<a class="headerlink" href="#accessing-files-using-macos" title="Link to this heading"></a></h2>
+<p>macOSeko Finder bidez fitxategietara sartzeko:</p>
+<ol class="arabic">
+<li><p>Finder-en goiko menu-barran, aukeratu <strong>Go &gt; Connect to Server…</strong>:</p>
+<img alt="macOSeko Go menua, Connect to Server aukera nabarmenduta" src="../../_images/osx_webdav1.png" />
+</li>
+<li><p><strong>Connect to Server…</strong> leihoa irekitzen denean, sartu zure Nextcloud zerbitzariaren WebDAV helbidea <strong>Server Address:</strong> eremuan, hau da:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">cloud</span><span class="o">.</span><span class="n">YOURDOMAIN</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">remote</span><span class="o">.</span><span class="n">php</span><span class="o">/</span><span class="n">dav</span><span class="o">/</span><span class="n">files</span><span class="o">/</span><span class="n">USERNAME</span><span class="o">/</span>
+</pre></div>
+</div>
+<img alt="macOSeko Connect to Server elkarrizketa-koadroa, Nextcloud WebDAV URL bat Server Address eremuan" src="../../_images/osx_webdav2.png" />
+</li>
+<li><p>Egin klik <strong>Connect</strong> aukeran. Zure WebDAV zerbitzariak mahaigainean agertu beharko luke disko partekatu gisa.</p></li>
+</ol>
+</section>
+<section id="accessing-files-using-microsoft-windows">
+<h2>Fitxategietara Microsoft Windows erabiliz sartzea<a class="headerlink" href="#accessing-files-using-microsoft-windows" title="Link to this heading"></a></h2>
+<p>Windows-en WebDAV inplementazio natiboa erabiltzen baduzu, Nextcloud unitate berri batera esleitu dezakezu Windows Explorer erabiliz. Unitate batera esleitzeak Nextcloud zerbitzari batean gordetako fitxategiak arakatzeko aukera ematen dizu, esleitutako sare-unitate batean gordetako fitxategiak arakatuko zenituzkeen bezala.</p>
+<p>Eginbide hau erabiltzeko sare-konexioa behar da. Zure fitxategiak lineaz kanpo gorde nahi badituzu, erabili mahaigaineko bezeroa zure Nextcloud-eko fitxategi guztiak zure disko gogor lokaleko direktorio batekin edo gehiagorekin sinkronizatzeko.</p>
+<div class="admonition note">
+<p class="admonition-title">Oharra</p>
+<p>Windows 10-en, oinarrizko autentifikazioa (Basic Authentication) lehenespenez baimenduta dago HTTPS gaituta badago unitatea esleitu aurretik.</p>
+<p>Windows-en bertsio zaharragoetan, oinarrizko autentifikazioaren erabilera baimendu behar duzu Windows-en erregistroan:</p>
+<ul class="simple">
+<li><p>abiarazi <code class="docutils literal notranslate"><span class="pre">regedit</span></code> eta joan <code class="docutils literal notranslate"><span class="pre">HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WebClient\Parameters</span></code> gakora.</p></li>
+<li><p>Sortu edo editatu <code class="docutils literal notranslate"><span class="pre">BasicAuthLevel</span></code> (Windows Vista, 7 eta 8) edo <code class="docutils literal notranslate"><span class="pre">UseBasicAuth</span></code> (Windows XP eta Windows Server 2003) <code class="docutils literal notranslate"><span class="pre">DWORD</span></code> balioa, eta ezarri haren balio-datuak <code class="docutils literal notranslate"><span class="pre">1</span></code> gisa SSL konexioetarako. <code class="docutils literal notranslate"><span class="pre">0</span></code> balioak esan nahi du oinarrizko autentifikazioa desgaituta dagoela, eta <code class="docutils literal notranslate"><span class="pre">2</span></code> balioak SSL eta SSL gabeko konexioak baimentzen ditu (ez da gomendatzen).</p></li>
+<li><p>Ondoren, irten Registry Editor-etik eta berrabiarazi ordenagailua.</p></li>
+</ul>
+</div>
+<section id="mapping-drives-with-the-command-line">
+<h3>Unitateak komando-lerroarekin esleitzea<a class="headerlink" href="#mapping-drives-with-the-command-line" title="Link to this heading"></a></h3>
+<p>Hurrengo adibideak unitate bat komando-lerroa erabiliz nola esleitu erakusten du. Unitatea esleitzeko:</p>
+<ol class="arabic">
+<li><p>Ireki komando-gonbita Windows-en.</p></li>
+<li><p>Sartu lerro hau komando-gonbitan ordenagailuko Z unitatera esleitzeko:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">net</span> <span class="n">use</span> <span class="n">Z</span><span class="p">:</span> <span class="n">https</span><span class="p">:</span><span class="o">//&lt;</span><span class="n">drive_path</span><span class="o">&gt;/</span><span class="n">remote</span><span class="o">.</span><span class="n">php</span><span class="o">/</span><span class="n">dav</span><span class="o">/</span><span class="n">files</span><span class="o">/</span><span class="n">USERNAME</span><span class="o">/</span> <span class="o">/</span><span class="n">user</span><span class="p">:</span><span class="n">youruser</span> <span class="n">yourpassword</span>
+</pre></div>
+</div>
+<p>&lt;drive_path&gt; zure Nextcloud zerbitzariaren URLa izanik. Adibidez:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">net</span> <span class="n">use</span> <span class="n">Z</span><span class="p">:</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">example</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">nextcloud</span><span class="o">/</span><span class="n">remote</span><span class="o">.</span><span class="n">php</span><span class="o">/</span><span class="n">dav</span><span class="o">/</span><span class="n">files</span><span class="o">/</span><span class="n">USERNAME</span><span class="o">/</span> <span class="o">/</span><span class="n">user</span><span class="p">:</span><span class="n">youruser</span> <span class="n">yourpassword</span>
+</pre></div>
+</div>
+<p>Ordenagailuak zure Nextcloud kontuko fitxategiak Z unitate-letrara esleitzen ditu.</p>
+</li>
+</ol>
+<div class="admonition error">
+<p class="admonition-title">Errorea</p>
+<p><code class="docutils literal notranslate"><span class="pre">System</span> <span class="pre">error</span> <span class="pre">67</span> <span class="pre">has</span> <span class="pre">occurred.</span> <span class="pre">The</span> <span class="pre">network</span> <span class="pre">name</span> <span class="pre">cannot</span> <span class="pre">be</span> <span class="pre">found.</span></code> errorea edo maiz deskonexioak jasotzen badituzu, ireki <strong>Services</strong> aplikazioa eta ziurtatu <code class="docutils literal notranslate"><span class="pre">WebClient</span></code> zerbitzua exekutatzen ari dela eta abioan automatikoki abiarazten dela.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Oharra</p>
+<p>Gomendatzen ez den arren, Nextcloud zerbitzaria HTTP erabiliz ere munta dezakezu, konexioa enkriptatu gabe utziz.</p>
+<blockquote>
+<div><p>Leku publiko batean zaudela gailuetan HTTP konexioak erabili nahi badituzu, biziki gomendatzen dugu VPN tunel bat erabiltzea beharrezko segurtasuna emateko.</p>
+</div></blockquote>
+<p>Komando-sintaxi alternatibo bat hau da:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">net</span> <span class="n">use</span> <span class="n">Z</span><span class="p">:</span> \\<span class="n">example</span><span class="o">.</span><span class="n">com</span><span class="nd">@ssl</span>\<span class="n">nextcloud</span>\<span class="n">remote</span><span class="o">.</span><span class="n">php</span>\<span class="n">dav</span> <span class="o">/</span><span class="n">user</span><span class="p">:</span><span class="n">youruser</span>
+<span class="n">yourpassword</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="mapping-drives-with-windows-explorer">
+<h3>Unitateak Windows Explorer-ekin esleitzea<a class="headerlink" href="#mapping-drives-with-windows-explorer" title="Link to this heading"></a></h3>
+<p>Microsoft Windows Explorer erabiliz unitate bat esleitzeko:</p>
+<ol class="arabic">
+<li><p>Ireki Windows Explorer zure MS Windows ordenagailuan.</p></li>
+<li><p>Egin klik eskuineko botoiarekin <strong>Computer</strong> sarreran eta hautatu <strong>Map network drive…</strong> goitibeherako menuan.</p></li>
+<li><p>Aukeratu Nextcloud esleitu nahi diozun sare-unitate lokala.</p></li>
+<li><p>Zehaztu zure Nextcloud instantziaren helbidea, eta ondoren <strong>/remote.php/dav/files/USERNAME/</strong>.</p>
+<p>Adibidez:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">example</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">nextcloud</span><span class="o">/</span><span class="n">remote</span><span class="o">.</span><span class="n">php</span><span class="o">/</span><span class="n">dav</span><span class="o">/</span><span class="n">files</span><span class="o">/</span><span class="n">USERNAME</span><span class="o">/</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Oharra</p>
+<p>SSL bidez babestutako zerbitzarietan, markatu <strong>Reconnect at sign-in</strong> esleipena ondorengo berrabiaraztetan ere iraunkorra izan dadin. Nextcloud zerbitzarira beste erabiltzaile gisa konektatu nahi baduzu, markatu <strong>Connect using different credentials</strong>.</p>
+</div>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../_images/explorer_webdav.png"><img alt="Windows Explorer-en Map Network Drive morroia, Nextcloud WebDAV URL bat sartuta" src="../../_images/explorer_webdav.png" style="width: 487.20000000000005px; height: 358.40000000000003px;" />
+</a>
+</figure>
+</li>
+<li><p>Egin klik <code class="docutils literal notranslate"><span class="pre">Finish</span></code> botoian.</p></li>
+</ol>
+<p>Windows Explorer-ek sare-unitatea esleitzen du, eta zure Nextcloud instantzia erabilgarri jartzen du.</p>
+</section>
+</section>
+<section id="accessing-files-using-cyberduck">
+<h2>Fitxategietara Cyberduck erabiliz sartzea<a class="headerlink" href="#accessing-files-using-cyberduck" title="Link to this heading"></a></h2>
+<p><a class="reference external" href="https://cyberduck.io/">Cyberduck</a> kode irekiko FTP, SFTP, WebDAV, OpenStack Swift eta Amazon S3 arakatzailea da, macOS eta Windows-en fitxategiak transferitzeko diseinatua.</p>
+<div class="admonition note">
+<p class="admonition-title">Oharra</p>
+<p>Adibide honek Cyberduck-en 4.2.1 bertsioa erabiltzen du.</p>
+</div>
+<p>Cyberduck erabiltzeko:</p>
+<ol class="arabic">
+<li><p>Zehaztu zerbitzari bat, hasieran protokolo-informaziorik gabe.</p>
+<p>Adibidez: <code class="docutils literal notranslate"><span class="pre">example.com</span></code></p>
+</li>
+<li><p>Zehaztu ataka egokia.</p>
+<p>Aukeratzen duzun ataka zure Nextcloud zerbitzariak SSL onartzen duen ala ez araberakoa da. SSL erabili nahi baduzu, Cyberduck-ek beste konexio mota bat hautatzea eskatzen du.</p>
+<dl class="simple">
+<dt>Adibidez:</dt><dd><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">80</span></code> enkriptatu gabeko WebDAVerako</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">443</span></code> WebDAV seguruarentzat (HTTPS/SSL)</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><p>Erabili ‹More Options› goitibeherako menua zure WebDAV URLaren gainerakoa ‹Path› eremuan gehitzeko.</p>
+<p>Adibidez: <code class="docutils literal notranslate"><span class="pre">remote.php/dav/files/USERNAME/</span></code></p>
+</li>
+</ol>
+<p>Orain Cyberduck-ek Nextcloud zerbitzariko fitxategietara sartzeko aukera ematen du.</p>
+</section>
+<section id="accessing-public-shares-over-webdav">
+<h2>Partekatze publikoetara WebDAV bidez sartzea<a class="headerlink" href="#accessing-public-shares-over-webdav" title="Link to this heading"></a></h2>
+<p>Nextcloud-ek partekatze publikoetara WebDAV bidez modu anonimoan sartzeko aukera ematen du.</p>
+<p>Partekatze publikora sartzeko, ireki:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>https://example.com/nextcloud/public.php/dav/files/$TOKEN
+</pre></div>
+</div>
+<p>WebDAV bezero batean, erabili <code class="docutils literal notranslate"><span class="pre">$TOKEN</span></code> partekatze-token gisa. Adibidez, <a class="reference external" href="https://example.com/s/kFy9Lek5sm928xP">https://example.com/s/kFy9Lek5sm928xP</a> partekatze-estekarekin, <code class="docutils literal notranslate"><span class="pre">kFy9Lek5sm928xP</span></code> izango da partekatze-tokena.</p>
+<p>Partekatzeak pasahitza badu, erabili <code class="docutils literal notranslate"><span class="pre">anonymous</span></code> erabiltzaile-izen gisa eta partekatzearen pasahitza pasahitz gisa.</p>
+<div class="admonition note">
+<p class="admonition-title">Oharra</p>
+<p><strong>Ezarpenak</strong> → <strong>Administrazioa</strong> → <strong>Partekatzea</strong> → <strong>Baimendu zerbitzari honetako erabiltzaileei partekatzeak beste zerbitzari batzuetara bidaltzea</strong>. Aukera honek partekatze publikoetara WebDAV bidez sartzea ere baimentzen du, eta gaituta egon behar du eginbide honek funtziona dezan, cURL erabiltzen ez bada behintzat (ikusi behean).</p>
+</div>
+</section>
+<section id="known-problems">
+<h2>Arazo ezagunak<a class="headerlink" href="#known-problems" title="Link to this heading"></a></h2>
+<section id="id3">
+<h3>Arazoa<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>WebDAV sarbidea oso motela da edo denbora-muga gainditzen du.</p>
+</section>
+<section id="id4">
+<h3>Konponbidea<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>Hirugarrenen WebDAV bezero bat erabiltzean (zure sistema eragilean integratutako bezeroa barne), <strong>aplikazio-pasahitz</strong> batekin autentifikatu beharko zenuke, zure kontuaren ohiko pasahitzaren ordez. Ohiko pasahitza erabiltzeak errendimendu-zigor handia dakar, Nextcloud-ek lan gehigarria egin behar duelako eskaera bakoitzean hura egiaztatzeko. Aplikazio-pasahitz bat erabiltzeak gainkarga hori kentzen du eta transferentzia-abiadura nabarmen hobe dezake.</p>
+<p>Aplikazio-pasahitz bat sortzeko, hasi saioa Nextcloud-en web-interfazean, egin klik zure abatarrean, aukeratu <strong>Ezarpen pertsonalak</strong> eta, ondoren, ireki <strong>Segurtasuna</strong> atala ezkerreko alboko barran eta korritu behealdera arte. Sortu han aplikazio-pasahitza bat eta erabili zure WebDAV bezeroan zure pasahitz nagusiaren ordez.</p>
+</section>
+<section id="id5">
+<h3>Arazoa<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>Windows ez da HTTPS erabiliz konektatzen.</p>
+</section>
+<section id="solution-1">
+<h3>1. konponbidea<a class="headerlink" href="#solution-1" title="Link to this heading"></a></h3>
+<p>Baliteke Windows-en WebDAV bezeroak Server Name Indication (SNI) ez onartzea konexio enkriptatuetan. SSL bidez enkriptatutako Nextcloud instantzia bat muntatzean errore bat aurkitzen baduzu, jarri harremanetan zure hornitzailearekin zure SSLn oinarritutako zerbitzariari IP helbide dedikatu bat esleitzeko.</p>
+</section>
+<section id="solution-2">
+<h3>2. konponbidea<a class="headerlink" href="#solution-2" title="Link to this heading"></a></h3>
+<p>Baliteke Windows-en WebDAV bezeroak TLSv1.1 eta TLSv1.2 konexioak ez onartzea. Zure zerbitzariaren konfigurazioa TLSv1.1 eta goragokoak soilik eskaintzera mugatu baduzu, baliteke zure zerbitzarirako konexioak huts egitea. Informazio gehiagorako, kontsultatu <a class="reference external" href="https://msdn.microsoft.com/en-us/library/windows/desktop/aa382925.aspx#WinHTTP_5.1_Features">WinHTTP</a> dokumentazioa.</p>
+</section>
+<section id="id6">
+<h3>Arazoa<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>Errore-mezu hau jasotzen duzu: <strong>Error 0x800700DF: The file size exceeds the limit allowed and cannot be saved.</strong></p>
+</section>
+<section id="id7">
+<h3>Konponbidea<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>Windows-ek muga bat jartzen dio WebDAV partekatze batetik edo partekatze batera transferitutako fitxategi baten gehienezko tamainari. <code class="docutils literal notranslate"><span class="pre">FileSizeLimitInBytes</span></code> balioa handitu dezakezu <code class="docutils literal notranslate"><span class="pre">HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\WebClient\\Parameters</span></code> gakoan, <strong>Modify</strong> aukeran klik eginez.</p>
+<p>Muga 4GBko gehienezko baliora handitzeko, hautatu <strong>Decimal</strong>, sartu <code class="docutils literal notranslate"><span class="pre">4294967295</span></code> balioa eta berrabiarazi Windows edo <strong>WebClient</strong> zerbitzua.</p>
+</section>
+<section id="id8">
+<h3>Arazoa<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p>Windows-en WebDAV unitate bat goiko urratsekin gehitzean, ez da Nextcloud-en leku erabilgarri zuzena bistaratzen, eta C: unitatearen tamaina eta leku librea erakusten dira horren ordez.</p>
+</section>
+<section id="answer">
+<h3>Erantzuna<a class="headerlink" href="#answer" title="Link to this heading"></a></h3>
+<p>Zoritxarrez, hori WebDAVen beraren muga bat da, ez baitu bezeroak zerbitzaritik leku libre erabilgarria eskuratzeko modurik ematen. Windows-ek automatikoki C: unitatearen tamaina eta leku librea erabiltzen ditu. Ez dago muga horretarako konponbide zuzenik.</p>
+</section>
+<section id="id9">
+<h3>Arazoa<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<p>Microsoft Office-tik WebDAV bidez zure fitxategietara sartzeak huts egiten du.</p>
+</section>
+<section id="id10">
+<h3>Konponbidea<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p>Arazo ezagunak eta haien konponbideak <a class="reference external" href="https://support.microsoft.com/kb/2123563">KB2123563</a> artikuluan dokumentatuta daude.</p>
+</section>
+<section id="id11">
+<h3>Arazoa<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<p>Ezin da Nextcloud WebDAV unitate gisa esleitu Windows-en norberak sinatutako ziurtagiri bat erabiliz.</p>
+</section>
+<section id="id12">
+<h3>Konponbidea<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Sartu zure Nextcloud instantziara nahiago duzun web-nabigatzailean.</p></li>
+<li><p>Egin klik nabigatzailearen egoera-lerroko ziurtagiri-errorera iritsi arte.</p></li>
+<li><p>Ikusi ziurtagiria eta, ondoren, Details fitxan, hautatu ‹Copy to File›.</p></li>
+<li><p>Gorde fitxategia zure mahaigainean edozein izenekin, adibidez <code class="docutils literal notranslate"><span class="pre">myNextcloud.pem</span></code>.</p></li>
+<li><p>Joan Start menua &gt; Run atalera, idatzi MMC eta egin klik ‹OK› aukeran Microsoft Management Console irekitzeko.</p></li>
+<li><p>Joan File &gt; Add/Remove Snap-In atalera.</p></li>
+<li><p>Hautatu Certificates, egin klik ‹Add› aukeran, aukeratu ‹My User Account›, gero ‹Finish› eta, azkenik, ‹OK›.</p></li>
+<li><p>Sakondu Trust Root Certification Authorities, Certificates ataleraino.</p></li>
+<li><p>Egin klik eskuineko botoiarekin Certificate aukeran, hautatu All Tasks eta Import.</p></li>
+<li><p>Hautatu mahaigainean gordetako ziurtagiria.</p></li>
+<li><p>Hautatu Place all Certificates in the following Store eta egin klik Browse aukeran.</p></li>
+<li><p>Markatu Show Physical Stores dioen laukia, zabaldu Trusted Root Certification Authorities, hautatu han Local Computer, egin klik ‹OK› aukeran eta osatu inportazioa.</p></li>
+<li><p>Egiaztatu zerrendan ziurtagiria agertzen dela. Seguruenik, freskatu (Refresh) egin beharko duzu ikusi aurretik.</p></li>
+<li><p>Irten MMCtik.</p></li>
+</ol>
+<p>Firefox-en erabiltzaileentzat:</p>
+<ol class="arabic simple">
+<li><p>Abiarazi zure nabigatzailea eta joan Application menua &gt; History &gt; Clear recent history… atalera</p></li>
+<li><p>Hautatu ‹Everything› ‹Time range to clear› goitibeherako menuan</p></li>
+<li><p>Hautatu ‹Active Logins› kontrol-laukia</p></li>
+<li><p>Egin klik ‹Clear now› botoian</p></li>
+<li><p>Itxi nabigatzailea, ireki berriro eta probatu.</p></li>
+</ol>
+<p>Chrome-n oinarritutako nabigatzaileen (Chrome, Chromium, Microsoft Edge) erabiltzaileentzat:</p>
+<ol class="arabic simple">
+<li><p>Ireki Windows-en Kontrol-panela eta joan Internet Options ataleraino</p></li>
+<li><p>Content fitxan, egin klik Clear SSL State botoian.</p></li>
+<li><p>Itxi nabigatzailea, ireki berriro eta probatu.</p></li>
+</ol>
+</section>
+</section>
+<section id="accessing-files-using-curl">
+<h2>Fitxategietara cURL erabiliz sartzea<a class="headerlink" href="#accessing-files-using-curl" title="Link to this heading"></a></h2>
+<p>WebDAV HTTPren hedapen bat denez, cURL erabil daiteke fitxategi-eragiketak scripten bidez egiteko.</p>
+<div class="admonition note">
+<p class="admonition-title">Oharra</p>
+<p><strong>Ezarpenak</strong> → <strong>Administrazioa</strong> → <strong>Partekatzea</strong> → <strong>Baimendu zerbitzari honetako erabiltzaileei partekatzeak beste zerbitzari batzuetara bidaltzea</strong>. Aukera hau desgaituta badago, <code class="docutils literal notranslate"><span class="pre">--header</span> <span class="pre">&quot;X-Requested-With:</span> <span class="pre">XMLHttpRequest&quot;</span></code> aukera pasatu behar zaio cURLi.</p>
+</div>
+<p>Uneko data izen gisa duen karpeta bat sortzeko:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>curl<span class="w"> </span>-u<span class="w"> </span>user:pass<span class="w"> </span>-X<span class="w"> </span>MKCOL<span class="w"> </span><span class="s2">"https://example.com/nextcloud/remote.php/dav/files/USERNAME/</span><span class="k">$(</span>date<span class="w"> </span><span class="s1">'+%d-%b-%Y'</span><span class="k">)</span><span class="s2">"</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">error.log</span></code> fitxategi bat direktorio horretara igotzeko:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>curl<span class="w"> </span>-u<span class="w"> </span>user:pass<span class="w"> </span>-T<span class="w"> </span>error.log<span class="w"> </span><span class="s2">"https://example.com/nextcloud/remote.php/dav/files/USERNAME/</span><span class="k">$(</span>date<span class="w"> </span><span class="s1">'+%d-%b-%Y'</span><span class="k">)</span><span class="s2">/error.log"</span>
+</pre></div>
+</div>
+<p>Fitxategi bat mugitzeko:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>curl<span class="w"> </span>-u<span class="w"> </span>user:pass<span class="w"> </span>-X<span class="w"> </span>MOVE<span class="w"> </span>--header<span class="w"> </span><span class="s1">'Destination: https://example.com/nextcloud/remote.php/dav/files/USERNAME/target.jpg'</span><span class="w"> </span>https://example.com/nextcloud/remote.php/dav/files/USERNAME/source.jpg
+</pre></div>
+</div>
+<p>Erroko karpetako fitxategien propietateak lortzeko:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>curl<span class="w"> </span>-X<span class="w"> </span>PROPFIND<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Depth: 1"</span><span class="w"> </span>-u<span class="w"> </span>user:pass<span class="w"> </span>https://example.com/nextcloud/remote.php/dav/files/USERNAME/<span class="w"> </span><span class="p">|</span><span class="w"> </span>xml_pp
+&lt;?xml<span class="w"> </span><span class="nv">version</span><span class="o">=</span><span class="s2">"1.0"</span><span class="w"> </span><span class="nv">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span>?&gt;
+&lt;d:multistatus<span class="w"> </span>xmlns:d<span class="o">=</span><span class="s2">"DAV:"</span><span class="w"> </span>xmlns:oc<span class="o">=</span><span class="s2">"http://nextcloud.org/ns"</span><span class="w"> </span>xmlns:s<span class="o">=</span><span class="s2">"http://sabredav.org/ns"</span>&gt;
+<span class="w">  </span>&lt;d:response&gt;
+<span class="w">    </span>&lt;d:href&gt;/nextcloud/remote.php/dav/files/USERNAME/&lt;/d:href&gt;
+<span class="w">    </span>&lt;d:propstat&gt;
+<span class="w">      </span>&lt;d:prop&gt;
+<span class="w">        </span>&lt;d:getlastmodified&gt;Tue,<span class="w"> </span><span class="m">13</span><span class="w"> </span>Oct<span class="w"> </span><span class="m">2015</span><span class="w"> </span><span class="m">17</span>:07:45<span class="w"> </span>GMT&lt;/d:getlastmodified&gt;
+<span class="w">        </span>&lt;d:resourcetype&gt;
+<span class="w">          </span>&lt;d:collection/&gt;
+<span class="w">        </span>&lt;/d:resourcetype&gt;
+<span class="w">        </span>&lt;d:quota-used-bytes&gt;163&lt;/d:quota-used-bytes&gt;
+<span class="w">        </span>&lt;d:quota-available-bytes&gt;11802275840&lt;/d:quota-available-bytes&gt;
+<span class="w">        </span>&lt;d:getetag&gt;<span class="s2">"561d3a6139d05"</span>&lt;/d:getetag&gt;
+<span class="w">      </span>&lt;/d:prop&gt;
+<span class="w">      </span>&lt;d:status&gt;HTTP/1.1<span class="w"> </span><span class="m">200</span><span class="w"> </span>OK&lt;/d:status&gt;
+<span class="w">    </span>&lt;/d:propstat&gt;
+<span class="w">  </span>&lt;/d:response&gt;
+<span class="w">  </span>&lt;d:response&gt;
+<span class="w">    </span>&lt;d:href&gt;/nextcloud/remote.php/dav/files/USERNAME/welcome.txt&lt;/d:href&gt;
+<span class="w">    </span>&lt;d:propstat&gt;
+<span class="w">      </span>&lt;d:prop&gt;
+<span class="w">        </span>&lt;d:getlastmodified&gt;Tue,<span class="w"> </span><span class="m">13</span><span class="w"> </span>Oct<span class="w"> </span><span class="m">2015</span><span class="w"> </span><span class="m">17</span>:07:35<span class="w"> </span>GMT&lt;/d:getlastmodified&gt;
+<span class="w">        </span>&lt;d:getcontentlength&gt;163&lt;/d:getcontentlength&gt;
+<span class="w">        </span>&lt;d:resourcetype/&gt;
+<span class="w">        </span>&lt;d:getetag&gt;<span class="s2">"47465fae667b2d0fee154f5e17d1f0f1"</span>&lt;/d:getetag&gt;
+<span class="w">        </span>&lt;d:getcontenttype&gt;text/plain&lt;/d:getcontenttype&gt;
+<span class="w">      </span>&lt;/d:prop&gt;
+<span class="w">      </span>&lt;d:status&gt;HTTP/1.1<span class="w"> </span><span class="m">200</span><span class="w"> </span>OK&lt;/d:status&gt;
+<span class="w">    </span>&lt;/d:propstat&gt;
+<span class="w">  </span>&lt;/d:response&gt;
+&lt;/d:multistatus&gt;
+</pre></div>
+</div>
+</section>
+<section id="accessing-files-using-winscp">
+<h2>Fitxategietara WinSCP erabiliz sartzea<a class="headerlink" href="#accessing-files-using-winscp" title="Link to this heading"></a></h2>
+<p><a class="reference external" href="https://winscp.net/eng/docs/introduction/">WinSCP</a> Windows-erako SFTP, FTP, WebDAV, S3 eta SCP bezero doako eta kode irekikoa da. Bere funtzio nagusia ordenagailu lokal baten eta urruneko baten artean fitxategiak transferitzea da. WinSCP-k scriptak eta oinarrizko fitxategi-kudeaketa ere eskaintzen ditu.</p>
+<p>WinSCP-ren bertsio eramangarria <a class="reference external" href="https://winscp.net/eng/downloads.php/">deskarga</a> dezakezu eta Linux-en exekutatu <a class="reference external" href="https://wiki.winehq.org/Main_Page/">Wine</a> bidez.</p>
+<p>WinSCP Linux-en exekutatzeko, instalatu Wine zure banaketaren pakete-kudeatzailearen bidez eta, ondoren, exekutatu: <code class="docutils literal notranslate"><span class="pre">wine</span> <span class="pre">WinSCP.exe</span></code>.</p>
+<p>Nextcloud-era konektatzeko:</p>
+<ul class="simple">
+<li><p>Abiarazi WinSCP</p></li>
+<li><p>Sakatu ‹Session› menuan</p></li>
+<li><p>Sakatu ‹New Session› menu-aukera</p></li>
+<li><p>Ezarri ‹File protocol› goitibeherakoa WebDAV gisa</p></li>
+<li><p>Ezarri ‹Encryption› goitibeherakoa TLS/SSL Implicit encryption gisa</p></li>
+<li><p>Bete ostalari-izenaren eremua: <code class="docutils literal notranslate"><span class="pre">example.com</span></code></p></li>
+<li><p>Bete erabiltzaile-izenaren eremua: <code class="docutils literal notranslate"><span class="pre">NEXTCLOUDUSERNAME</span></code></p></li>
+<li><p>Bete pasahitzaren eremua: <code class="docutils literal notranslate"><span class="pre">NEXTCLOUDPASSWORD</span></code></p></li>
+<li><p>Sakatu ‹Advanced…› botoia</p></li>
+<li><p>Joan ezkerreko ‹Environment›, ‹Directories› atalera</p></li>
+<li><p>Bete ‹Remote directory› eremua honekin: <code class="docutils literal notranslate"><span class="pre">/nextcloud/remote.php/dav/files/NEXTCLOUDUSERNAME/</span></code></p></li>
+<li><p>Sakatu ‹OK› botoia</p></li>
+<li><p>Sakatu ‹Save› botoia</p></li>
+<li><p>Hautatu nahi dituzun aukerak eta sakatu ‹OK› botoia</p></li>
+<li><p>Sakatu ‹Login› botoia Nextcloud-era konektatzeko</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Oharra</p>
+<p>TOTP erabiltzen baduzu, erabili aplikazio-pasahitza bat. Hau idazteko unean (2022-11-07), WinSCP-k ez du TOTP onartzen Nextcloud-ekin.</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="access_webgui.html" class="btn btn-neutral float-left" title="Zure fitxategietara Nextcloud-en web-interfazearen bidez sartzea" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="desktop_mobile_sync.html" class="btn btn-neutral float-right" title="Mahaigaineko eta mugikorreko sinkronizazioa" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2016-2026 Nextcloud GmbH and Nextcloud contributors.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+  
+  <!-- Here go the languages -->
+
+  
+  
+
+  
+  
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    
+    <button type="button"
+            class="rst-current-version"
+            data-toggle="rst-current-version"
+            aria-expanded="false"
+            aria-controls="rst-other-versions-user">
+      🌐 Basque
+      <span class="fa fa-caret-down" aria-hidden="true"></span>
+       ☁️ 36
+      <span class="fa fa-caret-down" aria-hidden="true"></span>
+    </button>
+    <div id="rst-other-versions-user" class="rst-other-versions">
+      <dl class="nc-languages-list">
+        <dt>Languages</dt>
+        
+          <dd>
+            <a href="/server/latest/user_manual/ar/"
+               
+            >
+              Arabic
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/eu/"
+               
+               style="color: var(--dark-link-color);"
+               
+            >
+              Basque
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/br/"
+               
+            >
+              Breton
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/ca/"
+               
+            >
+              Catalan
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/zh_CN/"
+               
+            >
+              Chinese
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/zh_HK/"
+               
+            >
+              Chinese (HK)
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/zh_TW/"
+               
+            >
+              Chinese (TW)
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/cs/"
+               
+            >
+              Czech
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/da/"
+               
+            >
+              Danish
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/nl/"
+               
+            >
+              Dutch
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/en/"
+               
+            >
+              English
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/fi_FI/"
+               
+            >
+              Finnish
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/fr/"
+               
+            >
+              French
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/gl/"
+               
+            >
+              Galician
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/de/"
+               
+            >
+              German
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/el/"
+               
+            >
+              Greek
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/hu_HU/"
+               
+            >
+              Hungarian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/id/"
+               
+            >
+              Indonesian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/ga/"
+               
+            >
+              Irish
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/it/"
+               
+            >
+              Italian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/ja_JP/"
+               
+            >
+              Japanese
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/ko/"
+               
+            >
+              Korean
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/lo/"
+               
+            >
+              lo
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/lt/"
+               
+            >
+              lt
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/mn/"
+               
+            >
+              Mongolian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/nb_NO/"
+               
+            >
+              Norwegian (NB)
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/nn/"
+               
+            >
+              Norwegian (NN)
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/pl/"
+               
+            >
+              Polish
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/pt_PT/"
+               
+            >
+              Portuguese
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/pt_BR/"
+               
+            >
+              Portuguese (BR)
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/ro/"
+               
+            >
+              Romanian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/ru/"
+               
+            >
+              Russian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/si/"
+               
+            >
+              Sinhala
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/sk_SK/"
+               
+            >
+              Slovakian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/sr/"
+               
+            >
+              Slovenian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/es/"
+               
+            >
+              Spanish
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/sv/"
+               
+            >
+              Swedish
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/ta/"
+               
+            >
+              Tamil
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/tr/"
+               
+            >
+              Turkish
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/uk_UA/"
+               
+            >
+              Ukrainian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/uz/"
+               
+            >
+              Uzbek
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/vi/"
+               
+            >
+              Vietnamese
+            </a>
+          </dd>
+        
+      </dl>
+    </div>
+    <div class="rst-other-versions">
+      <dl class="nc-versions-list">
+        <dt>Versions</dt>
+        
+          <dd>
+            <a href="https://docs.nextcloud.com/server/latest/user_manual"
+               
+            >
+              36 (upcoming)
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="https://docs.nextcloud.com/server/stable/user_manual"
+               
+            >
+              35 (latest)
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="https://docs.nextcloud.com/server/34/user_manual"
+               
+            >
+              34 (stable)
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="https://docs.nextcloud.com/server/33/user_manual"
+               
+            >
+              33 (stable)
+            </a>
+          </dd>
+        
+      </dl>
+    </div>
+  </div>
+  <script>
+    /* Keep aria-expanded in sync with the RTD theme toggle class. */
+    (function () {
+      var btn = document.querySelector('.rst-current-version[aria-expanded]');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var expanded = this.getAttribute('aria-expanded') === 'true';
+        this.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      });
+    }());
+  </script>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

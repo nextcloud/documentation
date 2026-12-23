@@ -71,9 +71,9 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../prologue/index.html">Prologue</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../release_notes/index.html">Release notes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../getting_started/index.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../prologue/index.html">Contributing to Nextcloud</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release_notes/index.html">Release notes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../basics/index.html">Basic concepts</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../app_development/index.html">App development</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../exapp_development/index.html">ExApp development</a></li>
@@ -90,9 +90,10 @@
 <li class="toctree-l3"><a class="reference internal" href="debugging.html">Debugging</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Profiler</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#get-the-app">Get the app</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#enable-the-app">Enable the app</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#disable-the-app">Disable the app</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#enable-profiling">Enable profiling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#stop-profiling">Stop profiling</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#using-the-app">Using the app</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#saved-profiles-and-command-line-tools">Saved profiles and command-line tools</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#contributing">Contributing</a></li>
 </ul>
 </li>
@@ -141,52 +142,72 @@
              
   <section id="profiler">
 <h1>Profiler<a class="headerlink" href="#profiler" title="Link to this heading"></a></h1>
-<p>Nextcloud offers a built-in profiler that can help you identifying performance issues
-with your Nextcloud application. This feature is available starting from Nextcloud 24.</p>
+<p>Nextcloud Server includes profiling support starting with Nextcloud 24. The separate
+<code class="docutils literal notranslate"><span class="pre">profiler</span></code> app provides an interface for accessing this profiling information and
+investigating performance issues.</p>
 <section id="get-the-app">
 <h2>Get the app<a class="headerlink" href="#get-the-app" title="Link to this heading"></a></h2>
-<p>The profiler application is available on <a class="reference external" href="https://github.com/nextcloud/profiler">GitHub</a>
-you need to clone the stableX branch if you are using Nextcloud X or master if you are
-using the latest development version of Nextcloud.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">major_version</span><span class="o">=</span><span class="k">$(</span>sudo<span class="w"> </span>-E<span class="w"> </span>-u<span class="w"> </span>www-data<span class="w"> </span>php<span class="w"> </span>occ<span class="w"> </span>version<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span>-F<span class="s1">'[. ]'</span><span class="w"> </span><span class="s1">'{print $2;exit}'</span><span class="k">)</span>
-<span class="nb">cd</span><span class="w"> </span>apps/
-git<span class="w"> </span>clone<span class="w"> </span>--branch<span class="w"> </span>stable<span class="nv">$major_version</span><span class="w"> </span>https://github.com/nextcloud/profiler.git
-<span class="nb">cd</span><span class="w"> </span>profiler
-<span class="nb">cd</span><span class="w"> </span>../..
+<p>Clone the <a class="reference external" href="https://github.com/nextcloud/profiler">profiler app</a> into the Nextcloud
+<code class="docutils literal notranslate"><span class="pre">apps</span></code> directory. For Nextcloud major version X, use the matching <code class="docutils literal notranslate"><span class="pre">stableX</span></code>
+branch; for a development server, use the <code class="docutils literal notranslate"><span class="pre">master</span></code> branch instead. Replace <code class="docutils literal notranslate"><span class="pre">stableX</span></code>
+below with the appropriate branch name.</p>
+<p>Run these commands from the Nextcloud installation directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--branch<span class="w"> </span>stableX<span class="w"> </span>https://github.com/nextcloud/profiler.git<span class="w"> </span>apps/profiler
+<span class="o">(</span><span class="nb">cd</span><span class="w"> </span>apps/profiler<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>ci<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>build<span class="o">)</span>
 </pre></div>
 </div>
 </section>
-<section id="enable-the-app">
-<h2>Enable the app<a class="headerlink" href="#enable-the-app" title="Link to this heading"></a></h2>
+<section id="enable-profiling">
+<h2>Enable profiling<a class="headerlink" href="#enable-profiling" title="Link to this heading"></a></h2>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Do not run this application on production. This will slow down considerably your server
-as collection profiling information consume a lot of CPU and memory.</p>
+<p>Do not use the profiler on a production server. Collecting profiling data can
+significantly increase CPU and memory usage and itself impact performance.</p>
 </div>
-<p>To enable the app, you can run the following commands:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>npm<span class="w"> </span>ci<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>build
-occ<span class="w"> </span>app:enable<span class="w"> </span>profiler
-occ<span class="w"> </span>profiler:enable<span class="w"> </span><span class="c1"># This will also enable the debug mode if not already enabled</span>
+<p>Before enabling profiling, note the existing <code class="docutils literal notranslate"><span class="pre">debug</span></code> system configuration value
+so that you can restore it later. The following commands run from the Nextcloud
+installation directory; replace <code class="docutils literal notranslate"><span class="pre">www-data</span></code> with your HTTP server user:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>-E<span class="w"> </span>-u<span class="w"> </span>www-data<span class="w"> </span>php<span class="w"> </span>occ<span class="w"> </span>app:enable<span class="w"> </span>profiler
+sudo<span class="w"> </span>-E<span class="w"> </span>-u<span class="w"> </span>www-data<span class="w"> </span>php<span class="w"> </span>occ<span class="w"> </span>profiler:enable
 </pre></div>
 </div>
+<p>The second command enables both profiling and debug mode.</p>
 </section>
-<section id="disable-the-app">
-<h2>Disable the app<a class="headerlink" href="#disable-the-app" title="Link to this heading"></a></h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>occ<span class="w"> </span>profiler:disable
-occ<span class="w"> </span>config:system:set<span class="w"> </span>debug<span class="w"> </span>--value<span class="w"> </span><span class="nb">false</span><span class="w"> </span>--type<span class="w"> </span>bool<span class="w"> </span><span class="c1"># to also disable the debug mode</span>
+<section id="stop-profiling">
+<h2>Stop profiling<a class="headerlink" href="#stop-profiling" title="Link to this heading"></a></h2>
+<p>Saved profiles can contain sensitive data, including request parameters and database
+queries. They are stored under <code class="docutils literal notranslate"><span class="pre">__profiler</span></code> in the Nextcloud data directory.
+Protect access to this directory and to exported profiles.</p>
+<p>On Nextcloud 25 and later, to delete <strong>all</strong> saved profiles, first stop new
+requests and wait for in-flight requests to finish. Then run the following
+while profiling is still enabled:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>-E<span class="w"> </span>-u<span class="w"> </span>www-data<span class="w"> </span>php<span class="w"> </span>occ<span class="w"> </span>profiler:clear
+</pre></div>
+</div>
+<p>Keep requests stopped until profiling is disabled:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>-E<span class="w"> </span>-u<span class="w"> </span>www-data<span class="w"> </span>php<span class="w"> </span>occ<span class="w"> </span>profiler:disable
+</pre></div>
+</div>
+<p>If desired, also disable the app:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>-E<span class="w"> </span>-u<span class="w"> </span>www-data<span class="w"> </span>php<span class="w"> </span>occ<span class="w"> </span>app:disable<span class="w"> </span>profiler
+</pre></div>
+</div>
+<p>Stopping profiling does not delete saved profiles or restore the previous debug
+setting. Restore that setting separately. For example, if debug mode was previously
+disabled, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>-E<span class="w"> </span>-u<span class="w"> </span>www-data<span class="w"> </span>php<span class="w"> </span>occ<span class="w"> </span>config:system:set<span class="w"> </span>debug<span class="w"> </span>--value<span class="w"> </span><span class="nb">false</span><span class="w"> </span>--type<span class="w"> </span>bool
 </pre></div>
 </div>
 </section>
 <section id="using-the-app">
 <h2>Using the app<a class="headerlink" href="#using-the-app" title="Link to this heading"></a></h2>
-<p>When enabled, the profiler application will inject a toolbar at the bottom of the screen.
-This toolbar provides you information about the current HTTP request, the time it took to
-run, how many database and LDAP requests it did, how often did the cache hit and also
-the toolbar track the XHR requests created by the JavaScript frontend.</p>
+<p>When profiling is enabled, the app injects a toolbar for logged-in administrators.
+It shows information about the current HTTP request, including timings, database queries,
+LDAP operations, and cache hits. It also tracks frontend <code class="docutils literal notranslate"><span class="pre">fetch</span></code> and XHR requests.</p>
 <img alt="Nextcloud profiler toolbar showing request timing, database queries, LDAP requests, and cache statistics" src="../_images/profiler-toolbar.png" />
 <p>You can hover on top of the toolbar information to show more detailed information and also
 click on the toolbar to show all the information collected.</p>
-<p>There is for the moment 5 views:</p>
+<p>The profiler has five categories:</p>
 <ol class="arabic simple">
 <li><p>The general request and response view</p></li>
 <li><p>The database queries view</p></li>
@@ -197,47 +218,60 @@ click on the toolbar to show all the information collected.</p>
 <section id="the-general-request-and-response-view">
 <h3>The General Request and Response View<a class="headerlink" href="#the-general-request-and-response-view" title="Link to this heading"></a></h3>
 <img alt="Profiler general request and response view showing controller, response headers, and request parameters" src="../_images/profiler-request.png" />
-<p>This view gives you general information about the request. For example,
-which Controller and method was used, what where the response headers, the
-request parameters, …</p>
+<p>This view gives you general information about the request, such as the controller
+and method used, response headers, and request parameters.</p>
 </section>
 <section id="the-database-queries-view">
 <h3>The Database Queries View<a class="headerlink" href="#the-database-queries-view" title="Link to this heading"></a></h3>
-<p>This view gives you a list of all the database queries done for your request and
-how much time it took for the database to execute. Additionally you can also explain
-the query to see if an index was used and also see the backtrace to better understand
-why the query was executed.</p>
+<p>This view lists recorded database queries and their timings. For eligible queries,
+you can inspect the query plan to see whether an index was used. Where available,
+a backtrace helps explain why the query was executed.</p>
 <img alt="Profiler database queries view listing executed queries with execution time and explain options" src="../_images/profiler-database.png" />
 <p>It’s important to keep the number of queries executed to a minimum since the database
 is often a limiting factor in a Nextcloud installation. In particular try to avoid the
-<a class="reference external" href="https://stackoverflow.com/questions/97197/what-is-the-n1-selects-problem-in-orm-object-relational-mapping">N+1 problem</a> as this can be really slow on big Nextcloud instance and make sure that
-your queries are using Database indexes when possible.</p>
+<a class="reference external" href="https://stackoverflow.com/questions/97197/what-is-the-n1-selects-problem-in-orm-object-relational-mapping">N+1 problem</a>
+as this can be slow on large Nextcloud instances. Make sure that your queries use
+database indexes when possible.</p>
 </section>
 <section id="the-ldap-view">
 <h3>The LDAP View<a class="headerlink" href="#the-ldap-view" title="Link to this heading"></a></h3>
-<p>This view is very similar to the database queries view and display all the database
-queries.</p>
+<p>This view lists recorded LDAP operations, their duration, arguments, and available
+backtraces.</p>
 </section>
 <section id="the-event-view">
 <h3>The Event View<a class="headerlink" href="#the-event-view" title="Link to this heading"></a></h3>
-<p>This view display all the logged events and allow you to determine in which part of the
-programe the more time is spent.</p>
+<p>This view shows instrumented events and their durations. It can help identify slow
+parts of a request, but it does not profile every function.</p>
 <img alt="Profiler event view displaying logged events and time spent in each part of the program" src="../_images/profiler-event.png" />
 </section>
 <section id="the-cache-view">
 <h3>The Cache View<a class="headerlink" href="#the-cache-view" title="Link to this heading"></a></h3>
-<p>This view display all the access to the cache. It allows to detect cache hits and miss
-as well as getting an idea of the time spent on Redis.</p>
+<p>This view lists recorded cache operations and their durations, including cache hits
+and misses. The recorded operations depend on the configured cache and the
+instrumentation available.</p>
 <img alt="Profiler cache view showing cache hits, misses, and time spent on Redis operations" src="../_images/profiler-cache.png" />
 </section>
 </section>
+<section id="saved-profiles-and-command-line-tools">
+<h2>Saved profiles and command-line tools<a class="headerlink" href="#saved-profiles-and-command-line-tools" title="Link to this heading"></a></h2>
+<p>The profiler interface includes an <strong>All profiles</strong> view and an option to import
+profiles. Depending on the app version, <code class="docutils literal notranslate"><span class="pre">occ</span> <span class="pre">profiler:list</span></code> lists captured
+profiles, <code class="docutils literal notranslate"><span class="pre">occ</span> <span class="pre">profiler:export</span></code> exports them as JSON, and
+<code class="docutils literal notranslate"><span class="pre">occ</span> <span class="pre">profiler:compare</span></code> compares two exports. Run each command with <code class="docutils literal notranslate"><span class="pre">--help</span></code>
+for its options.</p>
+</section>
 <section id="contributing">
 <h2>Contributing<a class="headerlink" href="#contributing" title="Link to this heading"></a></h2>
-<p>Contribution to improve the profiler are always welcome. Some future work could include
-a way to display Redis queries and not only give a statistic of them. And more type of data
-could be collected, e.g. HTTP requests to external APIs, IMAP call for the mail app, usage of
-the mailer service, …</p>
-<p>To extend the profiler app, you will need to provide your own <cite>DataCollector</cite>.</p>
+<p>Examples of data collectors include those in the
+<a class="reference external" href="https://github.com/nextcloud/profiler/tree/master/lib/DataCollector">profiler data collector directory</a>
+and Nextcloud Server’s
+<a class="reference external" href="https://github.com/nextcloud/server/blob/master/lib/private/DB/DbDataCollector.php">database</a>,
+<a class="reference external" href="https://github.com/nextcloud/server/blob/master/lib/private/Profiler/RoutingDataCollector.php">routing</a>,
+and <a class="reference external" href="https://github.com/nextcloud/server/blob/master/apps/user_ldap/lib/DataCollector/LdapDataCollector.php">LDAP</a>
+collectors. Contributions to the
+<a class="reference external" href="https://github.com/nextcloud/profiler">profiler project</a> are welcome.</p>
+<p>For example, define a collector in <code class="docutils literal notranslate"><span class="pre">lib/DataCollector/MyAppDataCollector.php</span></code>
+in an app named <code class="docutils literal notranslate"><span class="pre">myapp</span></code>:</p>
 <div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
 
 <span class="k">declare</span><span class="p">(</span><span class="nx">strict_types</span><span class="o">=</span><span class="mi">1</span><span class="p">);</span>
@@ -250,32 +284,52 @@ the mailer service, …</p>
 
 <span class="k">class</span> <span class="nc">MyAppDataCollector</span> <span class="k">extends</span> <span class="nx">AbstractDataCollector</span> <span class="p">{</span>
     <span class="k">public</span> <span class="k">function</span> <span class="nf">getName</span><span class="p">()</span><span class="o">:</span> <span class="nx">string</span> <span class="p">{</span>
-        <span class="k">return</span> <span class="s1">'myappcollector'</span><span class="p">;</span> <span class="c1">// default to the class' name</span>
+        <span class="k">return</span> <span class="s1">'myapp.example'</span><span class="p">;</span>
     <span class="p">}</span>
 
-    <span class="k">public</span> <span class="k">function</span> <span class="nf">collect</span><span class="p">(</span><span class="nx">Request</span> <span class="nv">$request</span><span class="p">,</span> <span class="nx">Response</span> <span class="nv">$response</span><span class="p">,</span> <span class="nx">\Throwable</span> <span class="nv">$exception</span> <span class="o">=</span> <span class="k">null</span><span class="p">)</span><span class="o">:</span> <span class="nx">void</span> <span class="p">{</span>
-         <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">data</span> <span class="o">=</span> <span class="p">[</span>
-             <span class="s1">'mydata'</span> <span class="o">=&gt;</span> <span class="mi">42</span>
-        <span class="p">];</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">collect</span><span class="p">(</span><span class="nx">Request</span> <span class="nv">$request</span><span class="p">,</span> <span class="nx">Response</span> <span class="nv">$response</span><span class="p">,</span> <span class="o">?</span><span class="nx">\Throwable</span> <span class="nv">$exception</span> <span class="o">=</span> <span class="k">null</span><span class="p">)</span><span class="o">:</span> <span class="nx">void</span> <span class="p">{</span>
+        <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">data</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'mydata'</span> <span class="o">=&gt;</span> <span class="mi">42</span><span class="p">];</span>
     <span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>You also need to register the <cite>DataCollector</cite> in your app <cite>boot</cite> method:</p>
+<p>Register the collector in your app’s bootstrap class. For example:</p>
 <div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
 
 <span class="k">declare</span><span class="p">(</span><span class="nx">strict_types</span><span class="o">=</span><span class="mi">1</span><span class="p">);</span>
 
-<span class="k">class</span> <span class="nc">Application</span> <span class="k">extends</span> <span class="nx">App</span> <span class="k">implements</span> <span class="nx">IBootstrap</span> <span class="p">{</span>
-    <span class="k">public</span> <span class="k">function</span> <span class="nf">boot</span><span class="p">(</span><span class="nx">IBootContext</span> <span class="nv">$context</span><span class="p">)</span><span class="o">:</span> <span class="nx">void</span> <span class="p">{</span>
-        <span class="nv">$server</span> <span class="o">=</span> <span class="nv">$context</span><span class="o">-&gt;</span><span class="na">getServerContainer</span><span class="p">();</span>
+<span class="k">namespace</span> <span class="nx">OCA\MyApp\AppInfo</span><span class="p">;</span>
 
-        <span class="sd">/** @var IProfiler $profiler */</span>
-        <span class="nv">$profiler</span> <span class="o">=</span> <span class="nv">$server</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="nx">IProfiler</span><span class="o">::</span><span class="na">class</span><span class="p">);</span>
+<span class="k">use</span> <span class="nx">OCA\MyApp\DataCollector\MyAppDataCollector</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">OCP\AppFramework\App</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">OCP\AppFramework\Bootstrap\IBootContext</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">OCP\AppFramework\Bootstrap\IBootstrap</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">OCP\AppFramework\Bootstrap\IRegistrationContext</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">OCP\Profiler\IProfiler</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">Application</span> <span class="k">extends</span> <span class="nx">App</span> <span class="k">implements</span> <span class="nx">IBootstrap</span> <span class="p">{</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="fm">__construct</span><span class="p">()</span> <span class="p">{</span>
+        <span class="k">parent</span><span class="o">::</span><span class="na">__construct</span><span class="p">(</span><span class="s1">'myapp'</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">register</span><span class="p">(</span><span class="nx">IRegistrationContext</span> <span class="nv">$context</span><span class="p">)</span><span class="o">:</span> <span class="nx">void</span> <span class="p">{</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">boot</span><span class="p">(</span><span class="nx">IBootContext</span> <span class="nv">$context</span><span class="p">)</span><span class="o">:</span> <span class="nx">void</span> <span class="p">{</span>
+        <span class="nv">$profiler</span> <span class="o">=</span> <span class="nv">$context</span><span class="o">-&gt;</span><span class="na">getServerContainer</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="nx">IProfiler</span><span class="o">::</span><span class="na">class</span><span class="p">);</span>
         <span class="nv">$profiler</span><span class="o">-&gt;</span><span class="na">add</span><span class="p">(</span><span class="k">new</span> <span class="nx">MyAppDataCollector</span><span class="p">());</span>
+    <span class="p">}</span>
+<span class="p">}</span>
 </pre></div>
 </div>
-<p>You can find some examples in the <a class="reference external" href="https://github.com/nextcloud/profiler/tree/master/lib/DataCollector">profiler app git repo</a>.</p>
+<p>In the current profiler implementations note the following:</p>
+<ul class="simple">
+<li><p>Categories are hard-coded in the profiler app, so registering a new custom collector
+alone does not add a profiler UI category.</p></li>
+<li><p>In the current Nextcloud Server implementation, profile storage restricts which
+collector classes can be restored using a hard-coded allowlist. New collectors
+must be added to that allowlist for persistent profile storage.</p></li>
+</ul>
 </section>
 </section>
 
@@ -291,7 +345,7 @@ the mailer service, …</p>
 
   <div role="contentinfo">
     <p>&#169; Copyright 2016-2026 Nextcloud GmbH and Nextcloud contributors.
-      <span class="lastupdated">Last updated on Dec 01, 2026.
+      <span class="lastupdated">Last updated on Dec 23, 2026.
       </span></p>
   </div>
 

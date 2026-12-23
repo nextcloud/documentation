@@ -1,0 +1,1422 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="eu" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Konfigurazio aurreratua &mdash; Nextcloud 36 User Manual</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=850d043c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="canonical" href="https://docs.nextcloud.com/server/stable/user_manual/desktop/advanced_configuration.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3d24c773"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/translations.js?v=c89e6b0a"></script>
+      <script src="../../_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="../../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <script src="../../_static/js/versions.js"></script>
+    <link rel="index" title="Indizea" href="../genindex.html" />
+    <link rel="search" title="Bilatu" href="../search.html" />
+    <link rel="next" title="Eguneratzaile automatikoa" href="autoupdate.html" />
+    <link rel="prev" title="Bezeroaren eginbideak" href="client_features.html" />
+   
+  <meta name="robots" content="noindex, follow" />
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../contents.html">
+            
+              <img src="../../_static/logo-white.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <label for="rtd-search-input" class="sr-only">Search docs</label>
+    <div class="wy-form-search">
+      <span class="fa fa-search wy-form-search-icon" aria-hidden="true"></span>
+      <input id="rtd-search-input"
+             type="text"
+             name="q"
+             placeholder="Search docs"
+             aria-label="Search docs" />
+    </div>
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Nextcloud 36 erabiltzaile gida sarrera</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../webinterface.html">The Nextcloud web interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../activity.html">Using the Activity app</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ai_assistant.html">AI assistant</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../files/index.html">Fitxategiak eta sinkronizazioa</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../groupware/index.html">Groupware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../talk/index.html">Talk</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../collectives/index.html">Kolektiboak</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Desktop Client</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html">Using the Client</a></li>
+<li class="toctree-l2"><a class="reference internal" href="autostart.html">Starting the client automatically</a></li>
+<li class="toctree-l2"><a class="reference internal" href="macosfileprovider.html">Using the macOS File Provider</a></li>
+<li class="toctree-l2"><a class="reference internal" href="client_features.html">Bezeroaren eginbideak</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Konfigurazio aurreratua</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#command-line-options">Komando-lerroko aukerak</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#general-options">Aukera orokorrak</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#logging-options">Erregistro-aukerak</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#account-setup-options">Kontua konfiguratzeko aukerak</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#configuration-file">Konfigurazio-fitxategia</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#nextcloud-section"><code class="docutils literal notranslate"><span class="pre">[Nextcloud]</span></code> atala</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#desktop-general-settings"><code class="docutils literal notranslate"><span class="pre">[General]</span></code> atala</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#per-account-network-settings">Kontu bakoitzeko sare-ezarpenak</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#legacy-proxy-settings">Proxy-ezarpen zaharrak</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#environment-variables">Ingurune-aldagaiak</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#transfer-settings">Transferentzia-ezarpenak</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#synchronization-and-disk-space">Sinkronizazioa eta disko-lekua</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#checksums">Egiaztapeneko baturak</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#troubleshooting">Arazoak konpontzea</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="autoupdate.html">Eguneratzaile automatikoa</a></li>
+<li class="toctree-l2"><a class="reference internal" href="updatechannel.html">Update channels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="conflicts.html">Conflicts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="commandline.html">Command-line client</a></li>
+<li class="toctree-l2"><a class="reference internal" href="uninstallation.html">Uninstallation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="faq.html">FAQ</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../office_desktop_editors.html">Nextcloud Office Desktop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../userpreferences.html">Setting your preferences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../universal_access.html">Universal access</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user_2fa.html">Bi faktoreko autentifikazioa erabiltzea</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../session_management.html">Kudeatu konektatutako nabigatzaileak eta gailuak</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../contents.html">Nextcloud 36 User Manual</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../contents.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Desktop Client</a></li>
+      <li class="breadcrumb-item active">Konfigurazio aurreratua</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/nextcloud/documentation/edit/master/user_manual/desktop/advanced_configuration.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="advanced-configuration">
+<h1>Konfigurazio aurreratua<a class="headerlink" href="#advanced-configuration" title="Link to this heading"></a></h1>
+<p>Mahaigaineko aplikazioa komando-lerroko aukeren, <code class="docutils literal notranslate"><span class="pre">nextcloud.cfg</span></code> fitxategiaren eta ingurune-aldagaien bidez konfigura dezakezu. Erabili aplikazioaren <strong>Ezarpenak</strong> leihoa bertan dauden aukeretarako; orri honek ezarpen aurreratuak eta gainidazketak deskribatzen ditu. Sinkronizazio bakarra exekutatzen duen tresna bereizirako, ikusi <a class="reference internal" href="commandline.html"><span class="doc">Command-line client</span></a>.</p>
+<nav class="contents local" id="on-this-page">
+<p class="topic-title">Orri honetan</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#command-line-options" id="id7">Komando-lerroko aukerak</a></p>
+<ul>
+<li><p><a class="reference internal" href="#general-options" id="id8">Aukera orokorrak</a></p></li>
+<li><p><a class="reference internal" href="#logging-options" id="id9">Erregistro-aukerak</a></p></li>
+<li><p><a class="reference internal" href="#account-setup-options" id="id10">Kontua konfiguratzeko aukerak</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#configuration-file" id="id11">Konfigurazio-fitxategia</a></p>
+<ul>
+<li><p><a class="reference internal" href="#nextcloud-section" id="id12"><code class="docutils literal notranslate"><span class="pre">[Nextcloud]</span></code> atala</a></p></li>
+<li><p><a class="reference internal" href="#desktop-general-settings" id="id13"><code class="docutils literal notranslate"><span class="pre">[General]</span></code> atala</a></p></li>
+<li><p><a class="reference internal" href="#per-account-network-settings" id="id14">Kontu bakoitzeko sare-ezarpenak</a></p></li>
+<li><p><a class="reference internal" href="#legacy-proxy-settings" id="id15">Proxy-ezarpen zaharrak</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#environment-variables" id="id16">Ingurune-aldagaiak</a></p>
+<ul>
+<li><p><a class="reference internal" href="#transfer-settings" id="id17">Transferentzia-ezarpenak</a></p></li>
+<li><p><a class="reference internal" href="#synchronization-and-disk-space" id="id18">Sinkronizazioa eta disko-lekua</a></p></li>
+<li><p><a class="reference internal" href="#checksums" id="id19">Egiaztapeneko baturak</a></p></li>
+<li><p><a class="reference internal" href="#troubleshooting" id="id20">Arazoak konpontzea</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<p>Beheko balio lehenetsiak Nextcloud bezero estandarrari dagozkio. Markadun bezeroek, zerbitzariaren gaitasunek eta sistema eragilearen politikek balio lehenetsi batzuk alda ditzakete. Sinkronizazio-motorraren ezarpenak sinkronizazio klasikoari aplikatzen zaizkio, Windows-eko fitxategi birtualak barne. macOSeko fitxategi-hornitzailearen hedapenak bere fitxategi-transferentziak kudeatzen ditu; ezarpen hauek ez dute haren transferentzia-motorra konfiguratzen. Ikusi <a class="reference internal" href="macosfileprovider.html"><span class="doc">Using the macOS File Provider</span></a>.</p>
+<section id="command-line-options">
+<span id="desktop-command-line-options"></span><h2><a class="toc-backref" href="#id7" role="doc-backlink">Komando-lerroko aukerak</a><a class="headerlink" href="#command-line-options" title="Link to this heading"></a></h2>
+<p>Abiarazi mahaigaineko aplikazioa <code class="docutils literal notranslate"><span class="pre">nextcloud</span> <span class="pre">[options]</span></code> erabiliz. Erabili <code class="docutils literal notranslate"><span class="pre">nextcloud</span> <span class="pre">--help</span></code> instalatutako bertsioko aukerak ikusteko. Balio bat duten aukerek <code class="docutils literal notranslate"><span class="pre">--option</span> <span class="pre">value</span></code> eta <code class="docutils literal notranslate"><span class="pre">--option=value</span></code> onartzen dituzte.</p>
+<p>Irten exekutatzen ari den bezerotik abioko aukerak edo ingurune-aldagaiak aplikatu aurretik. Beste instantzia bat abiarazteak komandoak lehendik dagoen prozesura birbidal ditzake, eskatutako ingurunearekin prozesu berri bat abiarazi beharrean.</p>
+<section id="general-options">
+<h3><a class="toc-backref" href="#id8" role="doc-backlink">Aukera orokorrak</a><a class="headerlink" href="#general-options" title="Link to this heading"></a></h3>
+<table class="configuration-table docutils align-default">
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 18.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parametroa</p></th>
+<th class="head"><p>Lehenetsia</p></th>
+<th class="head"><p>Deskribapena</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--help</span></code>, <code class="docutils literal notranslate"><span class="pre">-h</span></code></p></td>
+<td><p>Eskatu gabe</p></td>
+<td><p>Erakutsi erabilgarri dauden komando-lerroko aukerak eta irten.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--version</span></code>, <code class="docutils literal notranslate"><span class="pre">-v</span></code></p></td>
+<td><p>Eskatu gabe</p></td>
+<td><p>Erakutsi bertsioaren informazioa eta irten.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--quit</span></code>, <code class="docutils literal notranslate"><span class="pre">-q</span></code></p></td>
+<td><p>Eskatu gabe</p></td>
+<td><p>Irten exekutatzen ari den mahaigaineko bezerotik.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--confdir</span> <span class="pre">&lt;directory&gt;</span></code></p></td>
+<td><p>Kokaleku estandarra</p></td>
+<td><p>Erabili beste konfigurazio-direktorio bat. Ikusi <a class="reference internal" href="#desktop-configuration-file"><span class="std std-ref">Konfigurazio-fitxategia</span></a> kokaleku estandarretarako.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--background</span></code></p></td>
+<td><p>Ezarri gabe</p></td>
+<td><p>Abiarazi elkarrizketa-koadro nagusia ireki gabe.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--set-language</span> <span class="pre">&lt;language&gt;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">language</span></code> balioaren arabera</p></td>
+<td><p>Gorde interfazearen hizkuntza eta irten. Adibidez, erabili <code class="docutils literal notranslate"><span class="pre">de</span></code> alemanerako. Balio huts batek sistema eragilearen hizkuntza leheneratzen du. Abiarazi berriro bezeroa aplikatzeko.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--overrideserverurl</span> <span class="pre">&lt;url&gt;</span></code></p></td>
+<td><p>Ezarri gabe</p></td>
+<td><p>Gorde <code class="docutils literal notranslate"><span class="pre">overrideServerUrl</span></code> hurrengo kontu-konfiguraziorako eta irten. Abiarazi berriro bezeroa konfigurazio-morroia irekitzeko.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--overridelocaldir</span> <span class="pre">&lt;path&gt;</span></code></p></td>
+<td><p>Ezarri gabe</p></td>
+<td><p>Gorde <code class="docutils literal notranslate"><span class="pre">overrideLocalDir</span></code> hurrengo kontu-konfiguraziorako eta irten.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--forcelegacyconfigimport</span></code></p></td>
+<td><p>Ezarri gabe</p></td>
+<td><p>Behartu erabilgarri dagoen bezero zaharraren konfigurazioa inportatzea. Kontu-migrazioa onartzen duten konpilazioetan soilik dago erabilgarri.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--reverse</span></code></p></td>
+<td><p>Norabide normala</p></td>
+<td><p>Alderantzikatu interfazearen diseinuaren norabidea exekuzio honetarako.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="logging-options">
+<h3><a class="toc-backref" href="#id9" role="doc-backlink">Erregistro-aukerak</a><a class="headerlink" href="#logging-options" title="Link to this heading"></a></h3>
+<table class="configuration-table docutils align-default">
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 18.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parametroa</p></th>
+<th class="head"><p>Lehenetsia</p></th>
+<th class="head"><p>Deskribapena</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--logwindow</span></code>, <code class="docutils literal notranslate"><span class="pre">-l</span></code></p></td>
+<td><p>Ezarri gabe</p></td>
+<td><p>Ireki erregistroaren irteera-leihoa.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--logfile</span> <span class="pre">&lt;filename&gt;</span></code></p></td>
+<td><p>Ezarri gabe</p></td>
+<td><p>Idatzi erregistroak fitxategi honetan. Erabili <code class="docutils literal notranslate"><span class="pre">-</span></code> irteera estandarrean idazteko. <code class="docutils literal notranslate"><span class="pre">--logdir</span></code> aukeraren gainetik lehentasuna du.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--logdir</span> <span class="pre">&lt;directory&gt;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logDir</span></code> balioaren arabera</p></td>
+<td><p>Idatzi erregistro-fitxategi birakariak direktorio honetan.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--logexpire</span> <span class="pre">&lt;hours&gt;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logExpire</span></code> balioaren arabera</p></td>
+<td><p>Ezarri erregistro birakarien atxikipena. Balio positibo batek <code class="docutils literal notranslate"><span class="pre">logExpire</span></code> gainidazten du; zeroak edo balio negatibo batek konfigurazio-ezarpena erabiltzen du.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--logflush</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logFlush</span></code> balioaren arabera</p></td>
+<td><p>Hustu erregistroa idazketa bakoitzaren ondoren, azken mezuak berehala erabilgarri egon daitezen.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--logdebug</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logDebug</span></code> balioaren arabera</p></td>
+<td><p>Gaitu arazketa-mezuak Nextcloud-en erregistro-kategorietan. Honek ez ditu Qt-ren arazketa-kategoria guztiak gaitzen.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--debug</span></code></p></td>
+<td><p>Ezarri gabe</p></td>
+<td><p>Arazketa-erregistroa ere gaitzen du. Hobetsi <code class="docutils literal notranslate"><span class="pre">--logdebug</span></code> diagnostiko-erregistroak biltzean.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Adibidez, bildu arazketa-irteera fitxategi batean Linux-en:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>nextcloud<span class="w"> </span>--logdebug<span class="w"> </span>--logflush<span class="w"> </span>--logfile<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/nextcloud-debug.log"</span>
+</pre></div>
+</div>
+<p>Erregistro-ezarpen iraunkorretarako, ikusi <a class="reference internal" href="#desktop-general-settings"><span class="std std-ref">[General] atala</span></a>.</p>
+</section>
+<section id="account-setup-options">
+<h3><a class="toc-backref" href="#id10" role="doc-backlink">Kontua konfiguratzeko aukerak</a><a class="headerlink" href="#account-setup-options" title="Link to this heading"></a></h3>
+<p>Aukera hauek kontu bat sortu eta gorde egiten dute, eta ondoren irten. Abiarazi berriro mahaigaineko aplikazioa kontua erabiltzeko.</p>
+<table class="configuration-table docutils align-default">
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 18.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parametroa</p></th>
+<th class="head"><p>Lehenetsia</p></th>
+<th class="head"><p>Deskribapena</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--userid</span> <span class="pre">&lt;user&gt;</span></code></p></td>
+<td><p>Beharrezkoa</p></td>
+<td><p>Sortu beharreko kontuaren erabiltzaile-IDa.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--serverurl</span> <span class="pre">&lt;url&gt;</span></code></p></td>
+<td><p>Beharrezkoa</p></td>
+<td><p>Nextcloud zerbitzariaren oinarrizko URLa, adibidez <code class="docutils literal notranslate"><span class="pre">https://cloud.example.com</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--apppassword</span> <span class="pre">&lt;password&gt;</span></code></p></td>
+<td><p>Ezarri gabe</p></td>
+<td><p>Konturako aplikazio-pasahitza. Ematen ez bada, kontua gordetzen da eta geroago mahaigaineko aplikaziotik hasi beharko duzu saioa.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--localdirpath</span> <span class="pre">&lt;path&gt;</span></code></p></td>
+<td><p>Iradokitako karpeta</p></td>
+<td><p>Sinkronizazio-karpeta lokala. Ematen ez bada, erabili konfigurazio-morroiak iradokitako karpeta. Lehendik dagoen karpeta batek hutsik egon behar du. Ez da kontuan hartzen macOSeko fitxategi-hornitzaile modua gaituta dagoenean.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--remotedirpath</span> <span class="pre">&lt;path&gt;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/</span></code></p></td>
+<td><p>Sinkronizazio klasikoko konexio berrirako urruneko karpeta. Sinkronizazio-karpeta lokal bat sortzen denean aplikatzen da.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--isvfsenabled</span> <span class="pre">&lt;0|1&gt;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Erabili <code class="docutils literal notranslate"><span class="pre">1</span></code> sinkronizazio klasikoko karpeta berrirako fitxategi birtualak eskatzeko, onartzen den lekuan, edo <code class="docutils literal notranslate"><span class="pre">0</span></code> fitxategiak deskargatzeko. Honek ez du macOSeko fitxategi-hornitzaile modua gaitzen.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Adibidez, sortu kontu bat eta hasi saioa mahaigaineko aplikaziotik ondoren:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>nextcloud<span class="w"> </span>--userid<span class="w"> </span>carla<span class="w"> </span>--serverurl<span class="w"> </span>https://cloud.example.com<span class="w"> </span>--localdirpath<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Nextcloud"</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="configuration-file">
+<span id="desktop-configuration-file"></span><h2><a class="toc-backref" href="#id11" role="doc-backlink">Konfigurazio-fitxategia</a><a class="headerlink" href="#configuration-file" title="Link to this heading"></a></h2>
+<p>Bezeroak bere ezarpenak <code class="docutils literal notranslate"><span class="pre">nextcloud.cfg</span></code> fitxategian gordetzen ditu INI formatua erabiliz. Irten bezerotik eta egin fitxategi honen babeskopia editatu aurretik; ondoren, abiarazi berriro bezeroa. Aplikazioaren <strong>Ezarpenak</strong> leihoan egindako aldaketek fitxategiko balio horiek gainidatz ditzakete.</p>
+<p>Kokaleku estandarrak hauek dira:</p>
+<ul class="simple">
+<li><p>Linux: <code class="docutils literal notranslate"><span class="pre">$HOME/.config/Nextcloud/nextcloud.cfg</span></code>. <code class="docutils literal notranslate"><span class="pre">XDG_CONFIG_HOME</span></code> ezarrita badago, erabili <code class="docutils literal notranslate"><span class="pre">$XDG_CONFIG_HOME/Nextcloud/nextcloud.cfg</span></code>.</p></li>
+<li><p>Windows: <code class="docutils literal notranslate"><span class="pre">%APPDATA%\Nextcloud\nextcloud.cfg</span></code>.</p></li>
+<li><p>macOS, 33.0.0 bezeroa eta berriagoak: <code class="docutils literal notranslate"><span class="pre">$HOME/Library/Containers/com.nextcloud.desktopclient/Data/Library/Preferences/Nextcloud/nextcloud.cfg</span></code>.</p></li>
+<li><p>macOS bezero zaharragoak: <code class="docutils literal notranslate"><span class="pre">$HOME/Library/Preferences/Nextcloud/nextcloud.cfg</span></code>.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">--confdir</span></code> aukerak konfigurazio-direktorioa gainidazten du. Markadun bezeroek beste direktorio eta fitxategi-izen bat erabil dezakete. Citrix-en eta profil ibiltariak dituzten beste ingurune batzuetan, gorde erabiltzailearen konfigurazioa saioen artean kontuaren konfigurazioa mantentzeko.</p>
+<p>Taulek ezarpen bakoitzaren INI atala identifikatzen dute. Adibidez:</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[Nextcloud]</span>
+<span class="na">remotePollInterval</span><span class="o">=</span><span class="s">30000</span>
+
+<span class="k">[General]</span>
+<span class="na">logDebug</span><span class="o">=</span><span class="s">true</span>
+<span class="na">logExpire</span><span class="o">=</span><span class="s">48</span>
+</pre></div>
+</div>
+<p>Kontuen identitateak, kredentzialak, sinkronizazio-karpeten egoera, leihoen geometria, cacheak, migrazio-markak eta eguneratzailearen egoera bezeroak kudeatzen ditu. Erabili konfigurazio-morroia eta <strong>Ezarpenak</strong> leihoa balio horiek aldatzeko.</p>
+<p>Lehentasuna ezarpenaren araberakoa da. Behean zerrendatutako ingurune-gainidazketak dagozkien ezarpenei soilik aplikatzen zaizkie. <code class="docutils literal notranslate"><span class="pre">skipUpdateCheck</span></code> eta <code class="docutils literal notranslate"><span class="pre">autoUpdateCheck</span></code> ezarpenetan, <code class="docutils literal notranslate"><span class="pre">[General]</span></code> ataleko balio batek <code class="docutils literal notranslate"><span class="pre">[Nextcloud]</span></code> atalekoaren gainetik lehentasuna du. Windows-en, administratzaile-politikek eguneratze-ezarpen horiek eta karpeta-tamainaren eta kanpoko biltegiratzearen ezarpenak gainidatz ditzakete. Ikusi <a class="reference internal" href="autoupdate.html#preventing-automatic-updates-in-windows-environments"><span class="std std-ref">Eguneraketa automatikoak eragoztea Windows inguruneetan</span></a> eguneratze-politikei buruzko xehetasunetarako.</p>
+<section id="nextcloud-section">
+<span id="id1"></span><h3><a class="toc-backref" href="#id12" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">[Nextcloud]</span></code> atala</a><a class="headerlink" href="#nextcloud-section" title="Link to this heading"></a></h3>
+<table class="configuration-table docutils align-default">
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 18.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parametroa</p></th>
+<th class="head"><p>Lehenetsia</p></th>
+<th class="head"><p>Deskribapena</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">remotePollInterval</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">30000</span></code> ms</p></td>
+<td><p>Zerbitzariari aldaketak galdetzeko tartea. <code class="docutils literal notranslate"><span class="pre">5000</span></code> ms-tik beherako balioek <code class="docutils literal notranslate"><span class="pre">30000</span></code> ms erabiltzen dute. Zerbitzariaren push-jakinarazpenek galdeketen beharra murriztu dezakete.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">forceSyncInterval</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">7200000</span></code> ms</p></td>
+<td><p>Programatu sinkronizazio bat azken sinkronizaziotik denbora hori igaro ondoren (2 ordu). <code class="docutils literal notranslate"><span class="pre">remotePollInterval</span></code> baino txikiagoak diren balioak tarte horretara igotzen dira.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fullLocalDiscoveryInterval</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3600000</span></code> ms</p></td>
+<td><p>Tarte hori igaro ondoren (ordu 1), hurrengo sinkronizazio egokiak fitxategi-sistema lokala osorik eskaneatzen du. Erabili <code class="docutils literal notranslate"><span class="pre">-1</span></code> aldizkako eskaneatze osoak desgaitzeko. <code class="docutils literal notranslate"><span class="pre">OWNCLOUD_FULL_LOCAL_DISCOVERY_INTERVAL</span></code> aldagaiak gainidazten du.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">notificationRefreshInterval</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">60000</span></code> ms</p></td>
+<td><p>Zerbitzariaren jakinarazpenak galdetzeko tartea. <code class="docutils literal notranslate"><span class="pre">60000</span></code> ms-tik beherako balioak <code class="docutils literal notranslate"><span class="pre">60000</span></code> ms-ra igotzen dira.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">skipUpdateCheck</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Desgaitu eguneratze-egiaztapenak eta ezkutatu eguneratzailearen interfazea.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">autoUpdateCheck</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Gaitu eguneratze-egiaztapen automatikoak, <code class="docutils literal notranslate"><span class="pre">skipUpdateCheck</span></code> false bada.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">updateCheckInterval</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">36000000</span></code> ms</p></td>
+<td><p>Eguneratze-egiaztapen automatikoen tartea (lehenetsia: 10 ordu). <code class="docutils literal notranslate"><span class="pre">300000</span></code> ms-tik (5 minutu) beherako balioak gutxieneko horretara igotzen dira.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="desktop-general-settings">
+<span id="general-section"></span><span id="id2"></span><h3><a class="toc-backref" href="#id13" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">[General]</span></code> atala</a><a class="headerlink" href="#desktop-general-settings" title="Link to this heading"></a></h3>
+<table class="configuration-table docutils align-default" id="id3">
+<caption><span class="caption-text">Sinkronizazioa eta transferentziak</span><a class="headerlink" href="#id3" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 18.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parametroa</p></th>
+<th class="head"><p>Lehenetsia</p></th>
+<th class="head"><p>Deskribapena</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">chunkSize</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">104857600</span></code> byte</p></td>
+<td><p>Igoera-zatiaren hasierako tamaina (100 MiB). Bezeroak igoeran zehar doi dezake. Zerbitzariaren gaitasunek ordez dezakete; <code class="docutils literal notranslate"><span class="pre">OWNCLOUD_CHUNK_SIZE</span></code> aldagaiak ondoriozko balioa gainidazten du.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">minChunkSize</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5242880</span></code> byte</p></td>
+<td><p>Konfiguratutako igoera-zatiaren gutxieneko tamaina (5 MiB). Sinkronizazio-motorrak hasieran 5 MB eta 5 GB artean mugatzen du. <code class="docutils literal notranslate"><span class="pre">OWNCLOUD_MIN_CHUNK_SIZE</span></code> aldagaiak gainidazten du.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">maxChunkSize</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">104857600</span></code> byte</p></td>
+<td><p>Konfiguratutako igoera-zatiaren gehienezko tamaina (100 MiB). Zerbitzariak emandako gehienezko balioak lehentasuna du. <code class="docutils literal notranslate"><span class="pre">OWNCLOUD_MAX_CHUNK_SIZE</span></code> aldagaiak ondoriozko balioa gainidazten du.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">timeout</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">300</span></code> segundo</p></td>
+<td><p>Sareko jarduerarik gabeko denbora-muga lehenetsia. Jarduerak tenporizadorea berrezar dezake, eta eskaera indibidualek denbora-muga desberdinak erabil ditzakete. Zero ez den <code class="docutils literal notranslate"><span class="pre">OWNCLOUD_TIMEOUT</span></code> balio batek gainidazten du.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">promptDeleteAllFiles</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Eskatu berrespena fitxategi guztiak ezabatutzat hautematen direnean edo ezabatutako fitxategien kopuruak <code class="docutils literal notranslate"><span class="pre">deleteFilesThreshold</span></code> gainditzen duenean. Mahaigaineko sinkronizazio klasikoari aplikatzen zaio; <code class="docutils literal notranslate"><span class="pre">nextcloudcmd</span></code> tresnak ez du eskaera hau erakusten.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">deleteFilesThreshold</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">100</span></code> fitxategi</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">promptDeleteAllFiles</span></code> aukerak berrespena eskatzeko ezabaketa-kopurua. Ez du eraginik ezarpen hori gaituta ez badago.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">moveToTrash</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Eraman zerbitzarian ezabatutako fitxategiak zakarrontzi lokalera, betiko ezabatu beharrean, fitxategi-sistema lokalak onartzen badu.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">newBigFolderSizeLimit</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">500</span></code> MB</p></td>
+<td><p>Urruneko karpeta berri batek deskargatu aurretik berrespena eskatzeko tamaina. <code class="docutils literal notranslate"><span class="pre">useNewBigFolderSizeLimit</span></code> true denean erabiltzen da; balio negatibo batek muga desgaitzen du. Ez zaie fitxategi birtualen karpetei aplikatzen.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">useNewBigFolderSizeLimit</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Gaitu karpeta-tamainaren berrespen-muga.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">confirmExternalStorage</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Galdetu kanpoko biltegiratzeko karpeta berriak sinkronizatu aurretik.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">notifyExistingFoldersOverLimit</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Jakinarazi lehendik sinkronizatutako karpeta bat karpeta-tamainaren muga aktiboa baino handiagoa egiten denean. Muga hori gaituta egotea eta fitxategi birtualak desgaituta egotea eskatzen du.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stopSyncingExistingFoldersOverLimit</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">notifyExistingFoldersOverLimit</span></code> balioaren arabera</p></td>
+<td><p>Gainera, gelditu karpeta horien sinkronizazioa haiek sinkronizatzen jarraitzea aukeratzen duzun arte. <code class="docutils literal notranslate"><span class="pre">notifyExistingFoldersOverLimit</span></code> eta karpeta-tamainaren muga gaituta egotea eskatzen du.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Mahaigaineko sinkronizazio klasikoan, bezeroak lehenik konfigurazio-fitxategiko zati-ezarpenak aplikatzen ditu, gero zerbitzariaren gaitasunak, eta azkenik ingurune-gainidazketak. Ondoren, gutxieneko eta gehienezko balioak doitzen ditu hasierako zati-tamaina barne har dezaten. Sinkronizazio-motorrak ez du <code class="docutils literal notranslate"><span class="pre">targetChunkUploadDuration</span></code> konfigurazio-gakoa erabiltzen; erabili <code class="docutils literal notranslate"><span class="pre">OWNCLOUD_TARGET_CHUNK_UPLOAD_DURATION</span></code> horren ordez. Bezeroak jada ez du <code class="docutils literal notranslate"><span class="pre">forceLoginV2</span></code> irakurtzen.</p>
+<table class="configuration-table docutils align-default" id="id4">
+<caption><span class="caption-text">Interfazea eta jakinarazpenak</span><a class="headerlink" href="#id4" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 18.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parametroa</p></th>
+<th class="head"><p>Lehenetsia</p></th>
+<th class="head"><p>Deskribapena</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">showExperimentalOptions</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Erakutsi aukera esperimentalak interfazean. Honek berez ez ditu eginbide esperimentalak gaitzen.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">showMainDialogAsNormalWindow</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Erakutsi elkarrizketa-koadro nagusia leiho arrunt gisa, erretiluko ikono bat erabilgarri dagoenean ere.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">monoIcons</span></code></p></td>
+<td><p>Plataformaren araberakoa</p></td>
+<td><p>Erabili erretiluko ikono monokromoak. Lehenespenez <code class="docutils literal notranslate"><span class="pre">true</span></code> da macOSeko Nextcloud bezero estandarrean, eta <code class="docutils literal notranslate"><span class="pre">false</span></code> gainerakoetan.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">optionalServerNotifications</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Erakutsi zerbitzariaren aukerako jakinarazpenak. Beheko jakinarazpen-ezarpen indibidualak ere aplikatzen dira.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">showChatNotifications</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Erakutsi txat-jakinarazpenak zerbitzariaren aukerako jakinarazpenak gaituta daudenean.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">showCallNotifications</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Erakutsi dei-jakinarazpenak zerbitzariaren aukerako jakinarazpenak gaituta daudenean.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">showQuotaWarningNotifications</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Erakutsi kuota-abisuak zerbitzariaren aukerako jakinarazpenak gaituta daudenean.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">showInExplorerNavigationPane</span></code></p></td>
+<td><p>Plataformaren araberakoa</p></td>
+<td><p>Erakutsi sinkronizazio-karpetak Windows Explorer-en nabigazio-panelean. Lehenespenez <code class="docutils literal notranslate"><span class="pre">true</span></code> da Windows 10 eta berriagoetan, eta <code class="docutils literal notranslate"><span class="pre">false</span></code> beste plataformetan.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">launchOnSystemStartup</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Gorde abioko hobespena. Erabili <strong>Ezarpenak</strong> hura aldatzeko, sistema eragilearen abioko erregistroa ere eguneratu dadin.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">language</span></code></p></td>
+<td><p>Hutsik</p></td>
+<td><p>Interfazearen hizkuntza-kodea, adibidez <code class="docutils literal notranslate"><span class="pre">de</span></code>. Balio huts batek sistema eragilearen hizkuntza erabiltzen du.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">updateChannel</span></code></p></td>
+<td><p>Konpilazioaren/zerbitzariaren araberakoa</p></td>
+<td><p>Hautatu onartutako eguneratze-kanal bat. Balio baliogabeak ez dira kontuan hartzen. Markadun bezeroek eta zerbitzariaren harpidetza-ezarpenek hautaketa mugatu dezakete. Ikusi <a class="reference internal" href="updatechannel.html"><span class="doc">Update channels</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">showConfigBackupWarning</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Erakutsi abioan sortutako konfigurazio-babeskopiak zerrendatzen dituen jakinarazpen bat.</p></td>
+</tr>
+</tbody>
+</table>
+<table class="configuration-table docutils align-default" id="id5">
+<caption><span class="caption-text">Erregistroa</span><a class="headerlink" href="#id5" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 18.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parametroa</p></th>
+<th class="head"><p>Lehenetsia</p></th>
+<th class="head"><p>Deskribapena</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">logToTemporaryLogDir</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Erabili aldi baterako erregistro-direktorio bat, erregistroa oraindik fitxategi batera edo irteera estandarrera bideratu ez denean. Arazketa-erregistroa ere gaitzen du eta atxikipena 4 ordutan ezartzen du.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">logDir</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;config</span> <span class="pre">path&gt;/logs</span></code></p></td>
+<td><p>Erregistro-fitxategi birakarien direktorioa. <code class="docutils literal notranslate"><span class="pre">--logdir</span></code> aukerak gainidazten du; <code class="docutils literal notranslate"><span class="pre">--logfile</span></code> aukerak fitxategi bat edo irteera estandarra hautatzen du horren ordez.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">logDebug</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Gaitu Nextcloud-en arazketa-erregistroa. <code class="docutils literal notranslate"><span class="pre">--logdebug</span></code> aukerak ere gaitzen du.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">logExpire</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">24</span></code> ordu</p></td>
+<td><p>Erregistro birakarien atxikipena. <code class="docutils literal notranslate"><span class="pre">0</span></code> balioak adinaren araberako ezabaketa desgaitzen du. <code class="docutils literal notranslate"><span class="pre">--logexpire</span></code> balio positibo batek ezarpen hau gainidazten du.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">logFlush</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Hustu erregistroa idazketa bakoitzaren ondoren. <code class="docutils literal notranslate"><span class="pre">--logflush</span></code> aukerak ere gaitzen du.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Garapen- eta arazketa-konpilazioek arazketa-erregistroa eta berehalako hustuketa gai ditzakete, balio lehenetsi hauek edozein direla ere.</p>
+<table class="configuration-table docutils align-default" id="id6">
+<caption><span class="caption-text">Kontu-konfigurazioaren balio lehenetsiak</span><a class="headerlink" href="#id6" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 18.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parametroa</p></th>
+<th class="head"><p>Lehenetsia</p></th>
+<th class="head"><p>Deskribapena</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">overrideServerUrl</span></code></p></td>
+<td><p>Hutsik</p></td>
+<td><p>Behartu zerbitzariaren URLa hurrengo kontu-konfigurazioan eta hasi saioa automatikoki. Morroiaren konfigurazioa ondo amaitu ondoren garbitzen da. <code class="docutils literal notranslate"><span class="pre">--overrideserverurl</span></code> aukerarekin ere ezar daiteke.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">overrideLocalDir</span></code></p></td>
+<td><p>Hutsik</p></td>
+<td><p>Kontu-konfiguraziorako iradokitako direktorio lokala. Morroiaren konfigurazioa ondo amaitu ondoren garbitzen da. <code class="docutils literal notranslate"><span class="pre">--overridelocaldir</span></code> aukerarekin ere ezar daiteke.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">isVfsEnabled</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Konfigurazioan <code class="docutils literal notranslate"><span class="pre">overrideServerUrl</span></code> aukerarekin erabiltzen den fitxategi birtualen hobespena. Ez ditu lehendik dauden sinkronizazio-karpetak bihurtzen, ezta macOSeko fitxategi-hornitzaile modua gaitzen ere.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="per-account-network-settings">
+<h3><a class="toc-backref" href="#id14" role="doc-backlink">Kontu bakoitzeko sare-ezarpenak</a><a class="headerlink" href="#per-account-network-settings" title="Link to this heading"></a></h3>
+<p>Erabili kontuaren sare-ezarpenak aplikazioan ahal den guztietan. Beheko balioak <code class="docutils literal notranslate"><span class="pre">[Accounts]</span></code> barruko kontu-taldekoak dira. INI fitxategian kontu-IDaren aurrizkiarekin agertzen dira, adibidez <code class="docutils literal notranslate"><span class="pre">0\networkProxyType=0</span></code> <code class="docutils literal notranslate"><span class="pre">0</span></code> konturako. Erabili zure fitxategian dagoeneko dagoen kontu-IDa. Proxyaren pasahitzak sistemaren gako-katean gordetzen dira.</p>
+<table class="configuration-table docutils align-default">
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 18.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parametroa</p></th>
+<th class="head"><p>Lehenetsia</p></th>
+<th class="head"><p>Deskribapena</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">networkProxyType</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code> ez badago</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code>: sistemaren proxya; <code class="docutils literal notranslate"><span class="pre">1</span></code>: SOCKS5 proxya; <code class="docutils literal notranslate"><span class="pre">2</span></code>: proxyrik ez; <code class="docutils literal notranslate"><span class="pre">3</span></code>: HTTP proxya. Kontuaren konfigurazioak edo migrazioak beste balio bat gorde dezake.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">networkProxyHostName</span></code></p></td>
+<td><p>Hutsik</p></td>
+<td><p>Proxyaren ostalari-izena.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">networkProxyPort</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Proxyaren ataka. Ezarri benetako ataka proxy bat eskuz konfiguratzean.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">networkProxyNeedsAuth</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Proxyak autentifikazioa behar duen ala ez.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">networkProxyUser</span></code></p></td>
+<td><p>Hutsik</p></td>
+<td><p>Proxyaren erabiltzaile-izena.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">networkUploadLimitSetting</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Igoera-mugaren modua: <code class="docutils literal notranslate"><span class="pre">0</span></code> mugarik gabe, <code class="docutils literal notranslate"><span class="pre">1</span></code> eskuzko muga. Balio negatiboak migrazio zaharrerako gordeta daude.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">networkDownloadLimitSetting</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Deskarga-mugaren modua: <code class="docutils literal notranslate"><span class="pre">0</span></code> mugarik gabe, <code class="docutils literal notranslate"><span class="pre">1</span></code> eskuzko muga. Balio negatiboak migrazio zaharrerako gordeta daude.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">networkUploadLimit</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code> KB/s</p></td>
+<td><p>Eskuzko igoera-muga, <code class="docutils literal notranslate"><span class="pre">networkUploadLimitSetting</span></code> <code class="docutils literal notranslate"><span class="pre">1</span></code> denean erabiltzen dena.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">networkDownloadLimit</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code> KB/s</p></td>
+<td><p>Eskuzko deskarga-muga, <code class="docutils literal notranslate"><span class="pre">networkDownloadLimitSetting</span></code> <code class="docutils literal notranslate"><span class="pre">1</span></code> denean erabiltzen dena.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="legacy-proxy-settings">
+<span id="legacy-proxy-section"></span><h3><a class="toc-backref" href="#id15" role="doc-backlink">Proxy-ezarpen zaharrak</a><a class="headerlink" href="#legacy-proxy-settings" title="Link to this heading"></a></h3>
+<p>Goi-mailako <code class="docutils literal notranslate"><span class="pre">[Proxy]</span></code> atala bezero zaharragoetatik migratzeko mantentzen da. Mahaigaineko kontuek goiko kontu bakoitzeko ezarpenak erabiltzen dituzte. Proxy-ezarpen zaharrak automatikoki ken daitezke migrazioaren ondoren.</p>
+<table class="configuration-table docutils align-default">
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 18.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parametroa</p></th>
+<th class="head"><p>Lehenetsia</p></th>
+<th class="head"><p>Deskribapena</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Proxy mota zaharra: <code class="docutils literal notranslate"><span class="pre">0</span></code> sistemaren proxyrako, <code class="docutils literal notranslate"><span class="pre">1</span></code> SOCKS5erako, <code class="docutils literal notranslate"><span class="pre">2</span></code> proxyrik ez izateko edo <code class="docutils literal notranslate"><span class="pre">3</span></code> HTTP proxyrako.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">host</span></code></p></td>
+<td><p>Hutsik</p></td>
+<td><p>Proxy zaharraren ostalari-izena.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">port</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+<td><p>Proxy zaharraren ataka.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">needsAuth</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Proxy zaharrak autentifikazioa behar duen ala ez.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">user</span></code></p></td>
+<td><p>Hutsik</p></td>
+<td><p>Proxy zaharraren erabiltzaile-izena.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="environment-variables">
+<span id="desktop-environment-variables"></span><h2><a class="toc-backref" href="#id16" role="doc-backlink">Ingurune-aldagaiak</a><a class="headerlink" href="#environment-variables" title="Link to this heading"></a></h2>
+<p>Ezarri ingurune-aldagaiak bezeroa abiarazi aurretik. Terminal batean ezarritako aldagai bat terminal horretatik abiarazitako prozesuei aplikatzen zaie; dagoeneko exekutatzen ari den bezero batek edo mahaigainetik abiarazitako batek ez du automatikoki heredatzen. Adibidez, aldatu aldi baterako sareko jarduerarik gabeko denbora-muga Linux-en:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">OWNCLOUD_TIMEOUT</span><span class="o">=</span><span class="m">600</span><span class="w"> </span>nextcloud
+</pre></div>
+</div>
+<p>Nextcloud bezeroak <code class="docutils literal notranslate"><span class="pre">OWNCLOUD_</span></code> aurrizki historikoa erabiltzen du oraindik. Jarraitu deskribapen bakoitzeko balio-formatua: etengailu batzuek <code class="docutils literal notranslate"><span class="pre">0</span></code> edo <code class="docutils literal notranslate"><span class="pre">1</span></code> behar dute, eta beste batzuek hutsik ez dagoen edozein baliori erantzuten diote, <code class="docutils literal notranslate"><span class="pre">0</span></code> barne. <code class="docutils literal notranslate"><span class="pre">Default</span></code> aldagaia ezarri gabe dagoeneko portaera deskribatzen du.</p>
+<section id="transfer-settings">
+<h3><a class="toc-backref" href="#id17" role="doc-backlink">Transferentzia-ezarpenak</a><a class="headerlink" href="#transfer-settings" title="Link to this heading"></a></h3>
+<p>Zati-tamainaren eta lan paraleloen gainidazketak konfigurazio-balioen eta zerbitzariaren gaitasunen ondoren aplikatzen dira mahaigaineko sinkronizazio klasikoan. <code class="docutils literal notranslate"><span class="pre">nextcloudcmd</span></code> tresnak ere irakurtzen ditu aldagai hauek, baina bere sinkronizazio-motorraren balio lehenetsietatik abiatzen da, mahaigaineko aplikazioaren zati-konfiguraziotik abiatu beharrean.</p>
+<table class="configuration-table docutils align-default">
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 18.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parametroa</p></th>
+<th class="head"><p>Lehenetsia</p></th>
+<th class="head"><p>Deskribapena</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OWNCLOUD_CHUNK_SIZE</span></code></p></td>
+<td><p>Zati-tamaina eraginkorra</p></td>
+<td><p>Hasierako zati-tamaina bytetan. Mahaigaineko sinkronizazioa <code class="docutils literal notranslate"><span class="pre">chunkSize</span></code> balioan edo zerbitzariak emandako tamainan hasten da. <code class="docutils literal notranslate"><span class="pre">nextcloudcmd</span></code> tresnak lehenespenez <code class="docutils literal notranslate"><span class="pre">104857600</span></code> byte erabiltzen ditu (100 MiB).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OWNCLOUD_MIN_CHUNK_SIZE</span></code></p></td>
+<td><p>Gutxieneko eraginkorra</p></td>
+<td><p>Gutxieneko zati-tamaina bytetan. Mahaigaineko sinkronizazioa <code class="docutils literal notranslate"><span class="pre">minChunkSize</span></code> balioan hasten da; <code class="docutils literal notranslate"><span class="pre">nextcloudcmd</span></code> tresnak lehenespenez <code class="docutils literal notranslate"><span class="pre">5000000</span></code> byte erabiltzen ditu (5 MB).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OWNCLOUD_MAX_CHUNK_SIZE</span></code></p></td>
+<td><p>Gehienezko eraginkorra</p></td>
+<td><p>Gehienezko zati-tamaina bytetan. Mahaigaineko sinkronizazioa <code class="docutils literal notranslate"><span class="pre">maxChunkSize</span></code> balioan edo zerbitzariak emandako gehienezkoan hasten da; <code class="docutils literal notranslate"><span class="pre">nextcloudcmd</span></code> tresnak lehenespenez <code class="docutils literal notranslate"><span class="pre">5000000000</span></code> byte erabiltzen ditu (5 GB).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OWNCLOUD_TARGET_CHUNK_UPLOAD_DURATION</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">60000</span></code> ms</p></td>
+<td><p>Zati-tamaina dinamikorako helburu-iraupena (minutu 1). Erabili <code class="docutils literal notranslate"><span class="pre">0</span></code> tamaina dinamikoa desgaitzeko. Antzeko izena duen konfigurazio-fitxategiko gakoak ez du eraginik.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OWNCLOUD_MAX_PARALLEL</span></code></p></td>
+<td><p>Zerbitzariaren/protokoloaren araberakoa</p></td>
+<td><p>Sinkronizazio-lan paraleloen gehienezko kopuru positiboa. Mahaigaineko sinkronizazioak zerbitzariak emandako balioa erabiltzen du erabilgarri dagoenean; bestela, <code class="docutils literal notranslate"><span class="pre">20</span></code> HTTP/2rako edo <code class="docutils literal notranslate"><span class="pre">6</span></code> HTTP/1erako. <code class="docutils literal notranslate"><span class="pre">nextcloudcmd</span></code> tresnak lehenespenez <code class="docutils literal notranslate"><span class="pre">6</span></code> erabiltzen du. Hau ez da aldi bereko fitxategi-transferentzien kopurua.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OWNCLOUD_TIMEOUT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">timeout</span></code> edo 300 segundo</p></td>
+<td><p>Sareko jarduerarik gabeko denbora-muga. Zero ez den zenbaki oso batek <code class="docutils literal notranslate"><span class="pre">timeout</span></code> gainidazten du mahaigaineko aplikazioan. <code class="docutils literal notranslate"><span class="pre">nextcloudcmd</span></code> tresnak lehenespenez 300 segundo erabiltzen ditu. Zeroak edo balio baliogabe batek balio lehenetsi arrunta erabiltzen du.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OWNCLOUD_HTTP2_ENABLED</span></code></p></td>
+<td><p>Desgaituta</p></td>
+<td><p>Ezarri <code class="docutils literal notranslate"><span class="pre">1</span></code> HTTPS eskaeretarako HTTP/2 baimentzeko. Beste balioek desgaitu egiten dute. Benetako erabilera zerbitzariaren eta sare-konexioaren araberakoa da oraindik.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OWNCLOUD_CHUNKING_NG</span></code></p></td>
+<td><p>Zerbitzariaren gaitasuna</p></td>
+<td><p>Ezarri <code class="docutils literal notranslate"><span class="pre">0</span></code> zatika igotzeko protokolo berriagoa desgaitzeko edo <code class="docutils literal notranslate"><span class="pre">1</span></code> behartzeko. Beste balioek zerbitzariaren gaitasuna erabiltzen dute. Behartu soilik zerbitzariak onartzen duenean.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NEXTCLOUD_BULK_UPLOAD</span></code></p></td>
+<td><p>Zerbitzariaren gaitasuna</p></td>
+<td><p>Ezarri <code class="docutils literal notranslate"><span class="pre">0</span></code> igoera masiboak desgaitzeko edo <code class="docutils literal notranslate"><span class="pre">1</span></code> behartzeko. Beste balioek zerbitzariaren gaitasuna erabiltzen dute. Behartu soilik zerbitzariak onartzen dituenean.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OWNCLOUD_PARALLEL_CHUNK</span></code></p></td>
+<td><p>Zerbitzariaren araberakoa</p></td>
+<td><p>Zatika igotzeko bide zaharrerako soilik: <code class="docutils literal notranslate"><span class="pre">0</span></code> edo <code class="docutils literal notranslate"><span class="pre">false</span></code> balioek zati paraleloak desgaitzen dituzte. Hutsik ez dauden beste balioek gaitu egiten dituzte, zerbitzariak desgaitzen ez baditu.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OWNCLOUD_LAZYOPS</span></code></p></td>
+<td><p>Desgaituta</p></td>
+<td><p>Zero ez den zenbaki oso batek <code class="docutils literal notranslate"><span class="pre">OC-LazyOps:</span> <span class="pre">true</span></code> goiburua gehitzen die igoera-eskaerei. Haren eragina zerbitzariaren euskarriaren araberakoa da.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Mantendu zati-tamainak positibo. Bezeroak gutxieneko eta gehienezko balioak doitzen ditu hasierako zati-tamaina barne har dezaten. Ingurunearen analizatzaileak 32 biteko zeinurik gabeko byte-balioak onartzen ditu zati-tamainaren hiru gainidazketetarako; beraz, ez erabili <code class="docutils literal notranslate"><span class="pre">4294967295</span></code> byte baino balio handiagorik aldagai horietan.</p>
+</section>
+<section id="synchronization-and-disk-space">
+<h3><a class="toc-backref" href="#id18" role="doc-backlink">Sinkronizazioa eta disko-lekua</a><a class="headerlink" href="#synchronization-and-disk-space" title="Link to this heading"></a></h3>
+<table class="configuration-table docutils align-default">
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 18.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parametroa</p></th>
+<th class="head"><p>Lehenetsia</p></th>
+<th class="head"><p>Deskribapena</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OWNCLOUD_FULL_LOCAL_DISCOVERY_INTERVAL</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fullLocalDiscoveryInterval</span></code></p></td>
+<td><p>Mahaigaineko sinkronizazio klasikoan soilik. Gainidatzi eskaneatze lokal osoaren tartea milisegundotan. Erabili <code class="docutils literal notranslate"><span class="pre">-1</span></code> aldizkako eskaneatze osoak desgaitzeko.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OWNCLOUD_CRITICAL_FREE_SPACE_BYTES</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">512000000</span></code> byte</p></td>
+<td><p>Bertan behera utzi karpetaren sinkronizazioa geratzen den leku lokala atalase honetatik behera dagoenean (512 MB). Balioa zero eta <code class="docutils literal notranslate"><span class="pre">OWNCLOUD_FREE_SPACE_BYTES</span></code> artean mugatzen da.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OWNCLOUD_FREE_SPACE_BYTES</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1000000000</span></code> byte</p></td>
+<td><p>Saltatu edo bertan behera utzi leku libre lokala kopuru hau baino gutxiago utziko luketen deskargak (1 GB). Beste sinkronizazioek jarrai dezakete.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OWNCLOUD_BLACKLIST_TIME_MIN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">25</span></code> segundo</p></td>
+<td><p>Sinkronizatzeak huts egin duten fitxategien berriro saiatzeko gutxieneko atzerapena. <code class="docutils literal notranslate"><span class="pre">25</span></code> baino txikiagoak diren balioak <a href="#id1"><span class="problematic" id="id2">``</span></a>25``era igotzen dira.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OWNCLOUD_BLACKLIST_TIME_MAX</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">86400</span></code> segundo</p></td>
+<td><p>Sinkronizatzeak huts egin duten fitxategien berriro saiatzeko gehienezko atzerapena (egun 1). Balio positiboek soilik gainidazten dute balio lehenetsia.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OWNCLOUD_UPLOAD_CONFLICT_FILES</span></code></p></td>
+<td><p>Zerbitzariaren gaitasuna</p></td>
+<td><p>Ezarri <code class="docutils literal notranslate"><span class="pre">1</span></code> gatazka-kopiak igotzeko edo <code class="docutils literal notranslate"><span class="pre">0</span></code> haien igoera eragozteko. Hutsik ez dagoen balio batek zerbitzariaren ezarpena gainidazten du. Ikusi <a class="reference internal" href="conflicts.html"><span class="doc">Conflicts</span></a>.</p></td>
+</tr>
+</tbody>
+</table>
+<p id="low-disk-space">Leku librearen atalasearen ondorioz saltatutako deskargak geroko sinkronizazioetan berriro saiatzen dira. Atalase kritikoak karpetaren sinkronizazio osoa gelditzen du. Muga hauek zure zerbitzariko biltegiratze-kuotatik independenteak dira.</p>
+</section>
+<section id="checksums">
+<h3><a class="toc-backref" href="#id19" role="doc-backlink">Egiaztapeneko baturak</a><a class="headerlink" href="#checksums" title="Link to this heading"></a></h3>
+<table class="configuration-table docutils align-default">
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 18.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parametroa</p></th>
+<th class="head"><p>Lehenetsia</p></th>
+<th class="head"><p>Deskribapena</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OWNCLOUD_CONTENT_CHECKSUM_TYPE</span></code></p></td>
+<td><p>Zerbitzariaren hobespena, ondoren <code class="docutils literal notranslate"><span class="pre">SHA1</span></code></p></td>
+<td><p>Gainidatzi igoeren egiaztapeneko baturaren algoritmo hobetsia. Aukeratu bezeroak eta zerbitzariak onartzen duten algoritmo bat.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OWNCLOUD_DISABLE_CHECKSUM_UPLOAD</span></code></p></td>
+<td><p>Ezarri gabe</p></td>
+<td><p>Hutsik ez dagoen edozein balioak igoeren egiaztapeneko baturak bidaltzea desgaitzen du. Kendu ezarpena egiaztapeneko baturen igoera arruntak leheneratzeko.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OWNCLOUD_DISABLE_CHECKSUM_COMPUTATIONS</span></code></p></td>
+<td><p>Ezarri gabe</p></td>
+<td><p>Hutsik ez dagoen edozein balioak egiaztapeneko batura sinkronoen kalkuluak desgaitzen ditu. Kalkulu asinkronoak erabiltzen dituzten igoera- eta deskarga-bideak exekutatzen jarraitzen dute.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Erabili egiaztapeneko baturen gainidazketak bateragarritasun-arazo zehatz bat diagnostikatzean soilik; egiaztapeneko baturak desgaitzeak sinkronizazioan erabilitako osotasun-egiaztapenak murrizten ditu.</p>
+</section>
+<section id="troubleshooting">
+<h3><a class="toc-backref" href="#id20" role="doc-backlink">Arazoak konpontzea</a><a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h3>
+<table class="configuration-table docutils align-default">
+<colgroup>
+<col style="width: 32.0%" />
+<col style="width: 18.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parametroa</p></th>
+<th class="head"><p>Lehenetsia</p></th>
+<th class="head"><p>Deskribapena</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OWNCLOUD_SQLITE_JOURNAL_MODE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WAL</span></code> edo <code class="docutils literal notranslate"><span class="pre">DELETE</span></code></p></td>
+<td><p>Gainidatzi sinkronizazio-egunkariaren datu-basearen modua. Normalean <code class="docutils literal notranslate"><span class="pre">WAL</span></code>; <code class="docutils literal notranslate"><span class="pre">DELETE</span></code> Windows-eko FAT fitxategi-sistemetan eta <code class="docutils literal notranslate"><span class="pre">/Volumes/</span></code> azpiko macOSeko sinkronizazio-bideetan. Aldatu datu-basearen bateragarritasun-arazo bat diagnostikatzean soilik.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OWNCLOUD_SQLITE_LOCKING_MODE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EXCLUSIVE</span></code></p></td>
+<td><p>Gainidatzi sinkronizazio-egunkariaren datu-baserako SQLite blokeo-modua.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OWNCLOUD_SQLITE_TEMP_STORE</span></code></p></td>
+<td><p>SQLite lehenetsia</p></td>
+<td><p>Gainidatzi sinkronizazio-egunkariaren datu-baserako SQLite <code class="docutils literal notranslate"><span class="pre">temp_store</span></code> ezarpena.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OWNCLOUD_CORE_DUMP</span></code></p></td>
+<td><p>Ezarri gabe</p></td>
+<td><p>Unix sistemetan, hutsik ez dagoen edozein balioak mahaigaineko aplikaziorako core-dump tamaina-muga mugagabea eskatzen du. Sistema eragilearen murrizketak aplikatzen dira oraindik.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">QT_LOGGING_RULES</span></code></p></td>
+<td><p>Qt-ren erregistro-balio lehenetsiak</p></td>
+<td><p>Ezarri erregistro-kategorien iragazkiak, adibidez <code class="docutils literal notranslate"><span class="pre">nextcloud.*.debug=true</span></code>. Qt aldagai honek kategoria indibidualak hautatzeko aukera ere ematen du.</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">nextcloudcmd</span></code> tresnaren kredentzialetarako, ikusi <a class="reference internal" href="commandline.html#desktop-command-line-credentials"><span class="std std-ref">Credential handling</span></a>. Haren <code class="docutils literal notranslate"><span class="pre">NC_USER</span></code> eta <code class="docutils literal notranslate"><span class="pre">NC_PASSWORD</span></code> aldagaiek ez dituzte kontuak konfiguratzen mahaigaineko aplikazioan.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="client_features.html" class="btn btn-neutral float-left" title="Bezeroaren eginbideak" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="autoupdate.html" class="btn btn-neutral float-right" title="Eguneratzaile automatikoa" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2016-2026 Nextcloud GmbH and Nextcloud contributors.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+  
+  <!-- Here go the languages -->
+
+  
+  
+
+  
+  
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    
+    <button type="button"
+            class="rst-current-version"
+            data-toggle="rst-current-version"
+            aria-expanded="false"
+            aria-controls="rst-other-versions-user">
+      🌐 Basque
+      <span class="fa fa-caret-down" aria-hidden="true"></span>
+       ☁️ 36
+      <span class="fa fa-caret-down" aria-hidden="true"></span>
+    </button>
+    <div id="rst-other-versions-user" class="rst-other-versions">
+      <dl class="nc-languages-list">
+        <dt>Languages</dt>
+        
+          <dd>
+            <a href="/server/latest/user_manual/ar/"
+               
+            >
+              Arabic
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/eu/"
+               
+               style="color: var(--dark-link-color);"
+               
+            >
+              Basque
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/br/"
+               
+            >
+              Breton
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/ca/"
+               
+            >
+              Catalan
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/zh_CN/"
+               
+            >
+              Chinese
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/zh_HK/"
+               
+            >
+              Chinese (HK)
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/zh_TW/"
+               
+            >
+              Chinese (TW)
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/cs/"
+               
+            >
+              Czech
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/da/"
+               
+            >
+              Danish
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/nl/"
+               
+            >
+              Dutch
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/en/"
+               
+            >
+              English
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/fi_FI/"
+               
+            >
+              Finnish
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/fr/"
+               
+            >
+              French
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/gl/"
+               
+            >
+              Galician
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/de/"
+               
+            >
+              German
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/el/"
+               
+            >
+              Greek
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/hu_HU/"
+               
+            >
+              Hungarian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/id/"
+               
+            >
+              Indonesian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/ga/"
+               
+            >
+              Irish
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/it/"
+               
+            >
+              Italian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/ja_JP/"
+               
+            >
+              Japanese
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/ko/"
+               
+            >
+              Korean
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/lo/"
+               
+            >
+              lo
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/lt/"
+               
+            >
+              lt
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/mn/"
+               
+            >
+              Mongolian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/nb_NO/"
+               
+            >
+              Norwegian (NB)
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/nn/"
+               
+            >
+              Norwegian (NN)
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/pl/"
+               
+            >
+              Polish
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/pt_PT/"
+               
+            >
+              Portuguese
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/pt_BR/"
+               
+            >
+              Portuguese (BR)
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/ro/"
+               
+            >
+              Romanian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/ru/"
+               
+            >
+              Russian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/si/"
+               
+            >
+              Sinhala
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/sk_SK/"
+               
+            >
+              Slovakian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/sr/"
+               
+            >
+              Slovenian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/es/"
+               
+            >
+              Spanish
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/sv/"
+               
+            >
+              Swedish
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/ta/"
+               
+            >
+              Tamil
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/tr/"
+               
+            >
+              Turkish
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/uk_UA/"
+               
+            >
+              Ukrainian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/uz/"
+               
+            >
+              Uzbek
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/vi/"
+               
+            >
+              Vietnamese
+            </a>
+          </dd>
+        
+      </dl>
+    </div>
+    <div class="rst-other-versions">
+      <dl class="nc-versions-list">
+        <dt>Versions</dt>
+        
+          <dd>
+            <a href="https://docs.nextcloud.com/server/latest/user_manual"
+               
+            >
+              36 (upcoming)
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="https://docs.nextcloud.com/server/stable/user_manual"
+               
+            >
+              35 (latest)
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="https://docs.nextcloud.com/server/34/user_manual"
+               
+            >
+              34 (stable)
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="https://docs.nextcloud.com/server/33/user_manual"
+               
+            >
+              33 (stable)
+            </a>
+          </dd>
+        
+      </dl>
+    </div>
+  </div>
+  <script>
+    /* Keep aria-expanded in sync with the RTD theme toggle class. */
+    (function () {
+      var btn = document.querySelector('.rst-current-version[aria-expanded]');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var expanded = this.getAttribute('aria-expanded') === 'true';
+        this.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      });
+    }());
+  </script>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
