@@ -47,6 +47,47 @@ Inside your database layer class you can now start running queries like:
     }
 
 
+Allowlisting user-supplied columns and sort orders
+--------------------------------------------------
+
+``createNamedParameter()`` (as in the example above) is the right way to bind
+**values** that come from the user or from outside your code. Prepared
+parameters cannot bind SQL identifiers such as the column names passed to
+``select()`` and ``orderBy()``.
+
+If a column name or sort order comes from the user, check it against an
+allowlist before calling ``orderBy()`` or ``select()``. ``orderBy()`` validates
+the direction itself and throws for anything other than ``ASC`` or ``DESC``;
+mapping the user input keeps that validation intentional instead of forwarding
+arbitrary request values. A ``match`` on the allowed values is a clear way to
+do that:
+
+.. code-block:: php
+
+    <?php
+
+    // $userSort and $userDirection come from the request
+    $sortColumn = match ($userSort) {
+        'name' => 'name',
+        'stars' => 'stars',
+        default => 'id',
+    };
+    $sortDirection = match ($userDirection) {
+        'desc' => 'DESC',
+        default => 'ASC',
+    };
+
+    $qb->select('*')
+       ->from('myapp_authors')
+       ->orderBy($sortColumn, $sortDirection);
+
+The same identifier rule applies when you pass a dynamic column into
+``select()``: only map from an allowlist; never concatenate or forward a raw
+user string as a column. ``Repository::findBy()`` is different because it maps
+ordering keys through the entity metadata before creating SQL.
+
+
+
 Transactions
 ------------
 
