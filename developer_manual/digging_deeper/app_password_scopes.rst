@@ -4,10 +4,9 @@ App password scopes
 
 .. versionadded:: 36
 
-Since Nextcloud 36, users can limit an app password to some parts of their account,
-for example only Files or only Calendar. Each part is a *scope*, a string like
-``files:files:read``. Users pick them in **Settings > Security > Apps and devices**
-by choosing **Custom** access.
+Users can limit an app password to some parts of their account, for example only Files
+or only Calendar. Each part is a *scope*, a string like ``files:files:read``. Users pick
+them in **Personal settings > Security > Apps and devices** by choosing **Custom** access.
 
 A limited app password can't use your app's API or DAV collections until the user grants
 your whole app, or you add scopes to your controller methods. App passwords with full
