@@ -29,9 +29,9 @@ How will it work?
    `GitHub:help - using pull requests <https://help.GitHub.com/articles/using-pull-requests>`_
 #. Within the pull request the developer could already name other developers (using
    @GitHubusername) and ask them for review.
-#. Using Labels section on the right side, they add *"3 - To review"* label if the patch is
-   complete. If they have no permission to do that, other developers may add this Label in case
-   PR author had indicated.
+#. When the patch is complete, the developer adds the ``3. to review`` label. If they cannot add labels,
+   they can indicate that the pull request is ready so another developer can add it.
+   See :ref:`issue-and-pr-labels` for the full list.
 #. Other developers (either named or at free will) have a look at the changes
    and are welcome to write comments within the comment field.
 #. In case the reviewer is okay with the changes and thinks all their comments and
@@ -45,8 +45,9 @@ How will it work?
 
 Examples
 --------
-Read our documentation about :doc:`../../getting_started/coding_standards/index` for information
-on what a good pull request and good Nextcloud code looks like.
+
+See :doc:`../../getting_started/development_process` for guidance on preparing a pull request and
+:doc:`../../getting_started/coding_standards/index` for code style.
 
 These are two examples that are considered to be good examples of how pull
 requests should be handled
