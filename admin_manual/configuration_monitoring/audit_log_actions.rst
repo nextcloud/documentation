@@ -67,8 +67,7 @@ Authentication
      - An app password was deleted.
    * - Change app password access
      - ``auth.app_password.scope_changed``
-     - The access of an app password was changed, with **Edit access** or the **Allow filesystem access** checkbox of an
-       older app password.
+     - The access of an app password was changed.
    * - Regenerate app password
      - ``auth.app_password.regenerated``
      - An app password was replaced by a new one. The entry has the old and the new ID and the new expiry date.
