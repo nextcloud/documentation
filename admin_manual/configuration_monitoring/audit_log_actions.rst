@@ -747,6 +747,13 @@ External Apps
 
 These entries never contain secrets of ExApps or deploy daemons.
 
+ExApps can also write their own entries. Their event names start with the ID of the ExApp, for example
+``my_app.item.created``, their messages with ``ExApp my_app:``, and they carry the ID of the ExApp in the ``appId``
+parameter. ExApps that use the ``AppAPIAuthMiddleware`` of nc_py_api record requests that fail the AppAPI authentication
+as ``<appId>.app_api_auth.failed``, at most one entry per reason a minute from each process of the ExApp. Its
+``suppressed`` parameter is the number of failures since the previous entry that have no entry of their own, so failures
+after the last entry only appear with the next one. Failures reported while the **admin_audit** app is disabled are lost.
+
 .. list-table::
    :header-rows: 1
    :widths: 25 35 40
