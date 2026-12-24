@@ -11,8 +11,8 @@ Requirements
 
 * This app is built as an External App and thus depends on AppAPI v3.1.0 or higher
 * Nextcloud AIO is supported
-* We currently support NVIDIA GPUs and x86_64 CPUs
-* CUDA >= v12.2 on your host system
+* We currently support NVIDIA GPUs and x86_64 & arm64 CPUs
+* NVIDIA driver >= 580 on your host system if NVIDIA GPUs are used (the app ships its own CUDA libraries)
 * GPU Sizing
 
    * A NVIDIA GPU with at least 8GB VRAM
