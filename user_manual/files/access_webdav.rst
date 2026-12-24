@@ -54,7 +54,7 @@ Mobile clients that Nextcloud community members have reported using include:
 
 * `FolderSync (Android) <https://foldersync.io/>`_
 * `WebDAV Navigator (iPhone) <https://apps.apple.com/us/app/webdav-navigator/id382551345>`_
-* `WebDAV Manager (iPhone, iPad, Mac) <https://apps.apple.com/us/app/webdav-manager/id1596487405>`_
+* `HeliumFiles (iPhone, iPad, Mac) <https://apps.apple.com/us/app/heliumfiles/id1596487405>`_
 
 The URL to use when configuring third-party apps to connect to Nextcloud is a bit lengthier than the one for official clients::
 
