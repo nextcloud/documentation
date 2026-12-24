@@ -7,6 +7,7 @@ App development
 
    intro
    tutorial
+   ../prologue/security
    bootstrap
    info
    init
