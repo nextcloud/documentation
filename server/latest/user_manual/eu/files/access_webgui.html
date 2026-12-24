@@ -1,0 +1,804 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="eu" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zure fitxategietara Nextcloud-en web-interfazearen bidez sartzea &mdash; Nextcloud 36 User Manual</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=850d043c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="canonical" href="https://docs.nextcloud.com/server/stable/user_manual/files/access_webgui.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3d24c773"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/translations.js?v=c89e6b0a"></script>
+      <script src="../../_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="../../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <script src="../../_static/js/versions.js"></script>
+    <link rel="index" title="Indizea" href="../genindex.html" />
+    <link rel="search" title="Bilatu" href="../search.html" />
+    <link rel="next" title="Nextcloud fitxategietara WebDAV bidez sartzea" href="access_webdav.html" />
+    <link rel="prev" title="Accessing your files" href="accessing.html" />
+   
+  <meta name="robots" content="noindex, follow" />
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../contents.html">
+            
+              <img src="../../_static/logo-white.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <label for="rtd-search-input" class="sr-only">Search docs</label>
+    <div class="wy-form-search">
+      <span class="fa fa-search wy-form-search-icon" aria-hidden="true"></span>
+      <input id="rtd-search-input"
+             type="text"
+             name="q"
+             placeholder="Search docs"
+             aria-label="Search docs" />
+    </div>
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Nextcloud 36 erabiltzaile gida sarrera</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../webinterface.html">The Nextcloud web interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../activity.html">Using the Activity app</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ai_assistant.html">AI assistant</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Fitxategiak eta sinkronizazioa</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="accessing.html">Accessing your files</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Zure fitxategietara Nextcloud-en web-interfazearen bidez sartzea</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#navigating-your-files">Zure fitxategietan nabigatzea</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#file-controls">Fitxategien kontrolak</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#details-sidebar">Xehetasunen alboko barra</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#activity-and-comments">Jarduera eta iruzkinak</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#searching-and-filtering">Bilatzea eta iragaztea</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#grid-view">Sareta-ikuspegia</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uploading-and-creating-files">Fitxategiak igotzea eta sortzea</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#selecting-files-or-folders">Fitxategiak edo karpetak hautatzea</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#sharing-status-icons">Partekatze-egoeraren ikonoak</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#moving-files">Fitxategiak mugitzea</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#previewing-files">Fitxategien aurrebista</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#video-player">Bideo-erreproduzitzailea</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#connecting-to-a-federated-share">Partekatze federatu batera konektatzea</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="access_webdav.html">Nextcloud fitxategietara WebDAV bidez sartzea</a></li>
+<li class="toctree-l3"><a class="reference internal" href="desktop_mobile_sync.html">Mahaigaineko eta mugikorreko sinkronizazioa</a></li>
+<li class="toctree-l3"><a class="reference internal" href="large_file_upload.html">Fitxategi handien igoerak</a></li>
+<li class="toctree-l3"><a class="reference internal" href="external_storage.html">Using external storage</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="managing.html">Managing your files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="collaboration.html">Sharing &amp; collaboration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="security.html">Security &amp; encryption</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../groupware/index.html">Groupware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../talk/index.html">Talk</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../collectives/index.html">Kolektiboak</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../desktop/index.html">Desktop Client</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../office_desktop_editors.html">Nextcloud Office Desktop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../userpreferences.html">Setting your preferences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../universal_access.html">Universal access</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user_2fa.html">Bi faktoreko autentifikazioa erabiltzea</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../session_management.html">Kudeatu konektatutako nabigatzaileak eta gailuak</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../contents.html">Nextcloud 36 User Manual</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../contents.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Fitxategiak eta sinkronizazioa</a></li>
+          <li class="breadcrumb-item"><a href="accessing.html">Accessing your files</a></li>
+      <li class="breadcrumb-item active">Zure fitxategietara Nextcloud-en web-interfazearen bidez sartzea</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/nextcloud/documentation/edit/master/user_manual/files/access_webgui.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="accessing-your-files-using-the-nextcloud-web-interface">
+<h1>Zure fitxategietara Nextcloud-en web-interfazearen bidez sartzea<a class="headerlink" href="#accessing-your-files-using-the-nextcloud-web-interface" title="Link to this heading"></a></h1>
+<p>Zure Nextcloud fitxategietara Nextcloud-en web-interfazearen bidez sar zaitezke, eta fitxategiak sortu, aurrebistan ikusi, editatu, ezabatu, partekatu eta berriro partekatu ditzakezu. Zure Nextcloud administratzaileak eginbide hauek desgaitzeko aukera du; beraz, haietakoren bat zure sisteman falta bada, galdetu zure zerbitzariaren administratzaileari.</p>
+<figure class="align-default">
+<img alt="Fitxategiak aplikazioa, fitxategien eta karpeten zerrenda bat erakusten." src="../../_images/users-files.png" />
+</figure>
+<section id="navigating-your-files">
+<h2>Zure fitxategietan nabigatzea<a class="headerlink" href="#navigating-your-files" title="Link to this heading"></a></h2>
+<p>Ezkerreko alboko barrak zure fitxategien ikuspegi desberdinen artean aldatzeko aukera ematen dizu. Egin klik fitxategi-zerrendako karpeta-izen batean hura irekitzeko, eta erabili nabigatzailearen atzera botoia edo fitxategi-zerrendaren goialdeko ogi-apurren barra aurreko mailara itzultzeko.</p>
+<figure class="align-default">
+<img alt="Fitxategiak aplikazioaren ezkerreko nabigazio-panela." src="../../_images/files_page-5.png" />
+</figure>
+<p>Alboko barrak sarrera hauek ditu:</p>
+<dl class="simple">
+<dt>Fitxategi guztiak</dt><dd><p>Ikuspegi lehenetsia, sarbidea duzun fitxategi eta karpeta guztiak erakusten dituena.</p>
+</dd>
+<dt>Azkenak</dt><dd><p>Azkenaldian ikusi edo aldatu dituzun fitxategiak.</p>
+</dd>
+<dt>Gogokoak</dt><dd><p>Izarrarekin markatu dituzun fitxategiak eta karpetak.</p>
+</dd>
+<dt>Partekatzeak</dt><dd><p>Zurekin partekatutako fitxategiak, zuk partekatutakoak edo esteka publiko bidez partekatutakoak, denak ikuspegi bakarrean.</p>
+</dd>
+<dt>Etiketak</dt><dd><p>Arakatu fitxategiak sistema-etiketaren arabera. Ikusi <a class="reference internal" href="tagging.html"><span class="doc">System tags</span></a> etiketak esleitzeari eta zure fitxategiak iragazteari buruzko xehetasunetarako.</p>
+</dd>
+<dt>Ezabatutako fitxategiak</dt><dd><p>Ezabatu dituzun fitxategiak, oraindik zakarrontzitik berreskura daitezkeenak.</p>
+</dd>
+</dl>
+<p>Karpeta batean sartzen zarenean, ogi-apurren bide bat agertzen da fitxategi-zerrendaren goialdean, edozein karpeta gurasora klik bakar batekin itzul zaitezen:</p>
+<figure class="align-default">
+<img alt="Ogi-apurren nabigazioa azpikarpeta baten barruan." src="../../_images/files_page-6.png" />
+</figure>
+</section>
+<section id="file-controls">
+<h2>Fitxategien kontrolak<a class="headerlink" href="#file-controls" title="Link to this heading"></a></h2>
+<p>Nextcloud-ek irudi, testu-fitxategi eta onartutako beste mota batzuen koadro txikiko aurrebistak bistaratzen ditu; zerrenda zehatza zure zerbitzariaren konfigurazioaren araberakoa da.</p>
+<p>Fitxategi eta karpeta bakoitzaren errenkadak hiru puntuko ekintza-menuaren botoi bat du. Egin klik hartan elementua berrizendatzeko, mugitzeko, kopiatzeko, deskargatzeko, ezabatzeko edo gogoko gisa markatzeko. Gogoko gisa markatutako fitxategiek izar-ikono bat erakusten dute:</p>
+<figure class="align-default">
+<img alt="Fitxategi-errenkada bat, ekintzen menua irekita." src="../../_images/files_page-3.png" />
+</figure>
+<div class="admonition note">
+<p class="admonition-title">Oharra</p>
+<p>Zure gogoko guztiak azkar aurki ditzakezu ezkerreko alboko barrako <strong>Gogokoak</strong> sarrera erabiliz.</p>
+</div>
+</section>
+<section id="details-sidebar">
+<h2>Xehetasunen alboko barra<a class="headerlink" href="#details-sidebar" title="Link to this heading"></a></h2>
+<p>Hautatu <strong>Xehetasunak</strong> hiru puntuko ekintza-menuan xehetasunen alboko barra irekitzeko. Alboko barrak hautatutako fitxategiari buruzko informazioa erakusten du, eta fitxen bidez haren jarduera-historia, partekatze-aukerak eta bertsio-historia eskaintzen ditu:</p>
+<figure class="align-default">
+<img alt="Xehetasunen alboko barra, fitxategiaren informazioa eta fitxak erakusten." src="../../_images/files_page-4.png" />
+</figure>
+</section>
+<section id="activity-and-comments">
+<h2>Jarduera eta iruzkinak<a class="headerlink" href="#activity-and-comments" title="Link to this heading"></a></h2>
+<p>Xehetasunen alboko barrako <strong>Jarduera</strong> fitxak fitxategiaren aldaketen erregistro kronologikoa erakusten du: igoerak, edizioak, partekatzeak eta iruzkinak. Fitxa honetan bertan utz dezakezu iruzkin bat; iruzkinak fitxategirako sarbidea duten guztiek ikus ditzakete:</p>
+<figure class="align-default">
+<img alt="Jarduera fitxa, fitxategiaren historia eta iruzkin-eremu bat erakusten." src="../../_images/file_menu_comments_2.png" />
+</figure>
+</section>
+<section id="searching-and-filtering">
+<h2>Bilatzea eta iragaztea<a class="headerlink" href="#searching-and-filtering" title="Link to this heading"></a></h2>
+<p>Erabili orriaren goialdeko bilaketa-barra zure fitxategi guztietan fitxategiak izenaren arabera aurkitzeko, edo idatzi ezkerreko alboko barrako bilaketa-eremuan uneko ikuspegia iragazteko:</p>
+<figure class="align-default">
+<img alt="Bilaketa-eremua, bilaketa-termino bat sartuta." src="../../_images/files_page-7.png" />
+</figure>
+</section>
+<section id="grid-view">
+<h2>Sareta-ikuspegia<a class="headerlink" href="#grid-view" title="Link to this heading"></a></h2>
+<p>Fitxategiak aplikazioak zerrenda-ikuspegia erabiltzen du lehenespenez. Egin klik fitxategi-zerrendaren gaineko saretaren txandakatze-botoian koadro txikien sareta batera aldatzeko; erabilgarria da irudi-karpetak arakatzeko:</p>
+<figure class="align-default">
+<img alt="Fitxategiak koadro txikien sareta-ikuspegian bistaratuta." src="../../_images/files_page-8.png" />
+</figure>
+<p>Egin klik berriro botoian zerrenda-ikuspegira itzultzeko.</p>
+</section>
+<section id="uploading-and-creating-files">
+<h2>Fitxategiak igotzea eta sortzea<a class="headerlink" href="#uploading-and-creating-files" title="Link to this heading"></a></h2>
+<p>Egin klik fitxategi-zerrendaren goialdeko <strong>+</strong> botoian zure ordenagailuko fitxategiak igotzeko edo uneko karpetan elementu berriak sortzeko:</p>
+<figure class="align-default">
+<img alt="Fitxategi berria eta igotzeko menua." src="../../_images/files_page-1.png" />
+</figure>
+<p>Menuak aukera hauek eskaintzen ditu:</p>
+<dl class="simple">
+<dt>Igo fitxategia</dt><dd><p>Fitxategi-hautatzaile bat irekitzen du zure ordenagailuko fitxategi bat edo gehiago igotzeko. Fitxategiak zure fitxategi-kudeatzailetik zuzenean fitxategi-zerrendara arrastatu eta jaregin ditzakezu ere.</p>
+</dd>
+<dt>Igo karpeta</dt><dd><p>Karpeta oso bat igotzen du, haren egitura mantenduz.</p>
+</dd>
+<dt>Karpeta berria</dt><dd><p>Karpeta huts berri bat sortzen du uneko kokalekuan.</p>
+</dd>
+<dt>Dokumentu berria / Kalkulu-orri berria / Aurkezpen berria</dt><dd><p>Fitxategi berri bat sortzen du Nextcloud-en Testua edo Office editore integratua erabiliz, zure administratzaileak gaitu baditu.</p>
+</dd>
+</dl>
+</section>
+<section id="selecting-files-or-folders">
+<h2>Fitxategiak edo karpetak hautatzea<a class="headerlink" href="#selecting-files-or-folders" title="Link to this heading"></a></h2>
+<p>Egin klik fitxategi edo karpeta baten ezkerreko kontrol-laukian hura hautatzeko. Uneko karpetako elementu guztiak hautatzeko, egin klik zutabe-goiburuko kontrol-laukian.</p>
+<p>Elementu bat edo gehiago hautatuta daudenean, ekintza-botoiak agertzen dira zerrendaren goialdean. Hautatutako elementu guztiak batera ezabatu edo deskarga ditzakezu. Elementu bat baino gehiago deskargatzean ZIP artxibo bat sortzen da.</p>
+<figure class="align-default">
+<img alt="Hainbat fitxategi hautatuta, ekintza masiboen barra ikusgai." src="../../_images/files_page-9.png" />
+</figure>
+<div class="admonition note">
+<p class="admonition-title">Oharra</p>
+<p><strong>Deskargatu</strong> botoia ikusten ez bada, zure administratzaileak eginbide hau desgaitu du.</p>
+</div>
+</section>
+<section id="sharing-status-icons">
+<h2>Partekatze-egoeraren ikonoak<a class="headerlink" href="#sharing-status-icons" title="Link to this heading"></a></h2>
+<p>Partekatu diren karpetek eta fitxategiek <strong>Partekatuta</strong> ikurra erakusten dute koadro txikian edo ikonoan. Esteka publiko bidez partekatutako elementuek kate-esteka ikono bat ere erakusten dute. Partekatu gabeko elementuek ez dute adierazle gehigarririk.</p>
+<figure class="align-default">
+<img alt="Fitxategi-zerrenda, karpeta partekatu bat, esteka publiko bidez partekatutako fitxategi bat eta partekatu gabeko elementuak erakusten." src="../../_images/files_sharing_status.png" />
+</figure>
+<p>Ikusi <a class="reference internal" href="sharing.html"><span class="doc">File sharing</span></a> partekatzeak sortzeko eta kudeatzeko argibideetarako.</p>
+</section>
+<section id="moving-files">
+<h2>Fitxategiak mugitzea<a class="headerlink" href="#moving-files" title="Link to this heading"></a></h2>
+<p>Arrastatu edozein fitxategi edo karpeta eta jaregin helburuko karpeta batean hura mugitzeko. Hiru puntuko ekintza-menuko <strong>Mugitu edo kopiatu</strong> aukera ere erabil dezakezu elementuak hautatzaile-elkarrizketa batean aukeratzen duzun karpeta batera mugitzeko edo kopiatzeko.</p>
+</section>
+<section id="previewing-files">
+<h2>Fitxategien aurrebista<a class="headerlink" href="#previewing-files" title="Link to this heading"></a></h2>
+<p>Egin klik fitxategi-izen batean aurrebista zuzenean Nextcloud-en irekitzeko. Onartutako formatuen artean daude irudiak, testu arrunta, PDF eta, zure zerbitzariaren arabera, bulegoko dokumentuak eta audio-fitxategiak. Nextcloud-ek fitxategi-formatu baten aurrebista ezin badu erakutsi, fitxategia zure ordenagailura deskargatzen du horren ordez.</p>
+</section>
+<section id="video-player">
+<h2>Bideo-erreproduzitzailea<a class="headerlink" href="#video-player" title="Link to this heading"></a></h2>
+<p>Bideoak zuzenean Nextcloud-en erreproduzi ditzakezu fitxategian klik eginez. Erreprodukzioa zure nabigatzailearen eta bideo-kodekaren araberakoa da. Ikusi <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/HTML/Supported_media_formats#Browser_compatibility">MDN: Supported media formats</a> bateragarritasun-erreferentzia gisa.</p>
+</section>
+<section id="connecting-to-a-federated-share">
+<h2>Partekatze federatu batera konektatzea<a class="headerlink" href="#connecting-to-a-federated-share" title="Link to this heading"></a></h2>
+<p>Hodei federatuko partekatzeak urruneko Nextcloud zerbitzarietako fitxategi-partekatzeak muntatzeko eta partekatze lokalak bezala kudeatzeko aukera ematen dizu. Ikusi <a class="reference internal" href="federated_cloud_sharing.html"><span class="doc">Partekatze federatuak erabiltzea</span></a> hodei federatuko partekatzeak nola sortu eta haietara nola konektatu ikasteko.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="accessing.html" class="btn btn-neutral float-left" title="Accessing your files" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="access_webdav.html" class="btn btn-neutral float-right" title="Nextcloud fitxategietara WebDAV bidez sartzea" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2016-2026 Nextcloud GmbH and Nextcloud contributors.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+  
+  <!-- Here go the languages -->
+
+  
+  
+
+  
+  
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    
+    <button type="button"
+            class="rst-current-version"
+            data-toggle="rst-current-version"
+            aria-expanded="false"
+            aria-controls="rst-other-versions-user">
+      🌐 Basque
+      <span class="fa fa-caret-down" aria-hidden="true"></span>
+       ☁️ 36
+      <span class="fa fa-caret-down" aria-hidden="true"></span>
+    </button>
+    <div id="rst-other-versions-user" class="rst-other-versions">
+      <dl class="nc-languages-list">
+        <dt>Languages</dt>
+        
+          <dd>
+            <a href="/server/latest/user_manual/ar/"
+               
+            >
+              Arabic
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/eu/"
+               
+               style="color: var(--dark-link-color);"
+               
+            >
+              Basque
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/br/"
+               
+            >
+              Breton
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/ca/"
+               
+            >
+              Catalan
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/zh_CN/"
+               
+            >
+              Chinese
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/zh_HK/"
+               
+            >
+              Chinese (HK)
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/zh_TW/"
+               
+            >
+              Chinese (TW)
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/cs/"
+               
+            >
+              Czech
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/da/"
+               
+            >
+              Danish
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/nl/"
+               
+            >
+              Dutch
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/en/"
+               
+            >
+              English
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/fi_FI/"
+               
+            >
+              Finnish
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/fr/"
+               
+            >
+              French
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/gl/"
+               
+            >
+              Galician
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/de/"
+               
+            >
+              German
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/el/"
+               
+            >
+              Greek
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/hu_HU/"
+               
+            >
+              Hungarian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/id/"
+               
+            >
+              Indonesian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/ga/"
+               
+            >
+              Irish
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/it/"
+               
+            >
+              Italian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/ja_JP/"
+               
+            >
+              Japanese
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/ko/"
+               
+            >
+              Korean
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/lo/"
+               
+            >
+              lo
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/lt/"
+               
+            >
+              lt
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/mn/"
+               
+            >
+              Mongolian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/nb_NO/"
+               
+            >
+              Norwegian (NB)
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/nn/"
+               
+            >
+              Norwegian (NN)
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/pl/"
+               
+            >
+              Polish
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/pt_PT/"
+               
+            >
+              Portuguese
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/pt_BR/"
+               
+            >
+              Portuguese (BR)
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/ro/"
+               
+            >
+              Romanian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/ru/"
+               
+            >
+              Russian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/si/"
+               
+            >
+              Sinhala
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/sk_SK/"
+               
+            >
+              Slovakian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/sr/"
+               
+            >
+              Slovenian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/es/"
+               
+            >
+              Spanish
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/sv/"
+               
+            >
+              Swedish
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/ta/"
+               
+            >
+              Tamil
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/tr/"
+               
+            >
+              Turkish
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/uk_UA/"
+               
+            >
+              Ukrainian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/uz/"
+               
+            >
+              Uzbek
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/vi/"
+               
+            >
+              Vietnamese
+            </a>
+          </dd>
+        
+      </dl>
+    </div>
+    <div class="rst-other-versions">
+      <dl class="nc-versions-list">
+        <dt>Versions</dt>
+        
+          <dd>
+            <a href="https://docs.nextcloud.com/server/latest/user_manual"
+               
+            >
+              36 (upcoming)
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="https://docs.nextcloud.com/server/stable/user_manual"
+               
+            >
+              35 (latest)
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="https://docs.nextcloud.com/server/34/user_manual"
+               
+            >
+              34 (stable)
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="https://docs.nextcloud.com/server/33/user_manual"
+               
+            >
+              33 (stable)
+            </a>
+          </dd>
+        
+      </dl>
+    </div>
+  </div>
+  <script>
+    /* Keep aria-expanded in sync with the RTD theme toggle class. */
+    (function () {
+      var btn = document.querySelector('.rst-current-version[aria-expanded]');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var expanded = this.getAttribute('aria-expanded') === 'true';
+        this.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      });
+    }());
+  </script>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

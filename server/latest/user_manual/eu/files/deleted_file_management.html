@@ -1,0 +1,730 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="eu" data-content_root="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ezabatutako fitxategiak &mdash; Nextcloud 36 User Manual</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=850d043c" />
+      <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="canonical" href="https://docs.nextcloud.com/server/stable/user_manual/files/deleted_file_management.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=3d24c773"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/translations.js?v=c89e6b0a"></script>
+      <script src="../../_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="../../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <script src="../../_static/js/versions.js"></script>
+    <link rel="index" title="Indizea" href="../genindex.html" />
+    <link rel="search" title="Bilatu" href="../search.html" />
+    <link rel="next" title="Bertsio-kontrola" href="version_control.html" />
+    <link rel="prev" title="Managing your files" href="managing.html" />
+   
+  <meta name="robots" content="noindex, follow" />
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../contents.html">
+            
+              <img src="../../_static/logo-white.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <label for="rtd-search-input" class="sr-only">Search docs</label>
+    <div class="wy-form-search">
+      <span class="fa fa-search wy-form-search-icon" aria-hidden="true"></span>
+      <input id="rtd-search-input"
+             type="text"
+             name="q"
+             placeholder="Search docs"
+             aria-label="Search docs" />
+    </div>
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Nextcloud 36 erabiltzaile gida sarrera</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../webinterface.html">The Nextcloud web interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../activity.html">Using the Activity app</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ai_assistant.html">AI assistant</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Fitxategiak eta sinkronizazioa</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="accessing.html">Accessing your files</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="managing.html">Managing your files</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Ezabatutako fitxategiak</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#quotas">Kuotak</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#what-happens-when-shared-files-are-deleted">Zer gertatzen da partekatutako fitxategiak ezabatzen direnean</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#how-the-deleted-files-app-manages-storage-space">Nola kudeatzen duen Ezabatutako fitxategiak aplikazioak biltegiratze-lekua</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="version_control.html">Bertsio-kontrola</a></li>
+<li class="toctree-l3"><a class="reference internal" href="quota.html">Biltegiratze-kuota</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tagging.html">System tags</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="collaboration.html">Sharing &amp; collaboration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="security.html">Security &amp; encryption</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../groupware/index.html">Groupware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../talk/index.html">Talk</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../collectives/index.html">Kolektiboak</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../desktop/index.html">Desktop Client</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../office_desktop_editors.html">Nextcloud Office Desktop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../userpreferences.html">Setting your preferences</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../universal_access.html">Universal access</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../user_2fa.html">Bi faktoreko autentifikazioa erabiltzea</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../session_management.html">Kudeatu konektatutako nabigatzaileak eta gailuak</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../contents.html">Nextcloud 36 User Manual</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../contents.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Fitxategiak eta sinkronizazioa</a></li>
+          <li class="breadcrumb-item"><a href="managing.html">Managing your files</a></li>
+      <li class="breadcrumb-item active">Ezabatutako fitxategiak</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/nextcloud/documentation/edit/master/user_manual/files/deleted_file_management.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="deleted-files">
+<h1>Ezabatutako fitxategiak<a class="headerlink" href="#deleted-files" title="Link to this heading"></a></h1>
+<p>Nextcloud-en fitxategi edo karpeta bat ezabatzen duzunean, normalean zakarrontzira eramaten da, berehala ezabatu beharrean. Horri esker, geroago leheneratu dezakezu.</p>
+<p>Zakarrontziko elementuak betiko ezabatzen dira hauetako bat gertatzen denean:</p>
+<ul class="simple">
+<li><p>Zuk eskuz <em>Ezabatu betiko</em> hautatzen duzu.</p></li>
+<li><p>Ezabatutako fitxategiak aplikazioak elementua kentzen du konfiguratutako atxikipen-politikaren arabera.</p></li>
+<li><p>Zakarrontziaren tamaina-muga eraginkorra gainditzen da eta elementua kentzeko moduan dago lekua askatzeko.</p></li>
+</ul>
+<p>Aurkitu zure ezabatutako fitxategiak Nextcloud-en web-interfazeko Fitxategiak atalean <strong>Ezabatutako fitxategiak</strong> hautatuz. Hortik, elementuak leheneratu, zure gailura deskargatu edo betiko ezabatu ditzakezu.</p>
+<p>Elementu bat leheneratzen duzunean, Nextcloud normalean jatorrizko kokalekura itzultzen saiatzen da. Kokaleku hori jada ez badago edo ezin bada bertan idatzi, elementua zure Fitxategiak atalaren erroan leheneratzen da. Izen bereko elementu bat badago dagoeneko, Nextcloud-ek izen esklusibo bat ematen dio leheneratutako elementuari.</p>
+<div class="admonition note">
+<p class="admonition-title">Oharra</p>
+<p>Bertsioak aplikazioa gaituta badago, ezabatutako fitxategi bati lotutako bertsioak zakarrontzira eramaten dira, eta fitxategia leheneratzean leheneratzen dira.</p>
+</div>
+<section id="quotas">
+<h2>Kuotak<a class="headerlink" href="#quotas" title="Link to this heading"></a></h2>
+<p>Zure zakarrontziko fitxategiak eta karpetak ez dira zure biltegiratze-kuota arruntean zenbatzen.</p>
+<p>Ikusi <a class="reference internal" href="quota.html"><span class="doc">Biltegiratze-kuota</span></a> biltegiratze-kuotak nola kalkulatzen diren jakiteko.</p>
+</section>
+<section id="what-happens-when-shared-files-are-deleted">
+<h2>Zer gertatzen da partekatutako fitxategiak ezabatzen direnean<a class="headerlink" href="#what-happens-when-shared-files-are-deleted" title="Link to this heading"></a></h2>
+<p>Ezabatutako fitxategi partekatuen portaera nork ezabatzen duen eta nor den jabea araberakoa da.</p>
+<p>Adibidez, User1-ek <code class="docutils literal notranslate"><span class="pre">TheProject/</span></code> izeneko karpeta bat partekatzen du User2 eta User3-rekin:</p>
+<ol class="arabic">
+<li><p>User2-k, partekatze-hartzaile batek, <code class="docutils literal notranslate"><span class="pre">TheProject/</span></code> barruko <code class="docutils literal notranslate"><span class="pre">Phase2</span></code> izeneko karpeta edo fitxategi bat ezabatzen du.</p>
+<p><code class="docutils literal notranslate"><span class="pre">TheProject/Phase2</span></code> User1 jabearen zakarrontzira eramaten da, eta, ahal denean, kopia bat jartzen da User2-ren zakarrontzian. Elementua User3-ren karpeta partekatutik kentzen da, baina User3-k ez du kopiarik jasotzen bere zakarrontzian.</p>
+</li>
+<li><p>User1-ek, jabeak, <code class="docutils literal notranslate"><span class="pre">TheProject/Phase2</span></code> ezabatzen du.</p>
+<p>Elementua User1-en zakarrontzira eramaten da eta User2 eta User3-ren karpeta partekatutik kentzen da. Ez da haien zakarrontzietan jartzen.</p>
+</li>
+</ol>
+<p>Portaera zehatza partekatze motaren eta partekatzeak emandako baimenen araberakoa izan daiteke. Baimen horien arabera, beste erabiltzaile batzuek partekatutako fitxategiak kopiatu, berrizendatu, mugitu edo berriro partekatu ahal izango dituzte. Eragiketa horiek eragina izan dezakete ondoriozko fitxategien jabe den kontuan eta ezabatutako elementua zein zakarrontzik jasotzen duen.</p>
+<div class="admonition note">
+<p class="admonition-title">Oharra</p>
+<p>Partekatze-hartzaile batek beste erabiltzaile baten jabetzako elementu bat ezabatzen duenean, Nextcloud-ek elementua jabearen zakarrontzira eramaten du. Ezabatzen duen erabiltzailearen zakarrontzian kopia bat ere sortzen da (kasu gehienetan; kopia ahal den neurrian egiten da eta ez dago bermatuta).</p>
+</div>
+</section>
+<section id="how-the-deleted-files-app-manages-storage-space">
+<h2>Nola kudeatzen duen Ezabatutako fitxategiak aplikazioak biltegiratze-lekua<a class="headerlink" href="#how-the-deleted-files-app-manages-storage-space" title="Link to this heading"></a></h2>
+<p>Ezabatutako fitxategiak aplikazioak zakarrontziaren edukia erlazionatutako bi arauren bidez kudeatzen du:</p>
+<ul class="simple">
+<li><p>Biltegiratze-muga batek zakarrontziak zenbat leku erabil dezakeen zehazten du.</p></li>
+<li><p>Atxikipen-politika batek zehazten du noiz gelditzen diren ezabatutako elementuak betiko ezabatzeko moduan.</p></li>
+</ul>
+<section id="trash-bin-storage-limit">
+<h3>Zakarrontziaren biltegiratze-muga<a class="headerlink" href="#trash-bin-storage-limit" title="Link to this heading"></a></h3>
+<p>Biltegiratze-kuota duten kontuetan, zakarrontziaren muga lehenetsia kontuaren geratzen den kuota-lekuaren % 50 da gehienez. Kontuaren fitxategi aktiboak kontuan hartu ondoren kalkulatzen da; ez da kontuaren kuota osoaren % 50.</p>
+<p>Adibidez, zure kuota 10 GB bada eta zure fitxategi aktiboek 8 GB erabiltzen badituzte, zakarrontziaren baimen lehenetsia geratzen diren 2 GBetatik kalkulatzen da.</p>
+<p>Biltegiratze-kuotarik ez duten kontuetan, muga lehenetsia fitxategi-sisteman erabilgarri dagoen lekua erabiliz kalkulatzen da. Zure administratzaileak bietako edozein balio lehenetsi gainidatz dezake zakarrontziaren tamaina orokor bat edo kontu bakoitzeko bat konfiguratuz.</p>
+<p>Zakarrontziaren muga eraginkorra gainditzen denean, Nextcloud-ek ezabatzeko moduan dauden elementuak kentzen ditu, zaharrenetatik hasita, muga berriro betetzen den arte.</p>
+</section>
+<section id="retention-and-permanent-deletion">
+<h3>Atxikipena eta betiko ezabatzea<a class="headerlink" href="#retention-and-permanent-deletion" title="Link to this heading"></a></h3>
+<p>Lehenespenez, ezabatutako fitxategiak gutxienez 30 egunez gordetzen dira. Ondoren, ezabatzeko moduan dauden elementuak betiko ezaba daitezke lekua behar denean; ez dira nahitaez 30 egunen ondoren berehala ezabatzen.</p>
+<p>Zure administratzaileak gutxieneko eta gehienezko atxikipen-epe desberdinak konfigura ditzake. Konfigurazioaren arabera, elementuak betiko ezaba daitezke gehienezko adin batera iritsi ondoren, une horretan biltegiratze-lekurik behar ez bada ere. Iraungitze automatikoa ere desgai daiteke.</p>
+<p>Gutxieneko atxikipen-epe bat konfiguratuta duten politiketan, elementu bat lekuan oinarritutako garbiketarako moduan dago epe hori igaro ondoren soilik. Gutxieneko atxikipen-eperik gabeko politikek lekuan oinarritutako garbiketa baimendu dezakete elementuaren adina edozein dela ere. Konfiguratutako gehienezko atxikipen-epea gainditu duten elementuak betiko ezaba daitezke, une horretan lekua behar den ala ez kontuan hartu gabe.</p>
+<p>Konfigurazio-ezarpen garrantzitsua <code class="docutils literal notranslate"><span class="pre">trashbin_retention_obligation</span></code> da. Balio erabilgarriei eta kuotekin eta zakarrontzien tamainekin duten elkarreraginari buruzko xehetasunetarako, ikusi <a class="reference external" href="https://docs.nextcloud.com/server/latest/admin_manual/configuration_files/trashbin_configuration.html">Administratzailearen eskuliburuko Ezabatutako fitxategiak atala</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Oharra</p>
+<p>Ezabatutako fitxategiak aplikazioak elementu bat betiko ezaba dezake gehienezko atxikipen-epea igaro aurretik, zakarrontziaren muga eraginkorra gainditzen denean eta elementuaren gutxieneko atxikipen-epea igaro denean.</p>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="managing.html" class="btn btn-neutral float-left" title="Managing your files" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="version_control.html" class="btn btn-neutral float-right" title="Bertsio-kontrola" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2016-2026 Nextcloud GmbH and Nextcloud contributors.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+  
+  <!-- Here go the languages -->
+
+  
+  
+
+  
+  
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+  
+
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    
+    <button type="button"
+            class="rst-current-version"
+            data-toggle="rst-current-version"
+            aria-expanded="false"
+            aria-controls="rst-other-versions-user">
+      🌐 Basque
+      <span class="fa fa-caret-down" aria-hidden="true"></span>
+       ☁️ 36
+      <span class="fa fa-caret-down" aria-hidden="true"></span>
+    </button>
+    <div id="rst-other-versions-user" class="rst-other-versions">
+      <dl class="nc-languages-list">
+        <dt>Languages</dt>
+        
+          <dd>
+            <a href="/server/latest/user_manual/ar/"
+               
+            >
+              Arabic
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/eu/"
+               
+               style="color: var(--dark-link-color);"
+               
+            >
+              Basque
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/br/"
+               
+            >
+              Breton
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/ca/"
+               
+            >
+              Catalan
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/zh_CN/"
+               
+            >
+              Chinese
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/zh_HK/"
+               
+            >
+              Chinese (HK)
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/zh_TW/"
+               
+            >
+              Chinese (TW)
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/cs/"
+               
+            >
+              Czech
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/da/"
+               
+            >
+              Danish
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/nl/"
+               
+            >
+              Dutch
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/en/"
+               
+            >
+              English
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/fi_FI/"
+               
+            >
+              Finnish
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/fr/"
+               
+            >
+              French
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/gl/"
+               
+            >
+              Galician
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/de/"
+               
+            >
+              German
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/el/"
+               
+            >
+              Greek
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/hu_HU/"
+               
+            >
+              Hungarian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/id/"
+               
+            >
+              Indonesian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/ga/"
+               
+            >
+              Irish
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/it/"
+               
+            >
+              Italian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/ja_JP/"
+               
+            >
+              Japanese
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/ko/"
+               
+            >
+              Korean
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/lo/"
+               
+            >
+              lo
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/lt/"
+               
+            >
+              lt
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/mn/"
+               
+            >
+              Mongolian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/nb_NO/"
+               
+            >
+              Norwegian (NB)
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/nn/"
+               
+            >
+              Norwegian (NN)
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/pl/"
+               
+            >
+              Polish
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/pt_PT/"
+               
+            >
+              Portuguese
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/pt_BR/"
+               
+            >
+              Portuguese (BR)
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/ro/"
+               
+            >
+              Romanian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/ru/"
+               
+            >
+              Russian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/si/"
+               
+            >
+              Sinhala
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/sk_SK/"
+               
+            >
+              Slovakian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/sr/"
+               
+            >
+              Slovenian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/es/"
+               
+            >
+              Spanish
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/sv/"
+               
+            >
+              Swedish
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/ta/"
+               
+            >
+              Tamil
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/tr/"
+               
+            >
+              Turkish
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/uk_UA/"
+               
+            >
+              Ukrainian
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/uz/"
+               
+            >
+              Uzbek
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="/server/latest/user_manual/vi/"
+               
+            >
+              Vietnamese
+            </a>
+          </dd>
+        
+      </dl>
+    </div>
+    <div class="rst-other-versions">
+      <dl class="nc-versions-list">
+        <dt>Versions</dt>
+        
+          <dd>
+            <a href="https://docs.nextcloud.com/server/latest/user_manual"
+               
+            >
+              36 (upcoming)
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="https://docs.nextcloud.com/server/stable/user_manual"
+               
+            >
+              35 (latest)
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="https://docs.nextcloud.com/server/34/user_manual"
+               
+            >
+              34 (stable)
+            </a>
+          </dd>
+        
+          <dd>
+            <a href="https://docs.nextcloud.com/server/33/user_manual"
+               
+            >
+              33 (stable)
+            </a>
+          </dd>
+        
+      </dl>
+    </div>
+  </div>
+  <script>
+    /* Keep aria-expanded in sync with the RTD theme toggle class. */
+    (function () {
+      var btn = document.querySelector('.rst-current-version[aria-expanded]');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var expanded = this.getAttribute('aria-expanded') === 'true';
+        this.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      });
+    }());
+  </script>
+<script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

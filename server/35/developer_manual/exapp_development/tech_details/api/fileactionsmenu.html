@@ -427,9 +427,9 @@ window.runMermaid = runMermaid;</script>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../../prologue/index.html">Prologue</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/index.html">Release notes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../getting_started/index.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../prologue/index.html">Contributing to Nextcloud</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/index.html">Release notes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../basics/index.html">Basic concepts</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../app_development/index.html">App development</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../../index.html">ExApp development</a><ul class="current">
@@ -516,11 +516,12 @@ AppAPI takes responsibility to register FileActionsMenu; ExApps only need to reg
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">    </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;unique_name_of_file_actions_menu&quot;</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">&quot;displayName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Display name (for UI listing)&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;actionHandler&quot;</span><span class="p">:</span><span class="w"> </span><span class="nt">&quot;/action_handler_route&quot;</span>
+<span class="w">    </span><span class="nt">&quot;actionHandler&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/action_handler_route&quot;</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">&quot;mime&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;mime of files where to display action menu&quot;</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">&quot;icon&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;img/icon.svg&quot;</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">&quot;permissions&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;permissions&quot;</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">&quot;order&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;order_in_file_actions_menu&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;defaultAction&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;default_action_type&quot;</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -533,12 +534,24 @@ AppAPI takes responsibility to register FileActionsMenu; ExApps only need to reg
 <h3>Optional params<a class="headerlink" href="#optional-params" title="Link to this heading"></a></h3>
 <blockquote>
 <div><ul class="simple">
-<li><p><cite>permissions</cite> - File permissions required to display action menu, default: <strong>31</strong> (all permissions)</p></li>
+<li><p><cite>permissions</cite> - File permissions, as the server’s bits (<code class="docutils literal notranslate"><span class="pre">\OCP\Constants::PERMISSION_*</span></code>: 1 read, 2 edit, 4 create, 8 delete, 16 share).
+The action is shown when the user has <strong>any</strong> of them on the file; <code class="docutils literal notranslate"><span class="pre">0</span></code> shows it on every file the user can access.
+Other bits are ignored. Default: <strong>31</strong></p></li>
 <li><p><cite>order</cite> - Order in file actions menu, default: <strong>0</strong></p></li>
 <li><p><cite>icon</cite> - Url to icon, default: <strong>null</strong></p></li>
-<li><p><cite>mime</cite> - One mime or mimes separated by commas, default: <strong>file</strong></p></li>
+<li><p><cite>mime</cite> - One mime or mimes separated by commas. A file matches when its mime type contains one of them,
+e.g. <code class="docutils literal notranslate"><span class="pre">image</span></code> matches <code class="docutils literal notranslate"><span class="pre">image/png</span></code>. <code class="docutils literal notranslate"><span class="pre">file</span></code> matches every file, but not folders
+(use <code class="docutils literal notranslate"><span class="pre">httpd/unix-directory</span></code> for folders). Default: <strong>file</strong></p></li>
+<li><p><cite>defaultAction</cite> - <code class="docutils literal notranslate"><span class="pre">default</span></code> makes it the action that runs when the user clicks the name of a matching file,
+<code class="docutils literal notranslate"><span class="pre">hidden</span></code> does the same and keeps it out of the menu; if several actions are default for a file, the first one runs.
+Default: empty (a menu entry only)</p></li>
 </ul>
 </div></blockquote>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>File actions are not shown in Deleted files, or on items that Files lists without any permissions,
+such as pending and deleted shares and the entries of the Group folders view.</p>
+</div>
 </section>
 </section>
 <section id="unregister">
@@ -641,7 +654,7 @@ e.g. on a location configured in ExApp settings (<code class="docutils literal n
 
   <div role="contentinfo">
     <p>&#169; Copyright 2016-2026 Nextcloud GmbH and Nextcloud contributors.
-      <span class="lastupdated">Last updated on Sep 27, 2026.
+      <span class="lastupdated">Last updated on Dec 23, 2026.
       </span></p>
   </div>
 
