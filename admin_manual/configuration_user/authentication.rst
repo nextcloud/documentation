@@ -67,20 +67,18 @@ Limiting access
 
 Users can limit what an app password reaches, when they create it or later with **Edit access**. They pick a preset
 (**All access**, **Files only**, **Read-only files**, **Calendar and contacts**) or **Custom**, where they choose file
-permissions, calendars, contacts, services and single apps. Some apps split their access into parts. Ticking some parts
-limits the app password to those, ticking all of them grants the whole app.
+permissions, calendars, contacts, services and single apps.
 
 App passwords created before Nextcloud 36 keep the access they had. App passwords created with
 ``occ user:auth-tokens:add`` have all access.
 
-A limited app password never opens pages of the web interface and never reaches admin-only routes. An administrator's
-limited app password has no admin rights in any app, so scripts that provision users or change settings need an app
-password with **All access**.
+A limited app password can't open pages of the web interface or use admin-only routes, even when it belongs to an
+administrator. Scripts that provision users or change settings need an app password with **All access**.
 
-Limits give a client fewer apps. They don't isolate data:
+Some data still reaches a limited app password:
 
-- Granting an app opens all of its routes.
 - **Search across all apps**, **People lookup across all apps**, **Notifications across all apps** and the Dashboard
-  app show content from every app the user has. People lookup includes the contacts in the user's address books.
+  app show content from every app the user has, if granted. People lookup includes the contacts in the user's address
+  books.
 - Push notifications carry their full text, file names included, to every device registered for push, whatever its
   app password is limited to.
