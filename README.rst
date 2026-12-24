@@ -41,7 +41,7 @@ release; ``stable<N>`` branches (e.g. ``stable35``) cover released versions.
 Contributing
 ------------
 
-Contributions of any size are welcome. Fixing a typo is just as valuable as writing a
+We are happy to receive contributions from everyone. Fixing a typo is just as valuable as writing a
 new page. See `CONTRIBUTING.md <CONTRIBUTING.md>`_ for the full workflow: local setup,
 branch strategy, commit format, DCO sign-off, and review process.
 
@@ -195,6 +195,6 @@ For the Transifex Sphinx integration, see the
 License
 -------
 
-All documentation in this repository is licensed under the `Creative Commons
+All documentation in this repository is licensed under the `Creative CommonsF
 Attribution 3.0 Unported license (CC BY 3.0)
 <https://creativecommons.org/licenses/by/3.0/deed.en_US>`_.
