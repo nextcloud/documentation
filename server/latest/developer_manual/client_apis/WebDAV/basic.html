@@ -860,7 +860,7 @@ You can request them via PROPFIND like any other property.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>For shared folders this only works if the download permission was not denied by the sharer.</p>
+<p>For shared folders the sharer can deny the download permission. See <a class="reference internal" href="#webdav-download-missing-files"><span class="std std-ref">Missing files</span></a>.</p>
 </div>
 <p>A folder can be downloaded as an archive by sending a <code class="code docutils literal notranslate"><span class="pre">GET</span></code> request to the WebDAV URL of the folder.
 The <code class="code docutils literal notranslate"><span class="pre">Accept</span></code> header must be set and contain the MIME type for ZIP archives (<code class="code docutils literal notranslate"><span class="pre">application/zip</span></code>) or tarballs (<code class="code docutils literal notranslate"><span class="pre">application/x-tar</span></code>).</p>
@@ -883,6 +883,28 @@ The optional files list can be provided as a JSON encoded array through the <cod
 </pre></div>
 </div>
 <p>When using query parameters, ensure values are URL-encoded. In particular, <code class="code docutils literal notranslate"><span class="pre">files</span></code> must be a URL-encoded JSON array.</p>
+<section id="missing-files">
+<span id="webdav-download-missing-files"></span><h3>Missing files<a class="headerlink" href="#missing-files" title="Link to this heading"></a></h3>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Available in Nextcloud 33.0.13, 34.0.8, 35.0.5, and 36 and later.</p>
+</div>
+<p>The server cannot always add every file to the archive. For example, the sharer did not allow downloads, or the server
+cannot read the file. What happens then depends on the <code class="code docutils literal notranslate"><span class="pre">archive_report_missing_files</span></code> parameter in
+<code class="code docutils literal notranslate"><span class="pre">config.php</span></code>. It is enabled by default in Nextcloud 36 and later, and disabled by default in earlier versions.</p>
+<p>When the parameter is enabled:</p>
+<ul class="simple">
+<li><p>The server leaves out the files it cannot add and creates the archive with the rest.</p></li>
+<li><p>The archive contains a <code class="code docutils literal notranslate"><span class="pre">missing_files.json</span></code> file at the top level. It is a JSON object that maps the path of
+each missing or incomplete file in the archive to the reason.</p></li>
+<li><p>If a selected file already has the name <code class="code docutils literal notranslate"><span class="pre">missing_files.json</span></code>, the list is named <code class="code docutils literal notranslate"><span class="pre">missing_files</span> <span class="pre">(1).json</span></code>.</p></li>
+<li><p>If the user is not allowed to download the requested folder itself, the server answers with <code class="code docutils literal notranslate"><span class="pre">403</span> <span class="pre">Forbidden</span></code>.</p></li>
+</ul>
+<p>When the parameter is disabled, the server answers with <code class="code docutils literal notranslate"><span class="pre">403</span> <span class="pre">Forbidden</span></code> if the sharer did not allow downloads for
+the folder or for any file in the download. The archive does not list files that the server could not read.</p>
+<p>A file that stops in the middle of reading stays in the archive, but it is incomplete. In TAR archives, the server
+fills the missing part with empty bytes, and cuts files that are larger than their recorded size.</p>
+</section>
 </section>
 <section id="uploading-files">
 <h2>Uploading files<a class="headerlink" href="#uploading-files" title="Link to this heading"></a></h2>
@@ -1140,7 +1162,7 @@ this anymore</p>
 
   <div role="contentinfo">
     <p>&#169; Copyright 2016-2026 Nextcloud GmbH and Nextcloud contributors.
-      <span class="lastupdated">Last updated on Dec 23, 2026.
+      <span class="lastupdated">Last updated on Dec 26, 2026.
       </span></p>
   </div>
 

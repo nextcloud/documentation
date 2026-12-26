@@ -93,6 +93,7 @@
 <li class="toctree-l3"><a class="reference internal" href="configuration.html">Configuration</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Nextcloud filesystem API</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#node-api">Node API</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#restricting-folder-downloads">Restricting folder downloads</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="appdata.html">AppData</a></li>
@@ -345,6 +346,96 @@ and registering the provider using <code class="docutils literal notranslate"><s
 can return a list of mounts to add for that user.</p>
 </section>
 </section>
+<section id="restricting-folder-downloads">
+<span id="zip-download-restrictions"></span><h2>Restricting folder downloads<a class="headerlink" href="#restricting-folder-downloads" title="Link to this heading"></a></h2>
+<p>When a user downloads a folder or several files at once, Nextcloud puts them into one archive. Before it creates the
+archive, Nextcloud dispatches <code class="docutils literal notranslate"><span class="pre">OCP\Files\Events\BeforeZipCreatedEvent</span></code>. Listen to this event if your app must stop
+some files from being downloaded, for example files with a certain label.</p>
+<p>You have two options:</p>
+<ul class="simple">
+<li><p>Deny the whole download.</p></li>
+<li><p>Leave out single files and folders, and tell the user why. This is possible in Nextcloud 33.0.13, 34.0.8, 35.0.5,
+and 36 and later.</p></li>
+</ul>
+<p>The event gives you this information:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">getFolder()</span></code> returns the folder that the download starts from.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">getFiles()</span></code> returns the names of the selected items in this folder. The list is empty when the user downloads the
+whole folder.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">allowsPartialArchive()</span></code> returns <code class="docutils literal notranslate"><span class="pre">true</span></code> when you may leave out single files. This is the case when the
+administrator enabled <code class="docutils literal notranslate"><span class="pre">archive_report_missing_files</span></code> in <code class="docutils literal notranslate"><span class="pre">config.php</span></code>. It is enabled by default in Nextcloud 36
+and later, and disabled by default in earlier versions.</p></li>
+</ul>
+<section id="denying-the-whole-download">
+<h3>Denying the whole download<a class="headerlink" href="#denying-the-whole-download" title="Link to this heading"></a></h3>
+<p>Call <code class="docutils literal notranslate"><span class="pre">setSuccessful(false)</span></code> and <code class="docutils literal notranslate"><span class="pre">setErrorMessage()</span></code>. Nextcloud then answers with <code class="docutils literal notranslate"><span class="pre">403</span> <span class="pre">Forbidden</span></code> and your
+message.</p>
+<p>Always set a message. Without a message, Nextcloud does not create the archive and falls back to the default WebDAV
+response. A message alone also denies the download, even if you do not call <code class="docutils literal notranslate"><span class="pre">setSuccessful(false)</span></code>.</p>
+</section>
+<section id="leaving-out-single-files-and-folders">
+<h3>Leaving out single files and folders<a class="headerlink" href="#leaving-out-single-files-and-folders" title="Link to this heading"></a></h3>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Available in Nextcloud 33.0.13, 34.0.8, 35.0.5, and 36 and later.</p>
+</div>
+<p>Only do this when <code class="docutils literal notranslate"><span class="pre">allowsPartialArchive()</span></code> returns <code class="docutils literal notranslate"><span class="pre">true</span></code>. Call <code class="docutils literal notranslate"><span class="pre">addNodeFilter()</span></code> with a callback. The callback
+receives an <code class="docutils literal notranslate"><span class="pre">OCP\Files\Node</span></code> and returns <code class="docutils literal notranslate"><span class="pre">null</span></code> to keep the node, or a reason to leave it out.</p>
+<p>How Nextcloud uses your filter:</p>
+<ul class="simple">
+<li><p>Nextcloud calls the filter for each selected item and for everything inside it. It does not call the filter for the
+folder that the download starts from. Check this folder in your listener and deny the whole download if needed.</p></li>
+<li><p>When the filter leaves out a folder, Nextcloud also leaves out everything inside it. It does not call the filter for
+this content.</p></li>
+<li><p>When there are several filters, the first reason wins. <code class="docutils literal notranslate"><span class="pre">getExclusionReason()</span></code> returns this reason, or <code class="docutils literal notranslate"><span class="pre">null</span></code>.</p></li>
+<li><p>Nextcloud writes the reasons to a <code class="docutils literal notranslate"><span class="pre">missing_files.json</span></code> file in the archive, so users can read them. Translate the
+reason, and do not reveal information that the user is not allowed to see.</p></li>
+</ul>
+<p>When <code class="docutils literal notranslate"><span class="pre">allowsPartialArchive()</span></code> returns <code class="docutils literal notranslate"><span class="pre">false</span></code>, do not add filters. Nextcloud would leave out the files without
+telling the user. Instead, deny the whole download if one of the selected items or anything inside them is restricted.</p>
+<p>This listener denies the download of a restricted folder and leaves out restricted files:</p>
+<div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="k">use</span> <span class="nx">OCP\EventDispatcher\Event</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">OCP\EventDispatcher\IEventListener</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">OCP\Files\Events\BeforeZipCreatedEvent</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">OCP\Files\Node</span><span class="p">;</span>
+<span class="k">use</span> <span class="nx">OCP\IL10N</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">DownloadRestrictionExample</span> <span class="k">implements</span> <span class="nx">IEventListener</span> <span class="p">{</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="fm">__construct</span><span class="p">(</span>
+        <span class="k">private</span> <span class="nx">IL10N</span> <span class="nv">$l10n</span><span class="p">,</span>
+    <span class="p">)</span> <span class="p">{</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">handle</span><span class="p">(</span><span class="nx">Event</span> <span class="nv">$event</span><span class="p">)</span><span class="o">:</span> <span class="nx">void</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nv">$event</span> <span class="nx">instanceof</span> <span class="nx">BeforeZipCreatedEvent</span> <span class="o">||</span> <span class="nv">$event</span><span class="o">-&gt;</span><span class="na">getFolder</span><span class="p">()</span> <span class="o">===</span> <span class="k">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">return</span><span class="p">;</span>
+        <span class="p">}</span>
+
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">isRestricted</span><span class="p">(</span><span class="nv">$event</span><span class="o">-&gt;</span><span class="na">getFolder</span><span class="p">()))</span> <span class="p">{</span>
+            <span class="nv">$event</span><span class="o">-&gt;</span><span class="na">setSuccessful</span><span class="p">(</span><span class="k">false</span><span class="p">);</span>
+            <span class="nv">$event</span><span class="o">-&gt;</span><span class="na">setErrorMessage</span><span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">l10n</span><span class="o">-&gt;</span><span class="na">t</span><span class="p">(</span><span class="s1">'Downloading this folder is not allowed.'</span><span class="p">));</span>
+        <span class="p">}</span> <span class="k">elseif</span> <span class="p">(</span><span class="nv">$event</span><span class="o">-&gt;</span><span class="na">allowsPartialArchive</span><span class="p">())</span> <span class="p">{</span>
+            <span class="nv">$event</span><span class="o">-&gt;</span><span class="na">addNodeFilter</span><span class="p">(</span><span class="nx">fn</span> <span class="p">(</span><span class="nx">Node</span> <span class="nv">$node</span><span class="p">)</span><span class="o">:</span> <span class="o">?</span><span class="nx">string</span> <span class="o">=&gt;</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">isRestricted</span><span class="p">(</span><span class="nv">$node</span><span class="p">)</span>
+                <span class="o">?</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">l10n</span><span class="o">-&gt;</span><span class="na">t</span><span class="p">(</span><span class="s1">'Downloading this file is not allowed.'</span><span class="p">)</span>
+                <span class="o">:</span> <span class="k">null</span><span class="p">);</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+            <span class="c1">// check the selected items and their content, and deny the whole download if needed</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="k">private</span> <span class="k">function</span> <span class="nf">isRestricted</span><span class="p">(</span><span class="nx">Node</span> <span class="nv">$node</span><span class="p">)</span><span class="o">:</span> <span class="nx">bool</span> <span class="p">{</span>
+        <span class="c1">// app-specific check</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Register the listener in the <code class="docutils literal notranslate"><span class="pre">register()</span></code> method of your app:</p>
+<div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="nv">$context</span><span class="o">-&gt;</span><span class="na">registerEventListener</span><span class="p">(</span><span class="nx">BeforeZipCreatedEvent</span><span class="o">::</span><span class="na">class</span><span class="p">,</span> <span class="nx">DownloadRestrictionExample</span><span class="o">::</span><span class="na">class</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+</section>
 </section>
 
 
@@ -359,7 +450,7 @@ can return a list of mounts to add for that user.</p>
 
   <div role="contentinfo">
     <p>&#169; Copyright 2016-2026 Nextcloud GmbH and Nextcloud contributors.
-      <span class="lastupdated">Last updated on Dec 23, 2026.
+      <span class="lastupdated">Last updated on Dec 26, 2026.
       </span></p>
   </div>
 

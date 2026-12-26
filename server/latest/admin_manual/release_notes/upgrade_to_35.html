@@ -84,6 +84,7 @@
 <li class="toctree-l3"><a class="reference internal" href="upgrade_to_36.html">Upgrade to Nextcloud 36</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Upgrade to Nextcloud 35</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#system-requirements">System requirements</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#folder-downloads-with-missing-files">Folder downloads with missing files</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="upgrade_to_33.html">Upgrade to Nextcloud 33</a></li>
@@ -226,6 +227,16 @@ You need to make sure that after upgrading to MySQL 9+ you load the MySQL compon
 </ul>
 </li>
 </ul>
+</section>
+<section id="folder-downloads-with-missing-files">
+<h2>Folder downloads with missing files<a class="headerlink" href="#folder-downloads-with-missing-files" title="Link to this heading"></a></h2>
+<p>Starting with Nextcloud 35.0.5, users can download a folder even if Nextcloud cannot add some of its files to the
+archive. For example, the person who shared a file did not allow downloads, or Nextcloud cannot read the file. The
+archive then lists these files in a <code class="docutils literal notranslate"><span class="pre">missing_files.json</span></code> file. To turn this on, set
+<code class="docutils literal notranslate"><span class="pre">'archive_report_missing_files'</span> <span class="pre">=&gt;</span> <span class="pre">true</span></code> in <code class="docutils literal notranslate"><span class="pre">config.php</span></code>. It is disabled by default.</p>
+<p>Also starting with Nextcloud 35.0.5, the archive stays valid when reading a file fails, even if the parameter is
+disabled. The affected file is incomplete in the archive.</p>
+<p>See <a class="reference internal" href="../configuration_files/file_sharing_configuration.html#partial-archive-downloads"><span class="std std-ref">Folder downloads with missing files</span></a> for details.</p>
 </section>
 </section>
 
