@@ -102,6 +102,12 @@
 <li class="toctree-l3"><a class="reference internal" href="#transferring-files-to-another-user">Transferring files to another user</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#creating-persistent-file-shares">Creating persistent file Shares</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#using-file-drop-share-links">Using File Drop Share links</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#folder-downloads-with-missing-files">Folder downloads with missing files</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#when-the-parameter-is-enabled">When the parameter is enabled</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#when-the-parameter-is-disabled">When the parameter is disabled</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#about-the-missing-files-list">About the missing files list</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="federated_cloud_sharing_configuration.html">Configuring Federation Sharing</a></li>
@@ -435,6 +441,64 @@ File Drop Share links will only work when <code class="docutils literal notransl
 <p>File Drop Shares currently have a limitation in that any files uploaded through an unauthenticated session will not be chunked.
 Therefore the maximum file size that can be uploaded through File Drop Shares depends entirely on settings set within your environment.</p>
 </div>
+</section>
+<section id="folder-downloads-with-missing-files">
+<span id="partial-archive-downloads"></span><h2>Folder downloads with missing files<a class="headerlink" href="#folder-downloads-with-missing-files" title="Link to this heading"></a></h2>
+<p>When users download a folder or several items at once, Nextcloud puts them into one archive file. Sometimes Nextcloud
+cannot add every file to this archive:</p>
+<ul class="simple">
+<li><p>The file was shared with the user, and the person who shared it turned off <strong>Allow download and sync</strong>.</p></li>
+<li><p>Nextcloud cannot read the file. For example, the file is missing or damaged, or the storage is not available at the
+moment.</p></li>
+</ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">archive_report_missing_files</span></code> parameter in <code class="docutils literal notranslate"><span class="pre">config.php</span></code> decides what happens in these cases.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The parameter is available in Nextcloud 33.0.13, 34.0.8, 35.0.5, and 36 and later. It is enabled by default in
+Nextcloud 36 and later, and disabled by default in earlier versions.</p>
+</div>
+<section id="when-the-parameter-is-enabled">
+<h3>When the parameter is enabled<a class="headerlink" href="#when-the-parameter-is-enabled" title="Link to this heading"></a></h3>
+<p>Users get an archive with all the files that Nextcloud can add. The archive also contains a file named
+<code class="docutils literal notranslate"><span class="pre">missing_files.json</span></code>. This file lists each missing or incomplete file and the reason, so users know that the
+archive is not complete. Nextcloud also writes read errors to the server log.</p>
+<p>If the user is not allowed to download the folder itself, Nextcloud refuses the whole download.</p>
+</section>
+<section id="when-the-parameter-is-disabled">
+<h3>When the parameter is disabled<a class="headerlink" href="#when-the-parameter-is-disabled" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>If the download contains a file or folder that the user is not allowed to download, Nextcloud refuses the whole
+download.</p></li>
+<li><p>If Nextcloud cannot read a file, the file is left out or incomplete. Nextcloud writes the error only to the server
+log, so users do not know that the archive is not complete.</p></li>
+<li><p>Some errors stop the download. Users then get an archive that is cut off and that may not open.</p></li>
+</ul>
+<p>To enable the parameter, set it to <code class="docutils literal notranslate"><span class="pre">true</span></code>. To disable it, set it to <code class="docutils literal notranslate"><span class="pre">false</span></code>:</p>
+<div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="x">$CONFIG = [</span>
+<span class="x">    // ...</span>
+<span class="x">    'archive_report_missing_files' =&gt; true,</span>
+<span class="x">];</span>
+</pre></div>
+</div>
+<p>See <a class="reference internal" href="../configuration_server/config_sample_php_parameters.html"><span class="doc">Configuration Parameters</span></a> for all available options.</p>
+</section>
+<section id="about-the-missing-files-list">
+<h3>About the missing files list<a class="headerlink" href="#about-the-missing-files-list" title="Link to this heading"></a></h3>
+<p>Nextcloud adds <code class="docutils literal notranslate"><span class="pre">missing_files.json</span></code> at the top level of the archive, and only when files are missing or
+incomplete. The file maps the path of each file inside the archive to the reason:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"Projects/budget.xlsx"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Download is disabled for this resource"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Some details:</p>
+<ul class="simple">
+<li><p>A file that stops in the middle of reading stays in the archive, but it is incomplete. In TAR archives, Nextcloud
+fills the missing part with empty bytes.</p></li>
+<li><p>If a user selects an item that already has the name <code class="docutils literal notranslate"><span class="pre">missing_files.json</span></code>, Nextcloud names the list
+<code class="docutils literal notranslate"><span class="pre">missing_files</span> <span class="pre">(1).json</span></code> instead.</p></li>
+</ul>
+</section>
 </section>
 </section>
 

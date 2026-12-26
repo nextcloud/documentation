@@ -82,6 +82,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#actor-api">Actor API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#resource-permissions-api">Resource permissions API</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#resource-labels">Resource labels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#partial-archive-downloads">Partial archive downloads</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="deprecations.html">Deprecations</a></li>
@@ -186,6 +187,21 @@ resource is created. Apps can listen to <code class="docutils literal notranslat
 to tell which label types their resources accept.</p>
 <p>See <a class="reference internal" href="../digging_deeper/resource_labels.html#resource-labels"><span class="std std-ref">Resource labels</span></a> for details.</p>
 </section>
+<section id="partial-archive-downloads">
+<h2>Partial archive downloads<a class="headerlink" href="#partial-archive-downloads" title="Link to this heading"></a></h2>
+<p>When users download a folder, apps no longer have to deny the whole download because of a few restricted files.
+They can leave out single files and folders instead. The archive then lists them with the reason in a
+<code class="docutils literal notranslate"><span class="pre">missing_files.json</span></code> file. <code class="docutils literal notranslate"><span class="pre">\OCP\Files\Events\BeforeZipCreatedEvent</span></code> has new methods for this:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">allowsPartialArchive()</span></code> tells you if you may leave out single files. It returns <code class="docutils literal notranslate"><span class="pre">true</span></code> when the administrator
+enabled <code class="docutils literal notranslate"><span class="pre">archive_report_missing_files</span></code> in <code class="docutils literal notranslate"><span class="pre">config.php</span></code>, which is the default.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">addNodeFilter()</span></code> adds a callback that returns the reason for leaving out a file or folder, or <code class="docutils literal notranslate"><span class="pre">null</span></code> to keep it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">getExclusionReason()</span></code> returns the reason why a file or folder is left out, or <code class="docutils literal notranslate"><span class="pre">null</span></code>.</p></li>
+</ul>
+<p>Listeners that call <code class="docutils literal notranslate"><span class="pre">setSuccessful(false)</span></code> keep working, but they deny the whole download. When
+<code class="docutils literal notranslate"><span class="pre">allowsPartialArchive()</span></code> returns <code class="docutils literal notranslate"><span class="pre">true</span></code>, use <code class="docutils literal notranslate"><span class="pre">addNodeFilter()</span></code> to leave out only the restricted files.</p>
+<p>See <a class="reference internal" href="../basics/storage/filesystem.html#zip-download-restrictions"><span class="std std-ref">Restricting folder downloads</span></a> for details.</p>
+</section>
 </section>
 
 
@@ -200,7 +216,7 @@ to tell which label types their resources accept.</p>
 
   <div role="contentinfo">
     <p>&#169; Copyright 2016-2026 Nextcloud GmbH and Nextcloud contributors.
-      <span class="lastupdated">Last updated on Dec 23, 2026.
+      <span class="lastupdated">Last updated on Dec 26, 2026.
       </span></p>
   </div>
 

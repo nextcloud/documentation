@@ -270,6 +270,26 @@ produces a ZIP archive.</p>
 <p>If the <strong>Download</strong> button is not visible, your administrator has
 disabled this feature.</p>
 </div>
+<section id="downloads-with-missing-files">
+<h3>Downloads with missing files<a class="headerlink" href="#downloads-with-missing-files" title="Link to this heading"></a></h3>
+<p>Sometimes a downloaded archive does not contain all the files you selected, or some files in it are incomplete. This
+happens in two cases:</p>
+<ul class="simple">
+<li><p>The person who shared a file with you did not allow downloads.</p></li>
+<li><p>Nextcloud cannot read the file, for example because of a problem with the storage.</p></li>
+</ul>
+<p>The archive then contains an extra file named <code class="docutils literal notranslate"><span class="pre">missing_files.json</span></code>. You can open it with any text editor. It lists
+each missing or incomplete file and the reason. If you selected a file that already has this name, the list is named
+<code class="docutils literal notranslate"><span class="pre">missing_files</span> <span class="pre">(1).json</span></code>.</p>
+<p>If you are not allowed to download the folder itself, Nextcloud refuses the whole download.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The list of missing files is available in Nextcloud 33.0.13, 34.0.8, 35.0.5, and 36 and later. It is turned
+on by default in Nextcloud 36 and later. In earlier versions, your administrator has to turn it on.</p>
+<p>Without the list, a download fails completely if it contains a file that you are not allowed to download. The
+archive also does not tell you about files that Nextcloud could not read.</p>
+</div>
+</section>
 </section>
 <section id="sharing-status-icons">
 <h2>Sharing status icons<a class="headerlink" href="#sharing-status-icons" title="Link to this heading"></a></h2>

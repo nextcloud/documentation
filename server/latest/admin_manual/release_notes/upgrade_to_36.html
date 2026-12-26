@@ -84,6 +84,7 @@
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Upgrade to Nextcloud 36</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#system-requirements">System requirements</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#external-storage">External storage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#folder-downloads-with-missing-files">Folder downloads with missing files</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="upgrade_to_35.html">Upgrade to Nextcloud 35</a></li>
@@ -224,6 +225,15 @@ default. Existing Local storages keep working, and <code class="docutils literal
 create new ones. To allow it in the web interface again, set
 <code class="docutils literal notranslate"><span class="pre">'files_external_allow_create_new_local'</span> <span class="pre">=&gt;</span> <span class="pre">true</span></code> in <code class="docutils literal notranslate"><span class="pre">config.php</span></code>.</p></li>
 </ul>
+</section>
+<section id="folder-downloads-with-missing-files">
+<h2>Folder downloads with missing files<a class="headerlink" href="#folder-downloads-with-missing-files" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">archive_report_missing_files</span></code> parameter is now enabled by default. Users can download a folder even if Nextcloud
+cannot add some of its files to the archive. For example, the person who shared a file did not allow downloads, or
+Nextcloud cannot read the file. The archive then lists these files in a <code class="docutils literal notranslate"><span class="pre">missing_files.json</span></code> file.</p>
+<p>Before, Nextcloud refused the whole download if it contained a file that the user was not allowed to download. To keep
+this behaviour, set <code class="docutils literal notranslate"><span class="pre">'archive_report_missing_files'</span> <span class="pre">=&gt;</span> <span class="pre">false</span></code> in <code class="docutils literal notranslate"><span class="pre">config.php</span></code>.</p>
+<p>See <a class="reference internal" href="../configuration_files/file_sharing_configuration.html#partial-archive-downloads"><span class="std std-ref">Folder downloads with missing files</span></a> for details.</p>
 </section>
 </section>
 

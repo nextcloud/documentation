@@ -90,6 +90,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#openmetrics-endpoint">OpenMetrics endpoint</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#default-user-agent-for-outgoing-requests-changed">Default user agent for outgoing requests changed</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#taskprocessing-worker-command">TaskProcessing worker command</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#folder-downloads-with-missing-files">Folder downloads with missing files</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="upgrade_to_32.html">Upgrade to Nextcloud 32</a></li>
@@ -237,6 +238,16 @@ For security, it only answers on localhost by default.</p>
 <h2>TaskProcessing worker command<a class="headerlink" href="#taskprocessing-worker-command" title="Link to this heading"></a></h2>
 <p>Previously we instructed admins to run <cite>occ background-job:worker &lt;JobClass&gt;</cite> to speed up AI task processing. This recommendation has changed to running <cite>occ taskprocessing:worker</cite>, which handles parallel execution better. Make sure to update your setup.</p>
 <p>See <a class="reference internal" href="../ai/overview.html"><span class="doc">Overview</span></a> for more information about this.</p>
+</section>
+<section id="folder-downloads-with-missing-files">
+<h2>Folder downloads with missing files<a class="headerlink" href="#folder-downloads-with-missing-files" title="Link to this heading"></a></h2>
+<p>Starting with Nextcloud 33.0.13, users can download a folder even if Nextcloud cannot add some of its files to the
+archive. For example, the person who shared a file did not allow downloads, or Nextcloud cannot read the file. The
+archive then lists these files in a <code class="docutils literal notranslate"><span class="pre">missing_files.json</span></code> file. To turn this on, set
+<code class="docutils literal notranslate"><span class="pre">'archive_report_missing_files'</span> <span class="pre">=&gt;</span> <span class="pre">true</span></code> in <code class="docutils literal notranslate"><span class="pre">config.php</span></code>. It is disabled by default.</p>
+<p>Also starting with Nextcloud 33.0.13, the archive stays valid when reading a file fails, even if the parameter is
+disabled. The affected file is incomplete in the archive.</p>
+<p>See <a class="reference internal" href="../configuration_files/file_sharing_configuration.html#partial-archive-downloads"><span class="std std-ref">Folder downloads with missing files</span></a> for details.</p>
 </section>
 </section>
 
