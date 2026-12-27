@@ -20,6 +20,12 @@ and data, and it automates updating
    before every update. The built-in updater does not backup your database or data
    directory.
 
+.. note::
+   If you use OPcache preloading, restart PHP-FPM after the updater has replaced the files and before you continue with
+   the web based upgrade. If you use the command line based updater, you can also restart PHP-FPM after ``occ upgrade``.
+   This includes the batch mode. Until the restart, Nextcloud answers all web requests with the status code ``503``. See
+   :ref:`opcache_preloading_label`.
+
 What does the updater do?
 -------------------------
 

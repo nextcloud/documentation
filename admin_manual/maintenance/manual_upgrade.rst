@@ -97,7 +97,7 @@ Step-by-Step Manual Upgrade
      find nextcloud/ -type d -exec chmod 750 {} \;
      find nextcloud/ -type f -exec chmod 640 {} \;
 
-14. Restart your Web server.
+14. Restart your Web server, and PHP-FPM if you use it.
 
 15. Now launch the upgrade from the command line using ``occ``, like this
     example on Ubuntu Linux::
