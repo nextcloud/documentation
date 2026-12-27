@@ -319,3 +319,23 @@ before. If you want to be notified in that case, set the
   System config value doesnotexist could not be deleted because it did not exist
 
 
+.. _serverinfo_storage_statistics_command:
+
+Server Info commands
+--------------------
+
+Use ``serverinfo:update-storage-statistics`` to refresh the cached file and storage counts immediately.
+This command is available when the Monitoring app (``serverinfo``) is enabled.
+
+.. code-block:: bash
+
+   sudo -E -u www-data php occ serverinfo:update-storage-statistics
+
+Add ``-v`` to display the refreshed statistics. Use ``--output=json_pretty`` with it to print formatted JSON.
+
+.. code-block:: bash
+
+   sudo -E -u www-data php occ serverinfo:update-storage-statistics \
+     -v --output=json_pretty
+
+See :doc:`configuration_monitoring/server_info` to change the automatic refresh interval.

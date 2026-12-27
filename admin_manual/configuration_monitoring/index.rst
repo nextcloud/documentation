@@ -6,6 +6,7 @@ Monitoring
    :maxdepth: 2
 
    openmetrics
+   server_info
    audit_log
    audit_log_actions
 
