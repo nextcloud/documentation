@@ -656,6 +656,12 @@ Context Agent exposes an MCP server that can be used by other large language mod
 The server will be available at `https://your-nextcloud-domain.com/index.php/apps/app_api/proxy/context_agent/mcp/`, and
 it requires authentication via an app password passed in the `Authorization` header. Ex: `Authorization: Bearer <app-password>`.
 
+.. warning::
+
+   The confirmation settings of Context Agent only apply to the chat in Nextcloud Assistant. Tool calls from MCP clients run without a confirmation in Nextcloud, including calls that send emails, create public links or delete files.
+
+   Context Agent tells MCP clients what each tool does, for example whether it only reads data. It is up to the client whether it asks the user before it runs a tool. Only connect clients you trust, and set them up to ask before they run tools that change or share data. Content that a client reads, such as an email, can contain hidden instructions for the AI model.
+
 Scaling
 -------
 
