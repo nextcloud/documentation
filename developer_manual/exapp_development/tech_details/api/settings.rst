@@ -15,6 +15,7 @@ they will be stored in the database and can be retrieved using :doc:`preferences
 .. warning::
 
     ``section_id`` from **scheme** should be already registered by any PHP application.
+    AppAPI does not check it: a form with a ``section_id`` that no app registers is accepted and has no entry in the settings menu.
 
     **AppAPI** provides two sections which you can use for that: ``ai_integration_team`` and ``declarative_settings``.
 
@@ -34,8 +35,40 @@ Complete list of params (including optional):
         "formScheme": "settings scheme"
     }
 
-Unregister Menu Entry
-^^^^^^^^^^^^^^^^^^^^^
+Response
+********
+
+AppAPI answers ``400`` when Nextcloud cannot show the form and does not store it; a version registered earlier stays.
+Over ``/ocs/v1.php``, which nc_py_api uses, the HTTP status is ``200`` and the OCS ``statuscode`` is ``400``.
+The OCS message says why, for example ``Form main: field api_key has no title``.
+
+The form must follow these rules:
+
+* The form has ``id``, ``section_type`` (``admin`` or ``personal``), ``section_id`` (a string), ``title`` and ``fields``.
+  Each field has ``id``, ``title`` and ``type``.
+* ``id`` is a string of at most 64 characters with no ``"``, ``&`` or ASCII control characters. The ExApp id has none of these characters either.
+* The ``id`` of each field is a string of at most 64 bytes. A field id repeated in the form has the same ``type`` each time.
+* ``title`` and the ``title`` of each field are strings or numbers.
+* ``priority`` is a number and defaults to ``50``.
+* ``fields`` is a list.
+* ``type`` is one of ``text``, ``password``, ``email``, ``tel``, ``url``, ``number``, ``checkbox``, ``multi-checkbox``, ``radio``, ``select`` and ``multi-select``.
+  ``sensitive`` is allowed only on ``text`` and ``password`` fields.
+* ``select``, ``multi-select``, ``radio`` and ``multi-checkbox`` fields have ``options``, which is a list.
+  The ``options`` contain no ``null``.
+* A non-empty string ``default`` of a ``multi-select`` or ``multi-checkbox`` field is JSON, and for a ``multi-checkbox`` field it is not ``null``.
+
+A field id belongs to one form of the ExApp, admin and personal forms together. When two forms use the same field id,
+the form registered last is shown and the other one is left out, with a warning in the Nextcloud log. The left-out form
+comes back when the shown form no longer has the field or is unregistered, and registering the left-out form again
+shows it in place of the other one. A field can therefore move between forms in any order.
+
+A stored form that breaks these rules is not shown, and the Nextcloud log has a warning with the reason.
+
+AppAPI stores the values of all fields, so a ``storage_type`` in the scheme or in a field is ignored.
+A field without ``default`` starts empty.
+
+Unregister Settings
+^^^^^^^^^^^^^^^^^^^
 
 OCS endpoint: ``DELETE /apps/app_api/api/v1/ui/settings``
 
@@ -48,7 +81,10 @@ Params
         "formId": "formId from scheme"
     }
 
-Example of settings scheme in Python:
+Example
+^^^^^^^
+
+A settings scheme in Python:
 
 .. code-block:: python
 
@@ -123,7 +159,7 @@ Example of settings scheme in Python:
                 'id': 'test_ex_app_field_1_3',
                 'title': 'Url (website) field',
                 'description': 'Set url config',
-                'type': url',
+                'type': 'url',
                 'placeholder': 'Enter url',
                 'default': '',
             },
@@ -139,7 +175,7 @@ Example of settings scheme in Python:
                 'id': 'test_ex_app_field_2',
                 'title': 'Password',
                 'description': 'Set some secure value setting',
-                'type': password',
+                'type': 'password',
                 'placeholder': 'Set secure value',
                 'default': '',
             },
