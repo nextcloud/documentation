@@ -138,7 +138,7 @@ the single master directories will be gone.
 Example URL
 -----------
 
-Use ``https://example.com`` in your examples where you want to include an URL.
+Use ``https://example.com`` in your examples where you want to include a URL.
 
 Voice and tone
 --------------
