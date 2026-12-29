@@ -4,9 +4,12 @@ OAuth 2.0
 
 Administrators can register OAuth 2.0 clients so users can authorize external
 applications to access their Nextcloud accounts. Nextcloud supports confidential
-clients using the authorization code flow. PKCE is not supported. See
+clients using the authorization code flow. See
 `RFC 6749 <https://www.rfc-editor.org/rfc/rfc6749>`_ for the OAuth 2.0
 specification.
+
+.. versionadded:: 36
+   Clients can use PKCE with the ``S256`` method. They still need the client secret.
 
 Register a client
 -----------------
