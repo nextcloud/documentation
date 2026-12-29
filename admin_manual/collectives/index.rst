@@ -102,7 +102,7 @@ Here's an example how to import from a Dokuwiki instance:
 Publishing collectives as websites
 ----------------------------------
 
-Admins and owners of a collective can publish selected pages of the collective as a public static website. See
+By default only Admins and owners of a collective can publish selected pages of the collective as a public static website. This can be changed in the settings of a collective. See
 `Publish a collective as a website
 <https://docs.nextcloud.com/server/latest/user_manual/en/collectives/publish_as_website.html>`_ in the user
 manual for how this works for users.
@@ -125,11 +125,13 @@ Activate Publish Feature
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
 1. Go to **Administration settings** → **Additional settings**.
-2. In the **Publish feature** section, switch on     **Enable publish feature**.
-3. Enter the URL of the publish service in the **Static site generator URL** field, for example
-   ``https://publish.example.com``.
-4. Enter the value of the ``PUBLISH_API_TOKEN`` from the publish service in the **Static site generator token** field.
+2. In the **Publish feature** section, switch on **Enable publish feature**.
+3. **Static site generator URL**: Is the URL where collectives is able to reach the external publish service.
+4. **Static site generator token**: Enter the value of the ``PUBLISH_API_TOKEN`` from the publish service.
 5. Click **Test connection** to check that Nextcloud can reach the service and the token is valid.
+6. Enter the address under which the publish service serves the websites in the **Website base URL** field,
+   for example ``https://publish.example.com/sites/``. Users see it as prefix of the website address before
+   publishing. The final URL is reported by the publish service.
 
 Alternatively, configure the feature with :command:`occ`:
 
@@ -138,18 +140,25 @@ Alternatively, configure the feature with :command:`occ`:
    sudo -E -u www-data php occ config:app:set collectives publish_enabled --value=true --type=boolean
    sudo -E -u www-data php occ config:app:set collectives static_site_generator_url --value=https://publish.example.com
    sudo -E -u www-data php occ config:app:set collectives static_site_generator_token --value=<token> --sensitive
+   sudo -E -u www-data php occ config:app:set collectives static_site_base_url --value=https://publish.example.com/sites/
 
 Disabling the feature prevents new publications and updates. Websites that are already published stay online.
 
-Maximum website size
-^^^^^^^^^^^^^^^^^^^^
+Limits
+^^^^^^
 
-The total size of all files of a website is limited to 100 MB by default. To change the limit, set
-``static_site_max_size``, for example to 200 MB:
+Set the limits in the **Limits** group of the **Publish feature** section:
+
+* **Maximum website size in MiB:** total size of all pages and attachments of a website, 100 MiB by default.
+* **Maximum number of websites per collective:** 30 by default. Websites that are being deleted don't count.
+  Lowering the limit doesn't remove existing websites, it only prevents creating new ones.
+
+Alternatively, with :command:`occ` (the size in bytes):
 
 .. code-block:: bash
 
    sudo -E -u www-data php occ config:app:set collectives static_site_max_size --value=209715200 --type=integer
+   sudo -E -u www-data php occ config:app:set collectives static_site_max_count --value=10 --type=integer
 
 Network requirements
 ^^^^^^^^^^^^^^^^^^^^
@@ -189,5 +198,6 @@ Troubleshooting
 * **Publishing websites is not set up:** The URL or the token of the publish service is missing.
 * **The publish service is currently not available:** Nextcloud can't reach the publish service. Check the URL and the
   network connection.
+* **This collective has reached the maximum of … websites:** Delete a website or raise the limit in the admin settings.
 * **Publishing fails or never finishes:** The publish service may not be able to reach Nextcloud. Check the network
   requirements above and the logs of the publish service.

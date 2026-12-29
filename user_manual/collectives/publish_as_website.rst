@@ -6,21 +6,20 @@ You can publish pages of your collective as a public website. Anyone with the li
 A collective can have several websites, each with its own address and its own selection of pages.
 
 .. note::
-   Only admins and the owner of a collective can publish websites. The feature must also be set up by your
-   administrator.
+   By default only admins and the owner of a collective can publish websites. The permissions can be changed in the collectives settings.
+   The feature must also be set up by your nextcloud administrator.
 
 Create a website
 ----------------
 
 1. Click the … button next to your collective and choose **Publish website**.
-2. Click **Create website**. If the collective already has a website, click **New website** instead.
-3. Select the pages you want to publish and click **Continue**. A page always gets selected with all its parent pages. Also the **Home** page is always part of the website.
-4. Enter a **Website title**. By default, this is the name of your collective.
-5. Enter a **Website address**. Use lowercase letters, numbers and single hyphens.
-6. Choose a **Theme** and **Color**:
+2. Select the pages you want to publish and click **Continue**. A page always gets selected with all its parent pages. The **Home** page as root page is always part of the website.
+3. Enter a **Website title**. By default, this is the name of your collective.
+4. Enter a **Website address**. Use lowercase letters, numbers and single hyphens.
+5. Choose a **Theme** and **Color**:
    * **Wiki** shows the page tree in a sidebar, like in Collectives. Good for many pages.
    * **Menu bar** shows the top-level pages in a menu bar. Good for a few main pages.
-7. Click **Publish website**.
+6. Click **Publish website**.
 
 Publishing takes a moment. You get a notification with the link as soon as your website is online.
 
