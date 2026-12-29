@@ -21,7 +21,28 @@ When writing your own tests, please ensure that PHPUnit bootstraps from :file:`t
 
     <phpunit bootstrap="../../tests/bootstrap.php">
 
-PHP classes should be tested by accessing them from the container to ensure that the container is wired up properly. Services that should be mocked can be replaced directly in the container.
+PHP classes can be tested in unit tests without using the dependency injection
+container. If a class only has a few dependencies, these dependencies can be
+mocked or stubbed directly in the test.
+
+For integration tests, or when testing classes with a larger dependency graph,
+the dependency injection container can be used to create the class and resolve
+its dependencies. This also allows the test to use the same dependency
+configuration as the application.
+
+To retrieve a service from the dependency injection container in a test, use
+``\OCP\Server::get()`` instead of instantiating ``Application``
+(``new Application()`` logs a warning in debug mode)::
+
+    $service = \OCP\Server::get(\OCA\MyApp\Service\MyService::class);
+
+In tests extending ``\Test\TestCase``, replace a service with a mock or stub
+using ``overwriteService()``, and restore the original service with
+``restoreService()``::
+
+    $this->overwriteService(\OCA\MyApp\Service\MyService::class, $mockService);
+    // ... run test ...
+    $this->restoreService(\OCA\MyApp\Service\MyService::class);
 
 A test for the **AuthorStorage** class in :doc:`storage/filesystem`:
 
