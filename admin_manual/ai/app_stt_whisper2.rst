@@ -53,7 +53,7 @@ This app allows supplying alternate models in the ``/nc_app_stt_whisper2_data`` 
 Timestamp markers in transcripts
 ---------------------------------
 
-By default transcripts are plain text without any time information, which makes long recordings (e.g. Talk calls) hard to navigate. Setting the ``STT_WHISPER2_TIMESTAMP_INTERVAL_S`` environment variable to a positive number of seconds inserts a ``[HH:MM:SS]`` marker line at each interval boundary of the plain transcript, e.g. ``300`` for a marker every five minutes. Silence gaps are skipped silently: no empty markers pile up where nothing was said. The markers are disabled (``0``) by default.
+By default transcripts are plain text without any time information, which makes long recordings (e.g. Talk calls) hard to navigate. Setting the ``STT_WHISPER2_TIMESTAMP_INTERVAL_S`` environment variable to a positive number of seconds inserts a ``[HH:MM:SS]`` marker at each interval boundary of the plain transcript, e.g. ``300`` for a marker every five minutes. Silence gaps are skipped silently: no empty markers pile up where nothing was said. The markers are disabled (``0``) by default.
 
 Scaling
 -------
