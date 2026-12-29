@@ -65,6 +65,13 @@ and tokens securely.
    Nextcloud instance solely as a user sign-in (SSO) provider is not
    recommended.
 
+When an authenticating reverse proxy such as ``oauth2_proxy`` uses Nextcloud
+only for login, the proxied application never receives the OAuth token. The
+proxy holds the Bearer token instead. This separation does not reduce what the
+token can do: whoever holds it can use its account permissions until the user
+restricts or revokes the token. Protect the proxy's token store and sessions as
+carefully as the application itself.
+
 Skip the initial login prompt
 -----------------------------
 
