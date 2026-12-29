@@ -46,6 +46,28 @@ is a few steps on the originating server.
 
 You may disconnect the share at any time by clicking the trash can icon.
 
+Resharing with a third server
+-----------------------------
+
+.. versionadded:: 36.0
+
+To prevent users from resharing files and folders they receive from
+another server, open **Administration settings** and select **Sharing**.
+Under **Federated Cloud Sharing**, turn off
+**Allow federated shares to be reshared with a third server**.
+This option is on by default.
+
+For example, Alice shares a folder with Bob on another server. Bob wants
+to share it with Carol on a third server.
+
+* If you turn the option off on Bob's server, Bob cannot share the
+  folder or a file inside it with Carol. His server rejects the reshare
+  before asking Alice's server to create it. Bob can still share his
+  own files with Carol.
+* If you turn the option off only on Alice's server, her server refuses
+  requests to reshare the folder. Bob's server can still share a file
+  inside the folder with Carol as a new share.
+
 Configuring trusted Nextcloud servers
 -------------------------------------
 
