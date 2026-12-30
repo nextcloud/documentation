@@ -56,7 +56,7 @@ app password is deleted, it is treated like a wrong password and counts towards
 :doc:`brute force protection <../configuration_server/bruteforce_configuration>`, which can throttle the IP address of
 the device. Keep the retention at least as long as devices usually stay offline.
 
-See :doc:`../configuration_server/config_sample_php_parameters` for details on all three values.
+See :doc:`../configuration_server/config_sample_php_parameters` for details on both values.
 
 .. _authentication-app-password-access:
 
@@ -72,13 +72,14 @@ permissions, calendars, contacts, services and single apps.
 App passwords created before Nextcloud 36 keep the access they had. App passwords created with
 ``occ user:auth-tokens:add`` have all access.
 
-A limited app password can't open pages of the web interface or use admin-only routes, even when it belongs to an
-administrator. Scripts that provision users or change settings need an app password with **All access**.
+A limited app password can't open pages of the web interface or do anything that needs a password confirmation. It
+has no admin or group admin rights either, even when its owner does. Scripts that provision users or change settings
+need an app password with **All access**.
 
 Some data still reaches a limited app password:
 
 - **Search across all apps**, **People lookup across all apps**, **Notifications across all apps** and the Dashboard
-  app show content from every app the user has, if granted. People lookup includes the contacts in the user's address
-  books.
+  and Activity apps show content from the user's other apps, if granted. People lookup includes the contacts in the
+  user's address books.
 - Push notifications carry their full text, file names included, to every device registered for push, whatever its
   app password is limited to.

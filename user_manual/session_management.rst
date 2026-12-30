@@ -65,8 +65,8 @@ single apps. Some apps list parts under their name, so you can tick only some of
 To change the access later, open the menu of the app password and click **Edit access**.
 
 A limited app password cannot open the web interface and has no admin rights. But search, people lookup, notifications
-and the Dashboard app, if you grant them, show content from all your apps. People lookup includes the contacts in your
-address books. Push notifications reach every device registered for them, with their full text.
+and the Dashboard and Activity apps, if you grant them, show content from your other apps. People lookup includes the
+contacts in your address books. Push notifications reach every device registered for them, with their full text.
 
 .. tip::
    The desktop client keeps syncing with **Files only**, but it no longer shows notifications, avatars and user
