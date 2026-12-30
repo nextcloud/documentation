@@ -96,3 +96,11 @@ Listeners that call ``setSuccessful(false)`` keep working, but they deny the who
 ``allowsPartialArchive()`` returns ``true``, use ``addNodeFilter()`` to leave out only the restricted files.
 
 See :ref:`zip_download_restrictions` for details.
+
+File creator WebDAV properties
+------------------------------
+
+Nextcloud now stores which user created a file or folder. Clients can read it with the new WebDAV properties
+``nc:creator-id`` and ``nc:creator-display-name``, also where files have no individual owner, such as in team folders.
+
+See :ref:`webdavindex` for details.
