@@ -730,8 +730,9 @@ The examples assume that Nextcloud is available at ``https://cloud.example.com``
 Then configure the client with one of the two addresses of the MCP server.
 
 .. important::
-   Enter the address without a slash at the end. Some clients, for example Home Assistant, compare it with the address
-   that Context Agent reports and otherwise refuse to log in.
+   Enter the address exactly as shown at the beginning of this section: with ``/index.php`` for the first address, even
+   if you use pretty URLs, and without a slash at the end. Clients compare it with the address that Context Agent
+   reports and can otherwise refuse to log in.
 
 Scaling
 -------
