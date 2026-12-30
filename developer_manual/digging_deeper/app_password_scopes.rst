@@ -20,8 +20,9 @@ A limited app password can't reach:
 * Controller methods without a scope attribute. They are refused with ``403`` (over OCS
   v1, in the OCS status of the response).
 * Pages. A ``TemplateResponse`` is refused, even if the method has a scope.
-* Admin-only methods, even when the user is an admin. A method counts as admin-only
-  when it has none of ``#[NoAdminRequired]``, ``#[SubAdminRequired]`` and ``#[PublicPage]``.
+* Methods that need admin or sub-admin rights, even when the user has them. That is every
+  method without ``#[NoAdminRequired]`` or ``#[PublicPage]``.
+* Methods with ``#[PasswordConfirmationRequired]``.
 * Your app's DAV collections, see `Opening DAV collections`_.
 
 Granting a whole app
@@ -30,11 +31,14 @@ Granting a whole app
 Your app works with a limited app password without any changes, as long as the user
 limits it to your whole app. The app password then stores your app ID, like ``deck``,
 and can use your controller methods and DAV collections, with or without
-``#[TokenScope]``. That includes scopes you add in a later version. Pages and admin-only
-methods stay closed.
+``#[TokenScope]``. That includes scopes you add in a later version. Pages stay closed, and so
+do methods that need admin rights, sub-admin rights or password confirmation.
 
 Users can grant any app that is enabled for them, except apps that are reached through
 scopes, like Files, Calendar, Contacts, Tasks and Notifications.
+
+They can't grant AppAPI or Assistant either. Both hand work to ExApps, which call back as the
+user without the limits of the app password.
 
 Opening controller methods
 --------------------------
@@ -85,11 +89,12 @@ Naming scopes
 -------------
 
 Name scopes ``<appid>:<resource>:<action>``, for example ``deck:boards:read``. The
-action is usually ``read`` or ``write``.
+action is usually ``read`` or ``write``. Keep a scope to 64 characters, app ID included,
+or Settings can't save it.
 
 Apps that don't ship with Nextcloud can only use scopes that start with their own app
-ID. A method that asks for another app's scope is refused for every limited app
-password, even one that holds that scope.
+ID. A method that asks for another app's scope stays closed to app passwords that hold
+that scope. It only opens when the user grants your whole app.
 
 Letting users pick scopes
 -------------------------
