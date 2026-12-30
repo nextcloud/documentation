@@ -502,6 +502,17 @@ prevent session corruption when using Redis as your session handler: ::
   redis.session.lock_retries=-1
   redis.session.lock_wait_time=10000
 
+.. warning:: Do not add ``persistent=1`` to ``session.save_path`` if the session handler
+   and Nextcloud connect to the same Redis server through the same host and port, which is
+   typically the case when both use the same UNIX socket, but use different databases
+   (``database`` in ``session.save_path`` and ``dbindex`` in ``config.php``).
+   PhpRedis shares persistent connections between both and does not switch the database back
+   when it reuses a connection, see `phpredis#1920 <https://github.com/phpredis/phpredis/issues/1920>`_.
+   Sessions and session locks then end up in the wrong database part of the time, which
+   breaks session locking and causes errors such as "Session token has expired" on login or
+   "CSRF check failed". Either remove ``persistent=1`` from ``session.save_path`` or use the
+   same database for sessions and Nextcloud.
+
 More information on configuration of phpredis session handler can be found on the
 `PhpRedis GitHub page <https://github.com/phpredis/phpredis>`_
 
