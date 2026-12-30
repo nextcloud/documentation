@@ -51,6 +51,8 @@ The new ``\OCP\Actor`` namespace describes who performs an operation, also when 
 a local or federated user, an anonymous user such as a public share visitor, a bot, or a system component.
 An ``\OCP\Actor\Actor`` holds the principal whose authority is claimed, and optionally a delegate acting on its behalf.
 
+To identify a visitor who accesses a share by its token, use ``\OCP\Share\IManager::getTokenPrincipal()``.
+
 See :ref:`actor_api` for details.
 
 Resource permissions API

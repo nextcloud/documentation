@@ -145,8 +145,10 @@ For a logged-in user:
 
     $actor = Actor::of(Principal::user($user->getUID()));
 
-For a visitor without an account, build an anonymous principal from your own
-token, for example the token of a public link.
+For a visitor without an account, build an anonymous principal, see
+:ref:`actor_api`. For visitors of a share, use
+``\OCP\Share\IManager::getTokenPrincipal()``, see
+:ref:`actor_api_share_principal`.
 
 Access entries
 ^^^^^^^^^^^^^^
