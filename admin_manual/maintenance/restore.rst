@@ -24,6 +24,11 @@ install and data folder) to your Nextcloud environment. You could use this comma
 
     rsync -Aax nextcloud-dirbkp/ nextcloud/
 
+.. note::
+   If you use OPcache preloading and restored the program files of Nextcloud, restart PHP-FPM. Nextcloud 35 and older do
+   not support preloading. If you restored such a version, remove ``opcache.preload`` from the PHP configuration before
+   the restart, otherwise PHP-FPM may not start. See :ref:`opcache_preloading_label`.
+
 Restore database
 ----------------
 
