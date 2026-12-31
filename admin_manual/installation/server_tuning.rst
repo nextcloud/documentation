@@ -360,6 +360,8 @@ Please note:
 - All pools of a PHP-FPM service share the preloaded classes. Use a separate PHP-FPM service for each Nextcloud
   installation, and for other PHP applications. A second Nextcloud installation in the same service answers all web
   requests with the status code ``503``, even after a restart.
+- Do not use preloading if the PHP-FPM pool uses ``chroot``, for example on OpenBSD. PHP then sees the files of
+  Nextcloud under another path, so all web requests are answered with the status code ``503``, even after a restart.
 - Apps are not preloaded, so preloading does not require a restart of PHP-FPM after you install, update or disable an
   app. If you changed the `Revalidation`_ settings, you still need to restart it.
 - If a class cannot be preloaded, PHP writes a warning and loads the class when it is needed. If PHP-FPM does not start,
