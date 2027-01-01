@@ -5223,6 +5223,43 @@ from ``OC\Accounts\AccountManager``.
 Example: Set phone property to private scope:
 ``[\OCP\Accounts\IAccountManager::PROPERTY_PHONE => \OCP\Accounts\IAccountManager::SCOPE_PRIVATE]``
 
+profile_enabled_properties
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+::
+
+    'profile_enabled_properties' => [
+            'additional_mail',
+            'address',
+            'biography',
+            'birthdate',
+            'bluesky',
+            'fediverse',
+            'headline',
+            'organisation',
+            'phone',
+            'pronouns',
+            'role',
+            'twitter',
+            'website',
+        ],
+
+Account profile properties users can fill in. Remove a property from the list to
+stop collecting it, e.g. for data minimisation. Removed properties are
+hidden in the personal settings and on the profile, cannot be set by users,
+admins, the provisioning API, LDAP or ``occ``, and are not written to the
+system address book or published to the lookup server.
+
+Values stored before a property was removed are no longer exposed and are
+removed when the account is next updated. Run
+``occ user:profile:purge-disabled`` to remove them for all users at once.
+
+Display name, email, avatar and the profile switch are always enabled.
+Removing ``additional_mail`` also stops users from choosing an additional
+address as the address notifications are sent to; the primary email is
+used again.
+
 projects.enabled
 ^^^^^^^^^^^^^^^^
 
