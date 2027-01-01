@@ -90,14 +90,17 @@ SQLite
 ^^^^^^
 ::
 
-    rm data/owncloud.db
-    sqlite3 data/owncloud.db < nextcloud-sqlbkp.bak
+    mv data/owncloud.db data/owncloud.db.bak
+    rm -f data/owncloud.db-wal data/owncloud.db-shm
+    sqlite3 -bail data/owncloud.db < nextcloud-sqlbkp.bak
+
+Once the restore completes without errors, you can remove ``data/owncloud.db.bak``.
 
 PostgreSQL
 ^^^^^^^^^^
 ::
 
-    PGPASSWORD="password" psql -h [server] -U [username] -d nextcloud -f nextcloud-sqlbkp.bak
+    PGPASSWORD="password" psql -v ON_ERROR_STOP=1 -h [server] -U [username] -d nextcloud -f nextcloud-sqlbkp.bak
 
 Synchronising with clients after data recovery
 ----------------------------------------------
