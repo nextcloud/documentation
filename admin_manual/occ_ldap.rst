@@ -19,6 +19,8 @@ you can run the following LDAP commands with ``occ``::
   ldap:check-group              checks whether a group exists on LDAP.
   ldap:create-empty-config      creates an empty LDAP configuration
   ldap:delete-config            deletes an existing LDAP configuration
+  ldap:reset-user               deletes an LDAP user independent of the user
+                                state
   ldap:search                   executes a user or group search
   ldap:set-config               modifies an LDAP configuration
   ldap:show-config              shows the LDAP configuration
@@ -175,3 +177,48 @@ ldap\:show-remnants
 
 Used to clean up the LDAP mappings table, and is
 documented in :doc:`../configuration_user/user_auth_ldap_cleanup`.
+
+ldap\:reset-user
+^^^^^^^^^^^^^^^^
+
+.. versionadded:: 22.0
+
+Deletes all local Nextcloud data of an LDAP user in a single step, independent
+of the user state:
+
+.. code-block:: bash
+
+   sudo -E -u www-data php occ ldap:reset-user [-y|--yes] <uid>
+
+Compared to ``occ user:delete``:
+
+* ``user:delete`` requires the LDAP user to be marked as deleted first so that
+  the user appears as a remnant in ``ldap:show-remnants`` (see
+  :doc:`../configuration_user/user_auth_ldap_cleanup`).
+* ``ldap:reset-user`` marks the user as deleted in the LDAP deleted-users index
+  and deletes the user's local data immediately, even if the user still exists
+  in the LDAP directory.
+* ``ldap:reset-user`` suppresses LDAP plugin user deletion, so plugins cannot
+  delete the user from the LDAP directory itself.
+
+.. warning::
+   This command permanently deletes all local Nextcloud data for the specified
+   user.
+
+Pass the Nextcloud user ID (username) as ``<uid>``. The command verifies that
+the user exists and belongs to the LDAP backend.
+
+By default, the command prompts for confirmation:
+
+.. code-block:: console
+
+   $ sudo -E -u www-data php occ ldap:reset-user aaliyah_brown
+   Delete all local data of this user (y|N)?
+
+Enter ``y`` to proceed. Any other input cancels the operation.
+
+Use ``-y`` or ``--yes`` to skip the confirmation prompt:
+
+.. code-block:: bash
+
+   sudo -E -u www-data php occ ldap:reset-user --yes aaliyah_brown
