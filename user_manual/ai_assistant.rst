@@ -727,7 +727,7 @@ available in the Assistant chat.
 
 The MCP server endpoint is::
 
-   https://your-nextcloud-domain.com/index.php/apps/app_api/proxy/context_agent/mcp/
+   https://your-nextcloud-domain.com/index.php/apps/app_api/proxy/context_agent/mcp
 
 Authentication is done with an app password. You can create one in
 "Personal settings -> Security -> Devices & sessions".

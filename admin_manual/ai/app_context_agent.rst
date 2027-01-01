@@ -652,9 +652,87 @@ See :ref:`llm2 documentation <ai-app-llm2>` on how to configure alternate models
 Using Nextcloud MCP Server
 --------------------------
 
-Context Agent exposes an MCP server that can be used by other large language models or applications to access the tools provided by Context Agent.
-The server will be available at `https://your-nextcloud-domain.com/index.php/apps/app_api/proxy/context_agent/mcp/`, and
-it requires authentication via an app password passed in the `Authorization` header. Ex: `Authorization: Bearer <app-password>`.
+Context Agent exposes an MCP server that can be used by other large language models or applications to access the tools
+provided by Context Agent. The server is available at
+``https://cloud.example.com/index.php/apps/app_api/proxy/context_agent/mcp``. If you deploy Context Agent with HaRP, it
+is also available at ``https://cloud.example.com/exapps/context_agent/mcp``.
+
+MCP clients can log in with an app password or with OAuth 2.0. In both cases, the client acts with the permissions of
+the user who logs in. Only connect clients that you trust.
+
+Log in with an app password
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Create an app password in the personal **Security** settings and configure the client to send it in the
+``Authorization`` header: ``Authorization: Bearer <app-password>``.
+
+.. _ai-app-context_agent-mcp-oauth:
+
+Log in with OAuth 2.0
+~~~~~~~~~~~~~~~~~~~~~
+
+With OAuth 2.0, users log in to Nextcloud in their browser instead of copying an app password into the client. This
+requires a Context Agent version later than 2.13.0 and the following steps by an administrator.
+
+The examples assume that Nextcloud is available at ``https://cloud.example.com``, not in a subdirectory.
+
+1. Set ``overwrite.cli.url`` in ``config.php`` to the public address of your Nextcloud. Clients send users to this
+   address to log in:
+
+   .. code-block:: php
+
+      'overwrite.cli.url' => 'https://cloud.example.com',
+
+2. Tell clients where the OAuth 2.0 endpoints of Nextcloud are. Nextcloud does not publish this information itself, so
+   your web server has to. Create the file ``/var/www/oauth-metadata/oauth-authorization-server.json`` and replace
+   ``https://cloud.example.com`` with your address:
+
+   .. code-block:: json
+
+      {
+        "issuer": "https://cloud.example.com",
+        "authorization_endpoint": "https://cloud.example.com/index.php/apps/oauth2/authorize",
+        "token_endpoint": "https://cloud.example.com/index.php/apps/oauth2/api/v1/token",
+        "response_types_supported": ["code"],
+        "grant_types_supported": ["authorization_code", "refresh_token"],
+        "token_endpoint_auth_methods_supported": ["client_secret_post", "client_secret_basic"],
+        "code_challenge_methods_supported": ["S256"]
+      }
+
+   On Nextcloud 35 and earlier, leave out ``code_challenge_methods_supported`` and the comma before it, because these
+   versions do not support PKCE. Clients that require PKCE cannot log in there.
+
+   Then serve the file at ``https://cloud.example.com/.well-known/oauth-authorization-server``.
+
+   For nginx, add this to the ``server`` block of Nextcloud:
+
+   .. code-block:: nginx
+
+      location = /.well-known/oauth-authorization-server {
+          default_type application/json;
+          alias /var/www/oauth-metadata/oauth-authorization-server.json;
+      }
+
+   For Apache, add this to the virtual host of Nextcloud:
+
+   .. code-block:: apache
+
+      Alias /.well-known/oauth-authorization-server /var/www/oauth-metadata/oauth-authorization-server.json
+      <Directory /var/www/oauth-metadata>
+          Require all granted
+      </Directory>
+
+   Reload the web server and open the address in a browser. It must show the content of the file.
+
+3. Register the client as described in :doc:`../configuration_server/oauth2`. The documentation of the client tells you
+   its redirect URL. Enter the client ID and the client secret in the client.
+
+Then configure the client with one of the two addresses of the MCP server.
+
+.. important::
+   Enter the address exactly as shown at the beginning of this section: with ``/index.php`` for the first address, even
+   if you use pretty URLs, and without a slash at the end. Clients compare it with the address that Context Agent
+   reports and can otherwise refuse to log in.
 
 Scaling
 -------
