@@ -401,6 +401,14 @@ If you have subdomains not accessible via HTTPS, remove ``includeSubDomains``.
 
 This requires the ``mod_headers`` extension in Apache.
 
+After you enable HTTP Strict Transport Security (HSTS), check that the HTTPS response includes
+``Strict-Transport-Security`` with a ``max-age`` of at least ``15552000`` seconds (180 days).
+If you use a reverse proxy, check the response that reaches the browser.
+
+For a publicly accessible instance, you can use the `Ironfang HSTS Checker <https://ironfang.com/tools/hsts-checker>`_
+to check the HTTP redirect and the HSTS header. If Nextcloud still reports a warning, check the
+:doc:`heartbeat endpoint </configuration_server/security_setup_warnings>` as well.
+
 Proper SSL configuration
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
