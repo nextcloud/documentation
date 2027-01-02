@@ -964,10 +964,22 @@ Event that allows to register a feature policy header to a request.
 .. versionadded:: 33
 
 
+``OCP\Share\Events\ShareRestoredEvent``
+***************************************
+
+.. versionadded:: 36
+
+
 ``OCP\Share\Events\ShareTransferredEvent``
 ******************************************
 
 .. versionadded:: 33
+
+
+``OCP\Share\Events\ShareUpdatedEvent``
+**************************************
+
+.. versionadded:: 36
 
 
 ``OCP\Share\Events\VerifyMountPointEvent``
@@ -1365,6 +1377,35 @@ Emitted when the workflow engine settings page is loaded.
 .. versionadded:: 18
 
 
+``NCU\Governance\Events\LabelAssignedEvent``
+********************************************
+
+.. versionadded:: 36
+
+.. warning:: Unstable API, see :ref:`php-unstable-api`.
+
+Dispatched by the governance app after a label was assigned to a resource.
+
+``NCU\Governance\Events\LabelRemovedEvent``
+*******************************************
+
+.. versionadded:: 36
+
+.. warning:: Unstable API, see :ref:`php-unstable-api`.
+
+Dispatched by the governance app after a label was removed from a resource, also when another label replaced it.
+It is not dispatched when the label or the resource is deleted.
+
+``NCU\Resource\Events\ResourceDeletedEvent``
+********************************************
+
+.. versionadded:: 36
+
+.. warning:: Unstable API, see :ref:`php-unstable-api`.
+
+Dispatched by the app owning a resource after the resource was deleted for good,
+so that other apps can remove what they stored for it, e.g. restrictions or labels.
+
 ``NCU\Sharing\Event\SharesDefaultSetEvent``
 *******************************************
 
@@ -1373,6 +1414,22 @@ Emitted when the workflow engine settings page is loaded.
 .. warning:: Unstable API, see :ref:`php-unstable-api`.
 
 Emitted when a default value for a permission or property has been applied to an existing share
+
+``NCU\Sharing\Event\SharesDeletedEvent``
+****************************************
+
+.. versionadded:: 36
+
+.. warning:: Unstable API, see :ref:`php-unstable-api`.
+
+
+``NCU\Sharing\Event\SharesUpdatedEvent``
+****************************************
+
+.. versionadded:: 36
+
+.. warning:: Unstable API, see :ref:`php-unstable-api`.
+
 
 ``NCU\WorkflowEngine\Events\RegisterRuntimeOperationsEvent``
 ************************************************************
