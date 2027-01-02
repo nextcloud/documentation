@@ -31,7 +31,7 @@ Enterprise support
 
 App developers can also add an optional ``Request quote`` button that will be shown in the appstore and app settings.
 This button leads to the `Nextcloud sales form <https://nextcloud.com/get-a-quote/>`_ where enterprise support for the app can be requested.
-If Nextcloud receives an interesting request, the sales team will reach out to the developers to discuss a partnership to provide support together (similar to other apps such as Collabora and OnlyOffice).
+If Nextcloud receives an interesting request, the sales team will reach out to the developers to discuss a partnership to provide support together (similar to other apps such as Collabora).
 Enterprise support targets larger Nextcloud installations of 100 users or more.
 
 To enable or disable the button, head to the **Enterprise support** page in the appstore account settings and click on **Mark as supported/unsupported** as appropriate next to the desired apps.
