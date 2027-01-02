@@ -311,6 +311,67 @@ If any OPcache size limit exceeds 90% of its allocated size, the admin panel wil
 
 For more details, check the `official PHP documentation <https://php.net/manual/en/opcache.configuration.php>`_. To monitor OPcache usage and clear individual or all cache entries, you can use `opcache-gui <https://github.com/amnuts/opcache-gui>`_.
 
+.. _opcache_preloading_label:
+
+Preloading
+^^^^^^^^^^
+
+.. versionadded:: 36.0.0
+
+PHP can load the core classes of Nextcloud once when it starts, instead of in every request. This saves processor
+time in every request that is handled by PHP-FPM. Preloading is optional. Only use it if you can restart PHP-FPM after
+every change of the Nextcloud code.
+
+Nextcloud ships a script for this. Add it to the PHP configuration of **PHP-FPM only**, not to the one of the command
+line. On Debian and Ubuntu this is for example ``/etc/php/8.3/fpm/conf.d/99-nextcloud-preload.ini``. Adjust the path and
+the user name to your system:
+
+.. code-block:: ini
+
+  opcache.preload = /var/www/nextcloud/lib/preload.php
+  opcache.preload_user = www-data
+  opcache.memory_consumption = 256
+  opcache.interned_strings_buffer = 32
+
+``opcache.preload_user`` is required if PHP-FPM is started as ``root``, which is the default on most systems. The
+preloaded classes need about 40 MiB of the OPcache memory. The values above are a starting point, see `Sizing`_. Leave
+out the last two lines if you already use higher values, because this file overrides them.
+
+On Red Hat Enterprise Linux, PHP-FPM and the command line share the files in ``/etc/php.d``. Also add
+``opcache.enable_cli = 0`` to your file there. Otherwise every ``php`` command loads the script. This makes the command
+slower, and it fails if its user cannot read the files of Nextcloud. The settings have no effect in the pool
+configuration, for example ``/etc/php-fpm.d/www.conf``.
+
+Restart PHP-FPM to apply the change::
+
+  sudo systemctl restart php8.3-fpm
+
+.. warning::
+   Preloaded classes stay in memory until PHP-FPM is restarted or reloaded. OPcache does not check them for changes, and
+   clearing the cache does not remove them. Restart PHP-FPM each time after the files of Nextcloud were replaced, and
+   before you continue with the web based upgrade.
+
+   If PHP still has the classes of another version, Nextcloud answers all web requests with the status code ``503`` and
+   asks for a restart. The setup checks in the **Overview** page of the administration settings show a warning if the
+   code was changed without a new version, for example by a patch.
+
+Please note:
+
+- All pools of a PHP-FPM service share the preloaded classes. Use a separate PHP-FPM service for each Nextcloud
+  installation, and for other PHP applications. A second Nextcloud installation in the same service answers all web
+  requests with the status code ``503``, even after a restart.
+- Do not use preloading if the PHP-FPM pool uses ``chroot``, for example on OpenBSD. PHP then sees the files of
+  Nextcloud under another path, so all web requests are answered with the status code ``503``, even after a restart.
+- Apps are not preloaded, so preloading does not require a restart of PHP-FPM after you install, update or disable an
+  app. If you changed the `Revalidation`_ settings, you still need to restart it.
+- If a class cannot be preloaded, PHP writes a warning and loads the class when it is needed. If PHP-FPM does not start,
+  for example because the script does not exist, remove ``opcache.preload`` until the problem is solved. You find both
+  messages in the system journal, not in the log of PHP-FPM. To read it on Debian and Ubuntu, run for example
+  ``journalctl -u php8.3-fpm``.
+- If an app contains its own copy of a preloaded library, PHP uses the copy of the server. If an app only fails while
+  preloading is enabled, remove ``opcache.preload`` and report the problem to the developers of the app.
+- Preloading can be combined with the `JIT`_ compiler.
+
 Comments
 ^^^^^^^^
 

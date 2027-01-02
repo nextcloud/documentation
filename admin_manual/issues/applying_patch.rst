@@ -35,6 +35,9 @@ Patching server
     git apply --check ./26396.diff
     git apply ./26396.diff
 
+5. If you use OPcache preloading, restart PHP-FPM. Otherwise PHP keeps running the old code. See
+   :ref:`opcache_preloading_label`.
+
 Patching apps
 ^^^^^^^^^^^^^
 
@@ -53,6 +56,9 @@ Reverting a patch
 3. Alternatively, if the patch command is not available, use::
 
     git apply --reverse ./26396.diff
+
+4. If you use OPcache preloading, restart PHP-FPM. Otherwise PHP keeps running the patched code. See
+   :ref:`opcache_preloading_label`.
 
 Notes and troubleshooting
 -------------------------
