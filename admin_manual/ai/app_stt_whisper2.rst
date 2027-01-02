@@ -30,7 +30,8 @@ Requirements
 * CPU Sizing
 
    * The more cores you have and the more powerful the CPU the better, we recommend 10-20 cores
-   * The app will hog all cores by default, so it is usually better to run it on a separate machine
+   * The app transcribes with 4 CPU threads by default; the ``STT_WHISPER2_CPU_THREADS`` environment variable
+     adjusts this
    * 4GB for the app
 
 Installation
