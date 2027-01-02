@@ -178,8 +178,8 @@ recipient is a kind and an ID:
 
 You do not need to resolve group or team memberships or roles. Return the entry
 as it is stored; the restricting app knows what to do with it. The owner of a
-resource gets an entry as well, with the user as recipient and all permissions
-of the resource.
+resource gets an entry as well, with the user as recipient, all permissions of
+the resource and ``isOwner`` set to ``true``.
 
 .. _resource_permissions_server_types:
 
@@ -326,6 +326,7 @@ to resources of the type.
                     AccessEntry::RECIPIENT_USER,
                     $userId,
                     $this->getPermissionIds(),
+                    isOwner: true,
                 );
             }
 
