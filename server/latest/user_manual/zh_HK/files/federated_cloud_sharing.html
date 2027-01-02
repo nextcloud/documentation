@@ -7,7 +7,7 @@
   <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Using federated shares &mdash; Nextcloud 36 User Manual</title>
+  <title>使用聯合雲端分享 &mdash; Nextcloud 36 User Manual</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -73,7 +73,7 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../index.html">Nextcloud 36 用戶手冊介紹</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../webinterface.html">The Nextcloud web interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../webinterface.html">Nextcloud Web 介面</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../activity.html">使用「動態」應用程式</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../ai_assistant.html">AI 助理</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">檔案與同步</a><ul class="current">
@@ -83,9 +83,9 @@
 <li class="toctree-l3"><a class="reference internal" href="sharing.html">File sharing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="sharing.html#federated-shares">Federated shares</a></li>
 <li class="toctree-l3"><a class="reference internal" href="file_drop.html">進行匿名上傳</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">Using federated shares</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#creating-a-new-federated-share">Creating a new federated share</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#creating-a-new-federated-cloud-share-via-email">Creating a new federated cloud share via email</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">使用聯合雲端分享</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#creating-a-new-federated-share">建立新的聯合雲端分享</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#creating-a-new-federated-cloud-share-via-email">透過電郵建立新的聯合雲端分享</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="transfer_ownership.html">Transfer ownership</a></li>
@@ -98,7 +98,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../talk/index.html">Talk</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../collectives/index.html">Collectives</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../desktop/index.html">Desktop Client</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../office_desktop_editors.html">Nextcloud Office Desktop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../office_desktop_editors.html">Nextcloud Office 桌面版</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../userpreferences.html">設置您的偏好</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../universal_access.html">普遍存取</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../user_2fa.html">使用雙重身份驗證</a></li>
@@ -121,7 +121,7 @@
       <li><a href="../contents.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="index.html">檔案與同步</a></li>
           <li class="breadcrumb-item"><a href="collaboration.html">分享與協作</a></li>
-      <li class="breadcrumb-item active">Using federated shares</li>
+      <li class="breadcrumb-item active">使用聯合雲端分享</li>
       <li class="wy-breadcrumbs-aside">
               <a href="https://github.com/nextcloud/documentation/edit/master/user_manual/files/federated_cloud_sharing.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
@@ -132,38 +132,29 @@
            <div itemprop="articleBody">
              
   <section id="using-federated-shares">
-<h1>Using federated shares<a class="headerlink" href="#using-federated-shares" title="Link to this heading"></a></h1>
-<p>Federated sharing allows you to mount file shares from remote Nextcloud servers, in effect
-creating your own cloud of Nextclouds. You can create direct share links with
-users on other Nextcloud servers.</p>
+<h1>使用聯合雲端分享<a class="headerlink" href="#using-federated-shares" title="Link to this heading"></a></h1>
+<p>聯合雲端分享讓您掛載遠端 Nextcloud 伺服器上的檔案分享項目，實際上可建立由多個 Nextcloud 組成的專屬雲端。您可以直接與其他 Nextcloud 伺服器上的用戶建立分享連結。</p>
 <section id="creating-a-new-federated-share">
-<h2>Creating a new federated share<a class="headerlink" href="#creating-a-new-federated-share" title="Link to this heading"></a></h2>
-<p>Federated sharing is enabled on new or upgraded Nextcloud installations
-by default. Follow these steps to create a new share with other Nextcloud or ownCloud 9+ servers:</p>
+<h2>建立新的聯合雲端分享<a class="headerlink" href="#creating-a-new-federated-share" title="Link to this heading"></a></h2>
+<p>全新安裝或升級的 Nextcloud 預設已啟用聯合雲端分享功能。請按照以下步驟與其他 Nextcloud 或 ownCloud 9 或以上版本的伺服器建立新的分享：</p>
 <ol class="arabic">
 <li><p>前往您的 <code class="docutils literal notranslate"><span class="pre">檔案</span></code> 頁面，並在您想要共享的檔案或目錄上點擊 <strong>共享</strong> 圖標。在側邊欄中，以此格式輸入遠程用戶的用戶名和 URL：<code class="docutils literal notranslate"><span class="pre">&lt;username&gt;&#64;&lt;oc-server-url&gt;</span></code>。該表單會自動確認您輸入的地址並標記為「遠程」。點擊該標籤。</p>
 <figure class="align-default">
 <img alt="../../_images/direct-share-1.png" src="../../_images/direct-share-1.png" />
 </figure>
 </li>
-<li><p>When your local Nextcloud server makes a successful connection with the remote
-Nextcloud server you will see a confirmation. Your only share option is <strong>Can edit</strong>.</p></li>
+<li><p>當本機 Nextcloud 伺服器成功連接遠端 Nextcloud 伺服器後，您會看到確認訊息。唯一可用的分享權限選項是 <strong>可編輯</strong>。</p></li>
 </ol>
-<p>Click the <strong>Share</strong> button anytime to see who you have shared your file with. Remove
-your linked share anytime by clicking the trash can icon. This only unlinks the
-share, and does not delete any files.</p>
+<p>您可隨時按一下 <strong>分享</strong> 按鈕，查看您曾與哪些用戶分享檔案。您亦可隨時按一下垃圾桶圖示，移除已連結的分享項目。此操作只會解除分享連結，不會刪除任何檔案。</p>
 </section>
 <section id="creating-a-new-federated-cloud-share-via-email">
-<h2>Creating a new federated cloud share via email<a class="headerlink" href="#creating-a-new-federated-cloud-share-via-email" title="Link to this heading"></a></h2>
+<h2>透過電郵建立新的聯合雲端分享<a class="headerlink" href="#creating-a-new-federated-cloud-share-via-email" title="Link to this heading"></a></h2>
 <p>當您與使用 ownCloud 8.x 及更早版本的用戶共享時，請使用此方法。</p>
-<p>If you do not know the username or URL, you can have Nextcloud create
-the link for you and email it to your recipient.</p>
+<p>如果您不知道用戶名稱或網址，可以讓 Nextcloud 為您建立連結，並透過電郵傳送給收件人。</p>
 <figure class="align-default">
 <img alt="../../_images/create_public_share-6.png" src="../../_images/create_public_share-6.png" />
 </figure>
-<p>When your recipient receives your email they will have to take a number of
-steps to complete the share link. First they must open the link you sent them in
-a web browser, and then click the <strong>Add to your Nextcloud</strong> button.</p>
+<p>收件人收到您的電郵後，需要完成幾個步驟才能建立分享連結。首先，收件人必須在網頁瀏覽器中開啟您傳送的連結，然後按一下 <strong>新增至您的 Nextcloud</strong> 按鈕。</p>
 <figure class="align-default">
 <img alt="../../_images/create_public_share-8.png" src="../../_images/create_public_share-8.png" />
 </figure>
@@ -187,7 +178,7 @@ a web browser, and then click the <strong>Add to your Nextcloud</strong> button.
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2016-2026 Nextcloud GmbH and Nextcloud contributors.</p>
+    <p>&#169; Copyright 2016-2027 Nextcloud GmbH and Nextcloud contributors.</p>
   </div>
 
    

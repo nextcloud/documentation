@@ -73,7 +73,7 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../index.html">Nextcloud 36 用戶手冊介紹</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../webinterface.html">The Nextcloud web interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../webinterface.html">Nextcloud Web 介面</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../activity.html">使用「動態」應用程式</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../ai_assistant.html">AI 助理</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">檔案與同步</a><ul class="current">
@@ -109,7 +109,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../talk/index.html">Talk</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../collectives/index.html">Collectives</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../desktop/index.html">Desktop Client</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../office_desktop_editors.html">Nextcloud Office Desktop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../office_desktop_editors.html">Nextcloud Office 桌面版</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../userpreferences.html">設置您的偏好</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../universal_access.html">普遍存取</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../user_2fa.html">使用雙重身份驗證</a></li>
@@ -164,7 +164,7 @@
 </dd>
 <dt>共用</dt><dd><p>在同一檢視中查看他人與你共用、你與他人共用，以及透過公開連結共用的檔案。</p>
 </dd>
-<dt>標籤</dt><dd><p>按系統標籤瀏覽檔案。有關如何加上標籤及篩選檔案，請參閱 <a class="reference internal" href="tagging.html"><span class="doc">System tags</span></a>。</p>
+<dt>標籤</dt><dd><p>按系統標籤瀏覽檔案。有關如何加上標籤及篩選檔案，請參閱 <a class="reference internal" href="tagging.html"><span class="doc">系統標籤</span></a>。</p>
 </dd>
 <dt>已刪除的檔案</dt><dd><p>你已刪除但仍可從垃圾桶還原的檔案。</p>
 </dd>
@@ -244,6 +244,26 @@
 <p class="admonition-title">Note</p>
 <p>如果看不到 <strong>下載</strong> 按鈕，表示管理員已停用此功能。</p>
 </div>
+<section id="downloads-with-missing-files">
+<h3>Downloads with missing files<a class="headerlink" href="#downloads-with-missing-files" title="Link to this heading"></a></h3>
+<p>Sometimes a downloaded archive does not contain all the files you selected, or some files in it are incomplete. This
+happens in two cases:</p>
+<ul class="simple">
+<li><p>The person who shared a file with you did not allow downloads.</p></li>
+<li><p>Nextcloud cannot read the file, for example because of a problem with the storage.</p></li>
+</ul>
+<p>The archive then contains an extra file named <code class="docutils literal notranslate"><span class="pre">missing_files.json</span></code>. You can open it with any text editor. It lists
+each missing or incomplete file and the reason. If you selected a file that already has this name, the list is named
+<code class="docutils literal notranslate"><span class="pre">missing_files</span> <span class="pre">(1).json</span></code>.</p>
+<p>If you are not allowed to download the folder itself, Nextcloud refuses the whole download.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The list of missing files is available in Nextcloud 33.0.13, 34.0.8, 35.0.5, and 36 and later. It is turned
+on by default in Nextcloud 36 and later. In earlier versions, your administrator has to turn it on.</p>
+<p>Without the list, a download fails completely if it contains a file that you are not allowed to download. The
+archive also does not tell you about files that Nextcloud could not read.</p>
+</div>
+</section>
 </section>
 <section id="sharing-status-icons">
 <h2>共享狀態圖標<a class="headerlink" href="#sharing-status-icons" title="Link to this heading"></a></h2>
@@ -267,7 +287,7 @@
 </section>
 <section id="connecting-to-a-federated-share">
 <h2>Connecting to a Federated Share<a class="headerlink" href="#connecting-to-a-federated-share" title="Link to this heading"></a></h2>
-<p>聯邦雲端共用讓你掛載遠端 Nextcloud 伺服器上的檔案共用項目，並像管理本機共用項目一樣管理它們。有關如何建立和連接聯邦雲端共用項目，請參閱 <a class="reference internal" href="federated_cloud_sharing.html"><span class="doc">Using federated shares</span></a>。</p>
+<p>聯邦雲端共用讓你掛載遠端 Nextcloud 伺服器上的檔案共用項目，並像管理本機共用項目一樣管理它們。有關如何建立和連接聯邦雲端共用項目，請參閱 <a class="reference internal" href="federated_cloud_sharing.html"><span class="doc">使用聯合雲端分享</span></a>。</p>
 </section>
 </section>
 
@@ -282,7 +302,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2016-2026 Nextcloud GmbH and Nextcloud contributors.</p>
+    <p>&#169; Copyright 2016-2027 Nextcloud GmbH and Nextcloud contributors.</p>
   </div>
 
    

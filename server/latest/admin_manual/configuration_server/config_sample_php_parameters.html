@@ -450,6 +450,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#diagnostics-logging-threshold">diagnostics.logging.threshold</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#profile-enabled">profile.enabled</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#account-manager-default-property-scope">account_manager.default_property_scope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#profile-enabled-properties">profile_enabled_properties</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#projects-enabled">projects.enabled</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#bulkupload-enabled">bulkupload.enabled</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#reference-opengraph">reference_opengraph</a></li>
@@ -4612,6 +4613,38 @@ from <code class="docutils literal notranslate"><span class="pre">OC\Accounts\Ac
 <p>Example: Set phone property to private scope:
 <code class="docutils literal notranslate"><span class="pre">[\OCP\Accounts\IAccountManager::PROPERTY_PHONE</span> <span class="pre">=&gt;</span> <span class="pre">\OCP\Accounts\IAccountManager::SCOPE_PRIVATE]</span></code></p>
 </section>
+<section id="profile-enabled-properties">
+<h3>profile_enabled_properties<a class="headerlink" href="#profile-enabled-properties" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'profile_enabled_properties'</span> <span class="o">=&gt;</span> <span class="p">[</span>
+        <span class="s1">'additional_mail'</span><span class="p">,</span>
+        <span class="s1">'address'</span><span class="p">,</span>
+        <span class="s1">'biography'</span><span class="p">,</span>
+        <span class="s1">'birthdate'</span><span class="p">,</span>
+        <span class="s1">'bluesky'</span><span class="p">,</span>
+        <span class="s1">'fediverse'</span><span class="p">,</span>
+        <span class="s1">'headline'</span><span class="p">,</span>
+        <span class="s1">'organisation'</span><span class="p">,</span>
+        <span class="s1">'phone'</span><span class="p">,</span>
+        <span class="s1">'pronouns'</span><span class="p">,</span>
+        <span class="s1">'role'</span><span class="p">,</span>
+        <span class="s1">'twitter'</span><span class="p">,</span>
+        <span class="s1">'website'</span><span class="p">,</span>
+    <span class="p">],</span>
+</pre></div>
+</div>
+<p>Account profile properties users can fill in. Remove a property from the list to
+stop collecting it, e.g. for data minimisation. Removed properties are
+hidden in the personal settings and on the profile, cannot be set by users,
+admins, the provisioning API, LDAP or <code class="docutils literal notranslate"><span class="pre">occ</span></code>, and are not written to the
+system address book or published to the lookup server.</p>
+<p>Values stored before a property was removed are no longer exposed and are
+removed when the account is next updated. Run
+<code class="docutils literal notranslate"><span class="pre">occ</span> <span class="pre">user:profile:purge-disabled</span></code> to remove them for all users at once.</p>
+<p>Display name, email, avatar and the profile switch are always enabled.
+Removing <code class="docutils literal notranslate"><span class="pre">additional_mail</span></code> also stops users from choosing an additional
+address as the address notifications are sent to; the primary email is
+used again.</p>
+</section>
 <section id="projects-enabled">
 <h3>projects.enabled<a class="headerlink" href="#projects-enabled" title="Link to this heading"></a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s1">'projects.enabled'</span> <span class="o">=&gt;</span> <span class="n">false</span><span class="p">,</span>
@@ -4811,7 +4844,7 @@ the user config API are ignored.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2016-2026 Nextcloud GmbH and Nextcloud contributors.</p>
+    <p>&#169; Copyright 2016-2027 Nextcloud GmbH and Nextcloud contributors.</p>
   </div>
 
    
