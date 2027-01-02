@@ -881,6 +881,8 @@ To turn off checks the following *Attributes* can be added before the controller
 
 The ``#[PasswordConfirmationRequired]`` attribute adds a check instead: it requires a recent password confirmation (or an in-request confirmation when used in strict mode).
 
+App passwords that a user limited to some parts of their account can't call any method by default, unless the user granted the whole app. To open single methods to them, see :doc:`../digging_deeper/app_password_scopes`.
+
 .. note::
 
     The attributes are only available in Nextcloud 27 or later. In older versions annotations with the same names exist:
