@@ -73,7 +73,7 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../index.html">Nextcloud 36 用戶手冊介紹</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../webinterface.html">The Nextcloud web interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../webinterface.html">Nextcloud Web 介面</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../activity.html">使用「動態」應用程式</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../ai_assistant.html">AI 助理</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">檔案與同步</a><ul class="current">
@@ -108,7 +108,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../talk/index.html">Talk</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../collectives/index.html">Collectives</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../desktop/index.html">Desktop Client</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../office_desktop_editors.html">Nextcloud Office Desktop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../office_desktop_editors.html">Nextcloud Office 桌面版</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../userpreferences.html">設置您的偏好</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../universal_access.html">普遍存取</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../user_2fa.html">使用雙重身份驗證</a></li>
@@ -143,12 +143,9 @@
              
   <section id="accessing-nextcloud-files-using-webdav">
 <h1>透過 WebDAV 協定存取 Nextcloud 上的檔案<a class="headerlink" href="#accessing-nextcloud-files-using-webdav" title="Link to this heading"></a></h1>
-<p>Nextcloud fully supports the WebDAV protocol, and you can connect to and synchronize
-with Nextcloud Files over WebDAV. This chapter explains how to connect Linux, macOS,
-Windows, and mobile devices to your Nextcloud server.</p>
+<p>Nextcloud 全面支援 WebDAV 協定，您可以透過 WebDAV 連接及同步 Nextcloud 檔案。本章說明如何將 Linux、macOS、Windows 及流動裝置連接至您的 Nextcloud 伺服器。</p>
 <p>WebDAV 代表分散式創作及版本控制。它是一種 HTTP 擴展，便於創建、閱讀和編輯托管在遠端 Web 伺服器上的檔案。使用 WebDAV 客戶端您可以像存取任何遠端網絡共享一樣，在 Linux、macOS 和 Windows 上存取您的 Nextcloud 檔案（包括共享），並保持同步。</p>
-<p>Before you configure WebDAV, review the recommended way to connect client devices to
-Nextcloud.</p>
+<p>設定 WebDAV 前，請先了解將用戶端裝置連接至 Nextcloud 的建議方法。</p>
 <section id="official-nextcloud-desktop-and-mobile-clients">
 <h2>官方 Nextcloud 桌面和流動客戶端<a class="headerlink" href="#official-nextcloud-desktop-and-mobile-clients" title="Link to this heading"></a></h2>
 <p>推薦將電腦與 Nextcloud 伺服器同步的方式是使用 <a class="reference external" href="https://nextcloud.com/install/#install-clients">官方 Nextcloud 同步客戶端</a>。您可以配置客戶端將檔案保存在任何本地目錄中，並選擇要與之同步的 Nextcloud 伺服器上的目錄。客戶端顯示當前的連接狀態並記錄所有活動，因此您始終知道哪些遠端檔案已下載到您的 PC，並可以驗證在近端 PC 上創建和更新的檔案是否與伺服器正確同步。</p>
@@ -182,19 +179,13 @@ Nextcloud.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>When using a third-party WebDAV client (including your operating system's
-built-in client), you should use an application password for login rather than your
-regular password. In addition to improved security, this <a class="reference external" href="https://github.com/nextcloud/server/issues/32729#issuecomment-1556667151">increases performance significantly</a>. To
-configure an application password, log in to the Nextcloud Web interface, click your avatar,
-and choose <em>Personal settings</em>. Then choose <em>Security</em> in the left
-sidebar and scroll to the very bottom. There you can create an app password (which can
-also be revoked in the future without changing your main user password).</p>
+<p>使用第三方 WebDAV 用戶端（包括作業系統內置的用戶端）時，應使用應用程式密碼而非一般密碼登入。除了提高安全性外，這亦可 <a class="reference external" href="https://github.com/nextcloud/server/issues/32729#issuecomment-1556667151">大幅提升效能</a>。若要設定應用程式密碼，請登入 Nextcloud 網頁介面，按一下您的頭像，然後選擇 <em>個人設定</em>。接着在左側欄選擇 <em>安全性</em>，並捲動至頁面底部。您可以在此建立應用程式密碼（日後亦可撤銷此密碼，而毋須更改主要用戶密碼）。</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>在以下示例中，您應將 <strong>example.com/nextcloud</strong> 替換為您的 Nextcloud 伺服器的 URL（如果安裝在您的域根目錄中，請省略目錄部分），並將 <strong>USERNAME</strong> 替換為連接用戶的用戶名。</p>
-<p>You can find the WebDAV URL in <strong>Files settings</strong> under <strong>WebDAV</strong> in your Nextcloud account.</p>
-<img alt="Nextcloud Files settings panel showing the personal WebDAV URL" src="../../_images/webdav_link.png" />
+<p>您可以在 Nextcloud 帳戶的 <strong>檔案設定</strong> 中，於 <strong>WebDAV</strong> 一欄找到 WebDAV 網址。</p>
+<img alt="顯示個人 WebDAV 網址的 Nextcloud 檔案設定面板" src="../../_images/webdav_link.png" />
 </div>
 </section>
 <section id="accessing-files-using-linux">
@@ -202,8 +193,7 @@ also be revoked in the future without changing your main user password).</p>
 <p>您可以使用以下方法在 Linux 操作系統中存取檔案。</p>
 <section id="nautilus-file-manager">
 <h3>Nautilus 檔案管理器<a class="headerlink" href="#nautilus-file-manager" title="Link to this heading"></a></h3>
-<p><strong>When you configure your Nextcloud account in the</strong> <a class="reference internal" href="../groupware/sync_gnome.html"><span class="doc">GNOME Control Center</span></a>, <strong>your files will automatically be mounted
-by Nautilus as a WebDAV share, unless you deselect file access</strong>.</p>
+<p><strong>在</strong> <a class="reference internal" href="../groupware/sync_gnome.html"><span class="doc">GNOME 控制中心</span></a> <strong>設定 Nextcloud 帳戶時，Nautilus 會自動將您的檔案掛載為 WebDAV 共享資源，除非您取消選取檔案存取選項</strong>。</p>
 <p>您還可以手動掛載您的 Nextcloud 檔案。使用 <code class="docutils literal notranslate"><span class="pre">davs://</span></code> 協議將 Nautilus 檔案管理器連接到您的 Nextcloud 共享:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">davs</span><span class="p">:</span><span class="o">//</span><span class="n">example</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">nextcloud</span><span class="o">/</span><span class="n">remote</span><span class="o">.</span><span class="n">php</span><span class="o">/</span><span class="n">dav</span><span class="o">/</span><span class="n">files</span><span class="o">/</span><span class="n">USERNAME</span><span class="o">/</span>
 </pre></div>
@@ -212,14 +202,14 @@ by Nautilus as a WebDAV share, unless you deselect file access</strong>.</p>
 <p class="admonition-title">Note</p>
 <p>如果您的伺服器連接未加密 HTTPS，則使用 <code class="docutils literal notranslate"><span class="pre">dav://</span></code> 而不是 <code class="docutils literal notranslate"><span class="pre">davs://</span></code>：</p>
 </div>
-<img alt="GNOME Nautilus file manager Connect to Server dialog with a Nextcloud WebDAV address entered" src="../../_images/webdav_gnome3_nautilus.png" />
+<img alt="GNOME Nautilus 檔案管理員的「連接至伺服器」對話框，已輸入 Nextcloud WebDAV 網址" src="../../_images/webdav_gnome3_nautilus.png" />
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>相同的方法適用於使用 GVFS 的其他檔案管理器，如 MATE 的 Caja 和 Cinnamon 的 Nemo。</p>
 </div>
 </section>
 <section id="accessing-files-with-kde-and-dolphin">
-<h3>Accessing files with KDE and Dolphin<a class="headerlink" href="#accessing-files-with-kde-and-dolphin" title="Link to this heading"></a></h3>
+<h3>使用 KDE 及 Dolphin 存取檔案<a class="headerlink" href="#accessing-files-with-kde-and-dolphin" title="Link to this heading"></a></h3>
 <ol class="arabic simple">
 <li><p>前往系統設定 -&gt; 網絡 -&gt; 在線帳戶</p></li>
 <li><p>點擊 &quot;添加帳戶...&quot;</p></li>
@@ -228,8 +218,8 @@ by Nautilus as a WebDAV share, unless you deselect file access</strong>.</p>
 <li><p>按照螢幕上的指示登錄</p></li>
 <li><p>登錄後，確保在「用此帳戶做什麼」部分啟用「儲存」</p></li>
 <li><p>現在您可以在 Dolphin 的側邊欄的「網絡」中存取您的檔案</p></li>
-<li><p>(Optional) To add this location as a shortcut in the sidebar, right-click &quot;Nextcloud Storage&quot;, then click &quot;Add to Places&quot;</p></li>
-<li><p>(Optional) To customize the shortcut, right-click it in the sidebar, then click &quot;Edit...&quot; and customize the icon and label</p></li>
+<li><p>（選用）若要將此位置新增為側欄的捷徑，請以滑鼠右鍵按一下「Nextcloud Storage」，然後按一下「Add to Places」。</p></li>
+<li><p>（選用）若要自訂捷徑，請在側欄以滑鼠右鍵按一下該捷徑，然後按一下「Edit...」，自訂圖示及標籤。</p></li>
 </ol>
 </section>
 </section>
@@ -255,7 +245,7 @@ by Nautilus as a WebDAV share, unless you deselect file access</strong>.</p>
 </ol>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>If the davfs2 group doesn't exist after installing the package, you may need to create it yourself and, possibly, adjust the davfs config file to use the group after you've created it.</p>
+<p>若安裝套件後 davfs2 群組仍不存在，您可能需要自行建立該群組，並在建立後按需要修改 davfs 設定檔，以使用該群組。</p>
 </div>
 <ol class="arabic">
 <li><p>然後在您的主目錄中創建一個 <code class="docutils literal notranslate"><span class="pre">nextcloud</span></code> 目錄作為掛載點，並為您的個人配置檔案創建 <code class="docutils literal notranslate"><span class="pre">.davfs2/</span></code>:</p>
@@ -332,13 +322,13 @@ for example
 <p>通過 macOS Finder 存取檔案：</p>
 <ol class="arabic">
 <li><p>在 Finder 的頂部選項單欄中，選擇 <strong>前往 &gt; 連接到伺服器…</strong>：</p>
-<img alt="macOS Go menu with Connect to Server option highlighted" src="../../_images/osx_webdav1.png" />
+<img alt="macOS 的「前往」選單，其中「連接伺服器」選項已反白顯示" src="../../_images/osx_webdav1.png" />
 </li>
 <li><p>當 <strong>連接到伺服器…</strong> 窗口打開時，在 <strong>伺服器地址：</strong> 字段中輸入您的 Nextcloud 伺服器的 WebDAV 地址，即:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">cloud</span><span class="o">.</span><span class="n">YOURDOMAIN</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">remote</span><span class="o">.</span><span class="n">php</span><span class="o">/</span><span class="n">dav</span><span class="o">/</span><span class="n">files</span><span class="o">/</span><span class="n">USERNAME</span><span class="o">/</span>
 </pre></div>
 </div>
-<img alt="macOS Connect to Server dialog with a Nextcloud WebDAV URL in the Server Address field" src="../../_images/osx_webdav2.png" />
+<img alt="macOS 的「連接伺服器」對話框，已在伺服器位址欄位輸入 Nextcloud WebDAV 網址" src="../../_images/osx_webdav2.png" />
 </li>
 <li><p>點擊 <strong>連接</strong>。您的 WebDAV 伺服器應該會顯示在桌面上作為共享磁碟驅動器。</p></li>
 </ol>
@@ -349,7 +339,7 @@ for example
 <p>使用此功能需要網絡連接。如果您希望離線存儲檔案，請使用桌面客戶端將 Nextcloud 上的所有檔案同步到本地硬碟的某一或多個目錄中。</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>In Windows 10, Basic Authentication is allowed by default when HTTPS is enabled before mapping your drive.</p>
+<p>在 Windows 10 中，若在對應磁碟機前已啟用 HTTPS，預設便會允許基本驗證。</p>
 <p>在舊版本的 Windows 上，您必須在 Windows 註冊表中允許使用基本身份驗證：</p>
 <ul class="simple">
 <li><p>啟動 <code class="docutils literal notranslate"><span class="pre">regedit</span></code> 並導航到 <code class="docutils literal notranslate"><span class="pre">HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WebClient\Parameters</span></code>。</p></li>
@@ -407,7 +397,7 @@ for example
 <p>對於受 SSL 保護的伺服器，勾選 <strong>登錄時重新連接</strong> 以確保映射在後續重啟時持久。如果您希望以不同用戶身份連接到 Nextcloud 伺服器，請勾選 <strong>使用不同憑證連接</strong>。</p>
 </div>
 <figure class="align-default">
-<a class="reference internal image-reference" href="../../_images/explorer_webdav.png"><img alt="Windows Explorer Map Network Drive wizard with a Nextcloud WebDAV URL entered" src="../../_images/explorer_webdav.png" style="width: 487.20000000000005px; height: 358.40000000000003px;" />
+<a class="reference internal image-reference" href="../../_images/explorer_webdav.png"><img alt="Windows 檔案總管的「連線網路磁碟機」精靈，已輸入 Nextcloud WebDAV 網址" src="../../_images/explorer_webdav.png" style="width: 487.20000000000005px; height: 358.40000000000003px;" />
 </a>
 </figure>
 </li>
@@ -451,8 +441,8 @@ for example
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>https://example.com/nextcloud/public.php/dav/files/$TOKEN
 </pre></div>
 </div>
-<p>in a WebDAV client, use <code class="docutils literal notranslate"><span class="pre">$TOKEN</span></code> as the share token. For example, with a share link <a class="reference external" href="https://example.com/s/kFy9Lek5sm928xP">https://example.com/s/kFy9Lek5sm928xP</a>, <code class="docutils literal notranslate"><span class="pre">kFy9Lek5sm928xP</span></code> will be the share token.</p>
-<p>If a password is set for the share then use <code class="docutils literal notranslate"><span class="pre">anonymous</span></code> as the username and the share password as the password.</p>
+<p>在 WebDAV 用戶端中，使用 <code class="docutils literal notranslate"><span class="pre">$TOKEN</span></code> 作為分享權杖。例如，若分享連結為 <a class="reference external" href="https://example.com/s/kFy9Lek5sm928xP">https://example.com/s/kFy9Lek5sm928xP</a>，則 <code class="docutils literal notranslate"><span class="pre">kFy9Lek5sm928xP</span></code> 為分享權杖。</p>
+<p>若已為分享設定密碼，請使用 <code class="docutils literal notranslate"><span class="pre">anonymous</span></code> 作為用戶名稱，並使用分享密碼作為密碼。</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p><strong>設置</strong> → <strong>管理</strong> → <strong>共享</strong> → <strong>允許此伺服器上的用戶將共享發送到其他伺服器</strong>。此選項還允許通過 WebDAV 存取公共共享，並需要啟用此功能，除非使用 cURL（見下文）。</p>
@@ -462,20 +452,12 @@ for example
 <h2>已知問題<a class="headerlink" href="#known-problems" title="Link to this heading"></a></h2>
 <section id="id3">
 <h3>問題<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
-<p>WebDAV access is very slow or times out.</p>
+<p>WebDAV 存取速度極慢或逾時。</p>
 </section>
 <section id="id4">
 <h3>解決方案<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
-<p>When using a third-party WebDAV client (including your operating system's built-in
-client), you should authenticate with an <strong>application password</strong> rather than your
-regular account password. Using a regular password carries a significant performance
-penalty because Nextcloud must perform additional work to verify it on every request.
-Using an application password removes this overhead and can improve transfer speeds
-substantially.</p>
-<p>To create an application password, log in to the Nextcloud web interface, click your
-avatar, choose <strong>Personal settings</strong>, then open the <strong>Security</strong> section in the left
-sidebar and scroll to the bottom. Create an app password there and use it in your
-WebDAV client instead of your main password.</p>
+<p>使用第三方 WebDAV 用戶端（包括作業系統內置的用戶端）時，應使用 <strong>應用程式密碼</strong> 而非一般帳戶密碼進行驗證。使用一般密碼會大幅降低效能，因為 Nextcloud 必須在每次收到請求時執行額外操作以驗證密碼。使用應用程式密碼可省去這些額外操作，並大幅提升傳輸速度。</p>
+<p>若要建立應用程式密碼，請登入 Nextcloud 網頁介面，按一下您的頭像，選擇 <strong>個人設定</strong>，然後開啟左側欄的 <strong>安全性</strong> 部分，並捲動至頁面底部。在此建立應用程式密碼，並在 WebDAV 用戶端中使用此密碼代替主要密碼。</p>
 </section>
 <section id="id5">
 <h3>問題<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
@@ -500,15 +482,11 @@ WebDAV client instead of your main password.</p>
 </section>
 <section id="id8">
 <h3>問題<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
-<p>Adding a WebDAV drive on Windows with the steps above does not display the correct
-available Nextcloud space and instead shows the size and free space of the C: drive.</p>
+<p>按照上述步驟在 Windows 新增 WebDAV 磁碟機後，系統並未正確顯示 Nextcloud 的可用空間，而是顯示 C: 磁碟機的容量及可用空間。</p>
 </section>
 <section id="answer">
 <h3>回答<a class="headerlink" href="#answer" title="Link to this heading"></a></h3>
-<p>Unfortunately, this is a limitation of WebDAV itself, because it does not provide a
-way for the client to retrieve available free space from the server. Windows automatically
-falls back to the size and free space of the C: drive. There is no direct solution
-for this limitation.</p>
+<p>這是 WebDAV 本身的限制，因為它並未提供讓用戶端從伺服器取得可用空間的方法。Windows 會自動改為顯示 C: 磁碟機的容量及可用空間。目前並無直接解決此限制的方法。</p>
 </section>
 <section id="id9">
 <h3>問題<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
@@ -525,7 +503,7 @@ for this limitation.</p>
 <section id="id12">
 <h3>解決方案<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
 <ol class="arabic simple">
-<li><p>Access your Nextcloud instance in your preferred Web browser.</p></li>
+<li><p>使用您偏好的網頁瀏覽器存取 Nextcloud 執行個體。</p></li>
 <li><p>點擊直到您在瀏覽器狀態行中遇到證書錯誤。</p></li>
 <li><p>檢視證書，然後在「詳細資料」標籤中選擇「複製到檔案」。</p></li>
 <li><p>將檔案保存到桌面，隨意命名，例如 <code class="docutils literal notranslate"><span class="pre">myNextcloud.pem</span></code>。</p></li>
@@ -613,13 +591,9 @@ for this limitation.</p>
 </section>
 <section id="accessing-files-using-winscp">
 <h2>使用 WinSCP 存取檔案<a class="headerlink" href="#accessing-files-using-winscp" title="Link to this heading"></a></h2>
-<p><a class="reference external" href="https://winscp.net/eng/docs/introduction/">WinSCP</a> is a free, open-source SFTP,
-FTP, WebDAV, S3, and SCP client for Windows. Its main function is file transfer
-between a local and a remote computer. WinSCP also offers scripting and basic file
-management functionality.</p>
+<p><a class="reference external" href="https://winscp.net/eng/docs/introduction/">WinSCP</a> 是適用於 Windows 的免費開放源碼 SFTP、FTP、WebDAV、S3 及 SCP 用戶端。其主要功能是在本機與遠端電腦之間傳輸檔案。WinSCP 亦提供指令碼及基本檔案管理功能。</p>
 <p>您可以 <a class="reference external" href="https://winscp.net/eng/downloads.php/">下載</a> WinSCP 的可攜版本，並通過 <a class="reference external" href="https://wiki.winehq.org/Main_Page/">Wine</a> 在 Linux 上運行。</p>
-<p>To run WinSCP on Linux, install Wine through your distribution's package manager,
-then run: <code class="docutils literal notranslate"><span class="pre">wine</span> <span class="pre">WinSCP.exe</span></code>.</p>
+<p>若要在 Linux 上執行 WinSCP，請透過 Linux 發行版本的套件管理員安裝 Wine，然後執行：<code class="docutils literal notranslate"><span class="pre">wine</span> <span class="pre">WinSCP.exe</span></code>。</p>
 <p>要連接到 Nextcloud：</p>
 <ul class="simple">
 <li><p>啟動 WinSCP</p></li>
@@ -640,8 +614,7 @@ then run: <code class="docutils literal notranslate"><span class="pre">wine</spa
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>If you use TOTP, use an app password. At the time of writing (2022-11-07),
-WinSCP does not support TOTP with Nextcloud.</p>
+<p>若您使用 TOTP，請使用應用程式密碼。截至本文撰寫日期（2022-11-07），WinSCP 尚不支援在 Nextcloud 中使用 TOTP。</p>
 </div>
 </section>
 </section>
@@ -657,7 +630,7 @@ WinSCP does not support TOTP with Nextcloud.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2016-2026 Nextcloud GmbH and Nextcloud contributors.</p>
+    <p>&#169; Copyright 2016-2027 Nextcloud GmbH and Nextcloud contributors.</p>
   </div>
 
    
