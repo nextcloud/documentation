@@ -35,8 +35,8 @@ an ``id``, an optional ``origin`` and an optional ``source``. The meaning of the
     ``source`` is always ``null``.
 
 ``Anonymous``
-    ``id`` is the scope the visitor was granted access through, for example a share token. ``origin`` is an optional
-    visitor ID within the scope. ``source`` is the kind of anonymous user in the form ``appid:kind``.
+    ``id`` is the scope: it identifies what the visitor was granted access through, for example a share. ``origin``
+    is an optional visitor ID within the scope. ``source`` is the kind of anonymous user in the form ``appid:kind``.
 
 ``Bot``
     ``id`` is the bot ID, unique within the owning app. ``origin`` is always ``null``. ``source`` is the ID of the app
@@ -68,27 +68,89 @@ instance.
 Anonymous users
 ^^^^^^^^^^^^^^^
 
-``Principal::anonymous()`` identifies somebody without an account, for example a visitor of a public share or a Talk
-guest. Pass the scope the visitor was granted access through and the kind of anonymous user:
+``Principal::anonymous()`` describes a party that is not identified by an account, local or remote. Examples are a
+visitor of a public share, a Talk guest or the recipient of a federated share. The person may still have an account: a
+logged-in user who opens a public link is an anonymous visitor too. Pass the scope the visitor was granted access
+through and the kind of anonymous user:
 
 .. code-block:: php
 
-    // A visitor of a public share
-    $visitor = Principal::anonymous($share->getToken(), 'files_sharing:visitor');
-
     // A Talk guest, identified within the room
-    $guest = Principal::anonymous($room->getToken(), 'spreed:guest', $guestId);
+    $guest = Principal::anonymous((string)$room->getId(), 'spreed:guest', $guestId);
 
 The kind must have the form ``appid:kind``, where ``appid`` is the ID of your app and ``kind`` consists of lowercase
 letters, digits, ``_`` and ``-``. The app that owns the kind defines how the scope is interpreted.
 
-The visitor ID is optional. If you pass one, it must stay stable for the same visitor, for example a guest ID or a
-session ID.
+The visitor ID is optional. If you pass one, it must stay stable for the same visitor, for example a guest ID.
+Without a visitor ID, all visitors with the same scope and kind have the same principal. Do not use it to decide whether
+two operations were performed by the same person.
+
+The scope and the visitor ID are public identifiers: both are part of ``key()``, which apps write to logs and use as a
+cache key. Knowing them must not be enough to get access.
 
 .. warning::
 
     Never use the nickname a visitor entered as the visitor ID. Visitors choose nicknames freely: two visitors can pick
     the same nickname, and one visitor can change it at any time.
+
+For visitors of a share, the share manager creates the principal, see :ref:`actor_api_share_principal`.
+
+.. _actor_api_share_principal:
+
+Visitors of a share
+^^^^^^^^^^^^^^^^^^^
+
+A request to a public link only proves access to the share, not who is making it. To describe who performs the
+operation, pass the share to ``getTokenPrincipal()`` of ``\OCP\Share\IManager``:
+
+.. code-block:: php
+
+    use OCP\Actor\Actor;
+    use OCP\Share\IManager;
+
+    public function __construct(
+        private IManager $shareManager,
+    ) {
+    }
+
+    private function getVisitor(string $token): Actor {
+        $share = $this->shareManager->getShareByToken($token);
+
+        return Actor::of($this->shareManager->getTokenPrincipal($share));
+    }
+
+The method does not check whether the visitor may access the share. Check the password of a protected share before you
+use the actor.
+
+The scope of the principal is the full ID of the share. The ``source`` tells you how the share was accessed:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - Share type
+     - ``source``
+   * - Public link, email, team or Talk room
+     - ``files_sharing:visitor``
+   * - Federated user or federated group
+     - ``federatedfilesharing:recipient``
+
+Other share types, for example a share with a local user, are not accessed by token. For these, the method throws an
+``\InvalidArgumentException``. It throws an ``\UnexpectedValueException`` if the share has not been saved yet.
+
+.. note::
+
+    The principal of a federated share is anonymous too, although the share was created for a specific user or group.
+    The token proves that somebody has access to the share, but not who they are.
+
+If you need more details, for example whom the share was created for, load the share with the ID of the principal:
+
+.. code-block:: php
+
+    $share = $this->shareManager->getShareById($principal->id);
+    $recipient = $share->getSharedWith(); // for example bob@cloud.example
+
+Use the recipient only as additional information, for example in a log message. Do not grant permissions based on it.
 
 Bots
 ^^^^
@@ -198,10 +260,10 @@ delegates are equal.
      - ``user|alice``
    * - ``Principal::user('bob', 'cloud.example')``
      - ``user|bob@cloud.example``
-   * - ``Principal::anonymous('sharetoken', 'files_sharing:visitor')``
-     - ``anonymous|sharetoken|files_sharing:visitor``
-   * - ``Principal::anonymous('roomtoken', 'spreed:guest', 'guestid')``
-     - ``anonymous|roomtoken@guestid|spreed:guest``
+   * - ``Principal::anonymous('ocinternal:42', 'files_sharing:visitor')``
+     - ``anonymous|ocinternal:42|files_sharing:visitor``
+   * - ``Principal::anonymous('7', 'spreed:guest', 'guestid')``
+     - ``anonymous|7@guestid|spreed:guest``
    * - ``Principal::bot('summarizer', 'assistant')``
      - ``bot|summarizer|assistant``
    * - ``Principal::system('retention', 'files_versions')``
