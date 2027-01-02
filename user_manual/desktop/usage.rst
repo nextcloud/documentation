@@ -115,6 +115,9 @@ ignored items that the client may remove when they prevent a folder from being d
    :width: 50%
    :align: center
 
+For classic synchronization, patterns you set for a folder apply to that folder and its subfolders.
+Global exclusion patterns and patterns from parent folders still apply.
+
 Under **Info**, you can check the desktop client version and open its usage documentation or legal notice.
 
 .. image:: images/settings-info.png
